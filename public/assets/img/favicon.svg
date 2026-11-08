@@ -1,0 +1,8 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 64 64" fill="none">
+  <title>ClaireTech connected CT monogram</title>
+  <rect width="64" height="64" rx="16" fill="#0b2934"/>
+  <rect x="1" y="1" width="62" height="62" rx="15" stroke="#8aebca" stroke-opacity=".22" stroke-width="2"/>
+  <path d="M33 19H27a13 13 0 0 0 0 26h6" stroke="#8aebca" stroke-width="7" stroke-linecap="round"/>
+  <path d="M31 20h20M42 20v25" stroke="#fff" stroke-width="6" stroke-linecap="round" stroke-linejoin="round"/>
+  <circle cx="49" cy="47" r="3" fill="#8aebca"/>
+</svg>
