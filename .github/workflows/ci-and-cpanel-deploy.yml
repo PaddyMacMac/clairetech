@@ -1,0 +1,71 @@
+name: Test, build, and deploy
+
+on:
+  push:
+    branches: [main]
+  pull_request:
+    branches: [main]
+
+permissions:
+  contents: read
+
+jobs:
+  test-build-deploy:
+    runs-on: ubuntu-latest
+
+    steps:
+      - name: Check out repository
+        uses: actions/checkout@v4
+
+      - name: Set up Node.js
+        uses: actions/setup-node@v4
+        with:
+          node-version: 24
+          cache: npm
+
+      - name: Install dependencies
+        run: npm ci
+
+      - name: Run tests
+        run: npm test
+
+      - name: Build cPanel site
+        run: npm run build
+
+      - name: Deploy dist to cPanel over SSH
+        if: github.event_name == 'push' && github.ref == 'refs/heads/main'
+        env:
+          CPANEL_SSH_HOST: ${{ secrets.CPANEL_SSH_HOST }}
+          CPANEL_SSH_PORT: ${{ secrets.CPANEL_SSH_PORT }}
+          CPANEL_SSH_USER: ${{ secrets.CPANEL_SSH_USER }}
+          CPANEL_SSH_PRIVATE_KEY: ${{ secrets.CPANEL_SSH_PRIVATE_KEY }}
+          CPANEL_SSH_KNOWN_HOSTS: ${{ secrets.CPANEL_SSH_KNOWN_HOSTS }}
+          CPANEL_DEPLOY_PATH: ${{ secrets.CPANEL_DEPLOY_PATH }}
+        run: |
+          set -eu
+
+          if [ -z "$CPANEL_SSH_HOST" ] ||
+             [ -z "$CPANEL_SSH_USER" ] ||
+             [ -z "$CPANEL_SSH_PRIVATE_KEY" ] ||
+             [ -z "$CPANEL_SSH_KNOWN_HOSTS" ] ||
+             [ -z "$CPANEL_DEPLOY_PATH" ]; then
+            echo "::warning::Build succeeded, but cPanel deployment was skipped. Configure the required CPANEL_SSH_* and CPANEL_DEPLOY_PATH repository secrets."
+            exit 0
+          fi
+
+          CPANEL_SSH_PORT="${CPANEL_SSH_PORT:-22}"
+          install -m 700 -d "$HOME/.ssh"
+          printf '%s\n' "$CPANEL_SSH_PRIVATE_KEY" > "$HOME/.ssh/cpanel_deploy_key"
+          chmod 600 "$HOME/.ssh/cpanel_deploy_key"
+          printf '%s\n' "$CPANEL_SSH_KNOWN_HOSTS" > "$HOME/.ssh/known_hosts"
+          chmod 600 "$HOME/.ssh/known_hosts"
+
+          scp \
+            -i "$HOME/.ssh/cpanel_deploy_key" \
+            -P "$CPANEL_SSH_PORT" \
+            -o BatchMode=yes \
+            -o StrictHostKeyChecking=yes \
+            -r dist/. \
+            "$CPANEL_SSH_USER@$CPANEL_SSH_HOST:$CPANEL_DEPLOY_PATH/"
+
+          rm -f "$HOME/.ssh/cpanel_deploy_key"

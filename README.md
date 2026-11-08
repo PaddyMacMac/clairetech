@@ -61,6 +61,31 @@ For a local PHP preview, run `php -S 127.0.0.1:8000 -t dist dist/index.php`
 from this folder and open http://127.0.0.1:8000/. A static preview can show the
 frontend but cannot execute PHP or deliver email.
 
+## GitHub Actions deployment
+
+The `Test, build, and deploy` workflow runs `npm ci`, `npm test`, and
+`npm run build` for pull requests and pushes to `main`. For pushes to `main`,
+it also uploads the contents of `dist/` to cPanel over SSH when all deployment
+secrets are configured. Until then, verification/build still run and the
+deployment step reports that it was skipped.
+
+Enable SSH access in cPanel and add these as repository **Actions secrets** in
+GitHub; never commit or paste private keys into the repository:
+
+- `CPANEL_SSH_HOST`: cPanel server hostname.
+- `CPANEL_SSH_USER`: cPanel account username.
+- `CPANEL_SSH_PRIVATE_KEY`: private key for a public key authorized by cPanel.
+- `CPANEL_SSH_KNOWN_HOSTS`: verified server host-key line for this host and port.
+- `CPANEL_DEPLOY_PATH`: existing document-root path, commonly
+  `/home/<cpanel-user>/public_html`.
+
+Set the optional `CPANEL_SSH_PORT` secret only if your host uses a port other
+than `22`. The public key must be authorized for SSH access in cPanel. Ask the
+hosting provider for the exact hostname, port, document-root path, and verified
+host key if they are not shown in cPanel. After configuring the secrets, push a
+small change to `main` and verify the Actions run and live site before relying
+on automatic deployment.
+
 ## Enquiry delivery
 
 The form posts to /api/contact.php; it does not download an enquiry.
