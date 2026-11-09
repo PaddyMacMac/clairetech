@@ -20,10 +20,13 @@ describe("website packages", () => {
     expect(
       screen.getByRole("heading", { name: "Simple static website £199" }),
     ).toBeInTheDocument();
-    expect(screen.getByText(/up to five agreed pages/i)).toBeInTheDocument();
+    expect(screen.getAllByText(/up to five pages/i)).toHaveLength(2);
     expect(screen.getByText(/12 months of website hosting/i)).toBeInTheDocument();
     expect(
       screen.getByText(/no WordPress dashboard, themes or plugin updates/i),
     ).toBeInTheDocument();
+    expect(
+      screen.getByRole("link", { name: "Ask about the static website" }),
+    ).toHaveClass("btn-light");
   });
 });

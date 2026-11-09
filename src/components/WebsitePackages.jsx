@@ -52,30 +52,36 @@ const WordpressPackage = () => (
 );
 
 const StaticWebsitePackage = () => (
-  <article className="card website-package static-package">
+  <article className="band website-package static-package">
     <div>
-      <p className="pill tag">First-year static website offer</p>
+      <p className="pill glass">First-year static website offer</p>
       <h2>
         Simple static website <span>£199</span>
       </h2>
       <p className="package-description">
-        A straightforward, custom-designed website for a business that needs a
-        clear online presence without WordPress. Includes up to five agreed
-        pages and one year of hosting.
+        A professionally designed, mobile-friendly website for a business that
+        needs a clear online presence without the extra features of a content
+        management system. We’ll agree the content and layout for up to five
+        pages, such as Home, About, Services, FAQs and Contact.
       </p>
+      <p className="package-description">
+        Static pages are a good fit when your information changes occasionally,
+        rather than every week. There’s no WordPress dashboard, theme or plugin
+        upkeep; contact us if you need changes after launch.
+      </p>
+      <Button to="/contact" variant="light" icon={RocketIcon}>
+        Ask about the static website
+      </Button>
     </div>
     <div>
       <h3>What you get</h3>
-      <FeatureList items={staticWebsiteBenefits} dark />
-      <FeatureList items={staticWebsiteFeatures} dark />
+      <FeatureList items={staticWebsiteBenefits} />
+      <FeatureList items={staticWebsiteFeatures} />
       <p className="small package-exclusions">
         Domain registration, company email, copywriting and changes after
         launch are not included unless agreed in your quote. Hosting renewal
         after the first year is priced separately.
       </p>
-      <Button to="/contact" variant="outline" icon={RocketIcon}>
-        Ask about the static website
-      </Button>
     </div>
   </article>
 );

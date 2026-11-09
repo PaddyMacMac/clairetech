@@ -2352,6 +2352,10 @@ summary:focus-visible {
 .website-package h2 {
   line-height: 1.15;
 }
+.wordpress-package > div > .btn,
+.static-package > div > .btn {
+  width: min(100%, 300px);
+}
 .wordpress-package h2 {
   font-size: clamp(30px, 3.6vw, 46px);
 }
@@ -2371,31 +2375,28 @@ summary:focus-visible {
   grid-template-columns: minmax(0, 1fr) minmax(0, 1fr);
   gap: 36px;
   align-items: start;
-  background: linear-gradient(135deg, #f3faf7, #fff 70%);
 }
 .static-package h2 {
   margin: 18px 0 14px;
-  font-size: clamp(28px, 3.2vw, 40px);
+  font-size: clamp(26px, 3vw, 40px);
 }
 .static-package h2 span {
-  display: block;
-  color: #087b68;
+  white-space: nowrap;
+  color: var(--mint);
 }
 .static-package .package-description {
-  margin-top: 14px;
+  margin: 14px 0 18px;
 }
-.static-package .ticks.dark {
+.static-package .ticks {
   margin: 0 0 22px;
 }
-.static-package .ticks.dark + .ticks.dark {
+.static-package .ticks + .ticks {
   margin-top: 22px;
 }
 .static-package .package-exclusions {
   margin: 20px 0;
   line-height: 1.7;
-}
-.static-package .btn {
-  width: 100%;
+  color: #d3e4e8;
 }
 @media (max-width: 900px) {
   .static-package {
