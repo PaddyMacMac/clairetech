@@ -4,14 +4,69 @@ import { BrandLogo, Button } from "./SharedComponents.jsx";
 import { CloseIcon, MailIcon, MapPinIcon, MenuIcon } from "./Icons.jsx";
 import { navigationLinks, pageIcons } from "../data/siteContent.jsx";
 
-const HeaderNavigationLink = ({ path, label }) => {
+const sectionIds = {
+  "/": "home",
+  "/services": "services",
+  "/portfolio": "portfolio",
+  "/about": "about",
+  "/faqs": "faqs",
+  "/contact": "contact",
+};
+
+const SectionAwareLink = ({ path, label, onClick }) => {
+  const { path: currentPath, hash } = useRouter();
   const Icon = pageIcons[path];
+  const sectionId = sectionIds[path];
+
+  if (currentPath === "/" && sectionId) {
+    return (
+      <a
+        href={`#${sectionId}`}
+        aria-current={
+          hash === sectionId
+            ? "location"
+            : !hash && path === "/"
+              ? "page"
+              : undefined
+        }
+        onClick={onClick}
+      >
+        <Icon size={19} aria-hidden="true" />
+        <span>{label}</span>
+      </a>
+    );
+  }
 
   return (
-    <AppLink to={path}>
+    <AppLink to={path} onClick={onClick}>
       <Icon size={19} aria-hidden="true" />
       <span>{label}</span>
     </AppLink>
+  );
+};
+
+const ContactNavigationLink = ({ onClick }) => {
+  const { path } = useRouter();
+
+  if (path === "/") {
+    return (
+      <a href="#contact" className="btn btn-dark" onClick={onClick}>
+        <MailIcon className="ic" aria-hidden="true" />
+        <span>Get in touch</span>
+      </a>
+    );
+  }
+
+  return (
+    <Button
+      to="/contact"
+      variant="dark"
+      icon={MailIcon}
+      iconLeft
+      onClick={onClick}
+    >
+      Get in touch
+    </Button>
   );
 };
 
@@ -52,11 +107,14 @@ const SiteHeader = () => {
           aria-label="Main"
         >
           {primaryLinks.map(([route, label]) => (
-            <HeaderNavigationLink key={route} path={route} label={label} />
+            <SectionAwareLink
+              key={route}
+              path={route}
+              label={label}
+              onClick={() => setIsMenuOpen(false)}
+            />
           ))}
-          <Button to="/contact" variant="dark" icon={MailIcon} iconLeft>
-            Get in touch
-          </Button>
+          <ContactNavigationLink onClick={() => setIsMenuOpen(false)} />
         </nav>
         <button
           type="button"
@@ -73,16 +131,9 @@ const SiteHeader = () => {
   );
 };
 
-const FooterNavigationLink = ({ path, label }) => {
-  const Icon = pageIcons[path];
-
-  return (
-    <AppLink to={path}>
-      <Icon size={16} aria-hidden="true" />
-      <span>{label}</span>
-    </AppLink>
-  );
-};
+const FooterNavigationLink = ({ path, label }) => (
+  <SectionAwareLink path={path} label={label} />
+);
 
 const SiteFooter = () => (
   <footer className="footer">

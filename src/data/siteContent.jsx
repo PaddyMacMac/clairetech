@@ -140,8 +140,8 @@ export const technicalCapabilities = [
 
 export const faqItems = [
   [
-    "What is included in the £249 website package?",
-    "The starter package covers a simple WordPress business website, responsive layouts, company email setup, SSL and 12 months of hosting. We agree the page count, mailbox requirements and exact scope before starting. Bespoke applications and larger features are quoted separately.",
+    "What is included in the website packages?",
+    "The £249 WordPress package includes a responsive business website, company email setup, SSL and 12 months of hosting; we agree the page count and mailbox requirements before starting. The £199 static website includes up to five responsive pages and 12 months of hosting, but no WordPress editor or company email setup. Domain registration, content writing, paid plugins and work beyond the agreed scope are quoted separately.",
   ],
   [
     "Can you redesign our existing website?",
@@ -173,7 +173,7 @@ export const faqItems = [
   ],
   [
     "What happens after the first year?",
-    "Hosting and email need renewing. Renewal prices are agreed before you commit. Domain registration, paid plugins, maintenance and additional work are separate unless your quote explicitly includes them.",
+    "Hosting renews after the first year, and company email may also need renewing if it is part of your package. We agree renewal prices before you commit. Domain registration, paid plugins, maintenance and additional work are separate unless your quote explicitly includes them.",
   ],
   [
     "Can you help after launch?",
@@ -204,36 +204,51 @@ export const processSteps = [
   ],
 ];
 
-export const starterPackageTerms = [
+export const wordpressPackageTerms = [
   [
     "Agreed scope",
     "A simple brochure website. We confirm page count, supplied content, mailbox requirements and delivery scope in writing before work starts.",
   ],
   [
-    "First year · £249",
+    "Included · £249 for year one",
     "Responsive WordPress design, company email setup, SSL and 12 months of hosting.",
   ],
   [
-    "Renewals",
-    "Hosting and email renewal prices are agreed with you before year two.",
+    "After the first year",
+    "Hosting and email renewals are priced separately and agreed before you commit.",
   ],
   [
-    "Excluded unless quoted",
-    "Domains, premium themes or plugins, e-commerce, copywriting, migrations and ongoing maintenance.",
+    "Useful for",
+    "Businesses that want to keep everyday website content up to date themselves.",
+  ],
+  [
+    "Not included unless quoted",
+    "Domain registration, premium themes or plugins, e-commerce, copywriting, migrations and ongoing maintenance.",
   ],
 ];
 
-export const starterPackageFeatures = [
-  "Responsive design for every screen",
-  "Company email on your domain",
-  "12 months of hosting and SSL",
-  "Edit text and images yourself",
+export const wordpressPackageBenefits = [
+  "Customers can browse your services and contact details on any screen.",
+  "Update text, photos, opening hours and offers yourself without waiting for a developer.",
+  "Add pages and features as your business grows; some plugins may have extra costs.",
 ];
 
-export const servicesPackageFeatures = [
-  "Professional WordPress design",
-  "Mobile, tablet and desktop layouts",
-  "Company email on your domain",
+export const wordpressPackageFeatures = [
+  "A responsive WordPress business website with an agreed page count",
+  "Company email setup, with mailbox requirements agreed in advance",
   "12 months of hosting and SSL",
-  "Contact details and enquiry links",
+  "A walkthrough of editing your website",
+];
+
+export const staticWebsiteBenefits = [
+  "Lean, fast-loading pages make it easy to find your services and contact details.",
+  "No WordPress dashboard, themes or plugin updates to manage.",
+  "A practical fit when your website content changes infrequently.",
+];
+
+export const staticWebsiteFeatures = [
+  "Custom-designed website, up to five pages",
+  "Responsive layouts for phones, tablets and desktops",
+  "12 months of website hosting",
+  "Changes after launch quoted separately",
 ];

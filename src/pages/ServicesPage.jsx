@@ -8,19 +8,16 @@ import {
 } from "../components/SharedComponents.jsx";
 import { AppLink } from "../routing/Router.jsx";
 import {
-  CheckIcon,
   CodeIcon,
   CodeWindowIcon,
   DatabaseIcon,
   MonitorIcon,
-  RocketIcon,
 } from "../components/Icons.jsx";
 import {
   pageIcons,
   services,
-  servicesPackageFeatures,
-  starterPackageTerms,
 } from "../data/siteContent.jsx";
+import { WebsitePackages } from "../components/WebsitePackages.jsx";
 
 const projectOptions = [
   {
@@ -88,37 +85,6 @@ const ProjectOptionCard = ({ option, index }) => (
   </article>
 );
 
-const PackageTerms = () => (
-  <dl className="offer-terms">
-    {starterPackageTerms.map(([label, description]) => (
-      <div key={label}>
-        <dt>{label}</dt>
-        <dd>{description}</dd>
-      </div>
-    ))}
-  </dl>
-);
-
-const StarterPackage = () => (
-  <article className="card price c1">
-    <p className="pill">First-year package</p>
-    <h3>Business starter</h3>
-    <p className="big">£249</p>
-    <ul className="ticks dark">
-      {servicesPackageFeatures.map((feature) => (
-        <li key={feature}>
-          <CheckIcon aria-hidden="true" />
-          {feature}
-        </li>
-      ))}
-    </ul>
-    <Button to="/contact" icon={RocketIcon}>
-      Discuss your website
-    </Button>
-    <PackageTerms />
-  </article>
-);
-
 const ServicesPage = () => (
   <>
     <PageBanner
@@ -140,7 +106,7 @@ const ServicesPage = () => (
     <section className="wrap sec">
       <SectionHeading
         title="Choose a practical next step"
-        lead="Alongside the £249 starter website below, we can shape a focused project around the result your business needs. These options are quoted separately after we agree the scope."
+        lead="Choose a website package or shape a focused project around the result your business needs. Bespoke work is quoted separately after we agree the scope."
       />
       <div className="grid3">
         {projectOptions.map((option, index) => (
@@ -151,8 +117,8 @@ const ServicesPage = () => (
     <section className="wrap sec package-section">
       <div className="package-intro">
         <SectionHeading
-          title="A clear starting point for your business"
-          lead="Need a straightforward first website? Start with an agreed package, then add the services you need as your business grows."
+          title="Two straightforward website options"
+          lead="Choose WordPress if you want to update everyday content yourself, or a static website for a simple, low-maintenance online presence."
         />
         <p className="body">
           Larger websites, e-commerce, custom applications, migrations and
@@ -160,7 +126,7 @@ const ServicesPage = () => (
           work begins.
         </p>
       </div>
-      <StarterPackage />
+      <WebsitePackages />
     </section>
     <section className="wrap sec faq-section">
       <SectionHeading

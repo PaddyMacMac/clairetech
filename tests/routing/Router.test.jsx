@@ -63,4 +63,17 @@ describe("RouterProvider and AppLink", () => {
 
     expect(screen.getByLabelText("Current path")).toHaveTextContent("/about");
   });
+
+  it("keeps section fragments on the current page", () => {
+    window.history.replaceState({}, "", "/");
+    renderRouter();
+
+    act(() => {
+      window.history.replaceState({}, "", "/#services");
+      window.dispatchEvent(new HashChangeEvent("hashchange"));
+    });
+
+    expect(screen.getByLabelText("Current path")).toHaveTextContent("/");
+    expect(window.location.hash).toBe("#services");
+  });
 });

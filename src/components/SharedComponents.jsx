@@ -61,9 +61,9 @@ export const PageBanner = ({ icon: Icon, title, lead }) => (
   </section>
 );
 
-export const SectionHeading = ({ title, lead }) => (
+export const SectionHeading = ({ title, lead, id }) => (
   <div className="head">
-    <h2>{title}</h2>
+    <h2 id={id}>{title}</h2>
     {lead && <p className="lead">{lead}</p>}
   </div>
 );

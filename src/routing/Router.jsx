@@ -10,7 +10,8 @@ const navigationMode = location.protocol === "file:" ? "hash" : "history";
 
 const getCurrentPath = () => {
   if (navigationMode === "hash") {
-    return location.hash.slice(1) || "/";
+    const hashPath = location.hash.slice(1);
+    return hashPath.startsWith("/") ? hashPath : "/";
   }
 
   return location.pathname.replace(/\/+$/, "") || "/";
@@ -18,6 +19,7 @@ const getCurrentPath = () => {
 
 const RouterContext = createContext({
   path: "/",
+  hash: "",
   navigate: () => {},
 });
 
@@ -25,21 +27,65 @@ export const useRouter = () => useContext(RouterContext);
 
 const scrollToPageTop = () => window.scrollTo(0, 0);
 
+const scrollToHashTarget = (hash) => {
+  const target = document.getElementById(hash);
+
+  if (!target) {
+    return;
+  }
+
+  target.focus({ preventScroll: true });
+  target.scrollIntoView();
+};
+
 export const RouterProvider = ({ children }) => {
   const [path, setPath] = useState(getCurrentPath);
+  const [hash, setHash] = useState(location.hash.slice(1));
 
   useEffect(() => {
-    const handleLocationChange = () => {
+    if (
+      navigationMode === "history" &&
+      hash &&
+      !hash.startsWith("/")
+    ) {
+      window.requestAnimationFrame(() => scrollToHashTarget(hash));
+    }
+  }, []);
+
+  useEffect(() => {
+    const handlePageHistoryChange = () => {
       setPath(getCurrentPath());
-      scrollToPageTop();
+      const currentHash = location.hash.slice(1);
+      setHash(currentHash);
+
+      if (currentHash && !currentHash.startsWith("/")) {
+        window.requestAnimationFrame(() => scrollToHashTarget(currentHash));
+      } else {
+        scrollToPageTop();
+      }
     };
 
-    window.addEventListener("popstate", handleLocationChange);
-    window.addEventListener("hashchange", handleLocationChange);
+    const handleHashChange = () => {
+      setHash(location.hash.slice(1));
+
+      if (navigationMode !== "hash") {
+        return;
+      }
+
+      const nextPath = getCurrentPath();
+      setPath(nextPath);
+
+      if (location.hash.slice(1).startsWith("/")) {
+        scrollToPageTop();
+      }
+    };
+
+    window.addEventListener("popstate", handlePageHistoryChange);
+    window.addEventListener("hashchange", handleHashChange);
 
     return () => {
-      window.removeEventListener("popstate", handleLocationChange);
-      window.removeEventListener("hashchange", handleLocationChange);
+      window.removeEventListener("popstate", handlePageHistoryChange);
+      window.removeEventListener("hashchange", handleHashChange);
     };
   }, []);
 
@@ -51,6 +97,7 @@ export const RouterProvider = ({ children }) => {
 
     if (navigationMode === "history") {
       history.pushState({}, "", nextPath);
+      setHash(location.hash.slice(1));
     }
 
     setPath(nextPath);
@@ -58,7 +105,7 @@ export const RouterProvider = ({ children }) => {
   }, []);
 
   return (
-    <RouterContext.Provider value={{ path, navigate }}>
+    <RouterContext.Provider value={{ path, hash, navigate }}>
       {children}
     </RouterContext.Provider>
   );

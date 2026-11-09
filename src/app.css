@@ -1070,6 +1070,9 @@ select {
 .sec-s {
   padding-top: 56px;
 }
+.section-anchor {
+  scroll-margin-top: 100px;
+}
 .head {
   margin-bottom: 38px;
   max-width: 770px;
@@ -1601,6 +1604,22 @@ select {
 .project-grid {
   display: grid;
   gap: 36px;
+}
+.project-preview {
+  display: flex;
+  flex-direction: column;
+  align-items: flex-start;
+}
+.project-preview > img {
+  width: 100%;
+  aspect-ratio: 8 / 5;
+  object-fit: cover;
+  border: 1px solid var(--line);
+  border-radius: 12px;
+}
+.project-preview .more {
+  margin-top: auto;
+  padding-top: 24px;
 }
 .project-card {
   display: grid;
@@ -2325,4 +2344,62 @@ summary:focus-visible {
 .logo .mark {
   filter: none;
   border-radius: 12px;
+}
+.website-packages {
+  display: grid;
+  gap: 28px;
+}
+.website-package h2 {
+  line-height: 1.15;
+}
+.wordpress-package h2 {
+  font-size: clamp(30px, 3.6vw, 46px);
+}
+.wordpress-package > div > p:not(.pill) {
+  margin: 16px 0 24px;
+  max-width: 560px;
+}
+.package-benefits h3,
+.static-package h3 {
+  margin: 0 0 18px;
+}
+.package-benefits .ticks + .ticks {
+  margin-top: 30px;
+}
+.static-package {
+  display: grid;
+  grid-template-columns: minmax(0, 1fr) minmax(0, 1fr);
+  gap: 36px;
+  align-items: start;
+  background: linear-gradient(135deg, #f3faf7, #fff 70%);
+}
+.static-package h2 {
+  margin: 18px 0 14px;
+  font-size: clamp(28px, 3.2vw, 40px);
+}
+.static-package h2 span {
+  display: block;
+  color: #087b68;
+}
+.static-package .package-description {
+  margin-top: 14px;
+}
+.static-package .ticks.dark {
+  margin: 0 0 22px;
+}
+.static-package .ticks.dark + .ticks.dark {
+  margin-top: 22px;
+}
+.static-package .package-exclusions {
+  margin: 20px 0;
+  line-height: 1.7;
+}
+.static-package .btn {
+  width: 100%;
+}
+@media (max-width: 900px) {
+  .static-package {
+    grid-template-columns: 1fr;
+    gap: 28px;
+  }
 }
