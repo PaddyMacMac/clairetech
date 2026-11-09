@@ -61,10 +61,18 @@ export const services = [
   {
     id: "app",
     icon: CodeIcon,
-    title: "Bespoke Java web applications",
+    title: "Java web applications",
     text: "Replace repetitive admin with software built around your workflow. Customer portals, booking systems and internal tools bring information into one place and help your team spend less time moving data by hand.",
     detail:
       "Useful for: support queues, customer portals, booking workflows and internal tools. Java and Spring Boot services with React interfaces can bring tasks and information together, with sign-in and access designed around the people who need to use them.",
+  },
+  {
+    id: "desktop-data-tools",
+    icon: MonitorIcon,
+    title: "Java desktop applications",
+    text: "Turn repetitive data tasks into a simple desktop application. Import CSV files, check and clean records, transform data into the format you need, and produce useful reports or exports.",
+    detail:
+      "Useful for: teams that regularly process CSV files or spreadsheets by hand. A tailored Java desktop tool can combine files, flag missing or invalid values, apply consistent rules and create repeatable reports, reducing manual steps and avoidable errors.",
   },
   {
     id: "data",
@@ -97,14 +105,6 @@ export const services = [
     text: "Make existing information easier to find and use. We can add document search, summaries or drafting assistance to your application, with the intended users and data access considered from the start.",
     detail:
       "Useful for: exploring document search, summaries or drafting assistance inside an existing workflow. We can start with a focused proof of concept using Spring AI and, where appropriate, pgvector, checking usefulness, access permissions and review needs before wider use.",
-  },
-  {
-    id: "desktop-data-tools",
-    icon: MonitorIcon,
-    title: "Java desktop data-processing tools",
-    text: "Turn repetitive data tasks into a simple desktop application. Import CSV files, check and clean records, transform data into the format you need, and produce useful reports or exports.",
-    detail:
-      "Useful for: teams that regularly process CSV files or spreadsheets by hand. A tailored Java desktop tool can combine files, flag missing or invalid values, apply consistent rules and create repeatable reports, reducing manual steps and avoidable errors.",
   },
 ];
 
