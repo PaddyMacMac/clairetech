@@ -127,7 +127,7 @@ https://docs.cpanel.net/cpanel/email/manage-email-accounts/
 
 ## Portfolio
 
-The Work page uses real screenshots of the supplied SWAPI Explorer and support portal demos. Sample projects are labelled and link to their working demos. The support demo uses fictional data in the browser.
+The Portfolio page uses real screenshots of the supplied SWAPI Explorer and support portal demos. Sample projects are labelled and link to their working demos. The support demo uses fictional data in the browser. The former `/work` URL redirects to `/portfolio`.
 
 ## Verification
 

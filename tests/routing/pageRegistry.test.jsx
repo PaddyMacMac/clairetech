@@ -5,7 +5,7 @@ describe("getPageForPath", () => {
   it.each([
     ["/", "HomePage", "Websites and Java web apps"],
     ["/services", "ServicesPage", "Services"],
-    ["/work", "WorkPage", "Work"],
+    ["/portfolio", "PortfolioPage", "Portfolio"],
     ["/about", "AboutPage", "About"],
     ["/contact", "ContactPage", "Contact"],
     ["/faqs", "FaqPage", "Frequently asked questions"],

@@ -64,8 +64,8 @@ const AboutPage = () => (
           <Button to="/contact" icon={MailIcon}>
             Work with us
           </Button>
-          <Button to="/work" variant="outline" icon={FolderCodeIcon}>
-            See sample builds
+          <Button to="/portfolio" variant="outline" icon={FolderCodeIcon}>
+            View our portfolio
           </Button>
         </div>
       </div>

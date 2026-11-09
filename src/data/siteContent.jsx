@@ -17,7 +17,7 @@ import {
 export const navigationLinks = [
   ["/", "Home"],
   ["/services", "Services"],
-  ["/work", "Work"],
+  ["/portfolio", "Portfolio"],
   ["/about", "About"],
   ["/faqs", "FAQs"],
   ["/contact", "Contact"],
@@ -26,7 +26,7 @@ export const navigationLinks = [
 export const pageIcons = {
   "/": HomeIcon,
   "/services": SettingsIcon,
-  "/work": FolderCodeIcon,
+  "/portfolio": FolderCodeIcon,
   "/about": InfoIcon,
   "/faqs": CircleHelpIcon,
   "/contact": MailIcon,

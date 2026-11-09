@@ -4,11 +4,22 @@ declare(strict_types=1);
 $pageTitles = [
     "/" => "Web design and software development",
     "/services" => "Services",
-    "/work" => "Sample projects",
+    "/portfolio" => "Portfolio",
     "/about" => "About us",
     "/contact" => "Discuss your project",
     "/faqs" => "Frequently asked questions",
 ];
+
+$requestedPath = parse_url($_SERVER["REQUEST_URI"] ?? "/", PHP_URL_PATH);
+$requestedRoute = rtrim(
+    is_string($requestedPath) ? $requestedPath : "/",
+    "/",
+) ?: "/";
+
+if ($requestedRoute === "/work") {
+    header("Location: /portfolio", true, 301);
+    exit();
+}
 
 function clairetechRespondUnavailable(): void
 {
@@ -176,8 +187,7 @@ function clairetechRenderPage(
 }
 
 $routeDescriptions = clairetechLoadRouteDescriptions();
-$requestedPath = parse_url($_SERVER["REQUEST_URI"] ?? "/", PHP_URL_PATH);
-$route = rtrim(is_string($requestedPath) ? $requestedPath : "/", "/") ?: "/";
+$route = $requestedRoute;
 $isKnownRoute = isset($pageTitles[$route]);
 
 if (!$isKnownRoute) {

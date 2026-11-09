@@ -4,7 +4,7 @@ import { FaqPage } from "../pages/FaqPage.jsx";
 import { HomePage } from "../pages/HomePage.jsx";
 import { NotFoundPage } from "../pages/NotFoundPage.jsx";
 import { ServicesPage } from "../pages/ServicesPage.jsx";
-import { WorkPage } from "../pages/WorkPage.jsx";
+import { PortfolioPage } from "../pages/PortfolioPage.jsx";
 
 const pagesByPath = {
   "/": {
@@ -19,9 +19,9 @@ const pagesByPath = {
     description:
       "Explore ClaireTech website design, WordPress, company email, hosting, Java applications, database integration and Azure or AWS deployment.",
   },
-  "/work": {
-    component: WorkPage,
-    title: "Work",
+  "/portfolio": {
+    component: PortfolioPage,
+    title: "Portfolio",
     description:
       "Explore working ClaireTech examples: a support request portal, SWAPI data explorer and responsive business website, with screenshots and demo links.",
   },
