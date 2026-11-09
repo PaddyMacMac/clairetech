@@ -39,6 +39,7 @@ jobs:
           CPANEL_SSH_PORT: ${{ secrets.CPANEL_SSH_PORT }}
           CPANEL_SSH_USER: ${{ secrets.CPANEL_SSH_USER }}
           CPANEL_SSH_PRIVATE_KEY: ${{ secrets.CPANEL_SSH_PRIVATE_KEY }}
+          CPANEL_SSH_KEY_PASSPHRASE: ${{ secrets.CPANEL_SSH_KEY_PASSPHRASE }}
           CPANEL_SSH_KNOWN_HOSTS: ${{ secrets.CPANEL_SSH_KNOWN_HOSTS }}
           CPANEL_DEPLOY_PATH: ${{ secrets.CPANEL_DEPLOY_PATH }}
         run: |
@@ -55,8 +56,13 @@ jobs:
 
           CPANEL_SSH_PORT="${CPANEL_SSH_PORT:-22}"
           install -m 700 -d "$HOME/.ssh"
+          trap 'rm -f "$HOME/.ssh/cpanel_deploy_key"' EXIT
           printf '%s\n' "$CPANEL_SSH_PRIVATE_KEY" > "$HOME/.ssh/cpanel_deploy_key"
           chmod 600 "$HOME/.ssh/cpanel_deploy_key"
+          if [ -n "$CPANEL_SSH_KEY_PASSPHRASE" ]; then
+            ssh-keygen -p -P "$CPANEL_SSH_KEY_PASSPHRASE" -N "" \
+              -f "$HOME/.ssh/cpanel_deploy_key" > /dev/null
+          fi
           printf '%s\n' "$CPANEL_SSH_KNOWN_HOSTS" > "$HOME/.ssh/known_hosts"
           chmod 600 "$HOME/.ssh/known_hosts"
 
@@ -67,5 +73,3 @@ jobs:
             -o StrictHostKeyChecking=yes \
             -r dist/. \
             "$CPANEL_SSH_USER@$CPANEL_SSH_HOST:$CPANEL_DEPLOY_PATH/"
-
-          rm -f "$HOME/.ssh/cpanel_deploy_key"

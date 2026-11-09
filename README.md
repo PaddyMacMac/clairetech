@@ -75,12 +75,13 @@ GitHub; never commit or paste private keys into the repository:
 - `CPANEL_SSH_HOST`: cPanel server hostname.
 - `CPANEL_SSH_USER`: cPanel account username.
 - `CPANEL_SSH_PRIVATE_KEY`: private key for a public key authorized by cPanel.
+- `CPANEL_SSH_KEY_PASSPHRASE`: required when the private key is encrypted; omit for an unencrypted key.
 - `CPANEL_SSH_KNOWN_HOSTS`: verified server host-key line for this host and port.
 - `CPANEL_DEPLOY_PATH`: existing document-root path, commonly
   `/home/<cpanel-user>/public_html`.
 
 Set the optional `CPANEL_SSH_PORT` secret only if your host uses a port other
-than `22`. The public key must be authorized for SSH access in cPanel. Ask the
+than `22` (Namecheap shared hosting uses `21098`). The public key must be authorized for SSH access in cPanel. Ask the
 hosting provider for the exact hostname, port, document-root path, and verified
 host key if they are not shown in cPanel. After configuring the secrets, push a
 small change to `main` and verify the Actions run and live site before relying
