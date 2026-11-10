@@ -7,6 +7,7 @@ const reducedMotionPreference = "(prefers-reduced-motion: reduce)";
 const CloudField = ({ children }) => {
   const videoRef = useRef(null);
   const [paused, setPaused] = useState(false);
+  const [videoReady, setVideoReady] = useState(false);
   const [reduceMotion, setReduceMotion] = useState(
     () => window.matchMedia?.(reducedMotionPreference).matches ?? false,
   );
@@ -84,8 +85,12 @@ const CloudField = ({ children }) => {
             muted
             loop
             playsInline
-            preload="metadata"
-            poster="/assets/motion/lava-colour-poster.jpg"
+            preload="auto"
+            onLoadedData={() => setVideoReady(true)}
+            style={{
+              opacity: videoReady ? 1 : 0,
+              transition: "opacity .6s ease",
+            }}
           >
             <source
               src="/assets/motion/ink-pour.mp4?v=faststart-1"
