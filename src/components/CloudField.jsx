@@ -93,6 +93,11 @@ const CloudField = ({ children }) => {
             }}
           >
             <source
+              src="/assets/motion/ink-pour-mobile.mp4?v=1"
+              media="(max-width: 800px)"
+              type="video/mp4"
+            />
+            <source
               src="/assets/motion/ink-pour.mp4?v=faststart-1"
               type="video/mp4"
             />
