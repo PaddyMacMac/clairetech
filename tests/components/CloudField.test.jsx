@@ -30,6 +30,9 @@ describe("CloudField", () => {
     const { play } = setup(true);
     const { container } = render(<CloudField />);
     expect(container.querySelector('video')).toBeNull();
+    expect(container.querySelector('.smoke-film').style.background).toContain(
+      '/assets/motion/lava-colour-poster.jpg',
+    );
     expect(screen.queryByRole('button')).toBeNull();
     expect(play).not.toHaveBeenCalled();
   });

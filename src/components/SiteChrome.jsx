@@ -55,6 +55,7 @@ export const Header = () => {
       <div className="container navbar navbar-expand-xl nav" data-bs-theme="light">
         <Brand />
         <button
+          type="button"
           className="menu navbar-toggler"
           aria-expanded={open}
           aria-controls="navigation"
@@ -90,7 +91,7 @@ export const Footer = () => (
           © {new Date().getFullYear()} ClaireTech.uk
         </span>
         <p className="footer-tagline">
-          Websites that work. Software that fits. Practical AI that helps.
+          Websites that work. Software that fits. Practical AI.
         </p>
         <div className="footer-meta">
           <a href="mailto:info@clairetech.uk">

@@ -33,7 +33,7 @@ describe('Reference redesign', () => {
       '© 2026 ClaireTech.uk',
     );
     expect(document.querySelector('.site-footer .footer-tagline')).toHaveTextContent(
-      'Websites that work. Software that fits. Practical AI that helps.',
+      'Websites that work. Software that fits. Practical AI.',
     );
   });
   it('shows the contact phone number as a callable link on the contact page', () => {
@@ -80,10 +80,15 @@ describe('Reference redesign', () => {
   });
   it('opens and closes the reference menu, including Escape', () => {
     mount();
-    fireEvent.click(screen.getByRole('button', { name: /Menu/ }));
+    const menuButton = screen.getByRole('button', { name: /Menu/ });
+    const navigation = screen.getByRole('navigation', { name: 'Main navigation' });
+    expect(menuButton).toHaveAttribute('type', 'button');
+    fireEvent.click(menuButton);
     expect(screen.getByRole('button', { name: /Close/ })).toHaveAttribute('aria-expanded', 'true');
+    expect(navigation).toHaveClass('show');
     fireEvent.keyDown(window, { key: 'Escape' });
     expect(screen.getByRole('button', { name: /Menu/ })).toHaveAttribute('aria-expanded', 'false');
+    expect(navigation).not.toHaveClass('show');
     fireEvent.click(screen.getByRole('button', { name: /Menu/ }));
     fireEvent.click(within(screen.getByRole('navigation', { name: 'Main navigation' })).getByRole('link', { name: 'Services' }));
     expect(screen.getByRole('button', { name: /Menu/ })).toHaveAttribute('aria-expanded', 'false');
