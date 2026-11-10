@@ -1,26 +1,62 @@
-import {
-  ContactCallToAction,
-  FaqList,
-  PageBanner,
-} from "../components/SharedComponents.jsx";
-import { CircleHelpIcon } from "../components/Icons.jsx";
+import { useState } from "react";
+import { faqItems } from "../data/siteContent.jsx";
+import { CTA, Icon, PageHero } from "../components/SiteComponents.jsx";
 
-const FaqPage = () => (
-  <>
-    <PageBanner
-      icon={CircleHelpIcon}
-      title="Frequently asked questions"
-      lead="Practical answers about your website, company email, bespoke software and working with ClaireTech."
-    />
-    <section className="wrap sec-s faq-section">
-      <FaqList />
-      <p className="small">
-        Your written quote confirms the scope, price, renewals and support
-        arrangements for your project.
-      </p>
-    </section>
-    <ContactCallToAction text="Still have a question? Tell us what you need and we will help you work through the options." />
-  </>
-);
+const FaqPage = () => {
+  const [activeIndex, setActiveIndex] = useState(null);
 
-export { FaqPage };
+  return (
+    <>
+      <PageHero
+        label="STRAIGHTFORWARD ANSWERS"
+        title={
+          <>
+            A little more <em>clarity.</em>
+          </>
+        }
+        text="Questions about AI, projects, pricing and ongoing care."
+      />
+      <section className="section">
+        <div className="container faq-list accordion" id="service-questions">
+          {faqItems.map(([question, answer], index) => {
+            const isActive = activeIndex === index;
+            const panelId = `faq-${index}`;
+            const headingId = `faq-heading-${index}`;
+
+            return (
+              <div className="accordion-item" key={question}>
+                <h2 className="accordion-header">
+                  <button
+                    className={`accordion-button ${isActive ? "" : "collapsed"}`}
+                    type="button"
+                    aria-expanded={isActive}
+                    aria-controls={panelId}
+                    id={headingId}
+                    onClick={() =>
+                      setActiveIndex(isActive ? null : index)
+                    }
+                  >
+                    <Icon name="help" />
+                    <span>{question}</span>
+                  </button>
+                </h2>
+                <div
+                  id={panelId}
+                  role="region"
+                  aria-labelledby={headingId}
+                  hidden={!isActive}
+                  className={`accordion-collapse collapse ${isActive ? "show" : ""}`}
+                >
+                  <div className="accordion-body">{answer}</div>
+                </div>
+              </div>
+            );
+          })}
+        </div>
+      </section>
+      <CTA />
+    </>
+  );
+};
+
+export default FaqPage;

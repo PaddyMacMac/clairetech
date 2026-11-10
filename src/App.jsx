@@ -1,24 +1,65 @@
-import { useRouter } from "./routing/Router.jsx";
-import { SkipLink } from "./components/SkipLink.jsx";
-import { SiteFooter, SiteHeader } from "./components/SiteNavigation.jsx";
+import { useEffect } from "react";
+import { Footer, Header } from "./components/SiteChrome.jsx";
 import { usePageMetadata } from "./hooks/usePageMetadata.jsx";
-import { getPageForPath } from "./routing/pageRegistry.jsx";
+import AboutPage from "./pages/AboutPage.jsx";
+import ContactPage from "./pages/ContactPage.jsx";
+import FaqPage from "./pages/FaqPage.jsx";
+import HomePage from "./pages/HomePage.jsx";
+import NotFoundPage from "./pages/NotFoundPage.jsx";
+import PortfolioPage from "./pages/PortfolioPage.jsx";
+import PrivacyPage from "./pages/PrivacyPage.jsx";
+import ServicesPage from "./pages/ServicesPage.jsx";
+import SolutionsPage from "./pages/SolutionsPage.jsx";
+import { useRouter } from "./routing/Router.jsx";
+
+const pageRoutes = {
+  "/": [HomePage, "ClaireTech.uk"],
+  "/services": [ServicesPage, "AI, software, website & hosting services"],
+  "/solutions": [
+    SolutionsPage,
+    "Digital solutions for businesses & community organisations",
+  ],
+  "/portfolio": [PortfolioPage, "Software demonstrations"],
+  "/about": [AboutPage, "Our approach"],
+  "/faqs": [FaqPage, "Frequently asked questions"],
+  "/contact": [ContactPage, "Discuss your project"],
+  "/privacy": [PrivacyPage, "Enquiry privacy"],
+};
+
+const description =
+  "ClaireTech: AI-driven software development, automation, websites, databases and managed hosting for Greater Manchester and organisations across the North.";
 
 const App = () => {
   const { path } = useRouter();
-  const currentPage = getPageForPath(path);
-  const PageComponent = currentPage.component;
+  const currentPath = path.split("#")[0];
+  const [Page, title] = pageRoutes[currentPath] || [];
 
-  usePageMetadata({ path, ...currentPage });
+  usePageMetadata({
+    path: currentPath,
+    title: title || "Page not found",
+    description,
+  });
+
+  useEffect(() => {
+    const targetId = path.split("#")[1];
+
+    if (targetId) {
+      requestAnimationFrame(() => {
+        document.getElementById(targetId)?.scrollIntoView();
+      });
+    }
+  }, [path]);
 
   return (
     <>
-      <SkipLink />
-      <SiteHeader />
+      <a className="skip-link" href="#main">
+        Skip to content
+      </a>
+      <Header />
       <main id="main" tabIndex="-1">
-        <PageComponent />
+        {Page ? <Page /> : <NotFoundPage />}
       </main>
-      <SiteFooter />
+      <Footer />
     </>
   );
 };

@@ -1,7 +1,11 @@
 import { render, screen } from "@testing-library/react";
 import userEvent from "@testing-library/user-event";
-import { describe, expect, it, vi } from "vitest";
-import { ContactPage } from "../../src/pages/ContactPage.jsx";
+import { beforeEach, describe, expect, it, vi } from "vitest";
+import App from "../../src/App.jsx";
+import { RouterProvider } from "../../src/routing/Router.jsx";
+
+const ContactPage = () => <RouterProvider><App /></RouterProvider>;
+beforeEach(() => window.history.replaceState({}, "", "/contact"));
 
 const fillOutEnquiry = async () => {
   const user = userEvent.setup();

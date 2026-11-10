@@ -1,42 +1,6 @@
-import {
-  CloudUploadIcon,
-  CircleHelpIcon,
-  CodeIcon,
-  CodeWindowIcon,
-  DatabaseIcon,
-  FolderCodeIcon,
-  HomeIcon,
-  InfoIcon,
-  MailIcon,
-  MonitorIcon,
-  SettingsIcon,
-  ServerIcon,
-  ShieldCheckIcon,
-  SparklesIcon,
-} from "../components/Icons.jsx";
-
-export const navigationLinks = [
-  ["/", "Home"],
-  ["/services", "Services"],
-  ["/portfolio", "Portfolio"],
-  ["/about", "About"],
-  ["/faqs", "FAQs"],
-  ["/contact", "Contact"],
-];
-
-export const pageIcons = {
-  "/": HomeIcon,
-  "/services": SettingsIcon,
-  "/portfolio": FolderCodeIcon,
-  "/about": InfoIcon,
-  "/faqs": CircleHelpIcon,
-  "/contact": MailIcon,
-};
-
 export const services = [
   {
     id: "web",
-    icon: CodeWindowIcon,
     title: "Website design & WordPress",
     text: "Make the right first impression with a fast, accessible website that works on phones, tablets and desktops. Clear navigation and enquiry journeys help customers understand your offer and take the next step.",
     detail:
@@ -44,7 +8,6 @@ export const services = [
   },
   {
     id: "hosting",
-    icon: ServerIcon,
     title: "Website hosting & domains",
     text: "Keep your website and domain working together with hosting, SSL and DNS configured around your needs. We explain the setup, renewal costs and responsibilities so you know what you are paying for.",
     detail:
@@ -52,7 +15,6 @@ export const services = [
   },
   {
     id: "email",
-    icon: MailIcon,
     title: "Professional company email",
     text: "Build trust with email on your own business domain. We help configure your mailboxes and DNS, and plan changes around your existing email so the move is carefully managed.",
     detail:
@@ -60,7 +22,6 @@ export const services = [
   },
   {
     id: "app",
-    icon: CodeIcon,
     title: "Java web applications",
     text: "Replace repetitive admin with software built around your workflow. Customer portals, booking systems and internal tools bring information into one place and help your team spend less time moving data by hand.",
     detail:
@@ -68,7 +29,6 @@ export const services = [
   },
   {
     id: "desktop-data-tools",
-    icon: MonitorIcon,
     title: "Java desktop applications",
     text: "Turn repetitive data tasks into a simple desktop application. Import CSV files, check and clean records, transform data into the format you need, and produce useful reports or exports.",
     detail:
@@ -76,7 +36,6 @@ export const services = [
   },
   {
     id: "data",
-    icon: DatabaseIcon,
     title: "Databases & integrations",
     text: "Turn disconnected information into a useful foundation for your business. We design structured databases and connect systems so your applications can share the right data with less duplicate entry.",
     detail:
@@ -84,7 +43,6 @@ export const services = [
   },
   {
     id: "cloud",
-    icon: CloudUploadIcon,
     title: "Cloud deployment & delivery",
     text: "Get a clear route from development to a running service. We deploy to Azure or AWS and automate repeatable build and release steps, making future changes easier to manage.",
     detail:
@@ -92,7 +50,6 @@ export const services = [
   },
   {
     id: "care",
-    icon: ShieldCheckIcon,
     title: "Website care & ongoing improvements",
     text: "Keep improving after launch. Agree a practical plan for updates, maintenance and new features, with clear ownership and scope so your website or application can grow with your business.",
     detail:
@@ -100,51 +57,11 @@ export const services = [
   },
   {
     id: "ai",
-    icon: SparklesIcon,
     title: "Practical AI features",
     text: "Make existing information easier to find and use. We can add document search, summaries or drafting assistance to your application, with the intended users and data access considered from the start.",
     detail:
       "Useful for: exploring document search, summaries or drafting assistance inside an existing workflow. We can start with a focused proof of concept using Spring AI and, where appropriate, pgvector, checking usefulness, access permissions and review needs before wider use.",
   },
-];
-
-export const technologyStack = [
-  "Java 25",
-  "Spring Boot 4",
-  "Spring AI",
-  "Spring Security",
-  "React 19",
-  "PostgreSQL",
-  "pgvector",
-  "MySQL",
-  "REST APIs",
-  "Azure",
-  "AWS",
-  "Docker",
-  "GitHub Actions",
-  "Jenkins",
-  "Tomcat",
-  "Glassfish",
-  "WordPress",
-];
-
-export const technicalCapabilities = [
-  [
-    "Back end",
-    "Java 25, Spring Boot 4, Spring Security, Spring AI, REST APIs, layered architecture and SOLID design, with unit and integration tests.",
-  ],
-  [
-    "Front end",
-    "React 19 and Vite, with responsive, accessible interfaces that talk cleanly to your API.",
-  ],
-  [
-    "Data and AI",
-    "PostgreSQL, MySQL and pgvector, including retrieval features built with Spring AI.",
-  ],
-  [
-    "Cloud and delivery",
-    "Azure Static Web Apps, Container Apps and App Service; AWS Amplify and ECS; Docker; GitHub Actions and Jenkins pipelines; Tomcat and Glassfish servers.",
-  ],
 ];
 
 export const faqItems = [
@@ -198,21 +115,6 @@ export const faqItems = [
   ],
 ];
 
-export const processSteps = [
-  [
-    "Tell us what you need",
-    "We talk about your business, your customers and what the site or app should do.",
-  ],
-  [
-    "Watch it take shape",
-    "We agree the scope, we build it, and you review it before anything goes live.",
-  ],
-  [
-    "Go live",
-    "It’s deployed, your email works and you get a walkthrough of the essentials.",
-  ],
-];
-
 export const wordpressPackageTerms = [
   [
     "Agreed scope",
@@ -236,23 +138,11 @@ export const wordpressPackageTerms = [
   ],
 ];
 
-export const wordpressPackageBenefits = [
-  "Customers can browse your services and contact details on any screen.",
-  "Update text, photos, opening hours and offers yourself without waiting for a developer.",
-  "Add pages and features as your business grows; some plugins may have extra costs.",
-];
-
 export const wordpressPackageFeatures = [
   "A responsive WordPress business website with an agreed page count",
   "Company email setup, with mailbox requirements agreed in advance",
   "12 months of hosting and SSL",
   "A walkthrough of editing your website",
-];
-
-export const staticWebsiteBenefits = [
-  "Lean, fast-loading pages make it easy to find your services and contact details.",
-  "No WordPress dashboard, themes or plugin updates to manage.",
-  "A practical fit when your website content changes infrequently.",
 ];
 
 export const staticWebsiteFeatures = [

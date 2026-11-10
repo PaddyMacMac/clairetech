@@ -135,7 +135,7 @@ export const AppLink = ({ to, children, className, onClick, ...linkProps }) => {
     <a
       href={navigationMode === "history" ? to : `#${to}`}
       className={className}
-      aria-current={path === to ? "page" : undefined}
+      aria-current={path.split("#")[0] === to.split("#")[0] ? "page" : undefined}
       onClick={handleClick}
       {...linkProps}
     >

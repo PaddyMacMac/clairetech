@@ -14,7 +14,7 @@ const updateCanonicalUrl = (url) => {
 
 export const usePageMetadata = ({ path, title, description }) => {
   useEffect(() => {
-    const pageTitle = `${title} | ClaireTech.uk`;
+    const pageTitle = path === "/" ? title : `${title} | ClaireTech.uk`;
     const canonicalUrl = `${canonicalSiteUrl}${path}`;
 
     document.title = pageTitle;

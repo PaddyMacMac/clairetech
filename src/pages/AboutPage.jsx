@@ -1,111 +1,92 @@
+import { Process } from "../components/PageSections.jsx";
 import {
-  Button,
-  Chip,
-  ContactCallToAction,
-  IconTile,
-  PageBanner,
-  SectionHeading,
-} from "../components/SharedComponents.jsx";
-import {
-  CheckIcon,
-  CloudUploadIcon,
-  DatabaseIcon,
-  FolderCodeIcon,
-  MailIcon,
-  MonitorIcon,
-  ServerIcon,
-} from "../components/Icons.jsx";
-import {
-  pageIcons,
-  technicalCapabilities,
-  technologyStack,
-} from "../data/siteContent.jsx";
+  CTA,
+  Eyebrow,
+  Icon,
+  PageHero,
+  SectionTitle,
+} from "../components/SiteComponents.jsx";
 
-const capabilityIcons = [
-  ServerIcon,
-  MonitorIcon,
-  DatabaseIcon,
-  CloudUploadIcon,
+const principles = [
+  [
+    "code",
+    "Build for the long term",
+    "Maintainable code, documented decisions and a clear handover.",
+  ],
+  [
+    "shield",
+    "Keep control of your data",
+    "Agree access, providers and deployment choices before connecting information.",
+  ],
+  [
+    "spark",
+    "Prove value before scaling",
+    "Small pilots and defined success criteria help make better investment decisions.",
+  ],
 ];
-
-const CapabilityCard = ({ title, description, index }) => {
-  const Icon = capabilityIcons[index];
-
-  return (
-    <article className={`card lift c${index + 1}`}>
-      <IconTile icon={Icon} />
-      <h3>{title}</h3>
-      <p>{description}</p>
-    </article>
-  );
-};
 
 const AboutPage = () => (
   <>
-    <PageBanner
-      icon={pageIcons["/about"]}
-      title="Hello, we’re ClaireTech"
-      lead="A two-person web and software team based in Manchester."
+    <PageHero
+      label="ENGINEERING WITH PURPOSE"
+      title={
+        <>
+          Clear thinking.
+          <br />
+          <em>Careful delivery.</em>
+        </>
+      }
+      text="ClaireTech provides AI-driven software development and digital consultancy, bringing application engineering, integration and data expertise to organisations across Greater Manchester and the North."
     />
-    <section className="wrap split sec-s about">
-      <div>
-        <p className="body">
-          ClaireTech is where we put our experience to work for small
-          businesses. We’ll build you a straightforward website, or a proper
-          application that fits the way you work, and we’ll explain things in
-          plain English along the way.
-        </p>
-        <p className="body">
-          We’re most at home in Java and Spring Boot with React in front, and we
-          care about the parts that make software last: clean structure,
-          automated tests and repeatable deployments to the cloud.
-        </p>
-        <div className="row">
-          <Button to="/contact" icon={MailIcon}>
-            Work with us
-          </Button>
-          <Button to="/portfolio" variant="outline" icon={FolderCodeIcon}>
-            View our portfolio
-          </Button>
+    <section className="section">
+      <div className="container split">
+        <div>
+          <Eyebrow>THE CLAIRETECH APPROACH</Eyebrow>
+          <h2>
+            Business needs first.
+            <br />
+            Technology in service.
+          </h2>
+          <p>
+            Good software starts with understanding how work gets done. That
+            means listening, challenging assumptions and choosing a solution
+            that fits the budget and the people using it.
+          </p>
+          <p>
+            AI-assisted development supports research, prototyping and
+            implementation. Engineering judgement, code review, testing and
+            security checks remain part of delivery.
+          </p>
+          <p>
+            Experience spans Java and Spring applications, React interfaces,
+            SQL databases, cloud deployment, legacy modernisation and applied
+            AI integrations.
+          </p>
+        </div>
+        <div className="principles">
+          {principles.map(([icon, title, description]) => (
+            <article key={title}>
+              <Icon name={icon} />
+              <div>
+                <h3>{title}</h3>
+                <p>{description}</p>
+              </div>
+            </article>
+          ))}
         </div>
       </div>
-      <div className="card panel">
-        <h3>What we value</h3>
-        <ul className="ticks dark">
-          {[
-            "Fixed, agreed scope and honest quotes",
-            "Code you own, in a repository you control",
-            "Security and testing from day one",
-            "Support after launch, not just before",
-          ].map((value) => (
-            <li key={value}>
-              <CheckIcon aria-hidden="true" />
-              {value}
-            </li>
-          ))}
-        </ul>
+    </section>
+    <section className="section services-section">
+      <div className="container">
+        <SectionTitle
+          label="HOW DELIVERY WORKS"
+          title="Clarity at every stage."
+        />
+        <Process />
       </div>
     </section>
-    <section className="wrap sec">
-      <SectionHeading title="Skills" lead="The tools we use day to day." />
-      <div className="grid2">
-        {technicalCapabilities.map(([title, description], index) => (
-          <CapabilityCard
-            key={title}
-            title={title}
-            description={description}
-            index={index}
-          />
-        ))}
-      </div>
-      <div className="chips center">
-        {technologyStack.map((technology) => (
-          <Chip key={technology}>{technology}</Chip>
-        ))}
-      </div>
-    </section>
-    <ContactCallToAction />
+    <CTA />
   </>
 );
 
-export { AboutPage };
+export default AboutPage;

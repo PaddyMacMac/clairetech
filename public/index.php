@@ -2,12 +2,14 @@
 declare(strict_types=1);
 
 $pageTitles = [
-    "/" => "Web design and software development",
+    "/" => "ClaireTech.uk",
     "/services" => "Services",
     "/portfolio" => "Portfolio",
     "/about" => "About us",
     "/contact" => "Discuss your project",
     "/faqs" => "Frequently asked questions",
+    "/solutions" => "Digital solutions",
+    "/privacy" => "Enquiry privacy",
 ];
 
 $requestedPath = parse_url($_SERVER["REQUEST_URI"] ?? "/", PHP_URL_PATH);
@@ -194,7 +196,9 @@ if (!$isKnownRoute) {
     http_response_code(404);
 }
 
-$pageTitle = ($pageTitles[$route] ?? "Page not found") . " | ClaireTech.uk";
+$pageTitle = $route === "/"
+    ? "ClaireTech.uk"
+    : ($pageTitles[$route] ?? "Page not found") . " | ClaireTech.uk";
 $pageDescription =
     $routeDescriptions[$route] ?? "The requested page could not be found.";
 $canonicalPath = $isKnownRoute ? $route : "/";

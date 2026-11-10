@@ -1,18 +1,16 @@
-import { Button, PageBanner } from "../components/SharedComponents.jsx";
-import { HomeIcon } from "../components/Icons.jsx";
+import { Button, PageHero } from "../components/SiteComponents.jsx";
 
 const NotFoundPage = () => (
   <>
-    <PageBanner
-      title="Page not found"
-      lead="That page doesn’t exist. Try the menu, or head back home."
+    <PageHero
+      label="404"
+      title="A different direction."
+      text="That page could not be found."
     />
-    <section className="wrap sec-s">
-      <Button to="/" icon={HomeIcon}>
-        Back to home
-      </Button>
-    </section>
+    <div className="container section">
+      <Button to="/">Back to home</Button>
+    </div>
   </>
 );
 
-export { NotFoundPage };
+export default NotFoundPage;

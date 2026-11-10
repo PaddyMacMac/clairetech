@@ -13,11 +13,11 @@ export default defineConfig({
     emptyOutDir: true,
     rollupOptions: {
       output: {
-        entryFileNames: "assets/js/app.js",
+        entryFileNames: "assets/app-[hash].js",
         chunkFileNames: "assets/js/[name]-[hash].js",
         assetFileNames: (asset) =>
           asset.name?.endsWith(".css")
-            ? "assets/css/app.css"
+            ? "assets/app-[hash].css"
             : "assets/[name]-[hash][extname]",
       },
     },

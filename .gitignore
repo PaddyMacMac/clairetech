@@ -1,5 +1,6 @@
 node_modules/
 dist/
+.runtime/
 
 # Local environment and editor files
 .env
