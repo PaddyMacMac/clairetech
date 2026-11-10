@@ -16,8 +16,11 @@ describe("CloudField", () => {
     render(<CloudField />);
     const video = document.querySelector('video');
     expect(play).toHaveBeenCalled();
-    expect(video).toHaveAttribute('preload', 'metadata');
-    expect(video).toHaveAttribute('poster', '/assets/motion/lava-colour-poster.jpg');
+    expect(video).toHaveAttribute('preload', 'auto');
+    expect(video).not.toHaveAttribute('poster');
+    expect(video.style.opacity).toBe('0');
+    fireEvent.loadedData(video);
+    expect(video.style.opacity).toBe('1');
     video.currentTime = 8;
     fireEvent.click(screen.getByRole('button', { name: 'Pause background animation' }));
     expect(pause).toHaveBeenCalled();
