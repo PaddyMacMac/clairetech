@@ -86,12 +86,12 @@ export const Footer = () => (
   <footer className="site-footer" aria-label="Site footer">
     <div className="container">
       <div className="footer-row">
-        <div className="footer-about">
-          <span className="footer-copyright">
-            © {new Date().getFullYear()} ClaireTech.uk
-          </span>
-          <p>Websites that work. Software that fits. Practical AI that helps.</p>
-        </div>
+        <span className="footer-copyright">
+          © {new Date().getFullYear()} ClaireTech.uk
+        </span>
+        <p className="footer-tagline">
+          Websites that work. Software that fits. Practical AI that helps.
+        </p>
         <div className="footer-meta">
           <a href="mailto:info@clairetech.uk">
             <Icon name="mail" />

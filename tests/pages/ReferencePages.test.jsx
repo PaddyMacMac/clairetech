@@ -29,10 +29,10 @@ describe('Reference redesign', () => {
     expect([...document.querySelector('.site-footer .footer-meta').children].map(item => (
       item.textContent.trim()
     ))).toEqual(['info@clairetech.uk', '07514 227397']);
-    expect(document.querySelector('.site-footer .footer-about')).toHaveTextContent(
+    expect(document.querySelector('.site-footer .footer-copyright')).toHaveTextContent(
       '© 2026 ClaireTech.uk',
     );
-    expect(document.querySelector('.site-footer .footer-about')).toHaveTextContent(
+    expect(document.querySelector('.site-footer .footer-tagline')).toHaveTextContent(
       'Websites that work. Software that fits. Practical AI that helps.',
     );
   });

@@ -78,10 +78,11 @@ const CloudField = ({ children }) => {
             muted
             loop
             playsInline
-            preload="auto"
+            preload="metadata"
+            poster="/assets/motion/lava-colour-poster.jpg"
           >
             <source
-              src="/assets/motion/ink-pour.mp4"
+              src="/assets/motion/ink-pour.mp4?v=faststart-1"
               type="video/mp4"
             />
           </video>
