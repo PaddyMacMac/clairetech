@@ -1,10 +1,10 @@
-import { Packages, ServiceDetails } from "../components/PageSections.jsx";
+import { ServiceDetails } from "../components/PageSections.jsx";
 import { CTA, PageHero } from "../components/SiteComponents.jsx";
 
 const ServicesPage = () => (
   <>
     <PageHero
-      label="CONSULT. BUILD. CONNECT. MAINTAIN."
+      label="WEBSITE DESIGN · JAVA APPLICATIONS · AI"
       title={
         <>
           Clear services.
@@ -12,10 +12,9 @@ const ServicesPage = () => (
           <em>Useful results.</em>
         </>
       }
-      text="Websites, software, databases and hosting, with AI consultancy and automation where they add value. Compare the first-year website packages below, or ask for a written quote for custom work."
+      text="Website design, bespoke Java web and desktop applications, AI development and AI consultancy. Explore our capabilities, then compare prices on the Packages page or discuss a specification for a custom project."
     />
     <ServiceDetails />
-    <Packages />
     <CTA />
   </>
 );

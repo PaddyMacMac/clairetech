@@ -8,13 +8,15 @@ import HomePage from "./pages/HomePage.jsx";
 import NotFoundPage from "./pages/NotFoundPage.jsx";
 import PortfolioPage from "./pages/PortfolioPage.jsx";
 import PrivacyPage from "./pages/PrivacyPage.jsx";
+import PackagesPage from "./pages/PackagesPage.jsx";
 import ServicesPage from "./pages/ServicesPage.jsx";
 import SolutionsPage from "./pages/SolutionsPage.jsx";
 import { useRouter } from "./routing/Router.jsx";
 
 const pageRoutes = {
   "/": [HomePage, "ClaireTech.uk"],
-  "/services": [ServicesPage, "AI, software, website & hosting services"],
+  "/packages": [PackagesPage, "Packages & pricing"],
+  "/services": [ServicesPage, "AI, automation, software & website services"],
   "/solutions": [
     SolutionsPage,
     "Digital solutions for businesses & community organisations",
@@ -27,7 +29,7 @@ const pageRoutes = {
 };
 
 const description =
-  "ClaireTech: AI-driven software development, automation, websites, databases and managed hosting for Greater Manchester and organisations across the North.";
+  "ClaireTech specialises in website design, bespoke Java applications, AI development and AI consultancy, with integration, deployment and ongoing support.";
 
 const App = () => {
   const { path } = useRouter();

@@ -1,3 +1,26 @@
+import iconExternal from "bootstrap-icons/icons/box-arrow-up-right.svg?raw";
+import iconAbout from "bootstrap-icons/icons/info-circle.svg?raw";
+import icon_forward from "bootstrap-icons/icons/arrow-right.svg?raw";
+import icon_packages from "bootstrap-icons/icons/tags.svg?raw";
+import icon_ai from "bootstrap-icons/icons/robot.svg?raw";
+import icon_automation from "bootstrap-icons/icons/gear-wide-connected.svg?raw";
+import icon_webapp from "bootstrap-icons/icons/window-stack.svg?raw";
+import icon_desktop from "bootstrap-icons/icons/pc-display.svg?raw";
+import icon_wordpress from "bootstrap-icons/icons/wordpress.svg?raw";
+import icon_consultancy from "bootstrap-icons/icons/chat-square-text.svg?raw";
+import icon_maintenance from "bootstrap-icons/icons/tools.svg?raw";
+import icon_documents from "bootstrap-icons/icons/file-earmark-text.svg?raw";
+import icon_search from "bootstrap-icons/icons/search.svg?raw";
+import icon_review from "bootstrap-icons/icons/person-check.svg?raw";
+import icon_validate from "bootstrap-icons/icons/clipboard-check.svg?raw";
+import icon_support from "bootstrap-icons/icons/headset.svg?raw";
+import icon_backup from "bootstrap-icons/icons/arrow-counterclockwise.svg?raw";
+import icon_report from "bootstrap-icons/icons/bar-chart-line.svg?raw";
+import icon_trade from "bootstrap-icons/icons/tools.svg?raw";
+import icon_charity from "bootstrap-icons/icons/heart.svg?raw";
+import icon_members from "bootstrap-icons/icons/people.svg?raw";
+import icon_plan from "bootstrap-icons/icons/clipboard-check.svg?raw";
+import icon_launch from "bootstrap-icons/icons/rocket-takeoff.svg?raw";
 import iconArrow from "bootstrap-icons/icons/arrow-up-right.svg?raw";
 import iconBriefcase from "bootstrap-icons/icons/briefcase.svg?raw";
 import iconChat from "bootstrap-icons/icons/chat-dots.svg?raw";
@@ -16,13 +39,36 @@ import iconPeople from "bootstrap-icons/icons/people.svg?raw";
 import iconPin from "bootstrap-icons/icons/geo-alt.svg?raw";
 import iconPhone from "bootstrap-icons/icons/telephone.svg?raw";
 import iconSend from "bootstrap-icons/icons/send.svg?raw";
-import iconServices from "bootstrap-icons/icons/grid.svg?raw";
+import iconServices from "bootstrap-icons/icons/gear.svg?raw";
 import iconShield from "bootstrap-icons/icons/shield-check.svg?raw";
 import iconSpark from "bootstrap-icons/icons/stars.svg?raw";
 import iconWeb from "bootstrap-icons/icons/window.svg?raw";
-import { AppLink } from "../routing/Router.jsx";
+import { AppLink, useRouter } from "../routing/Router.jsx";
 
 const icons = {
+  external: iconExternal,
+  about: iconAbout,
+  forward: icon_forward,
+  packages: icon_packages,
+  ai: icon_ai,
+  automation: icon_automation,
+  webapp: icon_webapp,
+  desktop: icon_desktop,
+  wordpress: icon_wordpress,
+  consultancy: icon_consultancy,
+  maintenance: icon_maintenance,
+  documents: icon_documents,
+  search: icon_search,
+  review: icon_review,
+  validate: icon_validate,
+  support: icon_support,
+  backup: icon_backup,
+  report: icon_report,
+  trade: icon_trade,
+  charity: icon_charity,
+  members: icon_members,
+  plan: icon_plan,
+  launch: icon_launch,
   arrow: iconArrow,
   briefcase: iconBriefcase,
   chat: iconChat,
@@ -60,9 +106,11 @@ export const Button = ({
   href,
   children = "Let’s talk",
   light = false,
+  icon,
 }) => {
   const destination = href || to;
-  const actionIcon = destination.split("#")[0] === "/contact" ? "chat" : "arrow";
+  const route = destination.split("#")[0];
+  const actionIcon = icon || (destination.startsWith("mailto:") ? "mail" : destination.startsWith("tel:") ? "phone" : /^https?:/.test(destination) ? "external" : route === "/contact" ? "chat" : route === "/packages" ? "packages" : route === "/services" ? "services" : "forward");
   const className = `btn button ${light ? "btn-outline-light button-outline" : "btn-primary"}`;
   const content = (
     <>
@@ -109,15 +157,32 @@ export const SectionTitle = ({ label, title, text }) => (
   </div>
 );
 
-export const PageHero = ({ label, title, text }) => (
-  <section className="page-hero">
-    <div className="container">
-      <Eyebrow>{label}</Eyebrow>
-      <h1>{title}</h1>
-      <p>{text}</p>
-    </div>
-  </section>
-);
+const heroThemes = {
+  "/": ["home", "Your digital foundation", [["web", "Website design"], ["code", "Java applications"], ["ai", "Practical AI"]]],
+  "/services": ["services", "Expertise that connects", [["web", "Design"], ["code", "Develop"], ["ai", "Integrate"]]],
+  "/packages": ["packages", "A clear starting point", [["plan", "Choose your scope"], ["validate", "Agree your price"], ["launch", "Plan delivery"]]],
+  "/portfolio": ["briefcase", "From idea to interface", [["webapp", "Applications"], ["flow", "Integrations"], ["check", "Working examples"]]],
+  "/about": ["about", "Engineering with purpose", [["search", "Understand"], ["code", "Build carefully"], ["support", "Support"]]],
+  "/faqs": ["help", "Clarity before you commit", [["chat", "Ask"], ["documents", "Understand"], ["check", "Decide"]]],
+  "/contact": ["mail", "A conversation into a plan", [["chat", "Your requirements"], ["search", "Our review"], ["plan", "Your next step"]]],
+  "/privacy": ["shield", "Information handled carefully", [["mail", "Enquiry"], ["shield", "Protection"], ["review", "Your control"]]],
+  "/solutions": ["flow", "Designed around your work", [["people", "People"], ["data", "Information"], ["flow", "Connected tools"]]],
+};
+const useHeroTheme = () => { const {path} = useRouter(); return heroThemes[path.split("#")[0]] || ["compass", "Find your next step", [["home", "Home"], ["services", "Services"], ["mail", "Contact"]]]; };
+export const HeroHeadingMark = () => { const [icon] = useHeroTheme(); return <div className="hero-heading-mark" aria-hidden="true"><span className="hero-mark-ring"/><Icon name={icon}/><span className="hero-mark-dot"/></div>; };
+const heroScenes = {
+  "/": ["home", "Office professionals using a business website and reporting application"],
+  "/services": ["services", "A developer demonstrating business software to a colleague"],
+  "/packages": ["packages", "Business professionals comparing website and application options"],
+  "/portfolio": ["portfolio", "Developers presenting application interfaces and completed software"],
+  "/about": ["about", "A software team collaborating on development and testing"],
+  "/faqs": ["faqs", "A consultant helping a client understand software options"],
+  "/contact": ["contact", "A consultant discussing a business enquiry through a video call"],
+  "/privacy": ["privacy", "Office professionals reviewing access to business documents"],
+  "/solutions": ["solutions", "A team using connected business applications and reporting tools"],
+};
+export const HeroInfographic = () => { const {path} = useRouter(); const [scene,description] = heroScenes[path.split("#")[0]] || heroScenes["/"]; return <div className="hero-office-scene"><img src={`/assets/img/heroes/${scene}.webp`} alt={description} width="1200" height="900" decoding="async" fetchPriority="high" /></div>; };
+export const PageHero = ({ label, title, text }) => <section className="page-hero"><div className="container page-hero-layout"><div className="page-hero-copy"><div className="hero-heading-intro"><div className="hero-heading-intro"><HeroHeadingMark/><Eyebrow>{label}</Eyebrow></div></div><h1>{title}</h1><p>{text}</p></div><HeroInfographic/></div></section>;
 
 export const Workflow = () => (
   <div
@@ -132,7 +197,7 @@ export const Workflow = () => (
       <span>ILLUSTRATION</span>
     </div>
     <div className="workflow-row">
-      <Icon name="web" />
+      <Icon name="mail" />
       <div>
         <small>01 / CAPTURE</small>
         <b>A new enquiry arrives</b>
@@ -150,7 +215,7 @@ export const Workflow = () => (
     </div>
     <div className="connector" />
     <div className="workflow-row highlighted">
-      <Icon name="spark" />
+      <Icon name="ai" />
       <div>
         <small>03 / ASSIST</small>
         <b>Prepare a useful first draft</b>
@@ -159,7 +224,7 @@ export const Workflow = () => (
     </div>
     <div className="connector" />
     <div className="workflow-row">
-      <Icon name="shield" />
+      <Icon name="review" />
       <div>
         <small>04 / APPROVE</small>
         <b>A person reviews. Then send.</b>

@@ -4,6 +4,7 @@ declare(strict_types=1);
 $pageTitles = [
     "/" => "ClaireTech.uk",
     "/services" => "Services",
+    "/packages" => "Packages & pricing",
     "/portfolio" => "Portfolio",
     "/about" => "About us",
     "/contact" => "Discuss your project",

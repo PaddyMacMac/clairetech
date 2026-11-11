@@ -289,3 +289,201 @@ footer{padding:36px 0 22px}
  .contact-method strong{font-size:13px}
  .next-steps{padding:17px}
 }
+/* Justified reading copy across pages, cards and content panels. */
+main p:not(.eyebrow):not(.flow-label):not(.enquiry-kicker),
+main .card p,
+main .accordion-body,
+main .checklist li,
+main .package-terms,
+main .prose li,
+main .principles article p,
+main .sector-grid article>span,
+main .service-detail p{
+  text-align:justify;
+  text-align-last:start;
+  text-justify:inter-word;
+  hyphens:auto;
+  overflow-wrap:break-word;
+}
+/* Keep action controls and short interface labels easy to scan. */
+main .button,main label,main .tag,main .eyebrow,main .flow-label,
+main .package-graphic,main .flow-stage{text-align:start}
+/* Keep the opening headline together within its responsive panel. */
+.hero h1{container-type:inline-size}
+.hero-title-line{display:inline-block;white-space:nowrap;font-size:min(1em,11cqi)}
+.hero h1 .hero-title-tagline{display:inline-block;white-space:nowrap;font-size:min(1em,8.6cqi)}
+
+/* Separate project actions from descriptions and labels at every card width. */
+.project{display:flex;flex-direction:column;min-width:0}
+.project-body{display:flex;flex-direction:column;align-items:flex-start;flex:1;min-width:0}
+.project-body>p{margin-bottom:20px}
+.project-body>.tag{display:block;margin-bottom:0}
+.project-actions{display:flex;width:100%;margin-top:auto;padding-top:24px}
+.project-body .project-actions .button{position:static;display:inline-flex;align-items:center;justify-content:space-between;max-width:100%;height:auto;min-height:48px;margin:0;padding:12px 18px;gap:14px;white-space:normal;line-height:1.5}
+.project-actions .button .icon{flex:0 0 18px;width:18px;height:18px}
+@media(max-width:575.98px){.project-actions .button{width:100%}}
+/* Page identity and responsive hero infographics. */
+.hero-heading-mark{position:relative;display:grid;place-items:center;width:62px;height:62px;margin-bottom:22px;color:#197b91;border:1px solid #bcdce6;border-radius:19px;background:linear-gradient(145deg,#fff,#e4f3f8);box-shadow:0 8px 24px #245c7410}
+.hero-heading-mark>.icon{width:28px;height:28px}.hero-mark-ring{position:absolute;inset:-5px;border:1px solid #dbe9ef;border-radius:24px;transform:rotate(-8deg)}.hero-mark-dot{position:absolute;right:-3px;top:3px;width:10px;height:10px;border:3px solid white;border-radius:50%;background:#76b6ba}
+.page-hero-layout{display:grid;grid-template-columns:minmax(0,1.25fr) minmax(0,.85fr);align-items:center;gap:65px}.page-hero-copy{min-width:0}.page-hero .page-hero-copy h1{font-size:clamp(38px,4.5vw,64px)}
+.hero-infographic{position:relative;isolation:isolate;display:flex;flex-direction:column;align-items:center;justify-content:center;min-width:0;width:100%;min-height:310px;padding:30px 18px 23px;border:1px solid #d3e6ed;border-radius:28px;background:radial-gradient(ellipse at 20% 15%,#e3f3fa,transparent 60%),radial-gradient(ellipse at 90% 80%,#eee7f8,transparent 65%),#ffffffd9;box-shadow:inset 0 1px 0 white,0 20px 55px #285b7610;overflow:hidden}
+.hero-graphic-grid{position:absolute;inset:0;z-index:-1;background-image:radial-gradient(#8cb4c666 1px,transparent 1px);background-size:18px 18px;mask-image:linear-gradient(to bottom,#000,transparent)}
+.hero-graphic-orbit{position:absolute;top:16px;width:176px;height:176px;border:1px dashed #accfdd;border-radius:50%;transform:rotate(-15deg)}
+.hero-graphic-orbit:after{content:'';position:absolute;width:12px;height:12px;left:19px;top:20px;border:3px solid #fff;border-radius:50%;background:#8e83b2;box-shadow:0 0 0 5px #e5dfef}
+.hero-graphic-core{position:relative;display:grid;place-items:center;width:112px;height:112px;border:1px solid #a9cddc;border-radius:30px;background:linear-gradient(145deg,#fff,#dceef5);color:#247990;box-shadow:inset 0 1px 0 #fff,0 14px 30px #2c657b16;transform:rotate(-5deg);margin:20px 0 27px}.hero-graphic-core .icon{width:52px;height:52px;transform:rotate(5deg)}
+.hero-graphic-caption{font-size:12px;letter-spacing:.2px;font-weight:600;color:#345b6b;text-align:center;margin:0 0 23px}.hero-graphic-stages{display:grid;grid-template-columns:repeat(3,minmax(0,1fr));gap:10px;width:100%}.hero-graphic-stage{position:relative;display:flex;flex-direction:column;align-items:center;gap:10px;min-width:0;padding:15px 7px 12px;border:1px solid #d9e6ed;border-radius:12px;background:#ffffffdf;box-shadow:0 5px 15px #285b7606}.hero-graphic-stage>.icon{width:23px;height:23px;color:#347d94}.hero-graphic-stage:nth-child(2)>.icon{color:#8b70ad}.hero-graphic-stage>span:last-child{font-size:10px;line-height:1.4;text-align:center;color:#355b6c}.hero-stage-index{font-size:8px;color:#809ba8;align-self:flex-start}.hero-graphic-stage:not(:last-child):after{content:'→';position:absolute;right:-11px;top:45%;color:#91acb9;z-index:1;background:white;font-size:12px}
+.hero .hero-motion-slot{display:flex;flex-direction:column;align-items:flex-end;align-self:center;gap:22px;min-width:0}.hero-motion-slot .hero-infographic{max-width:380px}.hero .hero-motion-slot .motion-control{position:static}
+/* Form fields and accessible validation. */
+.enquiry.card{border:1px solid #cedfe8;border-radius:23px;background:#fff;box-shadow:0 18px 55px #224b6810;overflow:hidden}.enquiry-header{background:radial-gradient(ellipse at right top,#def0f7,transparent 75%),#f6fafc;border-bottom:1px solid #e0eaf0;padding:29px 30px}.enquiry-header h2{line-height:1.25}.enquiry-body{padding:30px}.form-required-note{display:block;font-size:11px;color:#59717e;margin-top:12px}.enquiry .form-control,.enquiry .form-select{min-height:49px;border:1px solid #cbdce5;border-radius:10px;background:#fbfdfe;padding:12px 14px;color:#234c5e;transition:border-color .15s,box-shadow .15s}.enquiry textarea.form-control{min-height:160px;resize:vertical}.enquiry .form-control:focus,.enquiry .form-select:focus{background:#fff;border-color:#348ca4;box-shadow:0 0 0 4px #2a8ca017}.enquiry label{font-weight:500;color:#315364}.enquiry [aria-invalid=true]{border-color:#b94b54;background:#fffafb}.enquiry [aria-invalid=true]:focus{box-shadow:0 0 0 4px #b94b5417}.field-error{display:block;color:#a33340;font-size:12px;line-height:1.5;font-weight:400}.enquiry-body>.button{width:100%;justify-content:center;min-height:52px}.enquiry .enquiry-privacy{padding:15px 0;border-top:1px solid #e2ebef;line-height:1.7}.enquiry .alert{font-size:14px;border-radius:10px}
+@media(max-width:1000px){.page-hero-layout{gap:30px;grid-template-columns:minmax(0,1.1fr) minmax(0,.9fr)}.hero-graphic-stages{gap:7px}.hero-infographic{padding:23px 12px}.hero-graphic-stage{padding:12px 5px}}
+@media(max-width:800px){.page-hero-layout{grid-template-columns:1fr;gap:28px}.page-hero-layout>.hero-infographic{max-width:520px;min-height:280px}.hero .hero-motion-slot{align-items:stretch;width:100%;gap:16px}.hero-motion-slot .hero-infographic{max-width:520px;min-height:280px}.hero .hero-motion-slot .motion-control{align-self:flex-end}.hero-heading-mark{width:52px;height:52px;margin-bottom:20px}.hero-heading-mark>.icon{width:25px;height:25px}}
+@media(max-width:575.98px){.enquiry-header,.enquiry-body{padding:23px 20px}.hero-graphic-caption{font-size:11px}.hero-graphic-stage>span:last-child{font-size:10px}.hero-graphic-core{width:94px;height:94px}.hero-graphic-core .icon{width:44px;height:44px}.hero-graphic-orbit{width:155px;height:155px}}
+.hero-heading-intro{display:flex;align-items:center;gap:20px;margin-bottom:25px;min-width:0}
+.hero-heading-intro .hero-heading-mark{flex:0 0 62px;margin-bottom:0}
+.hero-heading-intro .eyebrow,.hero .hero-heading-intro .eyebrow{margin:0;line-height:1.7}
+@media(max-width:800px){.hero-heading-intro{gap:17px;margin-bottom:22px}.hero-heading-intro .hero-heading-mark{flex-basis:52px}}
+@media(max-width:575.98px){.hero-heading-intro{gap:14px}.hero .hero-heading-intro .eyebrow{font-size:9px;letter-spacing:.7px}}
+/* Office scenes replace the right-hand icon diagrams; left page badges stay. */
+.hero-office-scene{position:relative;width:100%;min-width:0;padding:7px;border:1px solid #d6e6ed;border-radius:26px;background:linear-gradient(140deg,#fff,#eaf3f7);box-shadow:0 18px 50px #25567112;overflow:hidden}
+.hero-office-scene img{display:block;width:100%;height:auto;aspect-ratio:4/3;object-fit:cover;border-radius:20px}
+.page-hero-layout{grid-template-columns:minmax(0,1.1fr) minmax(0,1fr);gap:48px}
+.hero .hero-motion-slot .hero-office-scene{width:min(100%,500px)}
+.hero .hero-content{grid-template-columns:minmax(0,1.25fr) minmax(0,1fr);gap:32px}
+.hero .hero-copy-panel{min-width:0;padding:32px}
+@media(max-width:1000px){.page-hero-layout{gap:28px}.hero .hero-content{gap:22px}.hero .hero-copy-panel{padding:28px}}
+@media(max-width:800px){.page-hero-layout,.hero .hero-content{grid-template-columns:1fr}.page-hero-layout>.hero-office-scene{max-width:600px}.hero .hero-motion-slot{grid-column:1;width:100%;align-items:center}.hero .hero-motion-slot .hero-office-scene{width:100%;max-width:600px}.hero .hero-motion-slot .motion-control{align-self:flex-end}.hero-office-scene{border-radius:21px}.hero-office-scene img{border-radius:15px}}
+@media(max-width:575.98px){.hero .hero-copy-panel{padding:25px 22px}.page-hero-layout{gap:24px}.hero-office-scene{padding:5px;border-radius:18px}.hero-office-scene img{border-radius:13px}}
+.hero-heading-intro{display:flex;align-items:center;gap:20px;margin-bottom:25px;min-width:0}
+.hero-heading-intro .hero-heading-mark{flex:0 0 62px;margin-bottom:0}
+.hero-heading-intro .eyebrow,.hero .hero-heading-intro .eyebrow{margin:0;line-height:1.7}
+@media(max-width:800px){.hero-heading-intro{gap:17px;margin-bottom:22px}.hero-heading-intro .hero-heading-mark{flex-basis:52px}}
+@media(max-width:575.98px){.hero-heading-intro{gap:14px}.hero .hero-heading-intro .eyebrow{font-size:9px;letter-spacing:.7px}}
+
+/* Consistent spacing, landscape imagery and shared component finish. */
+.hero-heading-intro{margin-top:0;margin-bottom:12px;gap:17px}
+.hero-heading-intro .eyebrow>span:empty{display:none}
+.hero-heading-intro .eyebrow{gap:0;padding:0}
+.hero-heading-intro .hero-heading-mark{width:52px;height:52px;flex-basis:52px;border-radius:16px}
+.hero-heading-intro .hero-mark-ring{border-radius:20px}
+.hero-heading-intro .hero-heading-mark>.icon{width:25px;height:25px}
+.page-hero{padding-top:24px;padding-bottom:30px}
+.page-hero .page-hero-copy h1{margin-top:8px;margin-bottom:18px}
+.hero .hero-copy-panel{padding-top:22px;padding-bottom:25px}
+.hero .hero-copy-panel h1{margin-top:12px;margin-bottom:23px}
+.hero-office-scene img{aspect-ratio:16/10;object-fit:cover;object-position:center}
+.page-hero-layout{grid-template-columns:minmax(0,1fr) minmax(0,1.12fr);gap:38px}
+.hero .hero-content{grid-template-columns:minmax(0,1.12fr) minmax(0,1fr);gap:30px}
+.hero .hero-motion-slot .hero-office-scene{width:100%;max-width:600px}
+/* One green action style, including previously outlined actions. */
+:root{--action-green:#238b9b;--action-green-deep:#196d87;--card-border:#cedfe8;--card-shadow:0 18px 55px #224b6810}
+.button,.button.button-outline,.hero .button,.cta .button,.package .button,.package.featured .button,
+.menu.navbar-toggler,.hero .motion-control,.accordion-button,.accordion-button:not(.collapsed){
+  background:linear-gradient(135deg,var(--action-green),var(--action-green-deep));
+  color:#fff;border:1px solid #277f92;border-radius:12px;
+  box-shadow:0 4px 12px #195a7914;font-family:inherit;font-weight:500;
+  transition:background .18s,box-shadow .18s,transform .18s;
+}
+.button,.button.button-outline,.hero .button,.cta .button,.package .button{min-height:48px;padding:12px 20px;line-height:1.5;gap:14px}
+.button .icon,.menu .icon,.motion-control>span,.accordion-button>.icon{color:inherit;flex-shrink:0}
+.button:hover,.button.button-outline:hover,.hero .button:hover,.cta .button:hover,.package.featured .button:hover,
+.menu.navbar-toggler:hover,.hero .motion-control:hover,.accordion-button:hover{background:linear-gradient(135deg,#1f7d8d,#175d76);color:#fff;border-color:#226e81;box-shadow:0 7px 18px #195a7926}
+.button:focus-visible,.menu:focus-visible,.motion-control:focus-visible,.accordion-button:focus-visible{outline:3px solid #79c4cd;outline-offset:3px}
+.button:disabled{opacity:.6;cursor:wait}
+.accordion-button::after{filter:brightness(0) invert(1);opacity:1}
+.accordion-item{border:0;margin-bottom:12px}.accordion-body{padding:22px}
+/* Card surfaces echo the contact form's border, curvature and soft header wash. */
+.card,.workflow,.detail-panel,.connection-board,.connection-hub,.connection-node,.flow-stage,.delivery-infographic article{
+  border:1px solid var(--card-border);border-radius:23px;
+  background:radial-gradient(ellipse at right top,#def0f750,transparent 65%),linear-gradient(180deg,#f4f9fc 0,#fff 170px);
+  box-shadow:var(--card-shadow);color:#234c5e;
+}
+.card{min-width:0}.card.featured{border-color:#8dbcca;box-shadow:0 18px 55px #224b6818}
+.service-card .card-body{padding:28px}.project-image{border-bottom:1px solid #e0eaf0;background:transparent}
+.contact-method.card{border-radius:16px}.next-steps.card{border-radius:20px}
+.workflow-row,.flow-stage{border-radius:12px;box-shadow:0 4px 15px #224b6808}
+.enquiry.card{background:#fff;overflow:hidden}.enquiry-header{background:radial-gradient(ellipse at right top,#def0f7,transparent 75%),#f6fafc}
+/* Form typography and an explicit downward chevron. */
+.enquiry input,.enquiry textarea,.enquiry select,.enquiry button{font-family:inherit;font-size:14px;font-weight:400;letter-spacing:normal;line-height:1.65}
+.enquiry .form-control,.enquiry .form-select{border:1px solid #c2d7e1;background-color:#f9fcfe;border-radius:12px;padding:13px 15px;box-shadow:inset 0 1px 3px #224b6804;min-height:50px}
+.enquiry .form-control::placeholder{font-family:inherit;color:#6e8692;opacity:1}
+.enquiry textarea.form-control{min-height:180px;line-height:1.8}
+.enquiry .form-select{
+  appearance:none;padding-right:48px;cursor:pointer;
+  background-image:url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' width='20' height='20' viewBox='0 0 20 20' fill='none'%3E%3Cpath d='m5 7.5 5 5 5-5' stroke='%23196d87' stroke-width='2' stroke-linecap='round' stroke-linejoin='round'/%3E%3C/svg%3E");
+  background-repeat:no-repeat;background-position:right 16px center;background-size:20px;
+}
+.enquiry .form-control:focus,.enquiry .form-select:focus{background-color:#fff;border-color:#348ca4;box-shadow:0 0 0 4px #2a8ca017}
+.enquiry [aria-invalid=true]{border-color:#b94b54;background-color:#fffafb}
+@media(max-width:800px){.page-hero-layout,.hero .hero-content{grid-template-columns:1fr;gap:24px}.hero-heading-intro{margin-bottom:12px}.hero .hero-copy-panel{padding-top:20px}.page-hero{padding-top:22px}.hero .hero-motion-slot .hero-office-scene{max-width:600px}.hero-office-scene img{aspect-ratio:16/10}}
+@media(max-width:575.98px){.hero-heading-intro{gap:14px}.hero-heading-intro .hero-heading-mark{width:46px;height:46px;flex-basis:46px}.hero-heading-intro .hero-heading-mark>.icon{width:23px;height:23px}.card,.workflow,.detail-panel,.connection-board,.connection-node,.delivery-infographic article{border-radius:18px}.service-card .card-body{padding:24px}.enquiry input,.enquiry textarea,.enquiry select{font-size:16px}}
+/* Override the older hero-only outline variant as well. */
+.hero .actions .button.button-outline{background:linear-gradient(135deg,var(--action-green),var(--action-green-deep));color:#fff;border-color:#277f92;box-shadow:0 4px 12px #195a7914}
+.hero .actions .button.button-outline:hover{background:linear-gradient(135deg,#1f7d8d,#175d76);color:#fff;border-color:#226e81;box-shadow:0 7px 18px #195a7926}
+.header .menu.navbar-toggler,.header .menu.navbar-toggler .icon{color:#fff}
+/* FAQ questions stay neutral; expanded answers have their own bordered panel. */
+.faq-list .accordion-button,.faq-list .accordion-button:not(.collapsed),.faq-list .accordion-button:hover{
+  background:#f7fafc;color:#234c5e;border:1px solid #cedfe8;border-radius:12px;
+  box-shadow:0 3px 12px #224b6806;
+}
+.faq-list .accordion-button:hover{background:#edf5f8;border-color:#aacbd8}
+.faq-list .accordion-button>.icon{color:#277f92}
+.faq-list .accordion-button::after{filter:none;opacity:.85}
+.faq-list .accordion-body{margin:10px 0 18px;padding:23px;border:1px solid #cedfe8;border-radius:14px;background:#fff;box-shadow:0 8px 24px #224b6808;color:#345868}
+.hero .hero-motion-slot{align-self:end}
+.home-ai-copy>div{max-width:820px}.home-ai-copy h2{margin-bottom:24px}
+/* Buttons share the pale-blue finish of the left-hand page icon badges. */
+.button,.button.button-outline,.hero .button,.hero .actions .button.button-outline,
+.cta .button,.package .button,.package.featured .button,
+.header .menu.navbar-toggler,.hero .motion-control{
+  background:linear-gradient(145deg,#fff,#e4f3f8);
+  color:#197b91;border:1px solid #bcdce6;border-radius:15px;
+  box-shadow:inset 0 1px 0 #fff,0 8px 24px #245c7410;
+  font-family:inherit;font-size:15px;font-weight:600;line-height:1.5;
+  min-height:48px;padding:12px 20px;gap:13px;letter-spacing:0;
+}
+.button:hover,.button.button-outline:hover,.hero .button:hover,
+.hero .actions .button.button-outline:hover,.cta .button:hover,
+.package .button:hover,.package.featured .button:hover,
+.header .menu.navbar-toggler:hover,.hero .motion-control:hover{
+  background:linear-gradient(145deg,#f5fcff,#d5eaf3);color:#125e74;
+  border-color:#96c3d4;box-shadow:inset 0 1px 0 #fff,0 10px 26px #245c741a;
+}
+.button .icon,.header .menu.navbar-toggler .icon,.hero .motion-control>span{color:inherit}
+.enquiry .button{font-size:15px;font-weight:600}
+.button:focus-visible,.header .menu.navbar-toggler:focus-visible,.hero .motion-control:focus-visible{outline:3px solid #79b6c8;outline-offset:3px}
+.hero .motion-control,.header .menu.navbar-toggler{font-size:13px;padding:10px 15px;min-height:44px}
+@media(max-width:575.98px){.button,.hero .button,.package .button,.cta .button{font-size:14px;padding:12px 16px}}
+/* Readable standard copy, consistent with the action-label scale. */
+body{font-size:16px}
+main p:not(.eyebrow):not(.flow-label):not(.enquiry-kicker):not(.graphic-caption),
+main .card p,main .section-heading>p,main .service-detail p,
+main .checklist li,main .process p,main .sector-grid p,
+main .principles p,main .project-body p,main .accordion-body,
+main .contact-grid p,main .package p{font-size:16px;line-height:1.8}
+main .small,main .card p.small,main .package-terms p.small,
+main .enquiry p.enquiry-privacy,main .graphic-caption{font-size:14px;line-height:1.75}
+main .enquiry label,main .form-required-note,main .contact-method small,
+main .next-steps .list-group-item{font-size:14px}
+main .enquiry input,main .enquiry textarea,main .enquiry select{font-size:16px}
+.navlinks .nav-link{font-size:14px}
+.site-footer .footer-tagline,.site-footer .footer-meta,.site-footer .footer-copyright{font-size:14px}
+/* Service shortcuts and service actions use the same shared button finish. */
+main .service-index a,main .service-detail .button,main .service-card .button{
+  display:inline-flex;align-items:center;gap:13px;min-height:48px;padding:12px 20px;
+  font-family:inherit;font-size:15px;font-weight:600;line-height:1.5;
+  background:linear-gradient(145deg,#fff,#e4f3f8);color:#197b91;
+  border:1px solid #bcdce6;border-radius:15px;
+  box-shadow:inset 0 1px 0 #fff,0 8px 24px #245c7410;text-decoration:none;
+}
+main .service-index a:hover,main .service-detail .button:hover,main .service-card .button:hover{
+  background:linear-gradient(145deg,#f5fcff,#d5eaf3);color:#125e74;border-color:#96c3d4;
+  box-shadow:inset 0 1px 0 #fff,0 10px 26px #245c741a;
+}
+main .service-index .icon{width:18px;height:18px;flex-shrink:0}
+@media(max-width:575.98px){main .button,.hero .button,.package .button,.cta .button{font-size:15px}.site-footer .footer-row{flex-wrap:wrap;white-space:normal}.site-footer .footer-tagline{white-space:normal}}
+/* Compact service shortcuts; each label stays together while the row wraps. */
+main .service-index{gap:8px}
+main .service-index a{font-size:13px;min-height:40px;padding:9px 12px;gap:8px;white-space:nowrap;border-radius:12px;flex:0 0 auto}
+main .service-index .icon{width:16px;height:16px}
+@media(max-width:575.98px){main .service-index{gap:7px}main .service-index a{font-size:12px;min-height:38px;padding:8px 10px;gap:7px}}
+@media(min-width:1200px){main .service-index{gap:6px}main .service-index a{font-size:12px;padding:9px 10px;gap:7px}main .service-index .icon{width:15px;height:15px}}

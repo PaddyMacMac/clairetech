@@ -15,12 +15,12 @@ describe('Reference redesign', () => {
   });
   it('keeps internal page titles descriptive and branded', () => {
     mount('/services');
-    expect(document.title).toBe('AI, software, website & hosting services | ClaireTech.uk');
+    expect(document.title).toBe('AI, automation, software & website services | ClaireTech.uk');
   });
   it('keeps site navigation in the header and leaves footer contact details only', () => {
     mount();
     const header = screen.getByRole('navigation', { name: 'Main navigation' });
-    expect(header.querySelectorAll('a')).toHaveLength(6);
+    expect(header.querySelectorAll('a')).toHaveLength(7);
     expect(document.querySelector('.header')).toBeInTheDocument();
     expect(within(screen.getByLabelText('Site footer')).queryByRole('navigation')).not.toBeInTheDocument();
     expect(within(header).queryByRole('link', { name: 'Discuss a project' })).not.toBeInTheDocument();
@@ -33,7 +33,7 @@ describe('Reference redesign', () => {
       '© 2026 ClaireTech.uk',
     );
     expect(document.querySelector('.site-footer .footer-tagline')).toHaveTextContent(
-      'Websites that work. Software that fits. Practical AI.',
+      'Practical AI. Software that fits. Websites that work.',
     );
   });
   it('shows the contact phone number as a callable link on the contact page', () => {
@@ -51,12 +51,12 @@ describe('Reference redesign', () => {
     expect(screen.getByRole('heading', { name: 'Tell us what you have in mind.' })).toBeInTheDocument();
     expect(document.querySelector('.enquiry')).toHaveClass('card');
   });
-  it.each(['/', '/services', '/portfolio', '/about', '/faqs', '/contact', '/privacy', '/solutions', '/missing'])(
+  it.each(['/', '/services', '/packages', '/portfolio', '/about', '/faqs', '/contact', '/privacy', '/solutions', '/missing'])(
     'renders the %s page with reference branding and complete action icons', (path) => {
       mount(path);
       expect(screen.getAllByRole('heading', { level: 1 })).toHaveLength(1);
       expect(document.querySelector('.brandmark img').getAttribute('src').split('?')[0]).toBe('/assets/img/brandmark.svg');
-      expect(document.querySelector('.brand-wordmark small')).toHaveTextContent('WEBSITES · SOFTWARE · PRACTICAL AI');
+      expect(document.querySelector('.brand-wordmark small')).toHaveTextContent('PRACTICAL AI · SOFTWARE · WEBSITES');
       document.querySelectorAll('main .button, main .text-link, .nav-link').forEach(action => {
         expect(action.querySelector('.icon svg')).not.toBeNull();
       });
@@ -64,19 +64,19 @@ describe('Reference redesign', () => {
       document.querySelectorAll('select').forEach(field => expect(field).toHaveClass('form-select'));
     }
   );
-  it('keeps the agreed first-year package prices', () => {
-    mount('/services');
-    expect(screen.getByText('£249')).toBeInTheDocument();
-    expect(screen.getByText('£199')).toBeInTheDocument();
-    expect(screen.queryByText('£29')).not.toBeInTheDocument();
-    expect(screen.queryByText('/month')).not.toBeInTheDocument();
+  it('shows packages on their dedicated page', () => {
+    mount('/packages');
+    expect(screen.getByText('£29')).toBeInTheDocument();
+    expect(screen.getByText('£59')).toBeInTheDocument();
+    expect(screen.getByText('£750')).toBeInTheDocument();
+    expect(screen.getByText('From £2,500')).toBeInTheDocument();
   });
   it('carries a package enquiry into the matching form selection', () => {
-    mount('/services');
-    fireEvent.click(screen.getByRole('link', { name: 'Ask about the static website' }));
+    mount('/packages');
+    fireEvent.click(screen.getByRole('link', { name: 'Choose the AI Pilot' }));
     expect(location.pathname).toBe('/contact');
-    expect(location.hash).toBe('#static');
-    expect(screen.getByLabelText('We’re interested in')).toHaveValue('Static website (up to 5 pages)');
+    expect(location.hash).toBe('#pilot');
+    expect(screen.getByLabelText('We’re interested in')).toHaveValue('AI Pilot (£750)');
   });
   it('opens and closes the reference menu, including Escape', () => {
     mount();
@@ -95,7 +95,7 @@ describe('Reference redesign', () => {
   });
   it('reveals the selected FAQ answer with an associated accessible panel', () => {
     mount('/faqs');
-    const control = screen.getByRole('button', { name: 'Can you redesign our existing website?' });
+    const control = screen.getByRole('button', { name: 'Can you redesign our existing website or keep our domain and email?' });
     const panel = document.getElementById(control.getAttribute('aria-controls'));
     expect(panel).not.toBeVisible();
     fireEvent.click(control);

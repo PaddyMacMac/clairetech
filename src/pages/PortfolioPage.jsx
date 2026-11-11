@@ -28,6 +28,7 @@ const PortfolioPage = () => (
               <h2>{project.title}</h2>
               <p>{project.solution}</p>
               <span className="tag">Demonstration project</span>
+              <div className="project-actions">
               {project.demo &&
                 (project.demo.startsWith("/") ? (
                   <Button to={project.demo} light>
@@ -38,6 +39,7 @@ const PortfolioPage = () => (
                     Open external demo
                   </Button>
                 ))}
+              </div>
             </div>
           </article>
         ))}

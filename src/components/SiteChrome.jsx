@@ -5,8 +5,9 @@ import { Icon } from "./SiteComponents.jsx";
 const navigation = [
   ["/", "Home", "home"],
   ["/services", "Services", "services"],
+  ["/packages", "Packages", "packages"],
   ["/portfolio", "Portfolio", "briefcase"],
-  ["/about", "About", "people"],
+  ["/about", "About", "about"],
   ["/faqs", "FAQs", "help"],
   ["/contact", "Contact", "mail"],
 ];
@@ -26,7 +27,7 @@ export const Brand = () => (
         Claire<span className="brand-tech">Tech</span>
         <span className="brand-dot">.uk</span>
       </span>
-      <small>WEBSITES · SOFTWARE · PRACTICAL AI</small>
+      <small>PRACTICAL AI · SOFTWARE · WEBSITES</small>
     </span>
   </AppLink>
 );
@@ -91,7 +92,7 @@ export const Footer = () => (
           © {new Date().getFullYear()} ClaireTech.uk
         </span>
         <p className="footer-tagline">
-          Websites that work. Software that fits. Practical AI.
+          Practical AI. Software that fits. Websites that work.
         </p>
         <div className="footer-meta">
           <a href="mailto:info@clairetech.uk">

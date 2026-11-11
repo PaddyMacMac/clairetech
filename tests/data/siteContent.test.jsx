@@ -2,17 +2,22 @@ import { describe, expect, it } from "vitest";
 import { services } from "../../src/data/siteContent.jsx";
 
 describe("services content", () => {
-  it("places Java desktop applications after Java web applications", () => {
-    const webServiceIndex = services.findIndex(({ id }) => id === "app");
-    const webService = services[webServiceIndex];
-    const desktopTools = services[webServiceIndex + 1];
+  it("leads with AI and covers automation, apps, websites and modernisation", () => {
+    expect(services.map(({ id }) => id)).toEqual([
+      "ai",
+      "automation",
+      "app",
+      "web",
+      "modernise",
+      "ai-consultancy",
+    ]);
+  });
 
-    expect(webService.title).toBe("Java web applications");
-    expect(desktopTools).toMatchObject({
-      id: "desktop-data-tools",
-      title: "Java desktop applications",
-    });
-    expect(desktopTools.text).toMatch(/CSV files/);
-    expect(desktopTools.detail).toMatch(/validate|invalid/i);
+  it("describes automation around CSV files and validation", () => {
+    const automation = services.find(({ id }) => id === "automation");
+
+    expect(automation.text).toMatch(/CSV files/);
+    expect(automation.detail).toMatch(/validate|invalid/i);
   });
 });
+

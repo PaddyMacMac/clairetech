@@ -2,16 +2,16 @@ import CloudField from "../components/CloudField.jsx";
 import { IntroSections, services } from "../components/PageSections.jsx";
 import {
   Button,
+  HeroHeadingMark,
   Eyebrow,
   Icon,
   SectionTitle,
-  Workflow,
 } from "../components/SiteComponents.jsx";
 
 const promises = [
   ["flow", "Connect what you have", "Make existing tools work together."],
-  ["spark", "Improve what slows you down", "Use AI where it adds practical value."],
-  ["cloud", "Keep moving after launch", "Hosting, support and a clear handover."],
+  ["ai", "Save time with AI", "Answers from your own documents, with sources."],
+  ["support", "Keep moving after launch", "Hosting, support and a clear handover."],
 ];
 
 const HomePage = () => (
@@ -21,21 +21,19 @@ const HomePage = () => (
         {(control) => (
           <div className="container hero-content">
             <div className="hero-copy-panel">
-              <Eyebrow>WEBSITES · SOFTWARE · AUTOMATION · AI</Eyebrow>
+              <div className="hero-heading-intro"><HeroHeadingMark /><Eyebrow>WEBSITE DESIGN · JAVA APPLICATIONS · AI</Eyebrow></div>
               <h1>
-                Simple solutions.
+                <span className="hero-title-line">Software expertise.</span>
                 <br />
-                <em>Built around you.</em>
+                <em className="hero-title-tagline">Built around your business.</em>
               </h1>
               <p className="hero-copy">
-                Professional websites, custom software and practical
-                automation. Attract more enquiries, reduce repetitive admin
-                and connect your business systems with one approachable team.
+                We design professional websites, build bespoke Java applications and develop practical AI solutions. Our AI consultancy helps you assess opportunities, define requirements and plan implementation with confidence.
               </p>
               <div className="actions">
-                <Button>Let’s talk about your project</Button>
-                <Button to="/services#packages" light>
-                  Explore services &amp; packages
+                <Button>Discuss your project</Button>
+                <Button to="/packages" light>
+                  View packages &amp; prices
                 </Button>
               </div>
               <div className="hero-location">
@@ -60,7 +58,7 @@ const HomePage = () => (
               Practical next steps.
             </>
           }
-          text="ClaireTech.uk helps small businesses, trades and community organisations turn website visitors into enquiries and reduce time spent on admin. From the first idea to hosting and maintenance, the service fits the job."
+          text="We help businesses present their services clearly, connect their systems and put AI to practical use. From initial discovery to deployment and support, we focus on agreed requirements and measurable outcomes."
         />
         <div className="promise-row">
           {promises.map(([icon, title, description]) => (
@@ -81,7 +79,7 @@ const HomePage = () => (
         <SectionTitle
           label="WHAT CLAIRETECH CAN DO"
           title={<>The services you need. No jargon.</>}
-          text="Start with a professional website or tell us what takes too much time. We explain the options and costs before you commit."
+          text="Website design, bespoke Java applications, AI development and AI consultancy, supported by integration and ongoing maintenance. We agree the scope and costs before development begins."
         />
         <div className="row g-4 service-grid">
           {services.map((service, index) => (
@@ -114,7 +112,7 @@ const HomePage = () => (
     </section>
 
     <section className="section ai-feature">
-      <div className="container split">
+      <div className="container home-ai-copy">
         <div>
           <Eyebrow>AI WITH A PURPOSE</Eyebrow>
           <h2>
@@ -125,7 +123,8 @@ const HomePage = () => (
           <p>
             AI should solve a recognisable problem. Start with the repetitive
             tasks, hard-to-find information and disconnected processes that
-            hold work up.
+            hold work up. Our £750 AI Pilot puts a working assistant on your
+            own documents in about two weeks.
           </p>
           <ul className="checklist">
             <li>
@@ -142,11 +141,10 @@ const HomePage = () => (
             </li>
           </ul>
           <p className="subtle">
-            Clear permissions. Measured pilots. Human review where it matters.
+            Clear permissions. Private hosting options. Human review where it matters.
           </p>
-          <Button to="/services#ai">Find your starting point</Button>
+          <Button to="/packages">See the AI Pilot</Button>
         </div>
-        <Workflow />
       </div>
     </section>
 
@@ -155,3 +153,7 @@ const HomePage = () => (
 );
 
 export default HomePage;
+
+
+
+

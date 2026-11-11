@@ -36,7 +36,7 @@ const AboutPage = () => (
           <em>Careful delivery.</em>
         </>
       }
-      text="ClaireTech provides AI-driven software development and digital consultancy, bringing application engineering, integration and data expertise to organisations across Greater Manchester and the North."
+      text="ClaireTech is a software development house specialising in website design, bespoke Java applications, AI development and AI consultancy. We combine practical technical expertise with clear project planning, quality assurance and ongoing support."
     />
     <section className="section">
       <div className="container split">
@@ -48,19 +48,13 @@ const AboutPage = () => (
             Technology in service.
           </h2>
           <p>
-            Good software starts with understanding how work gets done. That
-            means listening, challenging assumptions and choosing a solution
-            that fits the budget and the people using it.
+            We translate business requirements into software that fits your processes. Each project begins with an agreed scope, delivery plan and acceptance criteria, so you understand what will be built and how the result will be assessed.
           </p>
           <p>
-            AI-assisted development supports research, prototyping and
-            implementation. Engineering judgement, code review, testing and
-            security checks remain part of delivery.
+            Our services span responsive website design, Java web and desktop applications, system integration and applied AI. We assess existing systems, data and operational requirements before recommending an approach.
           </p>
           <p>
-            Experience spans Java and Spring applications, React interfaces,
-            SQL databases, cloud deployment, legacy modernisation and applied
-            AI integrations.
+            We build with Java and Spring Boot, React, SQL databases and established cloud platforms. Code review, automated testing, documentation and a planned handover support reliable delivery and maintainable systems. AI consultancy helps organisations evaluate use cases, select an appropriate architecture and plan a measured rollout.
           </p>
         </div>
         <div className="principles">

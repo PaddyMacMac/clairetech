@@ -1,36 +1,13 @@
-import iconApps from "bootstrap-icons/icons/diagram-3.svg?raw";
-import iconCheck from "bootstrap-icons/icons/check2-circle.svg?raw";
-import iconCloud from "bootstrap-icons/icons/cloud-check.svg?raw";
-import iconData from "bootstrap-icons/icons/database.svg?raw";
-import iconPeople from "bootstrap-icons/icons/people.svg?raw";
-import iconSpark from "bootstrap-icons/icons/stars.svg?raw";
-import iconWeb from "bootstrap-icons/icons/window.svg?raw";
-
-const icons = {
-  apps: iconApps,
-  check: iconCheck,
-  cloud: iconCloud,
-  data: iconData,
-  people: iconPeople,
-  spark: iconSpark,
-  web: iconWeb,
-};
-
-const GraphicIcon = ({ name }) => (
-  <span
-    className="graphic-icon"
-    aria-hidden="true"
-    dangerouslySetInnerHTML={{ __html: icons[name] || icons.spark }}
-  />
-);
+import { Icon } from "./SiteComponents.jsx";
+const GraphicIcon = ({name}) => <Icon name={name === "apps" ? "flow" : name} className="graphic-icon" />;
 
 const connectionNodes = [
   ["web", "Your website", "Turn interest into enquiries"],
   ["people", "Your people", "Customers, members & staff"],
   ["data", "Your information", "Records, documents & reports"],
-  ["spark", "Useful AI", "Search, summarise & assist"],
+  ["ai", "Useful AI", "Search, summarise & assist"],
   ["apps", "Connected tools", "Share data between systems"],
-  ["cloud", "Ongoing care", "Hosting, updates & support"],
+  ["support", "Ongoing care", "Hosting, updates & support"],
 ];
 
 export const ConnectionMap = () => (
@@ -81,14 +58,15 @@ export const ConnectionMap = () => (
 );
 
 const serviceFlows = {
+  "ai-consultancy": [["consultancy", "Review requirements"], ["search", "Assess feasibility"], ["plan", "Plan implementation"]],
   ai: [
-    ["data", "Approved documents"],
-    ["spark", "Source-based search"],
-    ["people", "Human review"],
+    ["documents", "Approved documents"],
+    ["search", "Source-based search"],
+    ["review", "Human review"],
   ],
   automation: [
-    ["web", "Capture information"],
-    ["check", "Validate & organise"],
+    ["documents", "Capture information"],
+    ["validate", "Validate & organise"],
     ["apps", "Update your tools"],
   ],
   software: [
@@ -99,7 +77,7 @@ const serviceFlows = {
   websites: [
     ["web", "Explain your offer"],
     ["people", "Guide the visitor"],
-    ["check", "Capture the enquiry"],
+    ["mail", "Capture the enquiry"],
   ],
   databases: [
     ["data", "Bring records together"],
@@ -108,8 +86,8 @@ const serviceFlows = {
   ],
   hosting: [
     ["cloud", "Deploy securely"],
-    ["apps", "Monitor & update"],
-    ["check", "Back up & restore"],
+    ["maintenance", "Monitor & update"],
+    ["backup", "Back up & restore"],
   ],
 };
 

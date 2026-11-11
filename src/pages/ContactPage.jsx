@@ -3,13 +3,29 @@ import { AppLink } from "../routing/Router.jsx";
 import { Button, Eyebrow, Icon, PageHero } from "../components/SiteComponents.jsx";
 
 const packageServices = {
-  wordpress: "WordPress website £249 package",
-  static: "Static website (up to 5 pages)",
+  essentials: "Website Essentials (£29/month)",
+  business: "Website Business (£59/month)",
+  pilot: "AI Pilot (£750)",
+  custom: "Custom build",
+  "java-web": "Bespoke Java web application",
+  "java-desktop": "Bespoke Java desktop application",
+  wordpress: "WordPress website (£249 first year)",
+  static: "Static website (£199 first year)",
 };
 
 const ContactPage = () => {
   const [busy, setBusy] = useState(false);
   const [status, setStatus] = useState(null);
+  const [errors, setErrors] = useState({});
+  const [touched, setTouched] = useState({});
+  const fieldError = (field) => {
+    if (!["name", "email", "message"].includes(field.name)) return "";
+    if (!field.value.trim()) return {name:"Please enter your name.",email:"Please enter your email address.",message:"Please tell us a little about your project."}[field.name];
+    if (field.name === "email" && field.validity.typeMismatch) return "Enter a valid email address, such as you@company.co.uk.";
+    if (field.value.length > field.maxLength) return "Please shorten this field.";
+    return "";
+  };
+  const validateField = (field) => setErrors(current => ({...current, [field.name]: fieldError(field)}));
   const selectedService =
     packageServices[window.location.hash.slice(1)] || "Something else";
 
@@ -17,9 +33,12 @@ const ContactPage = () => {
     event.preventDefault();
     const form = event.currentTarget;
 
-    if (busy || !form.reportValidity()) {
-      return;
-    }
+    if (busy) return;
+    const nextErrors = Object.fromEntries(["name", "email", "message"].map(name => [name, fieldError(form.elements.namedItem(name))]));
+    setErrors(nextErrors);
+    setTouched({name:true,email:true,message:true});
+    const firstInvalid = Object.keys(nextErrors).find(name => nextErrors[name]);
+    if (firstInvalid) { form.elements.namedItem(firstInvalid).focus(); return; }
 
     setBusy(true);
     setStatus(null);
@@ -28,7 +47,7 @@ const ContactPage = () => {
       const response = await fetch("/api/contact.php", {
         method: "POST",
         headers: { "Content-Type": "application/json" },
-        body: JSON.stringify(Object.fromEntries(new FormData(form))),
+        body: JSON.stringify(Object.fromEntries([...new FormData(form)].map(([key,value]) => [key, typeof value === "string" ? value.trim() : value]))),
       });
       const data = await response.json();
 
@@ -44,6 +63,8 @@ const ContactPage = () => {
           "Thank you. Your enquiry has been submitted. We will reply using the email address you provided.",
       });
       form.reset();
+      setErrors({});
+      setTouched({});
     } catch (error) {
       setStatus({
         ok: false,
@@ -68,7 +89,7 @@ const ContactPage = () => {
             starts <em>here.</em>
           </>
         }
-        text="Tell ClaireTech what you would like to improve. A short description is enough to start a practical conversation."
+        text="Tell ClaireTech what takes up your time. A short description is enough to start a practical conversation."
       />
       <section className="section">
         <div className="container contact-grid">
@@ -96,7 +117,7 @@ const ContactPage = () => {
                   <small>Email</small>
                   <strong>info@clairetech.uk</strong>
                 </span>
-                <Icon className="contact-method-arrow" name="arrow" />
+                <Icon className="contact-method-arrow" name="forward" />
               </a>
               <a
                 className="contact-method card"
@@ -141,6 +162,8 @@ const ContactPage = () => {
           <form
             className="enquiry card"
             onSubmit={sendEnquiry}
+            onBlur={(event) => { const field = event.target; if (["name","email","message"].includes(field.name)) { setTouched(current => ({...current,[field.name]:true})); validateField(field); } }}
+            onChange={(event) => { if (touched[event.target.name]) validateField(event.target); }}
             noValidate
             aria-busy={busy}
           >
@@ -148,7 +171,7 @@ const ContactPage = () => {
               <div>
                 <span className="enquiry-kicker">PROJECT ENQUIRY</span>
                 <h2>Tell us what you have in mind.</h2>
-                <p>Share a few details to get the conversation started.</p>
+                <p>Tell us what you need. We’ll help define the next step.</p><span className="form-required-note">Name, email and project details are required.</span>
               </div>
               <span className="enquiry-header-icon">
                 <Icon name="chat" />
@@ -161,23 +184,31 @@ const ContactPage = () => {
                   <input
                     className="form-control"
                     name="name"
+                    aria-label="Your name"
+                    aria-invalid={!!errors.name}
+                    aria-describedby={errors.name ? "name-error" : undefined}
                     autoComplete="name"
                     required
                     maxLength="100"
                     placeholder="Your name"
                   />
+                  {errors.name && <span className="field-error" id="name-error">{errors.name}</span>}
                 </label>
                 <label>
                   Email address
                   <input
                     className="form-control"
                     name="email"
+                    aria-label="Email address"
+                    aria-invalid={!!errors.email}
+                    aria-describedby={errors.email ? "email-error" : undefined}
                     type="email"
                     autoComplete="email"
                     required
                     maxLength="200"
                     placeholder="you@yourbusiness.co.uk"
                   />
+                  {errors.email && <span className="field-error" id="email-error">{errors.email}</span>}
                 </label>
               </div>
               <label>
@@ -188,10 +219,17 @@ const ContactPage = () => {
                   defaultValue={selectedService}
                 >
                   {[
-                    "WordPress website £249 package",
-                    "Static website (up to 5 pages)",
-                    "Java web application",
-                    "Email & hosting",
+                    "AI Pilot (£750)",
+                    "AI assistant or document search",
+                    "Automation or reporting",
+                    "Custom web app or portal",
+                    "Bespoke Java web application",
+                    "Bespoke Java desktop application",
+                    "Website Essentials (£29/month)",
+                    "Website Business (£59/month)",
+                    "WordPress website (£249 first year)",
+                    "Static website (£199 first year)",
+                    "Modernise or support an old system",
                     "Something else",
                   ].map((service) => (
                     <option key={service}>{service}</option>
@@ -203,11 +241,15 @@ const ContactPage = () => {
                 <textarea
                   className="form-control"
                   name="message"
+                    aria-label="About your project"
+                    aria-invalid={!!errors.message}
+                    aria-describedby={errors.message ? "message-error" : undefined}
                   required
                   maxLength="5000"
                   rows="6"
                   placeholder="What would you like to improve or build?"
                 />
+                  {errors.message && <span className="field-error" id="message-error">{errors.message}</span>}
               </label>
               <label className="honeypot" aria-hidden="true">
                 Website
