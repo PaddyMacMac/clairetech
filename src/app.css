@@ -487,3 +487,8 @@ main .service-index a{font-size:13px;min-height:40px;padding:9px 12px;gap:8px;wh
 main .service-index .icon{width:16px;height:16px}
 @media(max-width:575.98px){main .service-index{gap:7px}main .service-index a{font-size:12px;min-height:38px;padding:8px 10px;gap:7px}}
 @media(min-width:1200px){main .service-index{gap:6px}main .service-index a{font-size:12px;padding:9px 10px;gap:7px}main .service-index .icon{width:15px;height:15px}}
+/* Let the package guidance copy shrink and wrap inside narrow screens. */
+.package-guidance{min-width:0;max-width:100%;align-items:flex-start}
+.package-guidance>span{min-width:0;flex:1 1 0;white-space:normal;overflow-wrap:anywhere}
+.package-guidance>.icon{flex:0 0 22px}
+@media(max-width:575.98px){.package-guidance{display:flex;flex-wrap:nowrap;gap:12px;padding:18px 16px;font-size:14px;line-height:1.75}.package-guidance>span{display:block}.package-guidance b{display:block;margin-bottom:5px}}
