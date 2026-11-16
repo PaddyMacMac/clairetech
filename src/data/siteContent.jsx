@@ -1,52 +1,92 @@
-export const services = [
+import { APPLICATION_QUOTE, fixedPriceWebsitePackages, websitePlans } from "./packages.jsx";
+
+export const HOURLY_RATE = "£40";
+export const HOURLY_RATE_LABEL = `${HOURLY_RATE} per hour`;
+
+const [selfHostedStatic, hostedStatic, hostedWordPress] = fixedPriceWebsitePackages;
+export const WEBSITE_PLAN_STARTING_PRICE = websitePlans[0].price;
+export const FIXED_PRICE_WEBSITE_STARTING_PRICE = selfHostedStatic.price;
+
+// Shown on pricing pages.
+// Change this one line if you ever register for VAT.
+export const VAT_NOTE = "All prices are final. No VAT is added.";
+
+// Add a forwarded business number here once you have one,
+// for example { display: "0330 123 4567", href: "tel:+443301234567" }.
+// While this is null, no phone number is shown anywhere on the site.
+export const BUSINESS_PHONE = null;
+
+export const navigation = [
+  ["/", "Home", "home"],
+  ["/ai-consultancy", "AI Consultancy", "ai"],
+  ["/websites", "Websites", "web"],
+  ["/applications", "Applications", "webapp"],
+  ["/portfolio", "Portfolio", "briefcase"],
+  ["/about", "About", "about"],
+  ["/faqs", "FAQs", "help"],
+  ["/contact", "Contact", "mail"],
+];
+
+export const offerings = [
   {
-    id: "ai",
-    title: "AI assistants & document search",
-    text: "We develop AI assistants that search approved documents, policies and records, providing source references to support review. Integrations bring search, summarisation and drafting into your existing workflows.",
-    detail:
-      "Useful for: organisations with lots of paperwork, repeat enquiries or knowledge held in a few people's heads. We can build on Spring AI or LangChain4j with document search (RAG), and run on a private model on your own server so your data stays in-house. Source references and human review are designed into the workflow, with accuracy assessed against agreed test questions.",
+    id: "consultancy",
+    title: "AI Consultancy",
+    price: HOURLY_RATE,
+    period: "per hour",
+    text: "Work one-to-one with a developer. Get help using AI to build, troubleshoot or launch your website or app.",
+    to: "/ai-consultancy",
+    cta: "Explore AI consultancy",
+    icon: "ai",
   },
   {
-    id: "automation",
-    title: "Automation & reporting",
-    text: "We automate repeatable data tasks, including imports, validation and reporting. Spreadsheets and CSV files are checked against agreed rules, with exceptions flagged for review.",
-    detail:
-      "Useful for: payroll, finance, membership and admin work repeated every week. A tailored web or Java desktop tool can combine files, flag missing or invalid values, apply consistent rules and create repeatable reports, reducing manual steps and avoidable errors.",
+    id: "websites",
+    title: "Websites",
+    price: `From ${WEBSITE_PLAN_STARTING_PRICE}`,
+    period: "per month",
+    text: `Choose a managed monthly plan or a fixed-price static or WordPress website from ${FIXED_PRICE_WEBSITE_STARTING_PRICE}.`,
+    to: "/websites",
+    cta: "Compare website packages",
+    icon: "web",
   },
   {
-    id: "app",
-    title: "Bespoke Java applications",
-    text: "We build Java web and desktop applications for business workflows, customer portals, data processing and reporting. Each application is designed around its users, integrations and operational requirements.",
-    detail:
-      "We develop Java and Spring Boot web services, React interfaces and Java desktop tools. Scope covers access controls, database design, API connections, testing and deployment. Installation, hosting, maintenance and handover are agreed as part of the delivery plan.",
-  },
-  {
-    id: "web",
-    title: "Managed websites",
-    text: "We design responsive websites with clear navigation, accessible layouts and straightforward enquiry journeys. Managed plans bring hosting, domain, email and website care into one arrangement.",
-    detail:
-      "Useful for: trades, clubs, charities and small businesses that want a professional website without managing it. We plan any move from your current host, protect your existing email and agree renewal costs in advance. See the monthly plans below.",
-  },
-  {
-    id: "modernise",
-    title: "Modernise & support old systems",
-    text: "Give an ageing application or fragile spreadsheet a secure, supported future without losing what works, then keep it running.",
-    detail:
-      "Useful for: systems nobody dares touch. We add tests around current behaviour, upgrade in careful steps, deploy to Azure or AWS with automated delivery, and offer a monthly support plan with agreed response times.",
-  },
-  {
-    id: "ai-consultancy",
-    title: "AI consultancy & planning",
-    text: "We assess where AI can support your business, review data readiness and compare technical options. Our advice provides a practical route from a defined use case to a tested pilot and production delivery.",
-    detail: "Consultancy covers process discovery, feasibility, model and hosting choices, integration requirements and estimated running costs. We agree evaluation criteria, access controls and human review requirements before recommending implementation. Existing applications and local model options are considered where appropriate.",
+    id: "applications",
+    title: "Applications",
+    price: APPLICATION_QUOTE,
+    text: "AI assistants on your own documents, plus web and desktop applications built around how you work.",
+    to: "/applications",
+    cta: "See applications",
+    icon: "webapp",
   },
 ];
 
 export const faqItems = [
-  ["What do the fixed-price website packages include?", "The £249 WordPress package includes a responsive website, company email setup, SSL, 12 months of hosting and editing guidance. Page count and mailbox requirements are agreed before the build. The £199 static package includes up to five responsive pages and 12 months of hosting. These are first-year prices; renewal costs and excluded services are quoted separately. Domain registration, copywriting and ongoing maintenance are not included unless agreed."],
+  [
+    `How does AI consultancy at ${HOURLY_RATE} an hour work?`,
+    "You book a session, share your screen and we work through your project together: planning, building, hosting or fixing. You pay for the hours you use, with no contract. Afterwards you receive short notes and clear next steps.",
+  ],
+  [
+    "Can you help me build my own AI-driven website or web application?",
+    "Yes. That is exactly what hourly consultancy is for. We help you choose tools, structure your project, set up hosting and deploy it, and we review what your AI tools produce so it is secure, accessible and ready for real visitors.",
+  ],
+  [
+    "What do the monthly website plans include?",
+    `All monthly plans include a contact form and SEO. Website Essentials (${websitePlans[0].price} a month) includes up to five pages, hosting, SSL, backups, a domain, one business email and security updates. Website Business (${websitePlans[1].price} a month) includes up to 15 pages, three mailboxes, monthly content changes, monitoring and priority support. AI Website (${websitePlans[2].price} a month) adds an assistant that answers visitor questions using your content.`,
+  ],
+  [
+    "What do the fixed-price website packages include?",
+    `The hosted static package (${hostedStatic.price}) includes five pages and one year of hosting. Post-launch changes and business email are excluded. Hosted WordPress (${hostedWordPress.price}) includes one year of hosting, a contact form and SEO, and lets you edit your own content. With the self-hosted static package (${selfHostedStatic.price}), we deliver the five-page site files and you arrange hosting.`,
+  ],
+  [
+    "Do your prices include VAT?",
+    "The price you see is the price you pay. No VAT is added on top.",
+  ],
   [
     "What can AI do for my business?",
     "Most small organisations start with one of three things: an assistant that answers questions from your own documents, faster handling of repeat enquiries, or drafting and summarising of routine paperwork. The AI Pilot shows you a working version on your own material before you commit to more.",
+  ],
+  [
+    "What does the AI Pilot involve?",
+    "We start with a free scoping call, then quote for a working assistant on up to 50 of your documents. The pilot usually takes about two weeks. If you continue to a full build, the pilot fee is credited against it.",
   ],
   [
     "Is my data kept private?",
@@ -57,20 +97,12 @@ export const faqItems = [
     "Sometimes, which is why every answer shows the document it came from and important tasks stay in human hands. During the pilot we test with your real questions so you can judge the quality yourself.",
   ],
   [
-    "What does the AI Pilot involve?",
-    "A free call to choose a useful starting point, then about two weeks to build a working assistant on up to 50 of your documents. You try it, and the £750 fee is credited against a full build if you carry on.",
-  ],
-  [
-    "What is included in the website plans?",
-    "Website Essentials (£29 a month) covers up to five custom-designed pages, hosting, SSL, backups, a domain, one business email and security updates. Website Business (£59 a month) covers up to 15 pages with enquiry forms, three mailboxes, monthly content changes, monitoring and priority support. Terms and notice are confirmed in writing before you start.",
-  ],
-  [
     "Can you redesign our existing website or keep our domain and email?",
     "Yes. We review your content, navigation and design, then agree what to keep. We check who controls the domain and how email is hosted, and plan any move and redirects so nothing is interrupted.",
   ],
   [
     "Can you build a portal, replace a spreadsheet or connect our systems?",
-    "Yes. We build bespoke Java and React applications, including customer and staff portals, workflow tools and API integrations. We scope the features, users, data and hosting with you, then give a fixed price before work starts.",
+    "Yes. We build web and desktop applications with Java, Spring Boot and React, including customer and staff portals, workflow tools and API integrations. We scope the features, users, data and hosting with you, then give a fixed price before work starts.",
   ],
   [
     "Can you fix or replace our old system?",
@@ -78,14 +110,14 @@ export const faqItems = [
   ],
   [
     "Who owns the finished website or application?",
-    "You do. We hand over code in a repository you control, and your content and data stay yours. Third-party services and plugins keep their own licences and subscription terms.",
+    "You do. We hand over code in a repository you control, and your content and data stay yours. Third-party services keep their own licences and subscription terms.",
   ],
   [
     "Can you help after launch?",
-    "Yes. We can agree ongoing support, troubleshooting or improvements. Support hours, response times and costs are set out in the arrangement you choose.",
+    "Yes. Managed monthly website plans include ongoing support. You can also book hourly consultancy for help with a website or application, or agree a monthly support plan for an application.",
   ],
   [
     "How do we get started?",
-    "Book a free call and tell us what takes up your time. We will recommend a sensible first step and agree scope and price in writing before work starts.",
+    "Send an enquiry and tell us what you want to build or improve. We will recommend a sensible first step and agree scope and price in writing before work starts.",
   ],
 ];

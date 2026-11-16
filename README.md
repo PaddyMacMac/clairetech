@@ -1,8 +1,9 @@
 # ClaireTech website
 
 React and Vite frontend with a PHP enquiry endpoint, deployed to Namecheap
-cPanel. The homepage provides an overview; the Services, Portfolio, About,
-FAQs, and Contact pages are also available directly.
+cPanel. The homepage provides an overview; the AI Consultancy, Websites,
+Applications, Portfolio, About, FAQs, and Contact pages are also available
+directly. The old `/services` and `/packages` addresses redirect to the new pages.
 
 ## Project layout
 
@@ -19,7 +20,9 @@ redesign. Bootstrap 5.3.8 and Bootstrap Icons are bundled locally. The reference
 components live in `src/pages/`. Shared navigation and visual components are in
 `src/components/`, including diagrams in `Infographics.jsx` and the ink video
 in `CloudField.jsx`. The shared `app.css` stylesheet provides the design;
-service content and package prices remain in `src/data/siteContent.jsx`.
+the three offerings, the hourly rate, the VAT note and the business phone number
+are in `src/data/siteContent.jsx`; package contents and prices are in
+`src/data/packages.jsx`.
 Enquiries retain the PHP endpoint.
 
 Use Node.js 24, then run:

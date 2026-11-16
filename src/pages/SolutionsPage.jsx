@@ -1,18 +1,14 @@
 import { Sectors } from "../components/PageSections.jsx";
-import { Button, Eyebrow, PageHero, Workflow } from "../components/SiteComponents.jsx";
+import { Button, Eyebrow, HeadingLines, PageHero, Workflow } from "../components/SiteComponents.jsx";
 import { CTA } from "../components/SiteComponents.jsx";
 
 const SolutionsPage = () => (
   <>
     <PageHero
+      tagline="Connect the tools your team relies on."
       label="YOUR ORGANISATION. YOUR PRIORITIES."
-      title={
-        <>
-          Built around the work.
-          <br />
-          <em>And the people doing it.</em>
-        </>
-      }
+      title="Built around the work."
+      accent="And the people doing it."
       text="You do not need a technical brief to get started. Bring the process that takes too long, the website that needs attention or the information you cannot easily find."
     />
     <Sectors />
@@ -20,10 +16,8 @@ const SolutionsPage = () => (
       <div className="container split">
         <div>
           <Eyebrow>AN EXAMPLE, NOT A PROMISE</Eyebrow>
-          <h2>
-            From scattered enquiries
-            <br />
-            to a clearer workflow.
+          <h2 className="section-title">
+            <HeadingLines accent="to a clearer workflow.">From scattered enquiries</HeadingLines>
           </h2>
           <p>
             For a builder or trade business, an enquiry form can collect the
@@ -41,7 +35,6 @@ const SolutionsPage = () => (
         <Workflow />
       </div>
     </section>
-    <CTA />
   </>
 );
 

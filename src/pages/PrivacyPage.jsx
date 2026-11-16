@@ -3,6 +3,7 @@ import { PageHero } from "../components/SiteComponents.jsx";
 const PrivacyPage = () => (
   <>
     <PageHero
+      tagline="Know what happens when you get in touch."
       label="ENQUIRY PRIVACY"
       title="Your information."
       text="How information provided through this website is handled."

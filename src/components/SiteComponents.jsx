@@ -43,6 +43,7 @@ import iconServices from "bootstrap-icons/icons/gear.svg?raw";
 import iconShield from "bootstrap-icons/icons/shield-check.svg?raw";
 import iconSpark from "bootstrap-icons/icons/stars.svg?raw";
 import iconWeb from "bootstrap-icons/icons/window.svg?raw";
+import { HOURLY_RATE, navigation } from "../data/siteContent.jsx";
 import { AppLink, useRouter } from "../routing/Router.jsx";
 
 const icons = {
@@ -110,7 +111,7 @@ export const Button = ({
 }) => {
   const destination = href || to;
   const route = destination.split("#")[0];
-  const actionIcon = icon || (destination.startsWith("mailto:") ? "mail" : destination.startsWith("tel:") ? "phone" : /^https?:/.test(destination) ? "external" : route === "/contact" ? "chat" : route === "/packages" ? "packages" : route === "/services" ? "services" : "forward");
+  const actionIcon = icon || (destination.startsWith("mailto:") ? "mail" : destination.startsWith("tel:") ? "phone" : /^https?:/.test(destination) ? "external" : route === "/contact" ? "chat" : ["/websites", "/applications"].includes(route) ? "packages" : route === "/ai-consultancy" ? "ai" : "forward");
   const className = `btn button ${light ? "btn-outline-light button-outline" : "btn-primary"}`;
   const content = (
     <>
@@ -147,33 +148,49 @@ export const Eyebrow = ({ children }) => (
   </p>
 );
 
-export const SectionTitle = ({ label, title, text }) => (
-  <div className="section-heading">
+export const HeadingLines = ({ children, accent }) => (
+  <>
+    <span className="heading-line">{children}</span>
+    {" "}
+    {accent && <em className="heading-line">{accent}</em>}
+  </>
+);
+
+export const SectionTitle = ({ label, title, accent, text }) => (
+  <div className="section-heading section-heading-stacked">
     <div>
       <Eyebrow>{label}</Eyebrow>
-      <h2>{title}</h2>
+      <h2 className="section-title">
+        <HeadingLines accent={accent}>{title}</HeadingLines>
+      </h2>
     </div>
     {text && <p>{text}</p>}
   </div>
 );
 
-const heroThemes = {
-  "/": ["home", "Your digital foundation", [["web", "Website design"], ["code", "Java applications"], ["ai", "Practical AI"]]],
-  "/services": ["services", "Expertise that connects", [["web", "Design"], ["code", "Develop"], ["ai", "Integrate"]]],
-  "/packages": ["packages", "A clear starting point", [["plan", "Choose your scope"], ["validate", "Agree your price"], ["launch", "Plan delivery"]]],
-  "/portfolio": ["briefcase", "From idea to interface", [["webapp", "Applications"], ["flow", "Integrations"], ["check", "Working examples"]]],
-  "/about": ["about", "Engineering with purpose", [["search", "Understand"], ["code", "Build carefully"], ["support", "Support"]]],
-  "/faqs": ["help", "Clarity before you commit", [["chat", "Ask"], ["documents", "Understand"], ["check", "Decide"]]],
-  "/contact": ["mail", "A conversation into a plan", [["chat", "Your requirements"], ["search", "Our review"], ["plan", "Your next step"]]],
-  "/privacy": ["shield", "Information handled carefully", [["mail", "Enquiry"], ["shield", "Protection"], ["review", "Your control"]]],
-  "/solutions": ["flow", "Designed around your work", [["people", "People"], ["data", "Information"], ["flow", "Connected tools"]]],
+const otherPageIcons = {
+  "/privacy": "shield",
+  "/solutions": "flow",
 };
-const useHeroTheme = () => { const {path} = useRouter(); return heroThemes[path.split("#")[0]] || ["compass", "Find your next step", [["home", "Home"], ["services", "Services"], ["mail", "Contact"]]]; };
-export const HeroHeadingMark = () => { const [icon] = useHeroTheme(); return <div className="hero-heading-mark" aria-hidden="true"><span className="hero-mark-ring"/><Icon name={icon}/><span className="hero-mark-dot"/></div>; };
+
+export const HeroHeadingIntro = ({ icon, label, tagline }) => (
+  <div className="hero-heading-intro">
+    <div className="hero-heading-mark" aria-hidden="true">
+      <span className="hero-mark-ring" />
+      <Icon name={icon} />
+      <span className="hero-mark-dot" />
+    </div>
+    <div className="hero-heading-meta">
+      <Eyebrow>{label}</Eyebrow>
+      <span className="hero-tagline">{tagline}</span>
+    </div>
+  </div>
+);
 const heroScenes = {
   "/": ["home", "Office professionals using a business website and reporting application"],
-  "/services": ["services", "A developer demonstrating business software to a colleague"],
-  "/packages": ["packages", "Business professionals comparing website and application options"],
+  "/ai-consultancy": ["services", "A developer demonstrating business software to a colleague"],
+  "/websites": ["home", "Office professionals using a business website and reporting application"],
+  "/applications": ["packages", "Business professionals comparing website and application options"],
   "/portfolio": ["portfolio", "Developers presenting application interfaces and completed software"],
   "/about": ["about", "A software team collaborating on development and testing"],
   "/faqs": ["faqs", "A consultant helping a client understand software options"],
@@ -182,7 +199,29 @@ const heroScenes = {
   "/solutions": ["solutions", "A team using connected business applications and reporting tools"],
 };
 export const HeroInfographic = () => { const {path} = useRouter(); const [scene,description] = heroScenes[path.split("#")[0]] || heroScenes["/"]; return <div className="hero-office-scene"><img src={`/assets/img/heroes/${scene}.webp`} alt={description} width="1200" height="900" decoding="async" fetchPriority="high" /></div>; };
-export const PageHero = ({ label, title, text }) => <section className="page-hero"><div className="container page-hero-layout"><div className="page-hero-copy"><div className="hero-heading-intro"><div className="hero-heading-intro"><HeroHeadingMark/><Eyebrow>{label}</Eyebrow></div></div><h1>{title}</h1><p>{text}</p></div><HeroInfographic/></div></section>;
+export const PageHero = ({ label, tagline, title, accent, text }) => {
+  const { path } = useRouter();
+  const route = path.split("#")[0];
+  const [, navLabel, navIcon] = navigation.find(([url]) => url === route) || [];
+  return (
+    <section className="page-hero">
+      <div className="container page-hero-layout">
+        <div className="page-hero-copy">
+          <HeroHeadingIntro
+            icon={navIcon || otherPageIcons[route] || "compass"}
+            label={navLabel || label}
+            tagline={tagline}
+          />
+          <h1 className="hero-title">
+            <HeadingLines accent={accent}>{title}</HeadingLines>
+          </h1>
+          <p>{text}</p>
+        </div>
+        <HeroInfographic />
+      </div>
+    </section>
+  );
+};
 
 export const Workflow = () => (
   <div
@@ -242,18 +281,21 @@ export const CTA = () => (
   <section className="cta section">
     <div className="container">
       <div>
-        <Eyebrow>WHAT WOULD MAKE WORK EASIER?</Eyebrow>
-        <h2>
-          Start with a conversation.
-          <br />
-          <em>Leave with a direction.</em>
+        <Eyebrow>READY WHEN YOU ARE</Eyebrow>
+        <h2 className="section-title">
+          <HeadingLines accent="Leave with a clear next step.">Tell us what you want to build.</HeadingLines>
         </h2>
         <p>
-          Tell ClaireTech what you want to improve. Get a practical next step
-          for your website, software, data or AI project.
+          Send a short enquiry, or book AI consultancy at {HOURLY_RATE} an hour and
+          start building with us straight away.
         </p>
       </div>
-      <Button>Discuss your project</Button>
+      <div className="cta-actions">
+        <Button>Discuss your project</Button>
+        <Button to="/ai-consultancy" light>
+          AI consultancy · {HOURLY_RATE}/hr
+        </Button>
+      </div>
     </div>
   </section>
 );

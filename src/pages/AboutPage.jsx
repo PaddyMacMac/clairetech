@@ -2,6 +2,7 @@ import { Process } from "../components/PageSections.jsx";
 import {
   CTA,
   Eyebrow,
+  HeadingLines,
   Icon,
   PageHero,
   SectionTitle,
@@ -28,33 +29,26 @@ const principles = [
 const AboutPage = () => (
   <>
     <PageHero
-      label="ENGINEERING WITH PURPOSE"
-      title={
-        <>
-          Clear thinking.
-          <br />
-          <em>Careful delivery.</em>
-        </>
-      }
-      text="ClaireTech is a software development house specialising in website design, bespoke Java applications, AI development and AI consultancy. We combine practical technical expertise with clear project planning, quality assurance and ongoing support."
+      tagline="Practical engineering for real businesses."
+      title="Clear thinking."
+      accent="Careful delivery."
+      text="ClaireTech is an AI-focused software consultancy. We help clients build AI-driven websites and applications, and we build them ourselves when you would rather hand the work over."
     />
     <section className="section">
       <div className="container split">
         <div>
           <Eyebrow>THE CLAIRETECH APPROACH</Eyebrow>
-          <h2>
-            Business needs first.
-            <br />
-            Technology in service.
+          <h2 className="section-title">
+            <HeadingLines accent="Technology in service.">Business needs first.</HeadingLines>
           </h2>
           <p>
             We translate business requirements into software that fits your processes. Each project begins with an agreed scope, delivery plan and acceptance criteria, so you understand what will be built and how the result will be assessed.
           </p>
           <p>
-            Our services span responsive website design, Java web and desktop applications, system integration and applied AI. We assess existing systems, data and operational requirements before recommending an approach.
+            You can work with us three ways: hourly AI consultancy to build with expert help, managed or fixed-price websites, or custom applications quoted after scoping. We assess existing systems, data and operational requirements before recommending an approach.
           </p>
           <p>
-            We build with Java and Spring Boot, React, SQL databases and established cloud platforms. Code review, automated testing, documentation and a planned handover support reliable delivery and maintainable systems. AI consultancy helps organisations evaluate use cases, select an appropriate architecture and plan a measured rollout.
+            We build with Java and Spring Boot, React, SQL databases and established cloud platforms. Code review, automated testing, documentation and a planned handover support reliable delivery and maintainable systems. Our hourly AI consultancy helps you plan, build and launch your own project with a developer beside you.
           </p>
         </div>
         <div className="principles">
@@ -79,7 +73,6 @@ const AboutPage = () => (
         <Process />
       </div>
     </section>
-    <CTA />
   </>
 );
 

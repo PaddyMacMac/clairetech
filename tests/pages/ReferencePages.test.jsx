@@ -14,36 +14,32 @@ describe('Reference redesign', () => {
     expect(document.title).toBe('ClaireTech.uk');
   });
   it('keeps internal page titles descriptive and branded', () => {
-    mount('/services');
-    expect(document.title).toBe('AI, automation, software & website services | ClaireTech.uk');
+    mount('/ai-consultancy');
+    expect(document.title).toBe('AI consultancy at £40 an hour | ClaireTech.uk');
   });
   it('keeps site navigation in the header and leaves footer contact details only', () => {
     mount();
     const header = screen.getByRole('navigation', { name: 'Main navigation' });
-    expect(header.querySelectorAll('a')).toHaveLength(7);
+    expect(header.querySelectorAll('a')).toHaveLength(8);
     expect(document.querySelector('.header')).toBeInTheDocument();
     expect(within(screen.getByLabelText('Site footer')).queryByRole('navigation')).not.toBeInTheDocument();
     expect(within(header).queryByRole('link', { name: 'Discuss a project' })).not.toBeInTheDocument();
     expect(document.querySelectorAll('.site-footer .footer-row')).toHaveLength(1);
-    expect(document.querySelectorAll('.site-footer a[href="tel:+447514227397"]')).toHaveLength(1);
+    expect(document.querySelectorAll('.site-footer a[href^="tel:"]')).toHaveLength(0);
     expect([...document.querySelector('.site-footer .footer-meta').children].map(item => (
       item.textContent.trim()
-    ))).toEqual(['info@clairetech.uk', '07514 227397']);
+    ))).toEqual(['info@clairetech.uk']);
+    expect(screen.getByLabelText('Site footer')).not.toHaveTextContent('No VAT is added');
     expect(document.querySelector('.site-footer .footer-copyright')).toHaveTextContent(
       '© 2026 ClaireTech.uk',
     );
     expect(document.querySelector('.site-footer .footer-tagline')).toHaveTextContent(
-      'Practical AI. Software that fits. Websites that work.',
+      'AI consultancy. Websites that work. Software that fits.',
     );
   });
-  it('shows the contact phone number as a callable link on the contact page', () => {
+  it('shows email on the contact page and no personal phone number', () => {
     mount('/contact');
-    const phoneLinks = [...document.querySelectorAll('a[href="tel:+447514227397"]')];
-    expect(phoneLinks).toHaveLength(2);
-    expect(screen.getByRole('link', { name: 'Call 07514 227397' })).toHaveAttribute(
-      'href',
-      'tel:+447514227397',
-    );
+    expect(document.querySelectorAll('a[href^="tel:"]')).toHaveLength(0);
     expect(screen.getByRole('link', { name: 'Email info@clairetech.uk' })).toHaveAttribute(
       'href',
       'mailto:info@clairetech.uk',
@@ -51,12 +47,21 @@ describe('Reference redesign', () => {
     expect(screen.getByRole('heading', { name: 'Tell us what you have in mind.' })).toBeInTheDocument();
     expect(document.querySelector('.enquiry')).toHaveClass('card');
   });
-  it.each(['/', '/services', '/packages', '/portfolio', '/about', '/faqs', '/contact', '/privacy', '/solutions', '/missing'])(
+  it.each(['/', '/ai-consultancy', '/websites', '/applications', '/portfolio', '/about', '/faqs', '/contact', '/privacy', '/solutions', '/missing'])(
     'renders the %s page with reference branding and complete action icons', (path) => {
       mount(path);
       expect(screen.getAllByRole('heading', { level: 1 })).toHaveLength(1);
+      expect(document.querySelector('.hero-heading-intro .hero-tagline')).toHaveTextContent(/\S/);
+      expect(screen.queryByText('READY WHEN YOU ARE') !== null).toBe(path === '/');
+      const activeLink = document.querySelector('.nav-link[aria-current="page"]');
+      if (activeLink && path !== '/') {
+        expect(document.querySelector('.page-hero .eyebrow')).toHaveTextContent(activeLink.textContent.trim());
+        expect(document.querySelector('.page-hero .hero-heading-mark svg').outerHTML).toBe(
+          activeLink.querySelector('svg').outerHTML,
+        );
+      }
       expect(document.querySelector('.brandmark img').getAttribute('src').split('?')[0]).toBe('/assets/img/brandmark.svg');
-      expect(document.querySelector('.brand-wordmark small')).toHaveTextContent('PRACTICAL AI · SOFTWARE · WEBSITES');
+      expect(document.querySelector('.brand-wordmark small')).toHaveTextContent('AI CONSULTANCY · WEBSITES · APPS');
       document.querySelectorAll('main .button, main .text-link, .nav-link').forEach(action => {
         expect(action.querySelector('.icon svg')).not.toBeNull();
       });
@@ -64,19 +69,42 @@ describe('Reference redesign', () => {
       document.querySelectorAll('select').forEach(field => expect(field).toHaveClass('form-select'));
     }
   );
-  it('shows packages on their dedicated page', () => {
-    mount('/packages');
-    expect(screen.getByText('£29')).toBeInTheDocument();
-    expect(screen.getByText('£59')).toBeInTheDocument();
-    expect(screen.getByText('£750')).toBeInTheDocument();
-    expect(screen.getByText('From £2,500')).toBeInTheDocument();
+  it('shows the three original monthly plans above the three fixed-price packages', () => {
+    mount('/websites');
+    expect([...document.querySelectorAll('.plan-price strong')].map(price => price.textContent)).toEqual([
+      '£29', '£59', '£99', '£149', '£199', '£249',
+    ]);
+    expect(screen.getByText('Most popular')).toBeInTheDocument();
+    expect(screen.getByText('Post-launch changes and business email are excluded')).toBeInTheDocument();
+  });
+  it.each([
+    ['Choose Essentials', '#essentials', 'Website Essentials (£29/month)'],
+    ['Choose Business', '#business', 'Website Business (£59/month)'],
+    ['Choose AI Website', '#ai-website', 'AI Website (£99/month)'],
+    ['Choose hosted static', '#static-hosted', 'Hosted static website (£199)'],
+    ['Choose hosted WordPress', '#wordpress-hosted', 'Hosted WordPress website (£249)'],
+    ['Choose self-hosted static', '#static-self-hosted', 'Self-hosted static website (£149)'],
+  ])('preselects the website enquiry for %s', (link, hash, option) => {
+    mount('/websites');
+    fireEvent.click(screen.getByRole('link', { name: link }));
+    expect(location.pathname).toBe('/contact');
+    expect(location.hash).toBe(hash);
+    expect(screen.getByLabelText('We’re interested in')).toHaveValue(option);
+  });
+  it('shows quoted pricing for all three application packages', () => {
+    mount('/applications');
+    expect(screen.getAllByText('Quoted after scoping')).toHaveLength(3);
+  });
+  it('shows the hourly AI consultancy rate on the home page', () => {
+    mount('/');
+    expect(screen.getAllByText(/£40/).length).toBeGreaterThan(0);
   });
   it('carries a package enquiry into the matching form selection', () => {
-    mount('/packages');
+    mount('/applications');
     fireEvent.click(screen.getByRole('link', { name: 'Choose the AI Pilot' }));
     expect(location.pathname).toBe('/contact');
     expect(location.hash).toBe('#pilot');
-    expect(screen.getByLabelText('We’re interested in')).toHaveValue('AI Pilot (£750)');
+    expect(screen.getByLabelText('We’re interested in')).toHaveValue('AI Pilot (quoted after scoping)');
   });
   it('opens and closes the reference menu, including Escape', () => {
     mount();
@@ -90,7 +118,7 @@ describe('Reference redesign', () => {
     expect(screen.getByRole('button', { name: /Menu/ })).toHaveAttribute('aria-expanded', 'false');
     expect(navigation).not.toHaveClass('show');
     fireEvent.click(screen.getByRole('button', { name: /Menu/ }));
-    fireEvent.click(within(screen.getByRole('navigation', { name: 'Main navigation' })).getByRole('link', { name: 'Services' }));
+    fireEvent.click(within(screen.getByRole('navigation', { name: 'Main navigation' })).getByRole('link', { name: 'Websites' }));
     expect(screen.getByRole('button', { name: /Menu/ })).toHaveAttribute('aria-expanded', 'false');
   });
   it('reveals the selected FAQ answer with an associated accessible panel', () => {

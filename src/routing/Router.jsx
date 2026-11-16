@@ -89,14 +89,18 @@ export const RouterProvider = ({ children }) => {
     };
   }, []);
 
-  const navigate = useCallback((nextPath) => {
+  const navigate = useCallback((nextPath, { replace = false } = {}) => {
     if (navigationMode === "hash") {
-      location.hash = nextPath;
+      if (replace) {
+        location.replace(`#${nextPath}`);
+      } else {
+        location.hash = nextPath;
+      }
       return;
     }
 
     if (navigationMode === "history") {
-      history.pushState({}, "", nextPath);
+      history[replace ? "replaceState" : "pushState"]({}, "", nextPath);
       setHash(location.hash.slice(1));
     }
 

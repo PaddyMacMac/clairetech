@@ -1,15 +1,11 @@
 import { portfolioProjects } from "../data/portfolioProjects.jsx";
-import { Button, CTA, PageHero } from "../components/SiteComponents.jsx";
+import { Button, PageHero } from "../components/SiteComponents.jsx";
 
 const PortfolioPage = () => (
   <>
     <PageHero
-      label="SELECTED DEMONSTRATIONS"
-      title={
-        <>
-          Ideas made <em>tangible.</em>
-        </>
-      }
+      tagline="See how the pieces work together."
+      title="Ideas made tangible."
       text="Examples of interfaces and integration patterns. These are demonstration projects, not client case studies or claims of commercial results."
     />
     <section className="section">
@@ -45,7 +41,6 @@ const PortfolioPage = () => (
         ))}
       </div>
     </section>
-    <CTA />
   </>
 );
 

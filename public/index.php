@@ -3,8 +3,9 @@ declare(strict_types=1);
 
 $pageTitles = [
     "/" => "ClaireTech.uk",
-    "/services" => "Services",
-    "/packages" => "Packages & pricing",
+    "/ai-consultancy" => "AI consultancy",
+    "/websites" => "Website plans and fixed-price packages",
+    "/applications" => "Applications",
     "/portfolio" => "Portfolio",
     "/about" => "About us",
     "/contact" => "Discuss your project",
@@ -18,6 +19,16 @@ $requestedRoute = rtrim(
     is_string($requestedPath) ? $requestedPath : "/",
     "/",
 ) ?: "/";
+
+if ($requestedRoute === "/services") {
+    header("Location: /", true, 301);
+    exit();
+}
+
+if ($requestedRoute === "/packages") {
+    header("Location: /websites", true, 301);
+    exit();
+}
 
 if ($requestedRoute === "/work") {
     header("Location: /portfolio", true, 301);

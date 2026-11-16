@@ -1,4 +1,4 @@
-import { Icon } from "./SiteComponents.jsx";
+import { HeadingLines, Icon } from "./SiteComponents.jsx";
 const GraphicIcon = ({name}) => <Icon name={name === "apps" ? "flow" : name} className="graphic-icon" />;
 
 const connectionNodes = [
@@ -19,10 +19,8 @@ export const ConnectionMap = () => (
             <span />
             THE BIGGER PICTURE
           </p>
-          <h2>
-            One organisation.
-            <br />
-            <em>Everything connected.</em>
+          <h2 className="section-title">
+            <HeadingLines accent="Everything connected.">One organisation.</HeadingLines>
           </h2>
         </div>
         <p>

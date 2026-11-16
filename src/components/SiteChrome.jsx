@@ -1,16 +1,7 @@
 import { useEffect, useState } from "react";
 import { AppLink, useRouter } from "../routing/Router.jsx";
+import { BUSINESS_PHONE, navigation } from "../data/siteContent.jsx";
 import { Icon } from "./SiteComponents.jsx";
-
-const navigation = [
-  ["/", "Home", "home"],
-  ["/services", "Services", "services"],
-  ["/packages", "Packages", "packages"],
-  ["/portfolio", "Portfolio", "briefcase"],
-  ["/about", "About", "about"],
-  ["/faqs", "FAQs", "help"],
-  ["/contact", "Contact", "mail"],
-];
 
 export const Brand = () => (
   <AppLink to="/" className="brand" aria-label="ClaireTech.uk home">
@@ -27,7 +18,7 @@ export const Brand = () => (
         Claire<span className="brand-tech">Tech</span>
         <span className="brand-dot">.uk</span>
       </span>
-      <small>PRACTICAL AI · SOFTWARE · WEBSITES</small>
+      <small>AI CONSULTANCY · WEBSITES · APPS</small>
     </span>
   </AppLink>
 );
@@ -92,14 +83,19 @@ export const Footer = () => (
           © {new Date().getFullYear()} ClaireTech.uk
         </span>
         <p className="footer-tagline">
-          Practical AI. Software that fits. Websites that work.
+          AI consultancy. Websites that work. Software that fits.
         </p>
         <div className="footer-meta">
           <a href="mailto:info@clairetech.uk">
             <Icon name="mail" />
             info@clairetech.uk
           </a>
-          <a href="tel:+447514227397">07514 227397</a>
+          {BUSINESS_PHONE && (
+            <a href={BUSINESS_PHONE.href}>
+              <Icon name="phone" />
+              {BUSINESS_PHONE.display}
+            </a>
+          )}
         </div>
       </div>
     </div>

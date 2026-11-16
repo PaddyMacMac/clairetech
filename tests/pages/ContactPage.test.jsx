@@ -17,7 +17,7 @@ const fillOutEnquiry = async () => {
   );
   await user.selectOptions(
     screen.getByLabelText("We’re interested in"),
-    "Custom web app or portal",
+    "Web application (quoted after scoping)",
   );
   await user.type(
     screen.getByLabelText("About your project"),
@@ -64,7 +64,7 @@ describe("ContactPage enquiry form", () => {
         body: JSON.stringify({
           name: "Alex Smith",
           email: "alex@example.co.uk",
-          service: "Custom web app or portal",
+          service: "Web application (quoted after scoping)",
           message: "We need a customer portal.",
           website: "",
         }),

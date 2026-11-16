@@ -1,6 +1,6 @@
 import { useState } from "react";
 import { faqItems } from "../data/siteContent.jsx";
-import { CTA, Icon, PageHero } from "../components/SiteComponents.jsx";
+import { Icon, PageHero } from "../components/SiteComponents.jsx";
 
 const FaqPage = () => {
   const [activeIndex, setActiveIndex] = useState(null);
@@ -8,12 +8,8 @@ const FaqPage = () => {
   return (
     <>
       <PageHero
-        label="STRAIGHTFORWARD ANSWERS"
-        title={
-          <>
-            A little more <em>clarity.</em>
-          </>
-        }
+        tagline="Know what to expect before you get started."
+        title="A little more clarity."
         text="Questions about AI, projects, pricing and ongoing care."
       />
       <section className="section">
@@ -54,7 +50,6 @@ const FaqPage = () => {
           })}
         </div>
       </section>
-      <CTA />
     </>
   );
 };

@@ -1,17 +1,25 @@
 import { useState } from "react";
 import { AppLink } from "../routing/Router.jsx";
-import { Button, Eyebrow, Icon, PageHero } from "../components/SiteComponents.jsx";
+import { Eyebrow, HeadingLines, Icon, PageHero } from "../components/SiteComponents.jsx";
+import { applicationPackages, fixedPriceWebsitePackages, websitePlans } from "../data/packages.jsx";
+import { BUSINESS_PHONE, HOURLY_RATE_LABEL } from "../data/siteContent.jsx";
 
 const packageServices = {
-  essentials: "Website Essentials (£29/month)",
-  business: "Website Business (£59/month)",
-  pilot: "AI Pilot (£750)",
-  custom: "Custom build",
-  "java-web": "Bespoke Java web application",
-  "java-desktop": "Bespoke Java desktop application",
-  wordpress: "WordPress website (£249 first year)",
-  static: "Static website (£199 first year)",
+  consultancy: `AI consultancy (${HOURLY_RATE_LABEL})`,
+  ...Object.fromEntries(
+    [
+      ...websitePlans.map(({ id, title, price }) => [id, `${title} (${price}/month)`]),
+      ...fixedPriceWebsitePackages.map(({ id, title, price }) => [id, `${title} (${price})`]),
+      ...applicationPackages.map(({ id, title, price }) => [id, `${title} (${price.toLowerCase()})`]),
+    ],
+  ),
+  modernise: "Modernise or support an old system",
 };
+
+const serviceOptions = [
+  ...Object.values(packageServices),
+  "Something else",
+];
 
 const ContactPage = () => {
   const [busy, setBusy] = useState(false);
@@ -81,24 +89,17 @@ const ContactPage = () => {
   return (
     <>
       <PageHero
-        label="LET’S MAKE SOMETHING USEFUL"
-        title={
-          <>
-            Your next step
-            <br />
-            starts <em>here.</em>
-          </>
-        }
+        tagline="Bring an idea, a question or a challenge."
+        title="Your next step"
+        accent="starts here."
         text="Tell ClaireTech what takes up your time. A short description is enough to start a practical conversation."
       />
       <section className="section">
         <div className="container contact-grid">
           <div className="contact-information">
             <Eyebrow>START A PROJECT</Eyebrow>
-            <h2>
-              Bring the challenge.
-              <br />
-              Explore the options.
+            <h2 className="section-title">
+              <HeadingLines accent="Explore the options.">Bring the challenge.</HeadingLines>
             </h2>
             <p>
               Tell us which service interests you, and share a budget or
@@ -119,20 +120,22 @@ const ContactPage = () => {
                 </span>
                 <Icon className="contact-method-arrow" name="forward" />
               </a>
-              <a
-                className="contact-method card"
-                href="tel:+447514227397"
-                aria-label="Call 07514 227397"
-              >
-                <span className="contact-method-icon">
-                  <Icon name="phone" />
-                </span>
-                <span>
-                  <small>Call</small>
-                  <strong>07514 227397</strong>
-                </span>
-                <Icon className="contact-method-arrow" name="arrow" />
-              </a>
+              {BUSINESS_PHONE && (
+                <a
+                  className="contact-method card"
+                  href={BUSINESS_PHONE.href}
+                  aria-label={`Call ${BUSINESS_PHONE.display}`}
+                >
+                  <span className="contact-method-icon">
+                    <Icon name="phone" />
+                  </span>
+                  <span>
+                    <small>Call</small>
+                    <strong>{BUSINESS_PHONE.display}</strong>
+                  </span>
+                  <Icon className="contact-method-arrow" name="arrow" />
+                </a>
+              )}
             </div>
             <div className="contact-location">
               <Icon name="pin" />
@@ -218,20 +221,7 @@ const ContactPage = () => {
                   name="service"
                   defaultValue={selectedService}
                 >
-                  {[
-                    "AI Pilot (£750)",
-                    "AI assistant or document search",
-                    "Automation or reporting",
-                    "Custom web app or portal",
-                    "Bespoke Java web application",
-                    "Bespoke Java desktop application",
-                    "Website Essentials (£29/month)",
-                    "Website Business (£59/month)",
-                    "WordPress website (£249 first year)",
-                    "Static website (£199 first year)",
-                    "Modernise or support an old system",
-                    "Something else",
-                  ].map((service) => (
+                  {serviceOptions.map((service) => (
                     <option key={service}>{service}</option>
                   ))}
                 </select>
