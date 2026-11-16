@@ -97,7 +97,7 @@ body{background:#fff}
 body{color:#193d49}p{color:#48616b}
 .brand{color:#193d49}
 .hero h1,.page-hero h1,h2,h3{color:#193d49}
-.hero h1 em,.page-hero h1 em,.ai-feature h2 em,.cta h2 em,em{color:#16818c}
+.hero h1 em,.page-hero h1 em,.ai-feature h2 em,.cta h2 em,em{color:var(--heading-accent)}
 .button-outline{background:linear-gradient(140deg,#fff,#f0f7fd);color:#24677c;border-color:#bfd5e2}
 .menu{background:linear-gradient(140deg,#fff,#f0f7fd);color:#24677c;border-color:#bfd5e2}
 .navlinks .nav-link,.navlinks .nav-link:hover,.navlinks .nav-link[aria-current=page]{color:#286676}
@@ -372,7 +372,7 @@ main .package-graphic,main .flow-stage{text-align:start}
 .hero .hero-content{grid-template-columns:minmax(0,1.12fr) minmax(0,1fr);gap:30px}
 .hero .hero-motion-slot .hero-office-scene{width:100%;max-width:600px}
 /* One green action style, including previously outlined actions. */
-:root{--action-green:#238b9b;--action-green-deep:#196d87;--card-border:#cedfe8;--card-shadow:0 18px 55px #224b6810}
+:root{--heading-accent:#16818c;--action-green:#238b9b;--action-green-deep:#196d87;--card-border:#cedfe8;--card-shadow:0 18px 55px #224b6810}
 .button,.button.button-outline,.hero .button,.cta .button,.package .button,.package.featured .button,
 .menu.navbar-toggler,.hero .motion-control,.accordion-button,.accordion-button:not(.collapsed){
   background:linear-gradient(135deg,var(--action-green),var(--action-green-deep));
@@ -568,7 +568,7 @@ main .service-index .icon{width:16px;height:16px}
 .hero .hero-title em.heading-line,
 .page-hero .hero-title em.heading-line,
 main .section-title em.heading-line {
-  color: #16818c;
+  color: var(--heading-accent);
   text-shadow: none;
 }
 
@@ -637,4 +637,98 @@ main .section-title em.heading-line {
 #applications .plan-price strong,
 .offer-card .offer-price strong:only-child {
   font-size: clamp(20px, 2.2vw, 28px);
+}
+
+.whatsapp-chat {
+  min-width: 0;
+  border: 1px solid #b9dce1;
+  border-radius: 16px;
+  background: #eef8fa;
+  color: #193d49;
+}
+
+.whatsapp-chat summary {
+  display: flex;
+  align-items: center;
+  gap: 10px;
+  padding: 13px 16px;
+  border-radius: 15px;
+  background: var(--heading-accent);
+  color: #fff;
+  font-weight: 600;
+  cursor: pointer;
+}
+
+.whatsapp-chat[open] summary {
+  border-bottom-left-radius: 0;
+  border-bottom-right-radius: 0;
+}
+
+.whatsapp-chat summary::-webkit-details-marker {
+  display: none;
+}
+
+.whatsapp-chat summary::after {
+  content: "";
+  width: 8px;
+  height: 8px;
+  margin-left: auto;
+  border-right: 2px solid currentColor;
+  border-bottom: 2px solid currentColor;
+  transform: rotate(45deg);
+}
+
+.whatsapp-chat[open] summary::after {
+  transform: rotate(225deg);
+}
+
+.whatsapp-chat-body {
+  display: grid;
+  gap: 14px;
+  padding: 16px;
+}
+
+.whatsapp-chat-greeting {
+  justify-self: start;
+  margin: 0;
+  padding: 10px 13px;
+  border-radius: 4px 12px 12px;
+  background: #fff;
+}
+
+.whatsapp-chat-greeting strong {
+  display: block;
+  color: var(--heading-accent);
+}
+
+.whatsapp-chat-compose {
+  display: grid;
+  grid-template-columns: minmax(0, 1fr) 44px;
+  gap: 8px;
+}
+
+.whatsapp-chat-compose input,
+.whatsapp-chat-compose button {
+  min-height: 44px;
+  border: 1px solid #b9dce1;
+  border-radius: 10px;
+}
+
+.whatsapp-chat-compose input {
+  width: 100%;
+  padding: 8px 12px;
+  background: #fff;
+  color: inherit;
+  font-size: 16px;
+}
+
+.whatsapp-chat-compose button {
+  display: grid;
+  place-items: center;
+  background: var(--heading-accent);
+  color: #fff;
+}
+
+.whatsapp-chat-compose button:hover {
+  background: var(--action-green-deep);
 }

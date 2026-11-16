@@ -43,6 +43,7 @@ import iconServices from "bootstrap-icons/icons/gear.svg?raw";
 import iconShield from "bootstrap-icons/icons/shield-check.svg?raw";
 import iconSpark from "bootstrap-icons/icons/stars.svg?raw";
 import iconWeb from "bootstrap-icons/icons/window.svg?raw";
+import iconWhatsApp from "bootstrap-icons/icons/whatsapp.svg?raw";
 import { HOURLY_RATE, navigation } from "../data/siteContent.jsx";
 import { AppLink, useRouter } from "../routing/Router.jsx";
 
@@ -92,6 +93,7 @@ const icons = {
   shield: iconShield,
   spark: iconSpark,
   web: iconWeb,
+  whatsapp: iconWhatsApp,
 };
 
 export const Icon = ({ name = "spark", className = "" }) => (

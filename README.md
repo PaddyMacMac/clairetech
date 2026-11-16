@@ -5,6 +5,17 @@ cPanel. The homepage provides an overview; the AI Consultancy, Websites,
 Applications, Portfolio, About, FAQs, and Contact pages are also available
 directly. The old `/services` and `/packages` addresses redirect to the new pages.
 
+## Services and pricing
+
+- AI consultancy costs £40 per hour.
+- Managed website plans are Website Essentials (£29/month), Website Business
+  (£59/month), and AI Website (£99/month).
+- Fixed-price website packages are self-hosted five-page static (£149), hosted
+  five-page static (£199), and hosted WordPress (£249). The hosted packages
+  include one year of hosting. The hosted static package excludes post-launch
+  changes and business email.
+- AI Pilot, Web Application, and Desktop Application are quoted after scoping.
+
 ## Project layout
 
 - `src/`: React application, pages, components, routing, content, and styles.

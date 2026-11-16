@@ -37,13 +37,19 @@ describe('Reference redesign', () => {
       'AI consultancy. Websites that work. Software that fits.',
     );
   });
-  it('shows email on the contact page and no personal phone number', () => {
+  it('shows email, phone and WhatsApp in the contact column in order', () => {
     mount('/contact');
-    expect(document.querySelectorAll('a[href^="tel:"]')).toHaveLength(0);
-    expect(screen.getByRole('link', { name: 'Email info@clairetech.uk' })).toHaveAttribute(
-      'href',
+    const contactMethods = within(document.querySelector('.contact-information .contact-methods'));
+    const links = contactMethods.getAllByRole('link');
+    expect(links.map(link => link.getAttribute('href'))).toEqual([
       'mailto:info@clairetech.uk',
-    );
+      'tel:+447514227397',
+    ]);
+    expect(links[1]).toHaveAccessibleName('Call us +44 7514 227397');
+    const chat = contactMethods.getByRole('form', { name: 'WhatsApp chat' });
+    expect(chat.closest('details')).toHaveAttribute('open');
+    expect(chat).toHaveAttribute('action', 'https://wa.me/447514227397');
+    expect(within(chat).getByRole('textbox', { name: 'WhatsApp message' })).toHaveAttribute('name', 'text');
     expect(screen.getByRole('heading', { name: 'Tell us what you have in mind.' })).toBeInTheDocument();
     expect(document.querySelector('.enquiry')).toHaveClass('card');
   });

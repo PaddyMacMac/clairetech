@@ -4,6 +4,8 @@ import { Eyebrow, HeadingLines, Icon, PageHero } from "../components/SiteCompone
 import { applicationPackages, fixedPriceWebsitePackages, websitePlans } from "../data/packages.jsx";
 import { BUSINESS_PHONE, HOURLY_RATE_LABEL } from "../data/siteContent.jsx";
 
+const displayPhone = BUSINESS_PHONE.replace(/^(\+44)(\d{4})(\d{6})$/, "$1 $2 $3");
+
 const packageServices = {
   consultancy: `AI consultancy (${HOURLY_RATE_LABEL})`,
   ...Object.fromEntries(
@@ -101,10 +103,6 @@ const ContactPage = () => {
             <h2 className="section-title">
               <HeadingLines accent="Explore the options.">Bring the challenge.</HeadingLines>
             </h2>
-            <p>
-              Tell us which service interests you, and share a budget or
-              timescale if you have one.
-            </p>
             <div className="contact-methods">
               <a
                 className="contact-method card"
@@ -120,22 +118,51 @@ const ContactPage = () => {
                 </span>
                 <Icon className="contact-method-arrow" name="forward" />
               </a>
-              {BUSINESS_PHONE && (
-                <a
-                  className="contact-method card"
-                  href={BUSINESS_PHONE.href}
-                  aria-label={`Call ${BUSINESS_PHONE.display}`}
-                >
-                  <span className="contact-method-icon">
-                    <Icon name="phone" />
-                  </span>
-                  <span>
-                    <small>Call</small>
-                    <strong>{BUSINESS_PHONE.display}</strong>
-                  </span>
-                  <Icon className="contact-method-arrow" name="arrow" />
-                </a>
-              )}
+              <a
+                className="contact-method card"
+                href={`tel:${BUSINESS_PHONE}`}
+                aria-label={`Call us ${displayPhone}`}
+              >
+                <span className="contact-method-icon">
+                  <Icon name="phone" />
+                </span>
+                <span>
+                  <small>Call us</small>
+                  <strong>{displayPhone}</strong>
+                </span>
+                <Icon className="contact-method-arrow" name="forward" />
+              </a>
+              <details className="whatsapp-chat" open>
+                <summary>
+                  <Icon name="whatsapp" />
+                  Chat on WhatsApp
+                </summary>
+                <div className="whatsapp-chat-body">
+                  <p className="whatsapp-chat-greeting">
+                    <strong>ClaireTech</strong>
+                    Hi! How can we help with your project?
+                  </p>
+                  <form
+                    className="whatsapp-chat-compose"
+                    aria-label="WhatsApp chat"
+                    action={`https://wa.me/${BUSINESS_PHONE.slice(1)}`}
+                    method="get"
+                    target="_blank"
+                    rel="noopener noreferrer"
+                  >
+                    <input
+                      className="form-control"
+                      aria-label="WhatsApp message"
+                      name="text"
+                      placeholder="Write your message…"
+                      required
+                    />
+                    <button type="submit" aria-label="Continue in WhatsApp">
+                      <Icon name="send" />
+                    </button>
+                  </form>
+                </div>
+              </details>
             </div>
             <div className="contact-location">
               <Icon name="pin" />

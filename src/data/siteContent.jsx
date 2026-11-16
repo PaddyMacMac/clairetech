@@ -11,10 +11,7 @@ export const FIXED_PRICE_WEBSITE_STARTING_PRICE = selfHostedStatic.price;
 // Change this one line if you ever register for VAT.
 export const VAT_NOTE = "All prices are final. No VAT is added.";
 
-// Add a forwarded business number here once you have one,
-// for example { display: "0330 123 4567", href: "tel:+443301234567" }.
-// While this is null, no phone number is shown anywhere on the site.
-export const BUSINESS_PHONE = null;
+export const BUSINESS_PHONE = "+447514227397";
 
 export const navigation = [
   ["/", "Home", "home"],

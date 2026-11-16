@@ -1,6 +1,6 @@
 import { useEffect, useState } from "react";
 import { AppLink, useRouter } from "../routing/Router.jsx";
-import { BUSINESS_PHONE, navigation } from "../data/siteContent.jsx";
+import { navigation } from "../data/siteContent.jsx";
 import { Icon } from "./SiteComponents.jsx";
 
 export const Brand = () => (
@@ -90,12 +90,6 @@ export const Footer = () => (
             <Icon name="mail" />
             info@clairetech.uk
           </a>
-          {BUSINESS_PHONE && (
-            <a href={BUSINESS_PHONE.href}>
-              <Icon name="phone" />
-              {BUSINESS_PHONE.display}
-            </a>
-          )}
         </div>
       </div>
     </div>
