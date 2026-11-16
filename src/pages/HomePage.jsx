@@ -1,16 +1,15 @@
+import AiCircuitBoard from "../components/AiCircuitBoard.jsx";
 import CloudField from "../components/CloudField.jsx";
 import { Process } from "../components/PageSections.jsx";
 import {
   Button,
   CTA,
-  Eyebrow,
   HeadingLines,
   HeroHeadingIntro,
   Icon,
   SectionTitle,
 } from "../components/SiteComponents.jsx";
 import { HOURLY_RATE, offerings } from "../data/siteContent.jsx";
-import { consultancyTopics } from "../data/packages.jsx";
 
 const HomePage = () => (
   <>
@@ -60,7 +59,10 @@ const HomePage = () => (
         <div className="row g-4 service-grid">
           {offerings.map((offer) => (
             <div className="col-12 col-lg-4" key={offer.id}>
-              <article className={`card service-card offer-card h-100 ${offer.id === "consultancy" ? "consultancy-card" : ""}`}>
+              <article
+                id={offer.id === "consultancy" ? "ai-consultancy" : undefined}
+                className={`card service-card offer-card h-100 ${offer.id === "consultancy" ? "consultancy-card" : ""}`}
+              >
                 <div className="card-body">
                   <div className="card-top">
                     <span className="icon-box">
@@ -86,59 +88,6 @@ const HomePage = () => (
       </div>
     </section>
 
-    <section className="section ai-feature" id="ai-consultancy">
-      <div className="container split home-ai-copy">
-        <div>
-          <Eyebrow>AI CONSULTANCY · {HOURLY_RATE} AN HOUR</Eyebrow>
-          <h2 className="section-title">
-            <HeadingLines accent="With an expert beside you.">Build your own website or app.</HeadingLines>
-          </h2>
-          <p>
-            AI tools can produce a website in minutes, but getting it hosted,
-            secure and working properly is where most projects stall. We
-            guide you through it, one hour at a time.
-          </p>
-          <ul className="checklist">
-            {consultancyTopics.slice(0, 4).map(([, title]) => (
-              <li key={title}>
-                <Icon name="check" />
-                {title}
-              </li>
-            ))}
-          </ul>
-          <p className="subtle">
-            Pay as you go. No contract. Book only the hours you need.
-          </p>
-          <Button to="/ai-consultancy">How AI consultancy works</Button>
-        </div>
-        <aside className="rate-card" aria-label="AI consultancy rate">
-          <div className="rate-card-heading">
-            <span className="icon-box"><Icon name="ai" /></span>
-            <h3>One-to-one AI consultancy</h3>
-          </div>
-          <p className="rate-card-price">
-            <strong>{HOURLY_RATE}</strong>
-            <span>per hour</span>
-          </p>
-          <ul className="checklist">
-            <li>
-              <Icon name="check" />
-              Work together over a video call with screen sharing
-            </li>
-            <li>
-              <Icon name="check" />
-              Book only the hours you need
-            </li>
-            <li>
-              <Icon name="check" />
-              Get notes and next steps after each session
-            </li>
-          </ul>
-          <Button to="/contact#consultancy">Book a session</Button>
-        </aside>
-      </div>
-    </section>
-
     <section className="section">
       <div className="container">
         <SectionTitle
@@ -148,7 +97,9 @@ const HomePage = () => (
         <Process />
       </div>
     </section>
-    <CTA />
+    <CTA>
+      <AiCircuitBoard />
+    </CTA>
   </>
 );
 

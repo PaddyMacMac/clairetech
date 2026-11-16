@@ -31,8 +31,8 @@ export const offerings = [
     price: HOURLY_RATE,
     period: "per hour",
     text: "Work one-to-one with a developer. Get help using AI to build, troubleshoot or launch your website or app.",
-    to: "/ai-consultancy",
-    cta: "Explore AI consultancy",
+    to: "/contact#consultancy",
+    cta: "Book a session",
     icon: "ai",
   },
   {

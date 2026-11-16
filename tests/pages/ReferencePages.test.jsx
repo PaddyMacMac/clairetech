@@ -1,4 +1,4 @@
-import { fireEvent, render, screen, within } from "@testing-library/react";
+import { fireEvent, render, screen, waitFor, within } from "@testing-library/react";
 import { describe, expect, it } from "vitest";
 import App from "../../src/App.jsx";
 import { RouterProvider } from "../../src/routing/Router.jsx";
@@ -90,12 +90,13 @@ describe('Reference redesign', () => {
     ['Choose hosted static', '#static-hosted', 'Hosted static website (£199)'],
     ['Choose hosted WordPress', '#wordpress-hosted', 'Hosted WordPress website (£249)'],
     ['Choose self-hosted static', '#static-self-hosted', 'Self-hosted static website (£149)'],
-  ])('preselects the website enquiry for %s', (link, hash, option) => {
+  ])('focuses the name field and preselects the website enquiry for %s', async (link, hash, option) => {
     mount('/websites');
     fireEvent.click(screen.getByRole('link', { name: link }));
     expect(location.pathname).toBe('/contact');
     expect(location.hash).toBe(hash);
     expect(screen.getByLabelText('We’re interested in')).toHaveValue(option);
+    await waitFor(() => expect(screen.getByRole('textbox', { name: 'Your name' })).toHaveFocus());
   });
   it('shows quoted pricing for all three application packages', () => {
     mount('/applications');
@@ -104,6 +105,16 @@ describe('Reference redesign', () => {
   it('shows the hourly AI consultancy rate on the home page', () => {
     mount('/');
     expect(screen.getAllByText(/£40/).length).toBeGreaterThan(0);
+  });
+  it('opens a general enquiry at the name field', async () => {
+    mount('/');
+    const hero = within(document.querySelector('.hero'));
+    fireEvent.click(hero.getByRole('link', { name: 'Discuss your project' }));
+    expect(location.pathname).toBe('/contact');
+    expect(location.hash).toBe('#enquiry');
+    const nameField = screen.getByRole('textbox', { name: 'Your name' });
+    await waitFor(() => expect(nameField).toHaveFocus());
+    expect(nameField.scrollIntoView).toHaveBeenCalledWith({ block: 'center', behavior: 'instant' });
   });
   it('carries a package enquiry into the matching form selection', () => {
     mount('/applications');

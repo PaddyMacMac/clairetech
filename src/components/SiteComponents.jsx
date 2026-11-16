@@ -137,7 +137,7 @@ export const Button = ({
   }
 
   return (
-    <AppLink to={to} className={className}>
+    <AppLink to={to === "/contact" ? "/contact#enquiry" : to} className={className}>
       {content}
     </AppLink>
   );
@@ -279,7 +279,7 @@ export const Workflow = () => (
   </div>
 );
 
-export const CTA = () => (
+export const CTA = ({ children }) => (
   <section className="cta section">
     <div className="container">
       <div>
@@ -291,13 +291,14 @@ export const CTA = () => (
           Send a short enquiry, or book AI consultancy at {HOURLY_RATE} an hour and
           start building with us straight away.
         </p>
+        <div className="cta-actions">
+          <Button>Discuss your project</Button>
+          <Button to="/ai-consultancy" light>
+            AI consultancy · {HOURLY_RATE}/hr
+          </Button>
+        </div>
       </div>
-      <div className="cta-actions">
-        <Button>Discuss your project</Button>
-        <Button to="/ai-consultancy" light>
-          AI consultancy · {HOURLY_RATE}/hr
-        </Button>
-      </div>
+      {children}
     </div>
   </section>
 );

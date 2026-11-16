@@ -1,5 +1,5 @@
-import { useState } from "react";
-import { AppLink } from "../routing/Router.jsx";
+import { useEffect, useRef, useState } from "react";
+import { AppLink, useRouter } from "../routing/Router.jsx";
 import { Eyebrow, HeadingLines, Icon, PageHero } from "../components/SiteComponents.jsx";
 import { applicationPackages, fixedPriceWebsitePackages, websitePlans } from "../data/packages.jsx";
 import { BUSINESS_PHONE, HOURLY_RATE_LABEL } from "../data/siteContent.jsx";
@@ -24,6 +24,11 @@ const serviceOptions = [
 ];
 
 const ContactPage = () => {
+  const { path, hash } = useRouter();
+  const nameField = useRef(null);
+  const enquiryTarget = path.split("#")[1] ?? hash;
+  const hasSelectedService = Object.hasOwn(packageServices, enquiryTarget);
+  const selectedService = hasSelectedService ? packageServices[enquiryTarget] : "Something else";
   const [busy, setBusy] = useState(false);
   const [status, setStatus] = useState(null);
   const [errors, setErrors] = useState({});
@@ -36,8 +41,20 @@ const ContactPage = () => {
     return "";
   };
   const validateField = (field) => setErrors(current => ({...current, [field.name]: fieldError(field)}));
-  const selectedService =
-    packageServices[window.location.hash.slice(1)] || "Something else";
+
+  useEffect(() => {
+    if (enquiryTarget !== "enquiry" && !hasSelectedService) return;
+
+    const frame = window.requestAnimationFrame(() => {
+      const field = nameField.current;
+      if (!field) return;
+
+      field.scrollIntoView({ block: "center", behavior: "instant" });
+      field.focus({ preventScroll: true });
+    });
+
+    return () => window.cancelAnimationFrame(frame);
+  }, [enquiryTarget, hasSelectedService]);
 
   const sendEnquiry = async (event) => {
     event.preventDefault();
@@ -212,6 +229,7 @@ const ContactPage = () => {
                 <label>
                   Your name
                   <input
+                    ref={nameField}
                     className="form-control"
                     name="name"
                     aria-label="Your name"
@@ -244,6 +262,7 @@ const ContactPage = () => {
               <label>
                 We’re interested in
                 <select
+                  key={selectedService}
                   className="form-select"
                   name="service"
                   defaultValue={selectedService}
