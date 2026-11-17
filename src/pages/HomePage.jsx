@@ -1,6 +1,5 @@
 import AiCircuitBoard from "../components/AiCircuitBoard.jsx";
 import CloudField from "../components/CloudField.jsx";
-import { Process } from "../components/PageSections.jsx";
 import {
   Button,
   CTA,
@@ -88,15 +87,6 @@ const HomePage = () => (
       </div>
     </section>
 
-    <section className="section">
-      <div className="container">
-        <SectionTitle
-          label="FROM IDEA TO EVERYDAY USE"
-          title="One clear path forward."
-        />
-        <Process />
-      </div>
-    </section>
     <CTA>
       <AiCircuitBoard />
     </CTA>
