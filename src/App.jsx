@@ -1,5 +1,6 @@
 import { useEffect, useState } from "react";
 import { Footer, Header } from "./components/SiteChrome.jsx";
+import AnalyticsConsent from "./components/AnalyticsConsent.jsx";
 import { mobileSectionByRoute } from "./data/siteContent.jsx";
 import { usePageMetadata } from "./hooks/usePageMetadata.jsx";
 import AboutPage from "./pages/AboutPage.jsx";
@@ -94,6 +95,7 @@ const App = () => {
         )}
       </main>
       <Footer />
+      <AnalyticsConsent path={currentPath} />
     </>
   );
 };
