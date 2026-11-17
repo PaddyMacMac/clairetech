@@ -2,28 +2,54 @@ import { useEffect, useRef, useState } from "react";
 import { AppLink, useRouter } from "../routing/Router.jsx";
 import { Eyebrow, Icon, PageHero } from "../components/SiteComponents.jsx";
 import { applicationPackages, fixedPriceWebsitePackages, websitePlans } from "../data/packages.jsx";
-import { BUSINESS_PHONE, HOURLY_RATE_LABEL, READINESS_REVIEW_PRICE, WHATSAPP_URL } from "../data/siteContent.jsx";
+import {
+  BUSINESS_PHONE,
+  HOURLY_RATE_LABEL,
+  READINESS_REVIEW_PRICE,
+  WHATSAPP_URL,
+} from "../data/siteContent.jsx";
 
 const displayPhone = BUSINESS_PHONE.replace(/^(\+44)(\d{4})(\d{6})$/, "$1 $2 $3");
+
+const requiredFields = ["name", "email", "message"];
+const requiredFieldMessages = {
+  name: "Please enter your name.",
+  email: "Please enter your email address.",
+  message: "Please tell us a little about your project.",
+};
+
+const getFieldError = (field) => {
+  if (!requiredFields.includes(field.name)) return "";
+  if (!field.value.trim()) return requiredFieldMessages[field.name];
+  if (field.name === "email" && field.validity.typeMismatch) {
+    return "Enter a valid email address, such as you@company.co.uk.";
+  }
+  if (field.value.length > field.maxLength) return "Please shorten this field.";
+
+  return "";
+};
+
+const getFormPayload = (form) =>
+  Object.fromEntries(
+    [...new FormData(form)].map(([key, value]) => [
+      key,
+      typeof value === "string" ? value.trim() : value,
+    ]),
+  );
 
 const packageServices = {
   readiness: `AI Readiness Review (${READINESS_REVIEW_PRICE}, fixed)`,
   consultancy: `AI consultancy (${HOURLY_RATE_LABEL})`,
-  ...Object.fromEntries(
-    [
-      ...websitePlans.map(({ id, title, price }) => [id, `${title} (${price}/month)`]),
-      ...fixedPriceWebsitePackages.map(({ id, title, price }) => [id, `${title} (${price})`]),
-      ...applicationPackages.map(({ id, title, price }) => [id, `${title} (${price.toLowerCase()})`]),
-    ],
-  ),
+  ...Object.fromEntries([
+    ...websitePlans.map(({ id, title, price }) => [id, `${title} (${price}/month)`]),
+    ...fixedPriceWebsitePackages.map(({ id, title, price }) => [id, `${title} (${price})`]),
+    ...applicationPackages.map(({ id, title, price }) => [id, `${title} (${price.toLowerCase()})`]),
+  ]),
   automation: "AI agents and workflow automation",
   modernise: "Modernise or support an old system",
 };
 
-const serviceOptions = [
-  ...Object.values(packageServices),
-  "Something else",
-];
+const serviceOptions = [...Object.values(packageServices), "Something else"];
 
 const ContactPage = () => {
   const { path, hash } = useRouter();
@@ -35,18 +61,12 @@ const ContactPage = () => {
   const [status, setStatus] = useState(null);
   const [errors, setErrors] = useState({});
   const [touched, setTouched] = useState({});
-  const fieldError = (field) => {
-    if (!["name", "email", "message"].includes(field.name)) return "";
-    if (!field.value.trim()) return {name:"Please enter your name.",email:"Please enter your email address.",message:"Please tell us a little about your project."}[field.name];
-    if (field.name === "email" && field.validity.typeMismatch) return "Enter a valid email address, such as you@company.co.uk.";
-    if (field.value.length > field.maxLength) return "Please shorten this field.";
-    return "";
-  };
-  const validateField = (field) => setErrors(current => ({...current, [field.name]: fieldError(field)}));
+  const validateField = (field) =>
+    setErrors((current) => ({ ...current, [field.name]: getFieldError(field) }));
   const handleFieldBlur = ({ target: field }) => {
-    if (!["name", "email", "message"].includes(field.name)) return;
+    if (!requiredFields.includes(field.name)) return;
 
-    setTouched(current => ({ ...current, [field.name]: true }));
+    setTouched((current) => ({ ...current, [field.name]: true }));
     validateField(field);
   };
   const handleFieldChange = ({ target: field }) => {
@@ -72,11 +92,16 @@ const ContactPage = () => {
     const form = event.currentTarget;
 
     if (busy) return;
-    const nextErrors = Object.fromEntries(["name", "email", "message"].map(name => [name, fieldError(form.elements.namedItem(name))]));
+    const nextErrors = Object.fromEntries(
+      requiredFields.map((name) => [name, getFieldError(form.elements.namedItem(name))]),
+    );
     setErrors(nextErrors);
-    setTouched({name:true,email:true,message:true});
-    const firstInvalid = Object.keys(nextErrors).find(name => nextErrors[name]);
-    if (firstInvalid) { form.elements.namedItem(firstInvalid).focus(); return; }
+    setTouched(Object.fromEntries(requiredFields.map((name) => [name, true])));
+    const firstInvalid = Object.keys(nextErrors).find((name) => nextErrors[name]);
+    if (firstInvalid) {
+      form.elements.namedItem(firstInvalid).focus();
+      return;
+    }
 
     setBusy(true);
     setStatus(null);
@@ -85,14 +110,12 @@ const ContactPage = () => {
       const response = await fetch("/api/contact.php", {
         method: "POST",
         headers: { "Content-Type": "application/json" },
-        body: JSON.stringify(Object.fromEntries([...new FormData(form)].map(([key,value]) => [key, typeof value === "string" ? value.trim() : value]))),
+        body: JSON.stringify(getFormPayload(form)),
       });
       const data = await response.json();
 
       if (!response.ok || !data.ok) {
-        throw new Error(
-          data.message || "We could not send your enquiry. Please try again.",
-        );
+        throw new Error(data.message || "We could not send your enquiry. Please try again.");
       }
 
       setStatus({
@@ -213,12 +236,8 @@ const ContactPage = () => {
               </div>
               <ol className="list-group list-group-numbered list-group-flush">
                 <li className="list-group-item">We review your enquiry.</li>
-                <li className="list-group-item">
-                  We discuss what you need and the options.
-                </li>
-                <li className="list-group-item">
-                  You receive a written scope and quote.
-                </li>
+                <li className="list-group-item">We discuss what you need and the options.</li>
+                <li className="list-group-item">You receive a written scope and quote.</li>
               </ol>
             </div>
           </div>
@@ -259,7 +278,11 @@ const ContactPage = () => {
                     maxLength="100"
                     placeholder="Your name"
                   />
-                  {errors.name && <span className="field-error" id="name-error">{errors.name}</span>}
+                  {errors.name && (
+                    <span className="field-error" id="name-error">
+                      {errors.name}
+                    </span>
+                  )}
                 </label>
                 <label>
                   Email address
@@ -275,7 +298,11 @@ const ContactPage = () => {
                     maxLength="200"
                     placeholder="you@yourbusiness.co.uk"
                   />
-                  {errors.email && <span className="field-error" id="email-error">{errors.email}</span>}
+                  {errors.email && (
+                    <span className="field-error" id="email-error">
+                      {errors.email}
+                    </span>
+                  )}
                 </label>
               </div>
               <label>
@@ -320,11 +347,7 @@ const ContactPage = () => {
                 We use your details to respond about your project.{" "}
                 <AppLink to="/privacy">Enquiry privacy</AppLink>.
               </p>
-              <button
-                className="btn btn-primary button"
-                disabled={busy}
-                type="submit"
-              >
+              <button className="btn btn-primary button" disabled={busy} type="submit">
                 {busy ? "Sending your enquiry…" : "Send your enquiry"}
                 <Icon name="send" />
               </button>

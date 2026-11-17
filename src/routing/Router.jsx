@@ -1,15 +1,8 @@
-import {
-  createContext,
-  useCallback,
-  useContext,
-  useEffect,
-  useState,
-} from "react";
+import { createContext, useCallback, useContext, useEffect, useState } from "react";
 
 // The prerender step renders pages in Node, where there is no `window`.
 const hasBrowser = typeof window !== "undefined";
-const navigationMode =
-  hasBrowser && location.protocol === "file:" ? "hash" : "history";
+const navigationMode = hasBrowser && location.protocol === "file:" ? "hash" : "history";
 
 const getCurrentPath = () => {
   if (!hasBrowser) {
@@ -52,11 +45,7 @@ export const RouterProvider = ({ children, initialPath }) => {
   );
 
   useEffect(() => {
-    if (
-      navigationMode === "history" &&
-      hash &&
-      !hash.startsWith("/")
-    ) {
+    if (navigationMode === "history" && hash && !hash.startsWith("/")) {
       window.requestAnimationFrame(() => scrollToHashTarget(hash));
     }
   }, []);
@@ -100,9 +89,8 @@ export const RouterProvider = ({ children, initialPath }) => {
 
   const navigate = useCallback((nextPath, { replace = false } = {}) => {
     const targetId = nextPath.split("#")[1];
-    const currentUrl = navigationMode === "hash"
-      ? getCurrentPath()
-      : `${getCurrentPath()}${location.hash}`;
+    const currentUrl =
+      navigationMode === "hash" ? getCurrentPath() : `${getCurrentPath()}${location.hash}`;
 
     if (targetId && nextPath === currentUrl) {
       window.requestAnimationFrame(() => scrollToHashTarget(targetId));
@@ -128,18 +116,12 @@ export const RouterProvider = ({ children, initialPath }) => {
   }, []);
 
   return (
-    <RouterContext.Provider value={{ path, hash, navigate }}>
-      {children}
-    </RouterContext.Provider>
+    <RouterContext.Provider value={{ path, hash, navigate }}>{children}</RouterContext.Provider>
   );
 };
 
 const isModifiedClick = (event) =>
-  event.metaKey ||
-  event.ctrlKey ||
-  event.shiftKey ||
-  event.altKey ||
-  event.button !== 0;
+  event.metaKey || event.ctrlKey || event.shiftKey || event.altKey || event.button !== 0;
 
 export const AppLink = ({ to, children, className, onClick, ...linkProps }) => {
   const { path, navigate } = useRouter();

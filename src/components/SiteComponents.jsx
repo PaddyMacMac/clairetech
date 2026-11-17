@@ -1,27 +1,24 @@
 import { createContext, useContext } from "react";
 import iconExternal from "bootstrap-icons/icons/box-arrow-up-right.svg?raw";
 import iconAbout from "bootstrap-icons/icons/info-circle.svg?raw";
-import icon_forward from "bootstrap-icons/icons/arrow-right.svg?raw";
-import icon_packages from "bootstrap-icons/icons/tags.svg?raw";
-import icon_ai from "bootstrap-icons/icons/robot.svg?raw";
-import icon_automation from "bootstrap-icons/icons/gear-wide-connected.svg?raw";
-import icon_webapp from "bootstrap-icons/icons/window-stack.svg?raw";
-import icon_desktop from "bootstrap-icons/icons/pc-display.svg?raw";
-import icon_wordpress from "bootstrap-icons/icons/wordpress.svg?raw";
-import icon_consultancy from "bootstrap-icons/icons/chat-square-text.svg?raw";
-import icon_maintenance from "bootstrap-icons/icons/tools.svg?raw";
-import icon_documents from "bootstrap-icons/icons/file-earmark-text.svg?raw";
-import icon_search from "bootstrap-icons/icons/search.svg?raw";
-import icon_review from "bootstrap-icons/icons/person-check.svg?raw";
-import icon_validate from "bootstrap-icons/icons/clipboard-check.svg?raw";
-import icon_support from "bootstrap-icons/icons/headset.svg?raw";
-import icon_backup from "bootstrap-icons/icons/arrow-counterclockwise.svg?raw";
-import icon_report from "bootstrap-icons/icons/bar-chart-line.svg?raw";
-import icon_trade from "bootstrap-icons/icons/tools.svg?raw";
-import icon_charity from "bootstrap-icons/icons/heart.svg?raw";
-import icon_members from "bootstrap-icons/icons/people.svg?raw";
-import icon_plan from "bootstrap-icons/icons/clipboard-check.svg?raw";
-import icon_launch from "bootstrap-icons/icons/rocket-takeoff.svg?raw";
+import iconForward from "bootstrap-icons/icons/arrow-right.svg?raw";
+import iconPackages from "bootstrap-icons/icons/tags.svg?raw";
+import iconAi from "bootstrap-icons/icons/robot.svg?raw";
+import iconAutomation from "bootstrap-icons/icons/gear-wide-connected.svg?raw";
+import iconWebapp from "bootstrap-icons/icons/window-stack.svg?raw";
+import iconDesktop from "bootstrap-icons/icons/pc-display.svg?raw";
+import iconWordpress from "bootstrap-icons/icons/wordpress.svg?raw";
+import iconConsultancy from "bootstrap-icons/icons/chat-square-text.svg?raw";
+import iconDocuments from "bootstrap-icons/icons/file-earmark-text.svg?raw";
+import iconSearch from "bootstrap-icons/icons/search.svg?raw";
+import iconReview from "bootstrap-icons/icons/person-check.svg?raw";
+import iconValidate from "bootstrap-icons/icons/clipboard-check.svg?raw";
+import iconSupport from "bootstrap-icons/icons/headset.svg?raw";
+import iconBackup from "bootstrap-icons/icons/arrow-counterclockwise.svg?raw";
+import iconReport from "bootstrap-icons/icons/bar-chart-line.svg?raw";
+import iconTrade from "bootstrap-icons/icons/tools.svg?raw";
+import iconCharity from "bootstrap-icons/icons/heart.svg?raw";
+import iconLaunch from "bootstrap-icons/icons/rocket-takeoff.svg?raw";
 import iconArrow from "bootstrap-icons/icons/arrow-up-right.svg?raw";
 import iconBriefcase from "bootstrap-icons/icons/briefcase.svg?raw";
 import iconChat from "bootstrap-icons/icons/chat-dots.svg?raw";
@@ -53,27 +50,27 @@ export const PageSectionContext = createContext(null);
 const icons = {
   external: iconExternal,
   about: iconAbout,
-  forward: icon_forward,
-  packages: icon_packages,
-  ai: icon_ai,
-  automation: icon_automation,
-  webapp: icon_webapp,
-  desktop: icon_desktop,
-  wordpress: icon_wordpress,
-  consultancy: icon_consultancy,
-  maintenance: icon_maintenance,
-  documents: icon_documents,
-  search: icon_search,
-  review: icon_review,
-  validate: icon_validate,
-  support: icon_support,
-  backup: icon_backup,
-  report: icon_report,
-  trade: icon_trade,
-  charity: icon_charity,
-  members: icon_members,
-  plan: icon_plan,
-  launch: icon_launch,
+  forward: iconForward,
+  packages: iconPackages,
+  ai: iconAi,
+  automation: iconAutomation,
+  webapp: iconWebapp,
+  desktop: iconDesktop,
+  wordpress: iconWordpress,
+  consultancy: iconConsultancy,
+  maintenance: iconTrade,
+  documents: iconDocuments,
+  search: iconSearch,
+  review: iconReview,
+  validate: iconValidate,
+  support: iconSupport,
+  backup: iconBackup,
+  report: iconReport,
+  trade: iconTrade,
+  charity: iconCharity,
+  members: iconPeople,
+  plan: iconValidate,
+  launch: iconLaunch,
   arrow: iconArrow,
   briefcase: iconBriefcase,
   chat: iconChat,
@@ -107,16 +104,10 @@ export const Icon = ({ name = "spark", className = "" }) => (
   />
 );
 
-export const Button = ({
-  to = "/contact",
-  href,
-  children = "Let’s talk",
-  light = false,
-  icon,
-}) => {
+export const Button = ({ to = "/contact", href, children = "Let’s talk", light = false, icon }) => {
   const destination = href || to;
   const route = destination.split("#")[0];
-  const actionIcon = icon || (destination.startsWith("mailto:") ? "mail" : destination.startsWith("tel:") ? "phone" : /^https?:/.test(destination) ? "external" : route === "/contact" ? "chat" : ["/websites", "/applications"].includes(route) ? "packages" : route === "/ai-consultancy" ? "ai" : "forward");
+  const actionIcon = icon || getButtonActionIcon(destination, route);
   const className = `btn button ${light ? "btn-outline-light button-outline" : "btn-primary"}`;
   const content = (
     <>
@@ -146,6 +137,16 @@ export const Button = ({
   );
 };
 
+const getButtonActionIcon = (destination, route) => {
+  if (destination.startsWith("mailto:")) return "mail";
+  if (destination.startsWith("tel:")) return "phone";
+  if (/^https?:/.test(destination)) return "external";
+  if (route === "/contact") return "chat";
+  if (["/websites", "/applications"].includes(route)) return "packages";
+  if (route === "/ai-consultancy") return "ai";
+  return "forward";
+};
+
 export const Eyebrow = ({ children }) => (
   <p className="eyebrow">
     <span />
@@ -155,8 +156,7 @@ export const Eyebrow = ({ children }) => (
 
 export const HeadingLines = ({ children, accent }) => (
   <>
-    <span className="heading-line">{children}</span>
-    {" "}
+    <span className="heading-line">{children}</span>{" "}
     {accent && <em className="heading-line">{accent}</em>}
   </>
 );
@@ -195,7 +195,10 @@ const heroScenes = {
   "/ai-consultancy": ["services", "A developer demonstrating business software to a colleague"],
   "/websites": ["home", "Office professionals using a business website and reporting application"],
   "/applications": ["packages", "Business professionals comparing website and application options"],
-  "/portfolio": ["portfolio", "Developers presenting application interfaces and completed software"],
+  "/portfolio": [
+    "portfolio",
+    "Developers presenting application interfaces and completed software",
+  ],
   "/about": ["about", "A software team collaborating on development and testing"],
   "/faqs": ["faqs", "A consultant helping a client understand software options"],
   "/contact": ["contact", "A consultant discussing a business enquiry through a video call"],
@@ -213,7 +216,25 @@ const heroIntros = {
   "/contact": ["Tell us what you need.", "Leave with a clear next step."],
   "/privacy": ["Your information.", "Handled with care."],
 };
-export const HeroInfographic = () => { const {path} = useRouter(); const pageSectionRoute = useContext(PageSectionContext); const route = pageSectionRoute || path.split("#")[0]; const [scene,description] = heroScenes[route] || heroScenes["/"]; return <div className="hero-office-scene"><img src={`/assets/img/heroes/${scene}.webp`} alt={description} width="1200" height="900" decoding="async" fetchPriority="high" /></div>; };
+export const HeroInfographic = () => {
+  const { path } = useRouter();
+  const pageSectionRoute = useContext(PageSectionContext);
+  const route = pageSectionRoute || path.split("#")[0];
+  const [scene, description] = heroScenes[route] || heroScenes["/"];
+
+  return (
+    <div className="hero-office-scene">
+      <img
+        src={`/assets/img/heroes/${scene}.webp`}
+        alt={description}
+        width="1200"
+        height="900"
+        decoding="async"
+        fetchPriority="high"
+      />
+    </div>
+  );
+};
 export const PageHero = ({ label, tagline, title, accent, text }) => {
   const { path } = useRouter();
   const pageSectionRoute = useContext(PageSectionContext);
@@ -247,11 +268,13 @@ export const CTA = ({ children }) => (
       <div>
         <Eyebrow>READY WHEN YOU ARE</Eyebrow>
         <h2 className="section-title">
-          <HeadingLines accent="Leave with a clear next step.">Tell us what you want to build.</HeadingLines>
+          <HeadingLines accent="Leave with a clear next step.">
+            Tell us what you want to build.
+          </HeadingLines>
         </h2>
         <p>
-          Send a short enquiry, or book AI consultancy at {HOURLY_RATE} an hour and
-          start building with us straight away.
+          Send a short enquiry, or book AI consultancy at {HOURLY_RATE} an hour and start building
+          with us straight away.
         </p>
         <div className="cta-actions">
           <Button>Discuss your project</Button>

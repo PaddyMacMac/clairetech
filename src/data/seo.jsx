@@ -1,8 +1,4 @@
-import {
-  applicationPackages,
-  fixedPriceWebsitePackages,
-  websitePlans,
-} from "./packages.jsx";
+import { applicationPackages, fixedPriceWebsitePackages, websitePlans } from "./packages.jsx";
 import {
   FIXED_PRICE_WEBSITE_STARTING_PRICE,
   HOURLY_RATE,
@@ -19,8 +15,7 @@ export const SITE_URL = "https://clairetech.uk";
 export const SITE_NAME = "ClaireTech.uk";
 export const SITE_EMAIL = "info@clairetech.uk";
 export const SOCIAL_IMAGE = `${SITE_URL}/assets/img/social-preview.jpg`;
-export const SOCIAL_IMAGE_ALT =
-  "ClaireTech: AI consultancy, websites and applications";
+export const SOCIAL_IMAGE_ALT = "ClaireTech: AI consultancy, websites and applications";
 
 // Paste the token Google Search Console gives you ("HTML tag" method) here
 // if you verify with a meta tag instead of DNS. Leave empty otherwise.
@@ -98,8 +93,7 @@ export const seoPaths = Object.keys(seoRoutes);
 
 export const getRouteSeo = (path) => seoRoutes[path];
 
-export const canonicalFor = (path) =>
-  path === "/" ? `${SITE_URL}/` : `${SITE_URL}${path}`;
+export const canonicalFor = (path) => (path === "/" ? `${SITE_URL}/` : `${SITE_URL}${path}`);
 
 // "£29" -> "29", "£149" -> "149"
 const numericPrice = (price) => String(price).replace(/[^0-9.]/g, "");
@@ -129,15 +123,7 @@ const organization = {
   },
   areaServed: { "@type": "Country", name: "United Kingdom" },
   currenciesAccepted: "GBP",
-  knowsAbout: [
-    "AI consultancy",
-    "Website design",
-    "Java",
-    "Spring Boot",
-    "React",
-    "Azure",
-    "AWS",
-  ],
+  knowsAbout: ["AI consultancy", "Website design", "Java", "Spring Boot", "React", "Azure", "AWS"],
 };
 
 const website = {
@@ -165,8 +151,7 @@ const hourlyOffer = {
 const readinessOffer = {
   "@type": "Offer",
   name: "AI Readiness Review",
-  description:
-    "A 90-minute session and written plan for businesses unsure where to start with AI.",
+  description: "A 90-minute session and written plan for businesses unsure where to start with AI.",
   price: numericPrice(READINESS_REVIEW_PRICE),
   priceCurrency: "GBP",
 };

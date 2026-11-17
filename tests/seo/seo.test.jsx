@@ -1,11 +1,6 @@
 import { describe, expect, it } from "vitest";
 import { faqItems, navigation } from "../../src/data/siteContent.jsx";
-import {
-  buildJsonLd,
-  canonicalFor,
-  seoPaths,
-  seoRoutes,
-} from "../../src/data/seo.jsx";
+import { buildJsonLd, canonicalFor, seoPaths, seoRoutes } from "../../src/data/seo.jsx";
 
 describe("SEO metadata", () => {
   it("covers every page in the navigation", () => {
@@ -50,9 +45,7 @@ describe("structured data", () => {
   });
 
   it("lists every FAQ on the FAQ page", () => {
-    const page = buildJsonLd("/faqs")["@graph"].find(
-      (node) => node["@type"] === "FAQPage",
-    );
+    const page = buildJsonLd("/faqs")["@graph"].find((node) => node["@type"] === "FAQPage");
 
     expect(page.mainEntity).toHaveLength(faqItems.length);
   });

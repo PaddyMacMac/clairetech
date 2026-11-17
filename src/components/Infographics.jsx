@@ -1,5 +1,7 @@
 import { HeadingLines, Icon } from "./SiteComponents.jsx";
-const GraphicIcon = ({name}) => <Icon name={name === "apps" ? "flow" : name} className="graphic-icon" />;
+const GraphicIcon = ({ name }) => (
+  <Icon name={name === "apps" ? "flow" : name} className="graphic-icon" />
+);
 
 const connectionNodes = [
   ["web", "Your website", "Turn interest into enquiries"],
@@ -24,8 +26,8 @@ export const ConnectionMap = () => (
           </h2>
         </div>
         <p>
-          A website can be the starting point. Connected software, useful data
-          and carefully applied AI can support what happens next.
+          A website can be the starting point. Connected software, useful data and carefully applied
+          AI can support what happens next.
         </p>
       </div>
       <div className="connection-board">
@@ -56,7 +58,11 @@ export const ConnectionMap = () => (
 );
 
 const serviceFlows = {
-  "ai-consultancy": [["consultancy", "Review requirements"], ["search", "Assess feasibility"], ["plan", "Plan implementation"]],
+  "ai-consultancy": [
+    ["consultancy", "Review requirements"],
+    ["search", "Assess feasibility"],
+    ["plan", "Plan implementation"],
+  ],
   ai: [
     ["documents", "Approved documents"],
     ["search", "Source-based search"],
@@ -104,9 +110,7 @@ export const ServiceFlow = ({ kind }) => {
           </div>
         ))}
       </div>
-      <p className="graphic-caption">
-        Illustrative steps; delivery is scoped for your project.
-      </p>
+      <p className="graphic-caption">Illustrative steps; delivery is scoped for your project.</p>
     </div>
   );
 };

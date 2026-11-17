@@ -34,9 +34,7 @@ const CloudField = ({ children }) => {
       return undefined;
     }
 
-    const prefersReducedMotion = window.matchMedia?.(
-      reducedMotionPreference,
-    ).matches;
+    const prefersReducedMotion = window.matchMedia?.(reducedMotionPreference).matches;
 
     if (prefersReducedMotion && !reduceMotion) {
       setReduceMotion(true);
@@ -70,9 +68,7 @@ const CloudField = ({ children }) => {
       type="button"
       className="motion-control btn btn-light"
       onClick={() => setPaused((isPaused) => !isPaused)}
-      aria-label={
-        paused ? "Play background animation" : "Pause background animation"
-      }
+      aria-label={paused ? "Play background animation" : "Pause background animation"}
       aria-pressed={paused}
     >
       <span
@@ -88,9 +84,11 @@ const CloudField = ({ children }) => {
       <div
         className="smoke-film"
         aria-hidden="true"
-        style={reduceMotion
-          ? { background: "center / cover url('/assets/motion/lava-colour-poster.jpg')" }
-          : undefined}
+        style={
+          reduceMotion
+            ? { background: "center / cover url('/assets/motion/lava-colour-poster.jpg')" }
+            : undefined
+        }
       >
         {!reduceMotion && (
           <video
@@ -111,10 +109,7 @@ const CloudField = ({ children }) => {
               media="(max-width: 800px)"
               type="video/mp4"
             />
-            <source
-              src="/assets/motion/ink-pour.mp4?v=faststart-1"
-              type="video/mp4"
-            />
+            <source src="/assets/motion/ink-pour.mp4?v=faststart-1" type="video/mp4" />
           </video>
         )}
         <div className="smoke-shade" />

@@ -26,10 +26,9 @@ const ApplicationsPage = () => (
             <Eyebrow>REPETITIVE WORK?</Eyebrow>
             <h3>Automate it, with a person still in charge.</h3>
             <p>
-              AI that drafts replies to enquiries, summarises quote requests
-              and files documents, connected to the tools you already use.
-              Anything important is approved by a person. Support plans
-              available. Quoted after a short review.
+              AI that drafts replies to enquiries, summarises quote requests and files documents,
+              connected to the tools you already use. Anything important is approved by a person.
+              Support plans available. Quoted after a short review.
             </p>
           </div>
           <Button to="/contact#automation" light>
@@ -41,9 +40,8 @@ const ApplicationsPage = () => (
             <Eyebrow>ALREADY HAVE A SYSTEM?</Eyebrow>
             <h3>Modernise it, then keep it running.</h3>
             <p>
-              We add tests around what works, upgrade in careful steps, deploy
-              to Azure or AWS, and offer a monthly support plan. Quoted after
-              a short review.
+              We add tests around what works, upgrade in careful steps, deploy to Azure or AWS, and
+              offer a monthly support plan. Quoted after a short review.
             </p>
           </div>
           <Button to="/contact#modernise" light>

@@ -28,9 +28,7 @@ const FaqPage = () => {
                     aria-expanded={isActive}
                     aria-controls={panelId}
                     id={headingId}
-                    onClick={() =>
-                      setActiveIndex(isActive ? null : index)
-                    }
+                    onClick={() => setActiveIndex(isActive ? null : index)}
                   >
                     <Icon name="help" />
                     <span>{question}</span>

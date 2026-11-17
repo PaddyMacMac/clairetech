@@ -1,17 +1,17 @@
 import { useEffect, useState } from "react";
 import { AppLink, useRouter } from "../routing/Router.jsx";
-import { mobileNavigation, mobileSectionByRoute, navigation, WHATSAPP_URL } from "../data/siteContent.jsx";
+import {
+  mobileNavigation,
+  mobileSectionByRoute,
+  navigation,
+  WHATSAPP_URL,
+} from "../data/siteContent.jsx";
 import { Icon } from "./SiteComponents.jsx";
 
 export const Brand = () => (
   <AppLink to="/" className="brand" aria-label="ClaireTech.uk home">
     <span className="brandmark">
-      <img
-        src="/assets/img/brandmark.svg?v=ct-ai-grid-12"
-        alt=""
-        width="52"
-        height="52"
-      />
+      <img src="/assets/img/brandmark.svg?v=ct-ai-grid-12" alt="" width="52" height="52" />
     </span>
     <span className="brand-wordmark">
       <span className="brand-name">

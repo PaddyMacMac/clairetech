@@ -4,25 +4,23 @@ import { beforeEach, describe, expect, it, vi } from "vitest";
 import App from "../../src/App.jsx";
 import { RouterProvider } from "../../src/routing/Router.jsx";
 
-const ContactPage = () => <RouterProvider><App /></RouterProvider>;
+const ContactPage = () => (
+  <RouterProvider>
+    <App />
+  </RouterProvider>
+);
 beforeEach(() => window.history.replaceState({}, "", "/contact"));
 
 const fillOutEnquiry = async () => {
   const user = userEvent.setup();
 
   await user.type(screen.getByLabelText("Your name"), "Alex Smith");
-  await user.type(
-    screen.getByLabelText("Email address"),
-    "alex@example.co.uk",
-  );
+  await user.type(screen.getByLabelText("Email address"), "alex@example.co.uk");
   await user.selectOptions(
     screen.getByLabelText("We’re interested in"),
     "Web application (quoted after scoping)",
   );
-  await user.type(
-    screen.getByLabelText("About your project"),
-    "We need a customer portal.",
-  );
+  await user.type(screen.getByLabelText("About your project"), "We need a customer portal.");
 
   return user;
 };
@@ -33,9 +31,7 @@ describe("ContactPage enquiry form", () => {
     vi.stubGlobal("fetch", fetchMock);
     render(<ContactPage />);
 
-    await userEvent.setup().click(
-      screen.getByRole("button", { name: "Send your enquiry" }),
-    );
+    await userEvent.setup().click(screen.getByRole("button", { name: "Send your enquiry" }));
 
     expect(fetchMock).not.toHaveBeenCalled();
     expect(screen.queryByRole("status")).not.toBeInTheDocument();
@@ -53,9 +49,7 @@ describe("ContactPage enquiry form", () => {
     const user = await fillOutEnquiry();
     await user.click(screen.getByRole("button", { name: "Send your enquiry" }));
 
-    expect(await screen.findByRole("status")).toHaveTextContent(
-      "Your enquiry has been submitted",
-    );
+    expect(await screen.findByRole("status")).toHaveTextContent("Your enquiry has been submitted");
     expect(fetchMock).toHaveBeenCalledWith(
       "/api/contact.php",
       expect.objectContaining({
@@ -84,9 +78,7 @@ describe("ContactPage enquiry form", () => {
     const user = await fillOutEnquiry();
     await user.click(screen.getByRole("button", { name: "Send your enquiry" }));
 
-    expect(await screen.findByRole("alert")).toHaveTextContent(
-      "Please try again later.",
-    );
+    expect(await screen.findByRole("alert")).toHaveTextContent("Please try again later.");
     expect(screen.getByLabelText("Your name")).toHaveValue("Alex Smith");
     expect(fetchMock).toHaveBeenCalledTimes(1);
   });

@@ -80,7 +80,11 @@ export const Sectors = () => (
         accent="Lasting usefulness."
         text="Working with small businesses, sole traders and community organisations across Greater Manchester and the North. Practical solutions, explained in plain English."
       />
-      <div className="process delivery-infographic" role="list" aria-label="Organisations we work with">
+      <div
+        className="process delivery-infographic"
+        role="list"
+        aria-label="Organisations we work with"
+      >
         {sectors.map((sector) => (
           <DeliveryCard
             key={sector.name}
@@ -93,19 +97,14 @@ export const Sectors = () => (
         ))}
       </div>
       <p className="small">
-        Illustrative use cases. Each project is scoped around your organisation,
-        budget and data.
+        Illustrative use cases. Each project is scoped around your organisation, budget and data.
       </p>
     </div>
   </section>
 );
 
 export const Process = () => (
-  <div
-    className="process delivery-infographic"
-    role="list"
-    aria-label="Project delivery stages"
-  >
+  <div className="process delivery-infographic" role="list" aria-label="Project delivery stages">
     {deliverySteps.map(([title, description], index) => (
       <DeliveryCard
         key={title}
@@ -137,14 +136,10 @@ const PackageGraphic = ({ steps }) => (
   </ol>
 );
 
-
 export const PackageGrid = ({ items, columns = 3 }) => (
   <div className={`package-grid package-grid-${columns}`}>
     {items.map((item) => (
-      <article
-        className={`card package ${item.featured ? "featured" : ""}`}
-        key={item.id}
-      >
+      <article className={`card package ${item.featured ? "featured" : ""}`} key={item.id}>
         {item.badge && (
           <span className="package-badge">
             <Icon name="spark" />

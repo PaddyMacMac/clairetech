@@ -70,10 +70,7 @@ const siteUrl = "https://clairetech.uk";
 const sitemap = `<?xml version="1.0" encoding="UTF-8"?>
 <urlset xmlns="http://www.sitemaps.org/schemas/sitemap/0.9">
 ${seoPaths
-  .map(
-    (path) =>
-      `  <url><loc>${siteUrl}${path === "/" ? "/" : path}</loc></url>`,
-  )
+  .map((path) => `  <url><loc>${siteUrl}${path === "/" ? "/" : path}</loc></url>`)
   .join("\n")}
 </urlset>
 `;

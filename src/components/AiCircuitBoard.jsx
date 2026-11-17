@@ -28,8 +28,18 @@ const connections = [
 }));
 
 const technologies = [
-  "AI", "Java", "Spring Boot", "Spring AI", "JavaScript", "TypeScript", "Node.js",
-  "React", "SQL", "NoSQL", "Azure", "AWS",
+  "AI",
+  "Java",
+  "Spring Boot",
+  "Spring AI",
+  "JavaScript",
+  "TypeScript",
+  "Node.js",
+  "React",
+  "SQL",
+  "NoSQL",
+  "Azure",
+  "AWS",
 ];
 
 const waveSamples = Array.from({ length: 41 }, (_, index) => {
@@ -64,7 +74,9 @@ function BinaryReadout({ reducedMotion }) {
         {[0, 4, 8, 12].map((offset) => (
           <span className="ai-map-register-group" key={offset}>
             {Array.from(digits.slice(offset, offset + 4), (bit, index) => (
-              <span data-bit={bit} key={index}>{bit}</span>
+              <span data-bit={bit} key={index}>
+                {bit}
+              </span>
             ))}
           </span>
         ))}
@@ -90,10 +102,13 @@ const findRoute = (from, to) => {
       visited.add(next);
       queue.push({
         station: next,
-        legs: [...legs, {
-          id: connection.id,
-          points: forwards ? connection.points : [...connection.points].reverse(),
-        }],
+        legs: [
+          ...legs,
+          {
+            id: connection.id,
+            points: forwards ? connection.points : [...connection.points].reverse(),
+          },
+        ],
       });
     }
   }
@@ -102,7 +117,7 @@ const findRoute = (from, to) => {
 };
 
 const routeFrames = (route) => {
-  const points = route.flatMap(({ points }, index) => index === 0 ? points : points.slice(1));
+  const points = route.flatMap(({ points }, index) => (index === 0 ? points : points.slice(1)));
   let distance = 0;
   const frames = points.map(([x, y], index) => {
     if (index > 0) {
@@ -122,9 +137,9 @@ const routeFrames = (route) => {
 const patrolFrames = [
   ["plan", "prototype", "integrate", "models", "plan"],
   ["data", "test", "launch", "models", "data"],
-].map((stops) => routeFrames(
-  stops.slice(1).flatMap((station, index) => findRoute(stops[index], station)),
-));
+].map((stops) =>
+  routeFrames(stops.slice(1).flatMap((station, index) => findRoute(stops[index], station))),
+);
 
 export default function AiCircuitBoard() {
   const titleId = useId();
@@ -134,10 +149,12 @@ export default function AiCircuitBoard() {
   const route = useMemo(() => {
     if (!to || from < to) return findRoute(from, to);
 
-    return findRoute(to, from).reverse().map(({ id, points }) => ({
-      id,
-      points: [...points].reverse(),
-    }));
+    return findRoute(to, from)
+      .reverse()
+      .map(({ id, points }) => ({
+        id,
+        points: [...points].reverse(),
+      }));
   }, [from, to]);
   const activeConnections = new Map(route.map(({ id, points }) => [id, points]));
   const boardRef = useRef(null);
@@ -147,9 +164,9 @@ export default function AiCircuitBoard() {
     const board = boardRef.current;
     const measure = () => {
       const { clientWidth: width, clientHeight: height } = board;
-      setBoardSize((previous) => previous.width === width && previous.height === height
-        ? previous
-        : { width, height });
+      setBoardSize((previous) =>
+        previous.width === width && previous.height === height ? previous : { width, height },
+      );
     };
     measure();
     if (typeof ResizeObserver !== "function") return;
@@ -175,18 +192,24 @@ export default function AiCircuitBoard() {
     const bots = [...boardRef.current.querySelectorAll(".ai-map-bot")];
     const frames = routeFrames(route);
     const duration = Math.max(4000, frames.length * 680);
-    animations.current = bots.filter((bot) => typeof bot.animate === "function").map((bot, index) => {
-      const patrol = bot.dataset.patrol;
-      if (patrol !== undefined) {
-        const patrolDuration = patrol === "0" ? 12000 : 14500;
-        return bot.animate(patrolFrames[patrol], {
-          duration: patrolDuration,
-          delay: patrol === "0" ? -2200 : -7600,
+    animations.current = bots
+      .filter((bot) => typeof bot.animate === "function")
+      .map((bot, index) => {
+        const patrol = bot.dataset.patrol;
+        if (patrol !== undefined) {
+          const patrolDuration = patrol === "0" ? 12000 : 14500;
+          return bot.animate(patrolFrames[patrol], {
+            duration: patrolDuration,
+            delay: patrol === "0" ? -2200 : -7600,
+            iterations: Infinity,
+          });
+        }
+        return bot.animate(frames, {
+          duration,
+          delay: (index * -duration) / 2,
           iterations: Infinity,
         });
-      }
-      return bot.animate(frames, { duration, delay: index * -duration / 2, iterations: Infinity });
-    });
+      });
 
     return () => {
       animations.current.forEach((animation) => animation.cancel());
@@ -195,9 +218,11 @@ export default function AiCircuitBoard() {
   }, [route, reducedMotion]);
 
   const selectStation = (station) => {
-    setEndpoints((current) => current.to || current.from === station
-      ? { from: station, to: null }
-      : { from: current.from, to: station });
+    setEndpoints((current) =>
+      current.to || current.from === station
+        ? { from: station, to: null }
+        : { from: current.from, to: station },
+    );
   };
 
   return (
@@ -216,13 +241,25 @@ export default function AiCircuitBoard() {
       <div className="ai-circuit-ticker">
         <div className="ai-circuit-ticker-track">
           {[false, true].map((duplicate) => (
-            <ul key={String(duplicate)} aria-label={duplicate ? undefined : "Technologies"} aria-hidden={duplicate || undefined}>
-              {technologies.map((technology) => <li key={technology}>{technology}</li>)}
+            <ul
+              key={String(duplicate)}
+              aria-label={duplicate ? undefined : "Technologies"}
+              aria-hidden={duplicate || undefined}
+            >
+              {technologies.map((technology) => (
+                <li key={technology}>{technology}</li>
+              ))}
             </ul>
           ))}
         </div>
       </div>
-      <div className="ai-map" role="group" aria-label="AI project map" style={{ "--wave-mask": circuitWaveMask }} ref={boardRef}>
+      <div
+        className="ai-map"
+        role="group"
+        aria-label="AI project map"
+        style={{ "--wave-mask": circuitWaveMask }}
+        ref={boardRef}
+      >
         <span
           className="ai-map-charge"
           style={{
@@ -237,11 +274,16 @@ export default function AiCircuitBoard() {
           const [start, end] = activePoints || points;
           const [x, y] = start;
           const [nextX, nextY] = end;
-          const dx = (nextX - x) * boardSize.width / 100;
-          const dy = (nextY - y) * boardSize.height / 100;
+          const dx = ((nextX - x) * boardSize.width) / 100;
+          const dy = ((nextY - y) * boardSize.height) / 100;
           const angle = Math.atan2(dy, dx);
           return (
-            <div className="ai-map-track" data-active={Boolean(activePoints)} key={id} aria-hidden="true">
+            <div
+              className="ai-map-track"
+              data-active={Boolean(activePoints)}
+              key={id}
+              aria-hidden="true"
+            >
               <span
                 className="ai-map-segment"
                 style={{
@@ -251,43 +293,69 @@ export default function AiCircuitBoard() {
                   "--vector-turn": `${angle}rad`,
                 }}
               >
-                <span className="ai-map-vector-pulse" style={{ animationDelay: `${traceIndex * -.63}s` }} />
+                <span
+                  className="ai-map-vector-pulse"
+                  style={{ animationDelay: `${traceIndex * -0.63}s` }}
+                />
               </span>
               <span
                 className="ai-map-spark"
                 style={{
                   left: `${(x + nextX) / 2}%`,
                   top: `${(y + nextY) / 2}%`,
-                  animationDelay: `${traceIndex * -.67}s`,
+                  animationDelay: `${traceIndex * -0.67}s`,
                 }}
               />
             </div>
           );
         })}
         {patrolFrames.map((_, index) => (
-          <span className="ai-map-bot" data-patrol={index} aria-hidden="true" key={`patrol-${index}`}><Icon name="ai" /></span>
-        ))}
-        {to && [0, 1].map((bot) => (
-          <span className="ai-map-bot" aria-hidden="true" key={bot}><Icon name="ai" /></span>
-        ))}
-        {Object.entries(stations).map(([id, { label, icon, point: [x, y] }]) => (
-          <button
-            className="ai-map-station"
-            type="button"
-            data-core={id === "models" || undefined}
-            data-endpoint={id === from ? "start" : id === to ? "end" : undefined}
-            aria-pressed={id === from || id === to}
-            onClick={() => selectStation(id)}
-            style={{ left: `${x}%`, top: `${y}%` }}
-            key={id}
+          <span
+            className="ai-map-bot"
+            data-patrol={index}
+            aria-hidden="true"
+            key={`patrol-${index}`}
           >
-            <span className="ai-map-station-icon"><Icon name={icon} /></span>
-            <span className="ai-map-station-label">{label}</span>
-          </button>
+            <Icon name="ai" />
+          </span>
         ))}
+        {to &&
+          [0, 1].map((bot) => (
+            <span className="ai-map-bot" aria-hidden="true" key={bot}>
+              <Icon name="ai" />
+            </span>
+          ))}
+        {Object.entries(stations).map(
+          ([
+            id,
+            {
+              label,
+              icon,
+              point: [x, y],
+            },
+          ]) => (
+            <button
+              className="ai-map-station"
+              type="button"
+              data-core={id === "models" || undefined}
+              data-endpoint={id === from ? "start" : id === to ? "end" : undefined}
+              aria-pressed={id === from || id === to}
+              onClick={() => selectStation(id)}
+              style={{ left: `${x}%`, top: `${y}%` }}
+              key={id}
+            >
+              <span className="ai-map-station-icon">
+                <Icon name={icon} />
+              </span>
+              <span className="ai-map-station-label">{label}</span>
+            </button>
+          ),
+        )}
       </div>
       <p className="visually-hidden" aria-live="polite">
-        {to ? `${stations[from].label} to ${stations[to].label}.` : `Starting at ${stations[from].label}. Select another station as your destination.`}
+        {to
+          ? `${stations[from].label} to ${stations[to].label}.`
+          : `Starting at ${stations[from].label}. Select another station as your destination.`}
       </p>
     </section>
   );

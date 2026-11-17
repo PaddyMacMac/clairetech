@@ -67,8 +67,7 @@ const App = () => {
 
   useEffect(() => {
     const targetId =
-      path.split("#")[1] ||
-      (isMobileLayout ? mobileSectionByRoute[currentPath] : undefined);
+      path.split("#")[1] || (isMobileLayout ? mobileSectionByRoute[currentPath] : undefined);
 
     if (targetId) {
       requestAnimationFrame(() => {

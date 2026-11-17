@@ -26,11 +26,10 @@ const HomePage = () => (
                 <HeadingLines accent="Guided by experience.">Put AI to work.</HeadingLines>
               </h1>
               <p className="hero-copy">
-                Not sure where to start with AI? We help UK businesses use it
-                on the work that eats their week: enquiries, quotes, admin and
-                documents. Begin with a {READINESS_REVIEW_PRICE} AI Readiness
-                Review, work with a developer by the hour at {HOURLY_RATE}, or
-                have us build it for you.
+                Not sure where to start with AI? We help UK businesses use it on the work that eats
+                their week: enquiries, quotes, admin and documents. Begin with a{" "}
+                {READINESS_REVIEW_PRICE} AI Readiness Review, work with a developer by the hour at{" "}
+                {HOURLY_RATE}, or have us build it for you.
               </p>
               <div className="actions">
                 <Button to="/ai-consultancy#readiness">

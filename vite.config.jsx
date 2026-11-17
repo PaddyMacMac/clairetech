@@ -16,9 +16,7 @@ export default defineConfig({
         entryFileNames: "assets/app-[hash].js",
         chunkFileNames: "assets/js/[name]-[hash].js",
         assetFileNames: (asset) =>
-          asset.name?.endsWith(".css")
-            ? "assets/app-[hash].css"
-            : "assets/[name]-[hash][extname]",
+          asset.name?.endsWith(".css") ? "assets/app-[hash].css" : "assets/[name]-[hash][extname]",
       },
     },
   },

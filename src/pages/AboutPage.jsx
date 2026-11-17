@@ -42,13 +42,20 @@ const AboutPage = () => (
             <HeadingLines accent="Technology in service.">Business needs first.</HeadingLines>
           </h2>
           <p>
-            We translate business requirements into software that fits your processes. Each project begins with an agreed scope, delivery plan and acceptance criteria, so you understand what will be built and how the result will be assessed.
+            We translate business requirements into software that fits your processes. Each project
+            begins with an agreed scope, delivery plan and acceptance criteria, so you understand
+            what will be built and how the result will be assessed.
           </p>
           <p>
-            You can work with us three ways: hourly AI consultancy to build with expert help, managed or fixed-price websites, or custom applications quoted after scoping. We assess existing systems, data and operational requirements before recommending an approach.
+            You can work with us three ways: hourly AI consultancy to build with expert help,
+            managed or fixed-price websites, or custom applications quoted after scoping. We assess
+            existing systems, data and operational requirements before recommending an approach.
           </p>
           <p>
-            We build with Java and Spring Boot, React, SQL databases and established cloud platforms. Code review, automated testing, documentation and a planned handover support reliable delivery and maintainable systems. Our hourly AI consultancy helps you plan, build and launch your own project with a developer beside you.
+            We build with Java and Spring Boot, React, SQL databases and established cloud
+            platforms. Code review, automated testing, documentation and a planned handover support
+            reliable delivery and maintainable systems. Our hourly AI consultancy helps you plan,
+            build and launch your own project with a developer beside you.
           </p>
         </div>
         <div className="about-principles-circuit">
@@ -63,10 +70,7 @@ const AboutPage = () => (
     </section>
     <section className="section services-section">
       <div className="container">
-        <SectionTitle
-          label="HOW DELIVERY WORKS"
-          title="Clarity at every stage."
-        />
+        <SectionTitle label="HOW DELIVERY WORKS" title="Clarity at every stage." />
         <Process />
       </div>
     </section>

@@ -7,7 +7,7 @@ directly. The old `/services` and `/packages` addresses redirect to the new page
 
 ## Services and pricing
 
-- AI consultancy costs £40 per hour.
+- AI consultancy costs £65 per hour.
 - Managed website plans are Website Essentials (£29/month), Website Business
   (£59/month), and AI Website (£99/month).
 - Fixed-price website packages are self-hosted five-page static (£149), hosted
@@ -61,6 +61,7 @@ Use Node.js 24, then run:
 ```sh
 npm ci
 npm run dev
+npm run format:check
 npm test
 npm run build
 ```

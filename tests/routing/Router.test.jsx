@@ -23,13 +23,9 @@ describe("RouterProvider and AppLink", () => {
 
     fireEvent.click(screen.getByRole("link", { name: "Services" }));
 
-    expect(screen.getByLabelText("Current path")).toHaveTextContent(
-      "/services",
-    );
+    expect(screen.getByLabelText("Current path")).toHaveTextContent("/services");
     expect(window.location.pathname).toBe("/services");
-    expect(
-      screen.getByRole("link", { name: "Services" }),
-    ).toHaveAttribute("aria-current", "page");
+    expect(screen.getByRole("link", { name: "Services" })).toHaveAttribute("aria-current", "page");
   });
 
   it("does not intercept modified clicks", () => {

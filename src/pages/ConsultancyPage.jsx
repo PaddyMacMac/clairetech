@@ -1,4 +1,11 @@
-import { Button, Eyebrow, HeadingLines, Icon, PageHero, SectionTitle } from "../components/SiteComponents.jsx";
+import {
+  Button,
+  Eyebrow,
+  HeadingLines,
+  Icon,
+  PageHero,
+  SectionTitle,
+} from "../components/SiteComponents.jsx";
 import WorkflowCircuit from "../components/WorkflowCircuit.jsx";
 import { HOURLY_RATE, READINESS_REVIEW_PRICE, VAT_NOTE } from "../data/siteContent.jsx";
 import { consultancySteps, consultancyTopics } from "../data/packages.jsx";
@@ -20,10 +27,9 @@ const ConsultancyPage = () => (
             <HeadingLines accent="Fixed price. Written plan.">AI Readiness Review.</HeadingLines>
           </h2>
           <p>
-            A 90-minute session to understand how you work, followed by a
-            clear plan you can act on, with or without us. {READINESS_REVIEW_PRICE},
-            fixed, and credited against an AI Pilot or build booked within 30
-            days.
+            A 90-minute session to understand how you work, followed by a clear plan you can act on,
+            with or without us. {READINESS_REVIEW_PRICE}, fixed, and credited against an AI Pilot or
+            build booked within 30 days.
           </p>
           <p className="small">{VAT_NOTE}</p>
           <Button to="/contact#readiness">Book a Readiness Review</Button>
@@ -52,10 +58,9 @@ const ConsultancyPage = () => (
             <HeadingLines accent="Book only what you need.">{HOURLY_RATE} an hour.</HeadingLines>
           </h2>
           <p>
-            Work with an experienced full-stack and AI developer who will plan
-            the project with you, build alongside you and make sure it is ready
-            for real users. Ideal if you are using AI tools to create your own
-            site or app and want it done properly.
+            Work with an experienced full-stack and AI developer who will plan the project with you,
+            build alongside you and make sure it is ready for real users. Ideal if you are using AI
+            tools to create your own site or app and want it done properly.
           </p>
           <p className="small">{VAT_NOTE}</p>
           <div className="actions">

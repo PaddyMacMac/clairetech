@@ -31,13 +31,11 @@ const escapeAttribute = (value) =>
     .replace(/>/g, "&gt;");
 
 // "<" is escaped so the JSON can never close the script tag early.
-const serialiseJsonLd = (data) =>
-  JSON.stringify(data).replace(/</g, "\\u003c");
+const serialiseJsonLd = (data) => JSON.stringify(data).replace(/</g, "\\u003c");
 
 const fallbackSeo = {
   title: `${SITE_NAME} | AI consultancy, websites & applications`,
-  description:
-    "AI consultancy, websites and custom applications from ClaireTech, Manchester.",
+  description: "AI consultancy, websites and custom applications from ClaireTech, Manchester.",
 };
 
 // Everything that goes in <head> for one page, as an HTML string.
@@ -91,15 +89,11 @@ export const buildHead = (path) => {
   }
 
   if (BING_SITE_VERIFICATION) {
-    lines.push(
-      `<meta name="msvalidate.01" content="${escapeAttribute(BING_SITE_VERIFICATION)}">`,
-    );
+    lines.push(`<meta name="msvalidate.01" content="${escapeAttribute(BING_SITE_VERIFICATION)}">`);
   }
 
   if (jsonLd) {
-    lines.push(
-      `<script type="application/ld+json">${serialiseJsonLd(jsonLd)}</script>`,
-    );
+    lines.push(`<script type="application/ld+json">${serialiseJsonLd(jsonLd)}</script>`);
   }
 
   return lines.join("\n    ");

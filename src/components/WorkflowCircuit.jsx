@@ -6,7 +6,11 @@ export default function WorkflowCircuit({ title, listLabel, steps, caption, foot
   const titleId = useId();
 
   return (
-    <section className="workflow-circuit" aria-labelledby={titleId} style={{ "--wave-mask": circuitWaveMask }}>
+    <section
+      className="workflow-circuit"
+      aria-labelledby={titleId}
+      style={{ "--wave-mask": circuitWaveMask }}
+    >
       <div className="workflow-circuit-header">
         <h3 id={titleId}>
           <span className="status-dot" aria-hidden="true" />
@@ -28,7 +32,9 @@ export default function WorkflowCircuit({ title, listLabel, steps, caption, foot
             <div className="workflow-circuit-node" data-highlight={highlight || undefined}>
               <Icon name={icon} />
               <div className="workflow-circuit-copy">
-                <span className="workflow-circuit-label">0{index + 1} / {label}</span>
+                <span className="workflow-circuit-label">
+                  0{index + 1} / {label}
+                </span>
                 <strong>{text}</strong>
               </div>
               {status && <span className="workflow-circuit-status">{status}</span>}
@@ -39,7 +45,9 @@ export default function WorkflowCircuit({ title, listLabel, steps, caption, foot
       </ol>
       {footer && (
         <div className="workflow-circuit-footer">
-          {footer.map(item => <span key={item}>{item}</span>)}
+          {footer.map((item) => (
+            <span key={item}>{item}</span>
+          ))}
         </div>
       )}
     </section>

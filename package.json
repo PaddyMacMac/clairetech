@@ -7,6 +7,8 @@
     "dev": "vite --config vite.config.jsx --host 127.0.0.1 --port 5173 --strictPort",
     "build": "vite build --config vite.config.jsx && node scripts/prerender.mjs",
     "preview": "vite preview --config vite.config.jsx --host 127.0.0.1 --port 4173 --strictPort",
+    "format": "prettier --write .",
+    "format:check": "prettier --check .",
     "test": "vitest run --config vite.config.jsx",
     "test:watch": "vitest --config vite.config.jsx"
   },
@@ -22,6 +24,7 @@
     "@testing-library/user-event": "^14.6.8",
     "@vitejs/plugin-react": "^6.2.1",
     "jsdom": "^31.0.0",
+    "prettier": "^3.10.1",
     "vite": "^8.3.6",
     "vitest": "^5.1.0"
   }

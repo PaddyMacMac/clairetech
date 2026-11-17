@@ -25,9 +25,7 @@ export const usePageMetadata = ({ path }) => {
     updateMetaContent('meta[property="og:url"]', canonicalUrl);
     updateMetaContent('meta[name="twitter:title"]', seo.title);
     updateMetaContent('meta[name="twitter:description"]', seo.description);
-    document
-      .querySelector('link[rel="canonical"]')
-      ?.setAttribute("href", canonicalUrl);
+    document.querySelector('link[rel="canonical"]')?.setAttribute("href", canonicalUrl);
     document
       .querySelector('link[rel="alternate"][hreflang="en-GB"]')
       ?.setAttribute("href", canonicalUrl);

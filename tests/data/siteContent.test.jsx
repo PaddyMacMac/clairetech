@@ -1,22 +1,10 @@
 import { describe, expect, it } from "vitest";
-import {
-  HOURLY_RATE,
-  VAT_NOTE,
-  faqItems,
-  offerings,
-} from "../../src/data/siteContent.jsx";
-import {
-  applicationPackages,
-  websitePlans,
-} from "../../src/data/packages.jsx";
+import { HOURLY_RATE, VAT_NOTE, faqItems, offerings } from "../../src/data/siteContent.jsx";
+import { applicationPackages, websitePlans } from "../../src/data/packages.jsx";
 
 describe("offerings", () => {
   it("leads with AI consultancy, then websites and applications", () => {
-    expect(offerings.map(({ id }) => id)).toEqual([
-      "consultancy",
-      "websites",
-      "applications",
-    ]);
+    expect(offerings.map(({ id }) => id)).toEqual(["consultancy", "websites", "applications"]);
   });
 
   it("states the hourly consultancy rate", () => {
@@ -32,11 +20,7 @@ describe("packages", () => {
   });
 
   it("offers an AI pilot plus web and desktop applications", () => {
-    expect(applicationPackages.map(({ id }) => id)).toEqual([
-      "pilot",
-      "web-app",
-      "desktop-app",
-    ]);
+    expect(applicationPackages.map(({ id }) => id)).toEqual(["pilot", "web-app", "desktop-app"]);
   });
 });
 
