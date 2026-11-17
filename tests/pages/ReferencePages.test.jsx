@@ -138,7 +138,7 @@ describe('Reference redesign', () => {
     fireEvent.click(within(screen.getByRole('navigation', { name: 'Main navigation' })).getByRole('link', { name: 'Websites' }));
     expect(screen.getByRole('button', { name: /Menu/ })).toHaveAttribute('aria-expanded', 'false');
   });
-  it('uses one-page section navigation on mobile while retaining the current route pages on desktop', async () => {
+  it('uses one-page section navigation on mobile while retaining routed desktop pages', async () => {
     vi.stubGlobal('matchMedia', vi.fn().mockReturnValue({
       matches: true,
       addEventListener: vi.fn(),
@@ -146,7 +146,14 @@ describe('Reference redesign', () => {
     }));
     mount('/about');
 
-    const navigation = screen.getByRole('navigation', { name: 'Page sections' });
+    const navigation = document.getElementById('mobile-page-navigation');
+    expect(navigation).toHaveAttribute('aria-label', 'Page sections');
+    const menuButton = screen.getByRole('button', { name: /Menu/ });
+    expect(menuButton).toHaveAttribute('aria-controls', 'navigation mobile-page-navigation');
+    expect(navigation).not.toBeVisible();
+    fireEvent.click(menuButton);
+    expect(menuButton).toHaveAttribute('aria-expanded', 'true');
+    expect(navigation).toBeVisible();
     expect(within(navigation).getAllByRole('link')).toHaveLength(9);
     expect(screen.getAllByRole('heading', { level: 1 })).toHaveLength(1);
     expect(document.getElementById('mobile-websites')).toBeInTheDocument();
@@ -162,6 +169,17 @@ describe('Reference redesign', () => {
     await waitFor(() => {
       expect(document.getElementById('mobile-websites').scrollIntoView).toHaveBeenCalled();
     });
+  });
+  it('navigates desktop links inside the app without a browser reload', () => {
+    mount('/');
+    const navigation = screen.getByRole('navigation', { name: 'Main navigation' });
+    const link = within(navigation).getByRole('link', { name: /Websites/ });
+    const pushState = vi.spyOn(history, 'pushState');
+    expect(link).toHaveAttribute('href', '/websites');
+    fireEvent.click(link);
+    expect(pushState).toHaveBeenCalled();
+    expect(location.pathname).toBe('/websites');
+    expect(screen.getByRole('heading', { level: 1 })).toHaveTextContent('Websites that work.');
   });
   it('reveals the selected FAQ answer with an associated accessible panel', () => {
     mount('/faqs');

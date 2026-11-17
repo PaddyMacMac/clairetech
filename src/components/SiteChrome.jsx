@@ -50,7 +50,7 @@ export const Header = () => {
           type="button"
           className="menu navbar-toggler"
           aria-expanded={open}
-          aria-controls="navigation"
+          aria-controls="navigation mobile-page-navigation"
           onClick={() => setOpen((isOpen) => !isOpen)}
         >
           <Icon name={open ? "close" : "menu"} />
@@ -70,7 +70,12 @@ export const Header = () => {
             ))}
           </div>
         </nav>
-        <nav className="mobile-nav" aria-label="Page sections">
+        <nav
+          id="mobile-page-navigation"
+          className={`mobile-nav ${open ? "is-open" : ""}`}
+          aria-label="Page sections"
+          hidden={!open}
+        >
           {mobileNavigation.map(([to, label, sectionId]) => (
             <AppLink
               className="mobile-nav-link"
