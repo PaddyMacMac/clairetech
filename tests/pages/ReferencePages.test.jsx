@@ -1,5 +1,5 @@
 import { fireEvent, render, screen, waitFor, within } from "@testing-library/react";
-import { describe, expect, it } from "vitest";
+import { describe, expect, it, vi } from "vitest";
 import App from "../../src/App.jsx";
 import { RouterProvider } from "../../src/routing/Router.jsx";
 
@@ -137,6 +137,31 @@ describe('Reference redesign', () => {
     fireEvent.click(screen.getByRole('button', { name: /Menu/ }));
     fireEvent.click(within(screen.getByRole('navigation', { name: 'Main navigation' })).getByRole('link', { name: 'Websites' }));
     expect(screen.getByRole('button', { name: /Menu/ })).toHaveAttribute('aria-expanded', 'false');
+  });
+  it('uses one-page section navigation on mobile while retaining the current route pages on desktop', async () => {
+    vi.stubGlobal('matchMedia', vi.fn().mockReturnValue({
+      matches: true,
+      addEventListener: vi.fn(),
+      removeEventListener: vi.fn(),
+    }));
+    mount('/about');
+
+    const navigation = screen.getByRole('navigation', { name: 'Page sections' });
+    expect(within(navigation).getAllByRole('link')).toHaveLength(9);
+    expect(screen.getAllByRole('heading', { level: 1 })).toHaveLength(1);
+    expect(document.getElementById('mobile-websites')).toBeInTheDocument();
+    expect(document.querySelector('#mobile-about .page-hero .eyebrow')).toHaveTextContent('About');
+    expect(document.querySelector('#mobile-about .hero-office-scene img')).toHaveAttribute(
+      'alt',
+      'A software team collaborating on development and testing',
+    );
+
+    fireEvent.click(within(navigation).getByRole('link', { name: 'Websites' }));
+    expect(location.pathname).toBe('/');
+    expect(location.hash).toBe('#mobile-websites');
+    await waitFor(() => {
+      expect(document.getElementById('mobile-websites').scrollIntoView).toHaveBeenCalled();
+    });
   });
   it('reveals the selected FAQ answer with an associated accessible panel', () => {
     mount('/faqs');

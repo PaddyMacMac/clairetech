@@ -1,6 +1,6 @@
 import { useEffect, useState } from "react";
 import { AppLink, useRouter } from "../routing/Router.jsx";
-import { navigation } from "../data/siteContent.jsx";
+import { mobileNavigation, navigation } from "../data/siteContent.jsx";
 import { Icon } from "./SiteComponents.jsx";
 
 export const Brand = () => (
@@ -25,7 +25,7 @@ export const Brand = () => (
 
 export const Header = () => {
   const [open, setOpen] = useState(false);
-  const { path } = useRouter();
+  const { path, hash } = useRouter();
 
   useEffect(() => {
     setOpen(false);
@@ -69,6 +69,18 @@ export const Header = () => {
               </AppLink>
             ))}
           </div>
+        </nav>
+        <nav className="mobile-nav" aria-label="Page sections">
+          {mobileNavigation.map(([to, label, sectionId]) => (
+            <AppLink
+              className="mobile-nav-link"
+              key={to}
+              to={`/#${sectionId}`}
+              aria-current={hash === sectionId ? "location" : undefined}
+            >
+              {label}
+            </AppLink>
+          ))}
         </nav>
       </div>
     </header>

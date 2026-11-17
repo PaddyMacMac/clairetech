@@ -1,3 +1,4 @@
+import { createContext, useContext } from "react";
 import iconExternal from "bootstrap-icons/icons/box-arrow-up-right.svg?raw";
 import iconAbout from "bootstrap-icons/icons/info-circle.svg?raw";
 import icon_forward from "bootstrap-icons/icons/arrow-right.svg?raw";
@@ -46,6 +47,8 @@ import iconWeb from "bootstrap-icons/icons/window.svg?raw";
 import iconWhatsApp from "bootstrap-icons/icons/whatsapp.svg?raw";
 import { HOURLY_RATE, navigation } from "../data/siteContent.jsx";
 import { AppLink, useRouter } from "../routing/Router.jsx";
+
+export const PageSectionContext = createContext(null);
 
 const icons = {
   external: iconExternal,
@@ -200,11 +203,13 @@ const heroScenes = {
   "/privacy": ["privacy", "Office professionals reviewing access to business documents"],
   "/solutions": ["solutions", "A team using connected business applications and reporting tools"],
 };
-export const HeroInfographic = () => { const {path} = useRouter(); const [scene,description] = heroScenes[path.split("#")[0]] || heroScenes["/"]; return <div className="hero-office-scene"><img src={`/assets/img/heroes/${scene}.webp`} alt={description} width="1200" height="900" decoding="async" fetchPriority="high" /></div>; };
+export const HeroInfographic = () => { const {path} = useRouter(); const pageSectionRoute = useContext(PageSectionContext); const route = pageSectionRoute || path.split("#")[0]; const [scene,description] = heroScenes[route] || heroScenes["/"]; return <div className="hero-office-scene"><img src={`/assets/img/heroes/${scene}.webp`} alt={description} width="1200" height="900" decoding="async" fetchPriority="high" /></div>; };
 export const PageHero = ({ label, tagline, title, accent, text }) => {
   const { path } = useRouter();
-  const route = path.split("#")[0];
+  const pageSectionRoute = useContext(PageSectionContext);
+  const route = pageSectionRoute || path.split("#")[0];
   const [, navLabel, navIcon] = navigation.find(([url]) => url === route) || [];
+  const Heading = pageSectionRoute ? "h2" : "h1";
   return (
     <section className="page-hero">
       <div className="container page-hero-layout">
@@ -214,9 +219,9 @@ export const PageHero = ({ label, tagline, title, accent, text }) => {
             label={navLabel || label}
             tagline={tagline}
           />
-          <h1 className="hero-title">
+          <Heading className="hero-title">
             <HeadingLines accent={accent}>{title}</HeadingLines>
-          </h1>
+          </Heading>
           <p>{text}</p>
         </div>
         <HeroInfographic />

@@ -24,6 +24,33 @@ export const navigation = [
   ["/contact", "Contact", "mail"],
 ];
 
+export const mobileSectionByRoute = {
+  "/": "mobile-home",
+  "/ai-consultancy": "mobile-consultancy",
+  "/websites": "mobile-websites",
+  "/applications": "mobile-applications",
+  "/portfolio": "mobile-portfolio",
+  "/about": "mobile-about",
+  "/faqs": "mobile-faqs",
+  "/contact": "mobile-contact",
+  "/solutions": "mobile-solutions",
+  "/privacy": "mobile-privacy",
+};
+
+export const mobileNavigation = [
+  ...navigation.slice(0, 4).map(([path, label]) => [
+    path,
+    label,
+    mobileSectionByRoute[path],
+  ]),
+  ["/solutions", "Solutions", mobileSectionByRoute["/solutions"]],
+  ...navigation.slice(4).map(([path, label]) => [
+    path,
+    label,
+    mobileSectionByRoute[path],
+  ]),
+];
+
 export const offerings = [
   {
     id: "consultancy",

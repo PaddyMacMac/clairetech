@@ -1,6 +1,11 @@
-import { useEffect } from "react";
+import { useEffect, useState } from "react";
 import { Footer, Header } from "./components/SiteChrome.jsx";
-import { FIXED_PRICE_WEBSITE_STARTING_PRICE, HOURLY_RATE, WEBSITE_PLAN_STARTING_PRICE } from "./data/siteContent.jsx";
+import {
+  FIXED_PRICE_WEBSITE_STARTING_PRICE,
+  HOURLY_RATE,
+  mobileSectionByRoute,
+  WEBSITE_PLAN_STARTING_PRICE,
+} from "./data/siteContent.jsx";
 import { usePageMetadata } from "./hooks/usePageMetadata.jsx";
 import AboutPage from "./pages/AboutPage.jsx";
 import ContactPage from "./pages/ContactPage.jsx";
@@ -13,6 +18,7 @@ import ApplicationsPage from "./pages/ApplicationsPage.jsx";
 import ConsultancyPage from "./pages/ConsultancyPage.jsx";
 import WebsitesPage from "./pages/WebsitesPage.jsx";
 import SolutionsPage from "./pages/SolutionsPage.jsx";
+import MobileOnePage from "./pages/MobileOnePage.jsx";
 import { useRouter } from "./routing/Router.jsx";
 
 const pageRoutes = {
@@ -39,8 +45,20 @@ const redirects = { "/services": "/#services", "/packages": "/websites" };
 
 const App = () => {
   const { path, navigate } = useRouter();
+  const [isMobileLayout, setIsMobileLayout] = useState(false);
   const currentPath = path.split("#")[0];
   const redirectTo = redirects[currentPath];
+
+  useEffect(() => {
+    if (!window.matchMedia) return;
+
+    const mediaQuery = window.matchMedia("(max-width: 767.98px)");
+    const updateLayout = () => setIsMobileLayout(mediaQuery.matches);
+    updateLayout();
+    mediaQuery.addEventListener?.("change", updateLayout);
+
+    return () => mediaQuery.removeEventListener?.("change", updateLayout);
+  }, []);
 
   useEffect(() => {
     if (redirectTo) {
@@ -56,14 +74,16 @@ const App = () => {
   });
 
   useEffect(() => {
-    const targetId = path.split("#")[1];
+    const targetId =
+      path.split("#")[1] ||
+      (isMobileLayout ? mobileSectionByRoute[currentPath] : undefined);
 
     if (targetId) {
       requestAnimationFrame(() => {
         document.getElementById(targetId)?.scrollIntoView();
       });
     }
-  }, [path]);
+  }, [path, currentPath, isMobileLayout]);
 
   return (
     <>
@@ -72,7 +92,15 @@ const App = () => {
       </a>
       <Header />
       <main id="main" tabIndex="-1">
-        {Page ? <Page /> : <NotFoundPage />}
+        {Page ? (
+          isMobileLayout ? (
+            <MobileOnePage />
+          ) : (
+            <Page />
+          )
+        ) : (
+          <NotFoundPage />
+        )}
       </main>
       <Footer />
     </>
