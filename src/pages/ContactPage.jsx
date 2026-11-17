@@ -1,13 +1,9 @@
+import { trackEnquiry } from "../components/AnalyticsConsent.jsx";
 import { useEffect, useRef, useState } from "react";
 import { AppLink, useRouter } from "../routing/Router.jsx";
-import { Eyebrow, Icon, PageHero } from "../components/SiteComponents.jsx";
+import { Icon, PageHero } from "../components/SiteComponents.jsx";
 import { applicationPackages, fixedPriceWebsitePackages, websitePlans } from "../data/packages.jsx";
-import {
-  BUSINESS_PHONE,
-  HOURLY_RATE_LABEL,
-  READINESS_REVIEW_PRICE,
-  WHATSAPP_URL,
-} from "../data/siteContent.jsx";
+import { BUSINESS_PHONE, WHATSAPP_URL } from "../data/siteContent.jsx";
 
 const displayPhone = BUSINESS_PHONE.replace(/^(\+44)(\d{4})(\d{6})$/, "$1 $2 $3");
 
@@ -37,26 +33,35 @@ const getFormPayload = (form) =>
     ]),
   );
 
-const packageServices = {
-  readiness: `AI Readiness Review (${READINESS_REVIEW_PRICE}, fixed)`,
-  consultancy: `AI consultancy (${HOURLY_RATE_LABEL})`,
-  ...Object.fromEntries([
-    ...websitePlans.map(({ id, title, price }) => [id, `${title} (${price}/month)`]),
-    ...fixedPriceWebsitePackages.map(({ id, title, price }) => [id, `${title} (${price})`]),
-    ...applicationPackages.map(({ id, title, price }) => [id, `${title} (${price.toLowerCase()})`]),
-  ]),
-  automation: "AI agents and workflow automation",
-  modernise: "Modernise or support an old system",
-};
+const [intro, consultancy, websites, applications, other] = [
+  "Free 30-minute intro call",
+  "AI consultancy or Readiness Review",
+  "A website",
+  "An application or AI pilot",
+  "Something else",
+];
+const serviceOptions = [intro, consultancy, websites, applications, other];
 
-const serviceOptions = [...Object.values(packageServices), "Something else"];
+const enquiryServices = {
+  intro: [intro],
+  readiness: [consultancy, "AI Readiness Review"],
+  consultancy: [consultancy, "Hourly developer help"],
+  automation: [applications, "Workflow automation"],
+  modernise: [applications, "Modernising an existing system"],
+  ...Object.fromEntries(
+    [...websitePlans, ...fixedPriceWebsitePackages].map(({ id, title }) => [id, [websites, title]]),
+  ),
+  ...Object.fromEntries(applicationPackages.map(({ id, title }) => [id, [applications, title]])),
+};
 
 const ContactPage = () => {
   const { path, hash } = useRouter();
   const nameField = useRef(null);
   const enquiryTarget = path.split("#")[1] ?? hash;
-  const hasSelectedService = Object.hasOwn(packageServices, enquiryTarget);
-  const selectedService = hasSelectedService ? packageServices[enquiryTarget] : "Something else";
+  const selectedEnquiry = Object.hasOwn(enquiryServices, enquiryTarget)
+    ? enquiryServices[enquiryTarget]
+    : null;
+  const [selectedService, selectedPackage] = selectedEnquiry || [other];
   const [busy, setBusy] = useState(false);
   const [status, setStatus] = useState(null);
   const [errors, setErrors] = useState({});
@@ -74,7 +79,7 @@ const ContactPage = () => {
   };
 
   useEffect(() => {
-    if (enquiryTarget !== "enquiry" && !hasSelectedService) return;
+    if (enquiryTarget !== "enquiry" && !selectedEnquiry) return;
 
     const frame = window.requestAnimationFrame(() => {
       const field = nameField.current;
@@ -85,7 +90,7 @@ const ContactPage = () => {
     });
 
     return () => window.cancelAnimationFrame(frame);
-  }, [enquiryTarget, hasSelectedService]);
+  }, [enquiryTarget, selectedEnquiry]);
 
   const sendEnquiry = async (event) => {
     event.preventDefault();
@@ -107,10 +112,14 @@ const ContactPage = () => {
     setStatus(null);
 
     try {
+      const payload = getFormPayload(form);
+      if (selectedPackage && payload.service === selectedService) {
+        payload.service = selectedPackage;
+      }
       const response = await fetch("/api/contact.php", {
         method: "POST",
         headers: { "Content-Type": "application/json" },
-        body: JSON.stringify(getFormPayload(form)),
+        body: JSON.stringify(payload),
       });
       const data = await response.json();
 
@@ -118,6 +127,7 @@ const ContactPage = () => {
         throw new Error(data.message || "We could not send your enquiry. Please try again.");
       }
 
+      trackEnquiry();
       setStatus({
         ok: true,
         message:
@@ -142,105 +152,12 @@ const ContactPage = () => {
   return (
     <>
       <PageHero
-        tagline="Bring an idea, a question or a challenge."
-        title="Your next step"
-        accent="starts here."
-        text="Tell ClaireTech what takes up your time. A short description is enough to start a practical conversation."
+        title="Request a free"
+        accent="30-minute intro call"
+        text="Ask about website design, hosting, AI consultancy or custom software. We aim to reply within one working day."
       />
-      <section className="section">
+      <section className="section client-contact">
         <div className="container contact-grid">
-          <div className="contact-information">
-            <Eyebrow>START A PROJECT</Eyebrow>
-            <h2 className="section-title">Explore the options.</h2>
-            <div className="contact-location">
-              <Icon name="pin" />
-              <span>
-                <strong>Manchester, UK</strong>
-                <small>Working with businesses across the UK</small>
-              </span>
-            </div>
-            <div className="contact-methods">
-              <a
-                className="contact-method card"
-                href="mailto:info@clairetech.uk"
-                aria-label="Email info@clairetech.uk"
-              >
-                <span className="contact-method-header">
-                  <span className="icon-box">
-                    <Icon name="mail" />
-                  </span>
-                  <small>Email</small>
-                </span>
-                <span className="contact-method-footer">
-                  <strong>info@clairetech.uk</strong>
-                </span>
-              </a>
-              <a
-                className="contact-method card"
-                href={`tel:${BUSINESS_PHONE}`}
-                aria-label={`Call us ${displayPhone}`}
-              >
-                <span className="contact-method-header">
-                  <span className="icon-box">
-                    <Icon name="phone" />
-                  </span>
-                  <small>Call us</small>
-                </span>
-                <span className="contact-method-footer">
-                  <strong>{displayPhone}</strong>
-                </span>
-              </a>
-              <details className="whatsapp-chat" open>
-                <summary>
-                  <Icon name="whatsapp" />
-                  Chat on WhatsApp
-                </summary>
-                <div className="whatsapp-chat-body">
-                  <p className="whatsapp-chat-greeting">
-                    <strong>ClaireTech</strong>
-                    Hi! How can we help with your project?
-                  </p>
-                  <form
-                    className="whatsapp-chat-compose"
-                    aria-label="WhatsApp chat"
-                    action={WHATSAPP_URL}
-                    method="get"
-                    target="_blank"
-                    rel="noopener noreferrer"
-                  >
-                    <textarea
-                      className="form-control"
-                      aria-label="WhatsApp message"
-                      name="text"
-                      placeholder="Write your message…"
-                      rows="5"
-                      required
-                    />
-                    <button
-                      className="btn btn-primary button"
-                      type="submit"
-                      aria-label="Continue in WhatsApp"
-                    >
-                      <Icon name="send" />
-                    </button>
-                  </form>
-                </div>
-              </details>
-            </div>
-            <div className="next-steps card">
-              <div className="next-steps-heading">
-                <span className="icon-box">
-                  <Icon name="help" />
-                </span>
-                <h3>What happens next?</h3>
-              </div>
-              <ol className="list-group list-group-numbered list-group-flush">
-                <li className="list-group-item">We review your enquiry.</li>
-                <li className="list-group-item">We discuss what you need and the options.</li>
-                <li className="list-group-item">You receive a written scope and quote.</li>
-              </ol>
-            </div>
-          </div>
           <form
             className="enquiry card"
             onSubmit={sendEnquiry}
@@ -251,9 +168,8 @@ const ContactPage = () => {
           >
             <div className="enquiry-header">
               <div>
-                <span className="enquiry-kicker">PROJECT ENQUIRY</span>
-                <h2>Tell us what you have in mind.</h2>
-                <p>Tell us what you need. We’ll help define the next step.</p>
+                <h2>Send an enquiry</h2>
+                {selectedPackage && <p>Enquiring about {selectedPackage}</p>}
                 <span className="form-required-note">
                   Name, email and project details are required.
                 </span>
@@ -347,7 +263,7 @@ const ContactPage = () => {
                 We use your details to respond about your project.{" "}
                 <AppLink to="/privacy">Enquiry privacy</AppLink>.
               </p>
-              <button className="btn btn-primary button" disabled={busy} type="submit">
+              <button className="btn site-button button" disabled={busy} type="submit">
                 {busy ? "Sending your enquiry…" : "Send your enquiry"}
                 <Icon name="send" />
               </button>
@@ -361,6 +277,99 @@ const ContactPage = () => {
               )}
             </div>
           </form>
+          <div className="contact-information">
+            <h2 className="section-title">Contact ClaireTech</h2>
+            <div className="contact-location">
+              <Icon name="pin" />
+              <span>
+                <strong>Manchester, UK</strong>
+                <small>Working with businesses across the UK</small>
+              </span>
+            </div>
+            <div className="contact-methods">
+              <a
+                className="contact-method card"
+                href="mailto:info@clairetech.uk"
+                aria-label="Email info@clairetech.uk"
+              >
+                <span className="contact-method-header">
+                  <span className="icon-box">
+                    <Icon name="mail" />
+                  </span>
+                  <small>Email</small>
+                </span>
+                <span className="contact-method-footer">
+                  <strong>info@clairetech.uk</strong>
+                </span>
+              </a>
+              <a
+                className="contact-method card"
+                href={`tel:${BUSINESS_PHONE}`}
+                aria-label={`Call us ${displayPhone}`}
+              >
+                <span className="contact-method-header">
+                  <span className="icon-box">
+                    <Icon name="phone" />
+                  </span>
+                  <small>Call us</small>
+                </span>
+                <span className="contact-method-footer">
+                  <strong>{displayPhone}</strong>
+                </span>
+              </a>
+              <details className="whatsapp-chat">
+                <summary className="site-button">
+                  <Icon name="whatsapp" />
+                  Chat on WhatsApp
+                </summary>
+                <div className="whatsapp-chat-body">
+                  <p className="whatsapp-chat-greeting">
+                    <strong>ClaireTech</strong>
+                    Hi! How can we help with your project?
+                  </p>
+                  <form
+                    className="whatsapp-chat-compose"
+                    aria-label="WhatsApp chat"
+                    action={WHATSAPP_URL}
+                    method="get"
+                    target="_blank"
+                    rel="noopener noreferrer"
+                  >
+                    <textarea
+                      className="form-control"
+                      aria-label="WhatsApp message"
+                      name="text"
+                      placeholder="Write your message…"
+                      rows="5"
+                      required
+                    />
+                    <button
+                      className="btn site-button button"
+                      type="submit"
+                      aria-label="Continue in WhatsApp"
+                    >
+                      <Icon name="send" />
+                    </button>
+                  </form>
+                </div>
+              </details>
+            </div>
+            <details className="next-steps card card-disclosure" open>
+              <summary className="next-steps-heading">
+                <h3>
+                <span className="icon-box">
+                  <Icon name="help" />
+                </span>
+                  What happens next?
+                </h3>
+              </summary>
+              <ol className="list-group list-group-numbered list-group-flush">
+                <li className="list-group-item">We review your enquiry.</li>
+                <li className="list-group-item">We discuss what you need and the options.</li>
+                <li className="list-group-item">You receive a written scope and quote.</li>
+              </ol>
+            </details>
+          </div>
         </div>
       </section>
     </>

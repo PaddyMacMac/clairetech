@@ -12,7 +12,9 @@ const renderRouter = () =>
   render(
     <RouterProvider>
       <CurrentPath />
-      <AppLink to="/services">Services</AppLink>
+      <AppLink to="/services" trackCurrent>
+        Services
+      </AppLink>
     </RouterProvider>,
   );
 

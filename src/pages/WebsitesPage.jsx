@@ -1,39 +1,164 @@
-import { ConsultancyStrip, PackageGrid, PriceNote } from "../components/PageSections.jsx";
-import { PageHero, SectionTitle } from "../components/SiteComponents.jsx";
+import { PackageGrid, PriceNote } from "../components/PageSections.jsx";
+import { Button, Icon, PageHero } from "../components/SiteComponents.jsx";
+import { AppLink } from "../routing/Router.jsx";
 import { fixedPriceWebsitePackages, websitePlans } from "../data/packages.jsx";
-import { HOURLY_RATE_LABEL } from "../data/siteContent.jsx";
+import { FIXED_PRICE_WEBSITE_STARTING_PRICE, WEBSITE_PLAN_STARTING_PRICE } from "../data/siteContent.jsx";
+
+const features = [
+  ["Pages", "Up to 5", "Up to 15", "Up to 15"],
+  ["Business email", "1 mailbox", "3 mailboxes", "3 mailboxes"],
+  ["Monthly content changes", "—", "Included", "Included"],
+  ["Monitoring and priority support", "—", "Included", "Included"],
+  ["Website assistant", "—", "—", "Included"],
+];
+
+const PricingDisclosure = ({ id, icon, title, description, initiallyOpen = false, children }) => (
+  <details className="pricing-disclosure" id={id} open={initiallyOpen}>
+    <summary className="pricing-summary">
+      <span className="icon-box">
+        <Icon name={icon} />
+      </span>
+      <span className="pricing-summary-copy">
+        <strong>{title}</strong>
+        <span>{description}</span>
+      </span>
+    </summary>
+    {children}
+  </details>
+);
 
 const WebsitesPage = () => (
   <>
     <PageHero
-      tagline="Managed plans and fixed-price builds."
-      title="Websites that work."
-      accent="Built around your needs."
-      text="Choose a managed monthly plan with hosting, email and support, or a fixed-price static or WordPress website."
+      title="Website design"
+      accent="and hosting"
+      text={`Managed plans start at ${WEBSITE_PLAN_STARTING_PRICE} a month and include a domain, SSL, backups, a contact form, basic SEO and support. Fixed-price websites start at ${FIXED_PRICE_WEBSITE_STARTING_PRICE}.`}
     />
     <section className="section packages website-packages" id="plans">
       <div className="container">
-        <SectionTitle
-          label="MANAGED MONTHLY PLANS"
-          title="Pick the plan that fits."
-          text="Every monthly plan includes hosting, SSL, backups and support."
-        />
-        <PackageGrid items={websitePlans} />
-      </div>
-    </section>
-    <section className="section packages website-packages" id="fixed-price">
-      <div className="container">
-        <SectionTitle
-          label="FIXED-PRICE PACKAGES"
-          title="Choose your website package."
-          text="Choose a five-page static site or an editable WordPress site, with hosting options to suit you."
-        />
-        <PackageGrid items={fixedPriceWebsitePackages} />
+        <PricingDisclosure
+          id="monthly-plans"
+          icon="calendar"
+          title="Monthly website plans"
+          description="Compare page limits, business email, content updates and AI assistant features."
+          initiallyOpen
+        >
+          <div className="client-plan-comparison">
+            <table className="table align-middle">
+              <caption className="visually-hidden">Compare monthly website plans</caption>
+              <thead>
+                <tr>
+                  <th scope="col">Plan</th>
+                  {websitePlans.map((plan) => (
+                    <th scope="col" key={plan.id}>
+                      <div className="comparison-plan-heading">
+                        <div className="comparison-plan-meta">
+                          <span className="icon-box">
+                            <Icon name={plan.icon} />
+                          </span>
+                          <span className="comparison-plan-name">{plan.title}</span>
+                        </div>
+                        <span className="comparison-plan-audience">{plan.audience}</span>
+                        {plan.badge && <span className="comparison-plan-badge">{plan.badge}</span>}
+                      </div>
+                    </th>
+                  ))}
+                </tr>
+              </thead>
+              <tbody>
+                <tr className="comparison-price-row">
+                  <th scope="row">Monthly price</th>
+                  {websitePlans.map((plan) => (
+                    <td key={plan.id}>
+                      <strong className="comparison-plan-price">{plan.price}</strong>
+                      <span className="comparison-plan-period">{plan.period}</span>
+                    </td>
+                  ))}
+                </tr>
+                {features.map(([label, ...values]) => (
+                  <tr className="comparison-feature-row" key={label}>
+                    <th scope="row">{label}</th>
+                    {values.map((value, index) => (
+                      <td key={websitePlans[index].id}>
+                        {value === "Included" && <Icon name="check" className="comparison-check" />}
+                        {value}
+                      </td>
+                    ))}
+                  </tr>
+                ))}
+              </tbody>
+              <tfoot>
+                <tr className="comparison-action-row">
+                  <th scope="row">Enquire</th>
+                  {websitePlans.map((plan) => (
+                    <td key={plan.id}>
+                      <Button to={`/contact#${plan.id}`}>{plan.cta}</Button>
+                    </td>
+                  ))}
+                </tr>
+              </tfoot>
+            </table>
+          </div>
+          <div className="client-plan-cards">
+            <PackageGrid items={[websitePlans[1], websitePlans[0], websitePlans[2]]} />
+          </div>
+          <p className="client-plan-note">
+            We confirm any setup fee, minimum term, notice period and estimated build time in
+            writing before you commit. Fair-use limits apply to assistant conversations.
+          </p>
+        </PricingDisclosure>
+        <PricingDisclosure
+          id="fixed-price"
+          icon="key"
+          title="Fixed-price website design"
+          description="Choose a self-hosted or hosted five-page site, or an editable WordPress website."
+          initiallyOpen
+        >
+          <div className="fixed-price-columns">
+            <div className="fixed-price-labels" aria-hidden="true">
+              <span>Plan</span>
+              <span>One-off price</span>
+              <span>What's included</span>
+              <span>Enquire</span>
+            </div>
+            {fixedPriceWebsitePackages.map((plan) => (
+              <details className="fixed-price-plan card-disclosure" key={plan.id} open>
+                <summary className="fixed-price-heading">
+                  <div className="fixed-price-meta">
+                    <span className="icon-box">
+                      <Icon name={plan.icon} />
+                    </span>
+                    <div className="fixed-price-name">
+                      <span className="fixed-price-tag">{plan.tag}</span>
+                      <h3>{plan.title}</h3>
+                    </div>
+                  </div>
+                  <p>{plan.audience}</p>
+                </summary>
+                <div className="fixed-price-amount">
+                  <strong className="comparison-plan-price">{plan.price}</strong>
+                  <span className="comparison-plan-period">{plan.period}</span>
+                </div>
+                <ul className="checklist">
+                  {plan.items.map((item) => (
+                    <li key={item}>
+                      <Icon name="check" />
+                      {item}
+                    </li>
+                  ))}
+                </ul>
+                <div className="fixed-price-action">
+                  <Button to={`/contact#${plan.id}`}>{plan.cta}</Button>
+                </div>
+              </details>
+            ))}
+          </div>
+        </PricingDisclosure>
         <PriceNote />
-        <ConsultancyStrip
-          title="Build your own AI-driven website, with us beside you."
-          text={`Book one or more hours for help planning, building or launching your site. ${HOURLY_RATE_LABEL}, no contract.`}
-        />
+        <p>
+          Need help with a domain, email or an existing website?{" "}
+          <AppLink to="/ai-consultancy#consultancy-topics">Get website hosting and deployment help</AppLink>.
+        </p>
       </div>
     </section>
   </>

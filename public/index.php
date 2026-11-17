@@ -14,7 +14,9 @@ $route = rtrim(is_string($requestedPath) ? $requestedPath : "/", "/") ?: "/";
 $redirects = [
     "/services" => "/",
     "/packages" => "/websites",
-    "/work" => "/portfolio",
+    "/work" => "/examples",
+    "/portfolio" => "/examples",
+    "/solutions" => "/applications#automation",
     "/index.html" => "/",
 ];
 

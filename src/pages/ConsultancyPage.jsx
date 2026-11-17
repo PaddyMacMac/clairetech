@@ -13,10 +13,9 @@ import { consultancySteps, consultancyTopics } from "../data/packages.jsx";
 const ConsultancyPage = () => (
   <>
     <PageHero
-      tagline="Hands-on help with your AI project."
-      title="Build it yourself."
-      accent="With an expert beside you."
-      text="Not sure where to start with AI, or building your own site or app? Get a written plan, or hands-on help by the hour with no contract."
+      title="AI consultancy"
+      accent="across the UK"
+      text={`Book one-to-one AI consultancy at ${HOURLY_RATE} an hour. Get help choosing AI tools, automating tasks, reviewing code or deploying a website or application.`}
     />
 
     <section className="section" id="readiness">
@@ -24,18 +23,18 @@ const ConsultancyPage = () => (
         <div>
           <Eyebrow>NOT SURE WHERE TO START?</Eyebrow>
           <h2 className="section-title">
-            <HeadingLines accent="Fixed price. Written plan.">AI Readiness Review.</HeadingLines>
+            <HeadingLines accent="Fixed price, written plan.">AI Readiness Review.</HeadingLines>
           </h2>
           <p>
-            A 90-minute session to understand how you work, followed by a clear plan you can act on,
-            with or without us. {READINESS_REVIEW_PRICE}, fixed, and credited against an AI Pilot or
-            build booked within 30 days.
+            The {READINESS_REVIEW_PRICE} review includes a 90-minute session and a written plan for
+            your business. We credit the fee against an AI Pilot or build booked within 30 days.
           </p>
           <p className="small">{VAT_NOTE}</p>
-          <Button to="/contact#readiness">Book a Readiness Review</Button>
+          <Button to="/contact#intro">Book a free 30-minute call</Button>
         </div>
         <ul className="checklist">
           {[
+            "Preparation using the workflow and tools you outline on the intro call",
             "Three practical uses of AI for your business, ranked by effort and payoff",
             "The risks to manage, including UK GDPR and customer data",
             "A one-page AI usage policy for your staff",
@@ -58,16 +57,13 @@ const ConsultancyPage = () => (
             <HeadingLines accent="Book only what you need.">{HOURLY_RATE} an hour.</HeadingLines>
           </h2>
           <p>
-            Work with an experienced full-stack and AI developer who will plan the project with you,
-            build alongside you and make sure it is ready for real users. Ideal if you are using AI
-            tools to create your own site or app and want it done properly.
+            Share your screen and work through a specific task with a developer. Pay for the hours
+            you use, with no contract.
           </p>
           <p className="small">{VAT_NOTE}</p>
           <div className="actions">
             <Button to="/contact#consultancy">Book AI consultancy</Button>
-            <Button to="/ai-consultancy-cost" light>
-              What does AI consultancy cost?
-            </Button>
+            <Button to="/ai-consultancy-cost">What does AI consultancy cost?</Button>
           </div>
         </div>
         <div className="consultancy-session-circuit">
@@ -80,29 +76,30 @@ const ConsultancyPage = () => (
       </div>
     </section>
 
-    <section className="section services-section">
+    <section className="section services-section" id="consultancy-topics">
       <div className="container">
         <SectionTitle
           label="WHAT WE CAN HELP WITH"
-          title="Six ways to use your hours."
-          text="Bring a project, a problem or just an idea. We will agree the goal at the start of each session."
+          title="What an AI consultant can help with"
         />
-        <div className="row g-4 service-grid">
+        <div className="row g-4 service-grid consultancy-topics">
           {consultancyTopics.map(([icon, title, text]) => (
             <div className="col-12 col-md-6 col-lg-4" key={title}>
-              <article className="card service-card h-100">
-                <div className="card-body">
-                  <div className="card-top card-heading">
+              <details className="card service-card card-disclosure h-100" open>
+                <summary className="card-top card-heading">
+                  <h3>
                     <span className="icon-box">
                       <Icon name={icon} />
                     </span>
-                    <h3>{title}</h3>
-                  </div>
+                    {title}
+                  </h3>
+                </summary>
+                <div className="card-body">
                   <div className="service-copy">
                     <p>{text}</p>
                   </div>
                 </div>
-              </article>
+              </details>
             </div>
           ))}
         </div>
@@ -113,16 +110,12 @@ const ConsultancyPage = () => (
       <div className="container">
         <SectionTitle
           label="WHEN YOU NEED MORE THAN ADVICE"
-          title="We can also build it for you."
-          text="If you would rather hand the work over, explore our website packages and get a quote for a custom application."
+          title="Website design and software development"
+          text="Compare managed and fixed-price websites, or request a quote for a custom application."
         />
         <div className="actions">
-          <Button to="/websites" light>
-            Compare website packages
-          </Button>
-          <Button to="/applications" light>
-            See applications
-          </Button>
+          <Button to="/websites">Compare website packages</Button>
+          <Button to="/applications">See applications</Button>
         </div>
       </div>
     </section>

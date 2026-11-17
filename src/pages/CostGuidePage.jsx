@@ -4,20 +4,17 @@ import { HOURLY_RATE, READINESS_REVIEW_PRICE, VAT_NOTE } from "../data/siteConte
 const CostGuidePage = () => (
   <>
     <PageHero
-      label="GUIDE"
-      tagline="Prices, models and what to check."
-      title="What AI consultancy costs."
-      accent="In the UK."
-      text="A plain guide to what small businesses can expect to pay, and how to judge whether it is worth it."
+      title="AI consultancy"
+      accent="UK pricing guide"
+      text="Compare hourly advice, a fixed-price review and a custom build. See ClaireTech’s prices and what affects a project quote."
     />
     <section className="section">
       <div className="container prose">
-        <h2>Typical UK prices</h2>
+        <h2>What affects the cost?</h2>
         <p>
-          Published UK price guides in 2026 put freelance AI consultants at roughly £75 to £180 an
-          hour, or £600 to £1,400 a day. A scoped project for a small business usually runs from a
-          few thousand pounds to £25,000 for a larger implementation. Rates are higher in London and
-          for senior strategy work. Treat these as ranges, not quotes.
+          A single screen-sharing session is usually enough for a focused task like choosing a tool or
+          reviewing a deployment. A build needs a separate quote that accounts for integrations,
+          data preparation, hosting, testing and ongoing support.
         </p>
         <h2>Three ways to pay</h2>
         <p>
@@ -32,18 +29,15 @@ const CostGuidePage = () => (
           {HOURLY_RATE} an hour with no contract. Applications are quoted in writing after a free
           scoping call. {VAT_NOTE}
         </p>
-        <h2>What to check before you hire anyone</h2>
+        <h2>What to check before hiring</h2>
         <p>
-          Ask what you will have at the end, who owns the code and data, how your customer
-          information is protected under UK GDPR, and what happens if the result is not good enough.
-          Then ask whether the work will save you more than it costs within a year. If nobody can
-          answer that, wait.
+          Ask what you’ll receive, who owns the code and data, how customer information is handled and
+          what support costs after launch. Agree how you’ll measure savings or improvements before
+          committing to a build.
         </p>
         <div className="actions">
           <Button to="/ai-consultancy#readiness">Book a Readiness Review</Button>
-          <Button to="/contact" light>
-            Discuss your project
-          </Button>
+          <Button to="/contact">Discuss your project</Button>
         </div>
       </div>
     </section>

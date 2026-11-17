@@ -1,3 +1,4 @@
+import { Icon } from "./SiteComponents.jsx";
 import { useEffect, useRef, useState } from "react";
 import { getRouteSeo } from "../data/seo.jsx";
 import { AppLink } from "../routing/Router.jsx";
@@ -5,6 +6,16 @@ import { AppLink } from "../routing/Router.jsx";
 const MEASUREMENT_ID = "G-H1DK1DMK8W";
 const STORAGE_KEY = "clairetech-analytics-consent";
 const SETTINGS_EVENT = "clairetech:cookie-settings";
+const isAnalyticsHost = () =>
+  import.meta.env.MODE === "test" ||
+  window.location.hostname === "clairetech.uk" ||
+  window.location.hostname === "www.clairetech.uk";
+
+export const trackEnquiry = () => {
+  if (!isAnalyticsHost() || window["ga-disable-" + MEASUREMENT_ID]) return;
+  window.gtag?.("event", "generate_lead");
+};
+
 const reloadPage = () => window.location.reload();
 
 const removeAnalyticsCookies = () => {
@@ -27,6 +38,13 @@ const AnalyticsConsent = ({ path, reload = reloadPage }) => {
   const lastPath = useRef(null);
 
   useEffect(() => {
+    const openSettings = () => setSettingsOpen(true);
+    window.addEventListener(SETTINGS_EVENT, openSettings);
+    return () => window.removeEventListener(SETTINGS_EVENT, openSettings);
+  }, []);
+
+  useEffect(() => {
+    if (!isAnalyticsHost()) return;
     try {
       const saved = window.localStorage.getItem(STORAGE_KEY);
       setConsent(saved === "accepted" || saved === "rejected" ? saved : null);
@@ -35,14 +53,11 @@ const AnalyticsConsent = ({ path, reload = reloadPage }) => {
       setError("Cookie settings are unavailable because browser storage is blocked.");
       setSettingsOpen(true);
     }
-    const openSettings = () => setSettingsOpen(true);
-    window.addEventListener(SETTINGS_EVENT, openSettings);
-    return () => window.removeEventListener(SETTINGS_EVENT, openSettings);
   }, []);
 
   useEffect(() => {
     const handleStorage = (event) => {
-      if (event.key !== STORAGE_KEY) return;
+      if (!isAnalyticsHost() || event.key !== STORAGE_KEY) return;
       if (consent === "accepted" && event.newValue !== "accepted") {
         window[`ga-disable-${MEASUREMENT_ID}`] = true;
         removeAnalyticsCookies();
@@ -60,7 +75,7 @@ const AnalyticsConsent = ({ path, reload = reloadPage }) => {
   }, [consent, reload]);
 
   useEffect(() => {
-    if (consent !== "accepted") return;
+    if (!isAnalyticsHost() || consent !== "accepted") return;
     if (!started.current) {
       started.current = true;
       window.dataLayer = window.dataLayer || [];
@@ -75,10 +90,12 @@ const AnalyticsConsent = ({ path, reload = reloadPage }) => {
       script.onerror = () => setError("Analytics could not be loaded.");
       document.head.appendChild(script);
     }
-    if (lastPath.current !== path) {
+    if (path && getRouteSeo(path) && lastPath.current !== path) {
+      const previousPage = lastPath.current;
       lastPath.current = path;
       window.gtag("event", "page_view", {
         page_location: `${window.location.origin}${path}`,
+        page_referrer: previousPage ? window.location.origin + previousPage : document.referrer,
         page_title: getRouteSeo(path)?.title || "Page not found | ClaireTech.uk",
       });
     }
@@ -114,6 +131,17 @@ const AnalyticsConsent = ({ path, reload = reloadPage }) => {
 
   if (!settingsOpen && !error) return null;
 
+  if (!isAnalyticsHost()) {
+    return (
+      <aside className="cookie-notice" aria-label="Analytics cookie settings">
+        <p>Analytics is disabled in this preview.</p>
+        <button type="button" className="btn site-button" onClick={() => setSettingsOpen(false)}>
+          <Icon name="close" /> Close
+        </button>
+      </aside>
+    );
+  }
+
   return (
     <aside className="cookie-notice" aria-label="Analytics cookie settings">
       {settingsOpen && (
@@ -124,16 +152,12 @@ const AnalyticsConsent = ({ path, reload = reloadPage }) => {
             accept or reject analytics cookies and change your choice at any time.{" "}
             <AppLink to="/privacy">Privacy information</AppLink>.
           </p>
-          <div className="cookie-actions">
-            <button type="button" className="btn btn-primary" onClick={() => choose("accepted")}>
-              Accept analytics
+          <div className="cookie-actions d-flex flex-wrap">
+            <button type="button" className="btn site-button" onClick={() => choose("accepted")}>
+              <Icon name="check" /> Accept analytics
             </button>
-            <button
-              type="button"
-              className="btn btn-outline-light"
-              onClick={() => choose("rejected")}
-            >
-              Reject analytics
+            <button type="button" className="btn site-button" onClick={() => choose("rejected")}>
+              <Icon name="close" /> Reject analytics
             </button>
           </div>
         </>

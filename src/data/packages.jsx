@@ -1,17 +1,10 @@
-const planTerms = "Terms, notice period and any extras are confirmed in writing before you start.";
-const websiteBuildSteps = [
-  ["web", "Agree the content"],
-  ["code", "Build & review"],
-  ["cloud", "Launch & host"],
-];
-
 export const websitePlans = [
   {
     id: "essentials",
     icon: "web",
     tag: "STARTER",
     title: "Website Essentials",
-    audience: "A professional, fully managed website for trades, clubs and small businesses.",
+    audience: "A managed website with up to five pages for tradespeople, clubs and independent businesses.",
     price: "£29",
     period: "per month",
     items: [
@@ -19,12 +12,10 @@ export const websitePlans = [
       "Hosting, SSL and secure backups",
       "Domain and one business email",
       "Mobile-friendly design",
-      "Contact Us Form",
+      "Contact form",
       "SEO",
       "Security updates and email support",
     ],
-    terms: [planTerms],
-    steps: websiteBuildSteps,
     cta: "Choose Essentials",
   },
   {
@@ -33,7 +24,7 @@ export const websitePlans = [
     tag: "GROWING BUSINESS",
     badge: "Most popular",
     title: "Website Business",
-    audience: "For businesses that want more pages, enquiry forms and regular updates.",
+    audience: "A managed website with up to 15 pages, monthly content changes and priority support.",
     price: "£59",
     period: "per month",
     items: [
@@ -44,8 +35,6 @@ export const websitePlans = [
       "Uptime monitoring and monthly report",
       "Analytics set-up and priority support",
     ],
-    terms: [planTerms],
-    steps: websiteBuildSteps,
     cta: "Choose Business",
     featured: true,
   },
@@ -60,16 +49,10 @@ export const websitePlans = [
     period: "per month",
     items: [
       "Everything in Business",
-      "AI assistant trained on your own pages",
+      "AI assistant that searches your published pages",
       "Enquiries summarised and emailed to you",
       "Monthly report on what visitors ask",
-      "Answers always based on your content",
-    ],
-    terms: [planTerms + " Fair-use limits apply to assistant conversations."],
-    steps: [
-      ["documents", "Prepare your content"],
-      ["ai", "Add the assistant"],
-      ["validate", "Test & launch"],
+      "Answers drawn from your published content",
     ],
     cta: "Choose AI Website",
   },
@@ -78,39 +61,29 @@ export const websitePlans = [
 export const fixedPriceWebsitePackages = [
   {
     id: "static-self-hosted",
-    icon: "code",
-    tag: "STATIC · SELF-HOSTED",
-    title: "Self-hosted static website",
+    icon: "archive",
+    tag: "SELF-HOSTED",
+    title: "Simple five-page website (self-hosted)",
     audience: "A five-page website delivered as files for you to host.",
     price: "£149",
     period: "one-off",
-    items: [
-      "Five static pages",
-      "Website files handed over to you",
-      "You arrange your own hosting",
-    ],
-    steps: [
-      ["documents", "Agree the content"],
-      ["code", "Build & review"],
-      ["check", "Hand over the files"],
-    ],
-    cta: "Choose self-hosted static",
+    items: ["Five pages", "Website files handed over to you", "You arrange your own hosting"],
+    cta: "Choose self-hosted",
   },
   {
     id: "static-hosted",
     icon: "web",
-    tag: "STATIC · HOSTED",
-    title: "Hosted static website",
+    tag: "HOSTED",
+    title: "Simple five-page website (hosted)",
     audience: "A five-page website with the first year of hosting included.",
     price: "£199",
     period: "including one year of hosting",
     items: [
-      "Five static pages",
+      "Five pages",
       "One year of hosting",
       "Post-launch changes and business email are excluded",
     ],
-    steps: websiteBuildSteps,
-    cta: "Choose hosted static",
+    cta: "Choose hosted",
     featured: true,
   },
   {
@@ -124,14 +97,9 @@ export const fixedPriceWebsitePackages = [
     items: [
       "WordPress website setup",
       "Edit your content in WordPress",
-      "Contact Us Form",
+      "Contact form",
       "SEO",
       "One year of hosting",
-    ],
-    steps: [
-      ["documents", "Agree the content"],
-      ["wordpress", "Set up WordPress"],
-      ["cloud", "Launch & host"],
     ],
     cta: "Choose hosted WordPress",
   },
@@ -144,13 +112,11 @@ export const applicationPackages = [
     id: "pilot",
     icon: "ai",
     tag: "AI ASSISTANT",
-    badge: "Best place to start",
     title: "AI Pilot",
     audience:
-      "A working AI assistant on your own documents, so you see the result before committing.",
+      "Test an AI document search assistant on your own material before commissioning a full build.",
     price: APPLICATION_QUOTE,
     items: [
-      "Free 30-minute scoping call",
       "Assistant built on up to 50 of your documents",
       "Every answer shows its source",
       "Private, locally hosted option",
@@ -174,7 +140,7 @@ export const applicationPackages = [
     tag: "WEB APPLICATION",
     title: "Web application",
     audience:
-      "Portals, dashboards and workflow tools that run in the browser, with AI built in where it helps.",
+      "Browser-based customer portals, dashboards and workflow tools, with optional AI features.",
     price: APPLICATION_QUOTE,
     items: [
       "Java, Spring Boot and React",
@@ -200,7 +166,7 @@ export const applicationPackages = [
     tag: "DESKTOP APPLICATION",
     title: "Desktop application",
     audience:
-      "Purpose-built Java tools for data processing, reporting and repeatable business tasks.",
+      "Custom Java desktop software for processing data, creating reports and automating repeatable tasks.",
     price: APPLICATION_QUOTE,
     items: [
       "Interface tailored to your process",
@@ -215,7 +181,7 @@ export const applicationPackages = [
     steps: [
       ["people", "Define the task"],
       ["code", "Build & validate"],
-      ["check", "Install & hand over"],
+      ["download", "Install & hand over"],
     ],
     cta: "Discuss a desktop application",
   },
@@ -225,32 +191,32 @@ export const consultancyTopics = [
   [
     "web",
     "Plan your AI website",
-    "Define pages, content and goals, then choose the right tools to build it quickly.",
+    "Plan the pages and content, then choose AI tools to build your website.",
   ],
   [
     "cloud",
     "Set up hosting and go live",
-    "Domains, email, SSL, Azure, AWS or cPanel, deployment and backups, explained step by step.",
+    "Set up your domain, business email, SSL and backups. Deploy on Azure, AWS or cPanel.",
   ],
   [
     "code",
     "Build web applications with AI tools",
-    "Use Copilot, Claude Code, Cursor or Codex effectively, with a developer reviewing the result.",
+    "Build with GitHub Copilot, Claude Code, Cursor or Codex and have a developer review the code.",
   ],
   [
     "ai",
     "Add AI to your product",
-    "Document search (RAG), private models, MCP integrations and AI assistants for your own data.",
+    "Add AI document search, private models or MCP integrations to tools your team already uses.",
   ],
   [
     "validate",
     "Review and fix what AI built",
-    "Security, accessibility, performance and tidy-up before real customers arrive.",
+    "Review AI-generated code for security, accessibility and performance before launch.",
   ],
   [
     "support",
     "Get unstuck",
-    "Bring an error, a decision or a half-finished project and leave with a clear next step.",
+    "Debug an error, compare tools or plan how to finish an existing project.",
   ],
 ];
 
@@ -262,7 +228,7 @@ export const consultancySteps = [
   },
   {
     label: "Work together",
-    icon: "ai",
+    icon: "videoCall",
     text: "We meet online, share screens and make progress on your project.",
     highlight: true,
   },

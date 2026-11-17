@@ -1,9 +1,16 @@
-import { createContext, useContext } from "react";
+import pauseIcon from "bootstrap-icons/icons/pause.svg?raw";
+import playIcon from "bootstrap-icons/icons/play.svg?raw";
+import calendarIcon from "bootstrap-icons/icons/calendar3.svg?raw";
+import archiveIcon from "bootstrap-icons/icons/file-earmark-zip.svg?raw";
+import keyIcon from "bootstrap-icons/icons/key.svg?raw";
 import iconExternal from "bootstrap-icons/icons/box-arrow-up-right.svg?raw";
 import iconAbout from "bootstrap-icons/icons/info-circle.svg?raw";
 import iconForward from "bootstrap-icons/icons/arrow-right.svg?raw";
 import iconPackages from "bootstrap-icons/icons/tags.svg?raw";
 import iconAi from "bootstrap-icons/icons/robot.svg?raw";
+import iconVideoCall from "bootstrap-icons/icons/person-video3.svg?raw";
+import iconDownload from "bootstrap-icons/icons/download.svg?raw";
+import iconCalculator from "bootstrap-icons/icons/calculator.svg?raw";
 import iconAutomation from "bootstrap-icons/icons/gear-wide-connected.svg?raw";
 import iconWebapp from "bootstrap-icons/icons/window-stack.svg?raw";
 import iconDesktop from "bootstrap-icons/icons/pc-display.svg?raw";
@@ -42,17 +49,27 @@ import iconShield from "bootstrap-icons/icons/shield-check.svg?raw";
 import iconSpark from "bootstrap-icons/icons/stars.svg?raw";
 import iconWeb from "bootstrap-icons/icons/window.svg?raw";
 import iconWhatsApp from "bootstrap-icons/icons/whatsapp.svg?raw";
-import { HOURLY_RATE, navigation } from "../data/siteContent.jsx";
+import iconSpringBoot from "./spring-boot.svg?raw";
+import iconFrontendDevices from "./frontend-devices.svg?raw";
+import { navigation } from "../data/siteContent.jsx";
 import { AppLink, useRouter } from "../routing/Router.jsx";
 
-export const PageSectionContext = createContext(null);
-
 const icons = {
+  pause: pauseIcon,
+  play: playIcon,
+  calendar: calendarIcon,
+  archive: archiveIcon,
+  key: keyIcon,
   external: iconExternal,
   about: iconAbout,
   forward: iconForward,
   packages: iconPackages,
   ai: iconAi,
+  videoCall: iconVideoCall,
+  download: iconDownload,
+  calculator: iconCalculator,
+  springBoot: iconSpringBoot,
+  frontendDevices: iconFrontendDevices,
   automation: iconAutomation,
   webapp: iconWebapp,
   desktop: iconDesktop,
@@ -104,11 +121,11 @@ export const Icon = ({ name = "spark", className = "" }) => (
   />
 );
 
-export const Button = ({ to = "/contact", href, children = "Let’s talk", light = false, icon }) => {
+export const Button = ({ to = "/contact", href, children = "Let’s talk", icon }) => {
   const destination = href || to;
   const route = destination.split("#")[0];
   const actionIcon = icon || getButtonActionIcon(destination, route);
-  const className = `btn button ${light ? "btn-outline-light button-outline" : "btn-primary"}`;
+  const className = "btn button site-button";
   const content = (
     <>
       {children}
@@ -142,7 +159,11 @@ const getButtonActionIcon = (destination, route) => {
   if (destination.startsWith("tel:")) return "phone";
   if (/^https?:/.test(destination)) return "external";
   if (route === "/contact") return "chat";
-  if (["/websites", "/applications"].includes(route)) return "packages";
+  if (route === "/") return "home";
+  if (route === "/websites") return "packages";
+  if (route === "/applications") return "webapp";
+  if (route === "/examples") return "briefcase";
+  if (route === "/ai-consultancy-cost") return "calculator";
   if (route === "/ai-consultancy") return "ai";
   return "forward";
 };
@@ -155,10 +176,13 @@ export const Eyebrow = ({ children }) => (
 );
 
 export const HeadingLines = ({ children, accent }) => (
-  <>
+  <span
+    className={accent ? "heading-lines heading-lines-paired" : "heading-lines"}
+    style={{ "--heading-measure": Math.max(String(children).length, accent?.length ?? 0) }}
+  >
     <span className="heading-line">{children}</span>{" "}
-    {accent && <em className="heading-line">{accent}</em>}
-  </>
+    {accent && <span className="heading-line heading-line-accent">{accent}</span>}
+  </span>
 );
 
 export const SectionTitle = ({ label, title, accent, text }) => (
@@ -173,117 +197,82 @@ export const SectionTitle = ({ label, title, accent, text }) => (
   </div>
 );
 
-const otherPageIcons = {
-  "/privacy": "shield",
+const pageScenes = {
+  "/ai-consultancy": "services",
+  "/websites": "home",
+  "/applications": "packages",
+  "/contact": "contact",
+  "/examples": "portfolio",
+  "/about": "about",
+  "/faqs": "faqs",
+  "/privacy": "privacy",
 };
 
-export const HeroHeadingIntro = ({ icon, label, tagline }) => (
+const otherHeroPages = {
+  "/contact": ["Contact", "mail"],
+  "/ai-consultancy-cost": ["AI consultancy cost guide", "calculator"],
+  "/privacy": ["Privacy", "shield"],
+};
+
+export const HeroHeadingIntro = ({ icon, label }) => (
   <div className="hero-heading-intro">
     <div className="hero-heading-mark" aria-hidden="true">
       <span className="hero-mark-ring" />
       <Icon name={icon} />
       <span className="hero-mark-dot" />
     </div>
-    <div className="hero-heading-meta">
-      <Eyebrow>{label}</Eyebrow>
-      <span className="hero-tagline">{tagline}</span>
-    </div>
+    <Eyebrow>{label}</Eyebrow>
   </div>
 );
-const heroScenes = {
-  "/": ["home", "Office professionals using a business website and reporting application"],
-  "/ai-consultancy": ["services", "A developer demonstrating business software to a colleague"],
-  "/websites": ["home", "Office professionals using a business website and reporting application"],
-  "/applications": ["packages", "Business professionals comparing website and application options"],
-  "/portfolio": [
-    "portfolio",
-    "Developers presenting application interfaces and completed software",
-  ],
-  "/about": ["about", "A software team collaborating on development and testing"],
-  "/faqs": ["faqs", "A consultant helping a client understand software options"],
-  "/contact": ["contact", "A consultant discussing a business enquiry through a video call"],
-  "/privacy": ["privacy", "Office professionals reviewing access to business documents"],
-  "/solutions": ["solutions", "A team using connected business applications and reporting tools"],
-};
-const heroIntros = {
-  "/ai-consultancy": ["Build it yourself.", "With an expert beside you."],
-  "/websites": ["Websites that work.", "Built around your needs."],
-  "/applications": ["Software built", "Around how you work."],
-  "/solutions": ["Built around the work.", "And the people doing it."],
-  "/portfolio": ["Ideas made tangible.", "Explore practical examples."],
-  "/about": ["Clear thinking.", "Careful delivery."],
-  "/faqs": ["A little more clarity.", "Clear answers. No jargon."],
-  "/contact": ["Tell us what you need.", "Leave with a clear next step."],
-  "/privacy": ["Your information.", "Handled with care."],
-};
-export const HeroInfographic = () => {
+
+export const HeroOfficeScene = ({ scene, showOnMobile = false }) => (
+  <div
+    className={`hero-office-scene ${showOnMobile ? "hero-office-scene-top" : "d-none d-lg-block"}`}
+    aria-hidden="true"
+  >
+    <img src={`/assets/img/heroes/${scene}.webp`} alt="" width="1200" height="900" />
+  </div>
+);
+
+export const PageHero = ({ label, title, accent, text, children, className = "" }) => {
   const { path } = useRouter();
-  const pageSectionRoute = useContext(PageSectionContext);
-  const route = pageSectionRoute || path.split("#")[0];
-  const [scene, description] = heroScenes[route] || heroScenes["/"];
+  const pagePath = path.split("#")[0];
+  const scene = pageScenes[pagePath];
+  const [pageLabel, pageIcon] = navigation.find(([url]) => url === pagePath)?.slice(1) ??
+    otherHeroPages[pagePath] ?? ["Page not found", "compass"];
 
   return (
-    <div className="hero-office-scene">
-      <img
-        src={`/assets/img/heroes/${scene}.webp`}
-        alt={description}
-        width="1200"
-        height="900"
-        decoding="async"
-        fetchPriority="high"
-      />
-    </div>
-  );
-};
-export const PageHero = ({ label, tagline, title, accent, text }) => {
-  const { path } = useRouter();
-  const pageSectionRoute = useContext(PageSectionContext);
-  const route = pageSectionRoute || path.split("#")[0];
-  const [, navLabel, navIcon] = navigation.find(([url]) => url === route) || [];
-  const [introTitle, introAccent] = heroIntros[route] || [title, accent || tagline];
-  const Heading = pageSectionRoute ? "h2" : "h1";
-  return (
-    <section className="page-hero">
-      <div className="container page-hero-layout">
+    <section className={["page-hero", className].filter(Boolean).join(" ")}>
+      <div className={`container ${scene ? "page-hero-layout" : ""}`}>
         <div className="page-hero-copy">
-          <HeroHeadingIntro
-            icon={navIcon || otherPageIcons[route] || "compass"}
-            label={navLabel || label}
-            tagline={tagline}
-          />
-          <Heading className="hero-title">
-            <HeadingLines accent={introAccent}>{introTitle}</HeadingLines>
-          </Heading>
+          <HeroHeadingIntro icon={pageIcon} label={label ?? pageLabel} />
+          <h1 className="hero-title">
+            <HeadingLines accent={accent}>{title}</HeadingLines>
+          </h1>
           <p>{text}</p>
+          {children && <div className="page-intro-actions">{children}</div>}
         </div>
-        <HeroInfographic />
+        {scene && (
+          <HeroOfficeScene scene={scene} showOnMobile={scene === "packages" || scene === "contact"} />
+        )}
       </div>
     </section>
   );
 };
 
-export const CTA = ({ children }) => (
-  <section className="cta section">
+export const CTA = () => (
+  <section className="section client-cta">
     <div className="container">
-      <div>
-        <Eyebrow>READY WHEN YOU ARE</Eyebrow>
-        <h2 className="section-title">
-          <HeadingLines accent="Leave with a clear next step.">
-            Tell us what you want to build.
-          </HeadingLines>
-        </h2>
-        <p>
-          Send a short enquiry, or book AI consultancy at {HOURLY_RATE} an hour and start building
-          with us straight away.
-        </p>
-        <div className="cta-actions">
-          <Button>Discuss your project</Button>
-          <Button to="/ai-consultancy" light>
-            AI consultancy · {HOURLY_RATE}/hr
-          </Button>
+      <div className="client-cta-panel">
+        <div>
+          <h2 className="section-title">What would you like to improve?</h2>
+          <p>
+            In a free 30-minute call, we’ll talk through what’s taking your time and what a
+            practical first step would cost.
+          </p>
         </div>
+        <Button to="/contact#intro">Book a free 30-minute call</Button>
       </div>
-      {children}
     </div>
   </section>
 );

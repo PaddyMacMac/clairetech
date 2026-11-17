@@ -1,6 +1,15 @@
 import { useId } from "react";
-import { circuitWaveMask } from "./AiCircuitBoard.jsx";
 import { Icon } from "./SiteComponents.jsx";
+
+const waveSamples = Array.from({ length: 41 }, (_, index) => {
+  const progress = index / 40;
+  const amplitude = Math.sin(progress * Math.PI) * 36;
+  return [progress * 100, 50 - Math.sin(progress * 4 * Math.PI) * amplitude];
+});
+const circuitWaveMask = `polygon(${[
+  ...waveSamples.map(([x, y]) => `${x}% ${(y - 5).toFixed(2)}%`),
+  ...[...waveSamples].reverse().map(([x, y]) => `${x}% ${(y + 5).toFixed(2)}%`),
+].join(", ")})`;
 
 export default function WorkflowCircuit({ title, listLabel, steps, caption, footer }) {
   const titleId = useId();

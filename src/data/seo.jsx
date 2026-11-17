@@ -1,5 +1,6 @@
 import { applicationPackages, fixedPriceWebsitePackages, websitePlans } from "./packages.jsx";
 import {
+  BUSINESS_PHONE,
   FIXED_PRICE_WEBSITE_STARTING_PRICE,
   HOURLY_RATE,
   READINESS_REVIEW_PRICE,
@@ -27,42 +28,36 @@ export const BING_SITE_VERIFICATION = "";
 // or Google will cut them off in results.
 export const seoRoutes = {
   "/": {
-    title: `AI Consultancy, Websites & Applications | ${SITE_NAME}`,
-    description: `Manchester AI consultancy: a ${READINESS_REVIEW_PRICE} AI Readiness Review, help at ${HOURLY_RATE} an hour, plus websites and custom applications.`,
+    title: `Website Design, Hosting & AI Consultancy | ${SITE_NAME}`,
+    description: `Website design, managed hosting, AI consultancy and custom software for businesses, organisations and charities across the UK. Based in Manchester.`,
     name: "Home",
   },
   "/ai-consultancy": {
     title: `AI Consultancy at ${HOURLY_RATE} an Hour | ${SITE_NAME}`,
-    description: `Not sure where to start with AI? Book a ${READINESS_REVIEW_PRICE} AI Readiness Review, or work with a developer at ${HOURLY_RATE} an hour. No contract.`,
+    description: `Book one-to-one AI consultancy at ${HOURLY_RATE} an hour or an AI Readiness Review for ${READINESS_REVIEW_PRICE}. Get practical help with automation, AI tools and deployment.`,
     name: "AI Consultancy",
   },
   "/websites": {
-    title: `Website Plans & Fixed-Price Packages | ${SITE_NAME}`,
-    description: `Managed website plans from ${WEBSITE_PLAN_STARTING_PRICE} a month, or a fixed-price five-page site from ${FIXED_PRICE_WEBSITE_STARTING_PRICE}. Hosting, SSL, SEO and a contact form included.`,
+    title: `Website Design & Managed Hosting | ${SITE_NAME}`,
+    description: `Managed website design and hosting from ${WEBSITE_PLAN_STARTING_PRICE} a month. Compare fixed-price five-page websites from ${FIXED_PRICE_WEBSITE_STARTING_PRICE} and hosted WordPress packages.`,
     name: "Websites",
   },
   "/applications": {
-    title: `AI Assistants, Web & Desktop Apps | ${SITE_NAME}`,
+    title: `Custom Web & Desktop App Development | ${SITE_NAME}`,
     description:
-      "AI assistants on your own documents, plus web and desktop applications built with Java, Spring Boot and React. Fixed quote after a free scoping call.",
+      "Custom web and desktop apps, customer portals and AI document assistants. Built with Java, Spring Boot and React. Get a written quote.",
     name: "Applications",
   },
-  "/solutions": {
-    title: `Business & Charity Digital Solutions | ${SITE_NAME}`,
+  "/examples": {
+    title: `Website and Software Examples | ${SITE_NAME}`,
     description:
-      "Practical digital solutions for businesses, trades, charities and clubs: faster enquiries, joined-up records and less repeat admin.",
-    name: "Solutions",
-  },
-  "/portfolio": {
-    title: `Portfolio: Software Demonstrations | ${SITE_NAME}`,
-    description:
-      "Working examples from ClaireTech: a support request portal, a SWAPI data explorer and this responsive React website, with live demo links.",
-    name: "Portfolio",
+      "Browse a selection of sample websites and try the support portal, SWAPI Explorer and website assistant demos.",
+    name: "Examples",
   },
   "/about": {
-    title: `About Us: Careful, Clear Software Delivery | ${SITE_NAME}`,
+    title: `About Our Manchester Software Consultancy | ${SITE_NAME}`,
     description:
-      "ClaireTech is an AI-focused software consultancy in Manchester. We build websites and applications, and help clients build their own.",
+      "Manchester web design and software specialists for tradespeople, sole traders, takeaways, cafés, restaurants and independent businesses across the UK.",
     name: "About",
   },
   "/faqs": {
@@ -71,14 +66,14 @@ export const seoRoutes = {
     name: "FAQs",
   },
   "/contact": {
-    title: `Contact Us: Discuss Your Project | ${SITE_NAME}`,
+    title: `Book a Free Intro Call | ${SITE_NAME}`,
     description:
-      "Tell us what you want to build or fix. Send an enquiry about AI consultancy, a website or an application and get a clear first step and price.",
+      "Request a free 30-minute call with ClaireTech about AI consultancy, a website or a custom application for your business.",
     name: "Contact",
   },
   "/ai-consultancy-cost": {
     title: `How Much Does AI Consultancy Cost in the UK? | ${SITE_NAME}`,
-    description: `Typical UK AI consultant rates in 2026, the three ways consultancy is priced, and what to check before you hire. Our prices are shown up front.`,
+    description: `Compare hourly AI consultancy, a fixed-price readiness review and quoted development. See what affects cost and what to ask before hiring.`,
     name: "AI consultancy cost",
   },
   "/privacy": {
@@ -114,8 +109,9 @@ const organization = {
   },
   image: SOCIAL_IMAGE,
   email: SITE_EMAIL,
+  telephone: BUSINESS_PHONE,
   description:
-    "AI-focused software consultancy building websites and applications, and helping clients build their own.",
+    "Manchester software consultancy offering website design, managed hosting, AI consultancy and custom application development across the UK.",
   address: {
     "@type": "PostalAddress",
     addressLocality: "Manchester",
@@ -123,7 +119,7 @@ const organization = {
   },
   areaServed: { "@type": "Country", name: "United Kingdom" },
   currenciesAccepted: "GBP",
-  knowsAbout: ["AI consultancy", "Website design", "Java", "Spring Boot", "React", "Azure", "AWS"],
+  knowsAbout: ["AI consultancy", "Website design", "Managed website hosting", "Application development", "Java", "Spring Boot", "React", "Azure", "AWS"],
 };
 
 const website = {
@@ -195,7 +191,7 @@ const websiteService = {
   "@type": "Service",
   "@id": `${SITE_URL}/websites#service`,
   name: "Website design, hosting and management",
-  serviceType: "Website design",
+  serviceType: "Website design and managed hosting",
   provider: { "@id": organizationId },
   areaServed: { "@type": "Country", name: "United Kingdom" },
   url: canonicalFor("/websites"),
@@ -232,7 +228,7 @@ const pageTypes = {
   "/about": "AboutPage",
   "/contact": "ContactPage",
   "/faqs": "FAQPage",
-  "/portfolio": "CollectionPage",
+  "/examples": "CollectionPage",
 };
 
 const servicesByPath = {

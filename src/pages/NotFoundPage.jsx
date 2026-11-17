@@ -2,12 +2,7 @@ import { Button, PageHero } from "../components/SiteComponents.jsx";
 
 const NotFoundPage = () => (
   <>
-    <PageHero
-      tagline="Find your way back to ClaireTech."
-      label="404"
-      title="A different direction."
-      text="That page could not be found."
-    />
+    <PageHero label="404" title="Page not found." accent="Try the homepage." />
     <div className="container section">
       <Button to="/">Back to home</Button>
     </div>

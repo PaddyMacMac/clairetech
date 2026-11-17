@@ -18,7 +18,7 @@ const fillOutEnquiry = async () => {
   await user.type(screen.getByLabelText("Email address"), "alex@example.co.uk");
   await user.selectOptions(
     screen.getByLabelText("We’re interested in"),
-    "Web application (quoted after scoping)",
+    "An application or AI pilot",
   );
   await user.type(screen.getByLabelText("About your project"), "We need a customer portal.");
 
@@ -47,9 +47,14 @@ describe("ContactPage enquiry form", () => {
     render(<ContactPage />);
 
     const user = await fillOutEnquiry();
+    await user.click(screen.getByRole("button", { name: "Accept analytics" }));
     await user.click(screen.getByRole("button", { name: "Send your enquiry" }));
 
     expect(await screen.findByRole("status")).toHaveTextContent("Your enquiry has been submitted");
+    expect(window.dataLayer.map((entry) => Array.from(entry))).toContainEqual([
+      "event",
+      "generate_lead",
+    ]);
     expect(fetchMock).toHaveBeenCalledWith(
       "/api/contact.php",
       expect.objectContaining({
@@ -58,7 +63,7 @@ describe("ContactPage enquiry form", () => {
         body: JSON.stringify({
           name: "Alex Smith",
           email: "alex@example.co.uk",
-          service: "Web application (quoted after scoping)",
+          service: "An application or AI pilot",
           message: "We need a customer portal.",
           website: "",
         }),

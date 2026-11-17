@@ -111,8 +111,9 @@ export const RouterProvider = ({ children, initialPath }) => {
       setHash(location.hash.slice(1));
     }
 
-    setPath(nextPath);
-    scrollToPageTop();
+    setPath(nextPath.split("#")[0]);
+    if (targetId) window.requestAnimationFrame(() => scrollToHashTarget(targetId));
+    else scrollToPageTop();
   }, []);
 
   return (
@@ -123,7 +124,14 @@ export const RouterProvider = ({ children, initialPath }) => {
 const isModifiedClick = (event) =>
   event.metaKey || event.ctrlKey || event.shiftKey || event.altKey || event.button !== 0;
 
-export const AppLink = ({ to, children, className, onClick, ...linkProps }) => {
+export const AppLink = ({
+  to,
+  children,
+  className,
+  onClick,
+  trackCurrent = false,
+  ...linkProps
+}) => {
   const { path, navigate } = useRouter();
 
   const handleClick = (event) => {
@@ -140,7 +148,7 @@ export const AppLink = ({ to, children, className, onClick, ...linkProps }) => {
     <a
       href={navigationMode === "history" ? to : `#${to}`}
       className={className}
-      aria-current={path.split("#")[0] === to.split("#")[0] ? "page" : undefined}
+      aria-current={trackCurrent && path.split("#")[0] === to.split("#")[0] ? "page" : undefined}
       onClick={handleClick}
       {...linkProps}
     >

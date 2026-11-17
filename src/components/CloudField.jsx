@@ -1,16 +1,28 @@
 import { useEffect, useRef, useState } from "react";
-import pauseIcon from "bootstrap-icons/icons/pause.svg?raw";
-import playIcon from "bootstrap-icons/icons/play.svg?raw";
+import { Icon } from "./SiteComponents.jsx";
 
 const reducedMotionPreference = "(prefers-reduced-motion: reduce)";
 
-const CloudField = ({ children }) => {
+const CloudField = ({ children, desktopOnly = false }) => {
+  const [desktop, setDesktop] = useState(false);
+  const [requestedMotion, setRequestedMotion] = useState(false);
+  const motionAllowed = !desktopOnly || desktop || requestedMotion;
   const videoRef = useRef(null);
   const [paused, setPaused] = useState(false);
   const [videoReady, setVideoReady] = useState(false);
   // Starts false so the server HTML and the first browser render match;
   // the effect below applies the visitor's real preference straight away.
   const [reduceMotion, setReduceMotion] = useState(false);
+
+  useEffect(() => {
+    if (!desktopOnly) return;
+    const viewport = window.matchMedia?.("(min-width: 768px)");
+    if (!viewport) return;
+    const update = () => setDesktop(viewport.matches);
+    update();
+    viewport.addEventListener?.("change", update);
+    return () => viewport.removeEventListener?.("change", update);
+  }, [desktopOnly]);
 
   useEffect(() => {
     const media = window.matchMedia?.(reducedMotionPreference);
@@ -61,21 +73,22 @@ const CloudField = ({ children }) => {
     return () => {
       cancelled = true;
     };
-  }, [paused, reduceMotion]);
+  }, [paused, reduceMotion, motionAllowed]);
 
+  const motionPlaying = motionAllowed && !paused;
   const control = !reduceMotion && (
     <button
       type="button"
-      className="motion-control btn btn-light"
-      onClick={() => setPaused((isPaused) => !isPaused)}
-      aria-label={paused ? "Play background animation" : "Pause background animation"}
-      aria-pressed={paused}
+      className="motion-control btn site-button"
+      onClick={() => {
+        if (!motionAllowed) setRequestedMotion(true);
+        setPaused(motionPlaying);
+      }}
+      aria-label={motionPlaying ? "Pause background animation" : "Play background animation"}
+      aria-pressed={!motionPlaying}
     >
-      <span
-        aria-hidden="true"
-        dangerouslySetInnerHTML={{ __html: paused ? playIcon : pauseIcon }}
-      />
-      {paused ? "Play motion" : "Pause motion"}
+      <Icon name={motionPlaying ? "pause" : "play"} />
+      {motionPlaying ? "Pause motion" : "Play motion"}
     </button>
   );
 
@@ -85,12 +98,12 @@ const CloudField = ({ children }) => {
         className="smoke-film"
         aria-hidden="true"
         style={
-          reduceMotion
+          !motionAllowed || reduceMotion
             ? { background: "center / cover url('/assets/motion/lava-colour-poster.jpg')" }
             : undefined
         }
       >
-        {!reduceMotion && (
+        {motionAllowed && !reduceMotion && (
           <video
             ref={videoRef}
             muted

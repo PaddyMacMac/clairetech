@@ -1,7 +1,8 @@
-<svg xmlns="http://www.w3.org/2000/svg" width="72" height="72" viewBox="0 0 72 72" fill="none">
-  <title>ClaireTech CT</title>
-  <rect x="2" y="2" width="68" height="68" rx="15" fill="#14333b"/>
-  <rect x="3" y="3" width="66" height="66" rx="14" stroke="#16818c" stroke-opacity=".85" stroke-width="2"/>
-  <path d="M32 16H22L10 28V40L22 52H32V44H25L18 37V31L25 24H32V16Z" fill="#fff"/>
-  <path d="M36 16H60V24H52V52H44V24H36V16Z" fill="#39d7c3"/>
+<svg xmlns="http://www.w3.org/2000/svg" width="64" height="64" viewBox="0 0 64 64" fill="none">
+  <title>ClaireTech CT monogram</title>
+  <rect x="2" y="2" width="60" height="60" rx="16" fill="#14333b"/>
+  <g stroke-width="5.5" stroke-linecap="round" stroke-linejoin="round">
+    <path d="M28 23C21 18 13 24 13 32S21 46 28 41" stroke="#f4fbfb"/>
+    <path d="M35 22H51M43 22V42" stroke="#62ddd0"/>
+  </g>
 </svg>
