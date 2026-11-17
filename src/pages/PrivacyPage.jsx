@@ -24,8 +24,11 @@ const PrivacyPage = () => (
         </p>
         <h2>Website operation</h2>
         <p>
-          This build includes no analytics, advertising trackers or non-essential cookies. The
-          enquiry form submits to the website’s contact service.
+          With your permission, we use Google Analytics to understand how visitors use the site.
+          Google Analytics uses cookies and collects information such as pages viewed, device
+          information and an IP address processed by Google. We do not load Google Analytics unless
+          you accept analytics cookies. You can change your choice using Cookie settings in the
+          footer. The enquiry form submits to the website’s contact service.
         </p>
       </div>
     </section>
