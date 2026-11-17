@@ -24,7 +24,7 @@ export const websitePlans = [
   },
   {
     id: "business",
-    icon: "web",
+    icon: "briefcase",
     tag: "GROWING BUSINESS",
     badge: "Most popular",
     title: "Website Business",
@@ -183,7 +183,7 @@ export const applicationPackages = [
 ];
 
 export const consultancyTopics = [
-  ["web", "Plan your AI-driven website", "Define pages, content and goals, then choose the right tools to build it quickly."],
+  ["web", "Plan your AI website", "Define pages, content and goals, then choose the right tools to build it quickly."],
   ["cloud", "Set up hosting and go live", "Domains, email, SSL, Azure, AWS or cPanel, deployment and backups, explained step by step."],
   ["code", "Build web applications with AI tools", "Use Copilot, Claude Code, Cursor or Codex effectively, with a developer reviewing the result."],
   ["ai", "Add AI to your product", "Document search (RAG), private models, MCP integrations and AI assistants for your own data."],
@@ -192,7 +192,7 @@ export const consultancyTopics = [
 ];
 
 export const consultancySteps = [
-  ["Book", "Send a short enquiry describing what you want to build or fix."],
-  ["Work together", "We meet online, share screens and make progress on your project."],
-  ["Leave with a plan", "You receive brief notes and next steps. Book more hours only if you need them."],
+  { label: "Book", icon: "mail", text: "Send a short enquiry describing what you want to build or fix." },
+  { label: "Work together", icon: "ai", text: "We meet online, share screens and make progress on your project.", highlight: true },
+  { label: "Leave with a plan", icon: "plan", text: "You receive brief notes and next steps. Book more hours only if you need them." },
 ];

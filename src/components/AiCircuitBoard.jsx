@@ -1,4 +1,4 @@
-import { useEffect, useLayoutEffect, useMemo, useRef, useState } from "react";
+import { useEffect, useId, useLayoutEffect, useMemo, useRef, useState } from "react";
 import { Icon } from "./SiteComponents.jsx";
 
 const stations = {
@@ -37,7 +37,7 @@ const waveSamples = Array.from({ length: 41 }, (_, index) => {
   const amplitude = Math.sin(progress * Math.PI) * 36;
   return [progress * 100, 50 - Math.sin(progress * 4 * Math.PI) * amplitude];
 });
-const waveMask = `polygon(${[
+export const circuitWaveMask = `polygon(${[
   ...waveSamples.map(([x, y]) => `${x}% ${(y - 5).toFixed(2)}%`),
   ...[...waveSamples].reverse().map(([x, y]) => `${x}% ${(y + 5).toFixed(2)}%`),
 ].join(", ")})`;
@@ -127,6 +127,7 @@ const patrolFrames = [
 ));
 
 export default function AiCircuitBoard() {
+  const titleId = useId();
   const [{ from, to }, setEndpoints] = useState({ from: "plan", to: "integrate" });
   const [reducedMotion, setReducedMotion] = useState(false);
   const [boardSize, setBoardSize] = useState({ width: 0, height: 0 });
@@ -200,10 +201,10 @@ export default function AiCircuitBoard() {
   };
 
   return (
-    <section className="ai-circuit" aria-labelledby="ai-circuit-title">
+    <section className="ai-circuit" aria-labelledby={titleId}>
       <div className="ai-circuit-header">
         <div className="ai-circuit-heading">
-          <h3 id="ai-circuit-title">
+          <h3 id={titleId}>
             Join ClaireTech.uk{" "}
             <span className="ai-circuit-subtitle">be part of the AI revolution</span>
             <span className="ai-circuit-text-flash" aria-hidden="true">
@@ -221,7 +222,7 @@ export default function AiCircuitBoard() {
           ))}
         </div>
       </div>
-      <div className="ai-map" role="group" aria-label="AI project map" style={{ "--wave-mask": waveMask }} ref={boardRef}>
+      <div className="ai-map" role="group" aria-label="AI project map" style={{ "--wave-mask": circuitWaveMask }} ref={boardRef}>
         <span
           className="ai-map-charge"
           style={{

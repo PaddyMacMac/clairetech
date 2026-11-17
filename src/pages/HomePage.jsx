@@ -63,13 +63,13 @@ const HomePage = () => (
                 className={`card service-card offer-card h-100 ${offer.id === "consultancy" ? "consultancy-card" : ""}`}
               >
                 <div className="card-body">
-                  <div className="card-top">
+                  <div className="card-top card-heading">
                     <span className="icon-box">
                       <Icon name={offer.icon} />
                     </span>
+                    <h3>{offer.title}</h3>
                   </div>
                   <div className="service-copy">
-                    <h3>{offer.title}</h3>
                     <p className="offer-price">
                       <strong>{offer.price}</strong>
                       {offer.period && <span>{offer.period}</span>}

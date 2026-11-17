@@ -20,22 +20,24 @@ const PortfolioPage = () => (
               />
             </div>
             <div className="project-body">
-              <span className="eyebrow">{project.tag}</span>
-              <h2>{project.title}</h2>
+              <header className="project-header">
+                <span className="eyebrow">{project.tag}</span>
+                <h2>{project.title}</h2>
+              </header>
               <p>{project.solution}</p>
-              <span className="tag">Demonstration project</span>
-              <div className="project-actions">
-              {project.demo &&
-                (project.demo.startsWith("/") ? (
-                  <Button to={project.demo} light>
-                    Explore this website
-                  </Button>
-                ) : (
-                  <Button href={project.demo} light>
-                    Open external demo
-                  </Button>
-                ))}
-              </div>
+              <footer className="project-footer">
+                <span className="tag">Demonstration project</span>
+                {project.demo &&
+                  (project.demo.startsWith("/") ? (
+                    <Button to={project.demo} light>
+                      Explore this website
+                    </Button>
+                  ) : (
+                    <Button href={project.demo} light>
+                      Open external demo
+                    </Button>
+                  ))}
+              </footer>
             </div>
           </article>
         ))}

@@ -17,23 +17,30 @@ describe('Reference redesign', () => {
     mount('/ai-consultancy');
     expect(document.title).toBe('AI consultancy at £40 an hour | ClaireTech.uk');
   });
-  it('keeps site navigation in the header and leaves footer contact details only', () => {
+  it('shows location, privacy, and contact links in the footer', () => {
     mount();
     const header = screen.getByRole('navigation', { name: 'Main navigation' });
-    expect(header.querySelectorAll('a')).toHaveLength(8);
+    expect(header.querySelectorAll('a')).toHaveLength(9);
+    expect(within(header).getByRole('link', { name: 'Solutions' })).toHaveAttribute('href', '/solutions');
     expect(document.querySelector('.header')).toBeInTheDocument();
     expect(within(screen.getByLabelText('Site footer')).queryByRole('navigation')).not.toBeInTheDocument();
     expect(within(header).queryByRole('link', { name: 'Discuss a project' })).not.toBeInTheDocument();
     expect(document.querySelectorAll('.site-footer .footer-row')).toHaveLength(1);
-    expect(document.querySelectorAll('.site-footer a[href^="tel:"]')).toHaveLength(0);
-    expect([...document.querySelector('.site-footer .footer-meta').children].map(item => (
-      item.textContent.trim()
-    ))).toEqual(['info@clairetech.uk']);
+    const footerLinks = within(screen.getByLabelText('Site footer')).getAllByRole('link');
+    expect(footerLinks.map(link => link.getAttribute('href'))).toEqual([
+      '/privacy',
+      'mailto:info@clairetech.uk',
+      'https://wa.me/447514227397',
+    ]);
+    expect(footerLinks[0]).toHaveAccessibleName('Privacy');
+    expect(footerLinks[1]).toHaveAccessibleName('Email ClaireTech');
+    expect(footerLinks[2]).toHaveAccessibleName('Chat on WhatsApp');
     expect(screen.getByLabelText('Site footer')).not.toHaveTextContent('No VAT is added');
     expect(document.querySelector('.site-footer .footer-copyright')).toHaveTextContent(
       '© 2026 ClaireTech.uk',
     );
-    expect(document.querySelector('.site-footer .footer-tagline')).toHaveTextContent(
+    expect(document.querySelector('.site-footer .footer-info')).toHaveTextContent('Manchester, UK');
+    expect(document.querySelector('.site-footer .footer-caption')).toHaveTextContent(
       'AI consultancy. Websites that work. Software that fits.',
     );
   });
@@ -46,10 +53,18 @@ describe('Reference redesign', () => {
       'tel:+447514227397',
     ]);
     expect(links[1]).toHaveAccessibleName('Call us +44 7514 227397');
+    links.forEach(link => expect(link.querySelector('.contact-method-arrow')).toBeNull());
     const chat = contactMethods.getByRole('form', { name: 'WhatsApp chat' });
     expect(chat.closest('details')).toHaveAttribute('open');
     expect(chat).toHaveAttribute('action', 'https://wa.me/447514227397');
-    expect(within(chat).getByRole('textbox', { name: 'WhatsApp message' })).toHaveAttribute('name', 'text');
+    const message = within(chat).getByRole('textbox', { name: 'WhatsApp message' });
+    expect(message.tagName).toBe('TEXTAREA');
+    expect(message).toHaveAttribute('name', 'text');
+    expect(message).toHaveAttribute('rows', '5');
+    expect(within(chat).getByRole('button', { name: 'Continue in WhatsApp' })).toHaveClass('button');
+    expect(document.querySelector('.next-steps-heading .icon-box svg')).toBeInTheDocument();
+    expect(screen.getByRole('heading', { name: 'What happens next?' })).toBeInTheDocument();
+    expect(document.querySelector('.contact-information .section-title')).toHaveTextContent('Explore the options.');
     expect(screen.getByRole('heading', { name: 'Tell us what you have in mind.' })).toBeInTheDocument();
     expect(document.querySelector('.enquiry')).toHaveClass('card');
   });
@@ -75,6 +90,16 @@ describe('Reference redesign', () => {
       document.querySelectorAll('select').forEach(field => expect(field).toHaveClass('form-select'));
     }
   );
+  it('presents the About page principles as an infographic', () => {
+    mount('/about');
+    const principles = screen.getByRole('list', { name: 'ClaireTech principles' });
+    expect(within(principles).getAllByRole('listitem')).toHaveLength(3);
+    expect(principles.parentElement).toHaveClass('workflow-circuit');
+    expect(principles.parentElement.querySelectorAll('.workflow-circuit-connector')).toHaveLength(2);
+    expect(within(principles).getByText(/Build for the long term/)).toBeInTheDocument();
+    expect(within(principles).getByText(/Keep control of your data/)).toBeInTheDocument();
+    expect(within(principles).getByText(/Prove value before scaling/)).toBeInTheDocument();
+  });
   it('shows the three original monthly plans above the three fixed-price packages', () => {
     mount('/websites');
     expect([...document.querySelectorAll('.plan-price strong')].map(price => price.textContent)).toEqual([
@@ -101,6 +126,37 @@ describe('Reference redesign', () => {
   it('shows quoted pricing for all three application packages', () => {
     mount('/applications');
     expect(screen.getAllByText('Quoted after scoping')).toHaveLength(3);
+  });
+  it.each(['/websites', '/applications'])('keeps package descriptions in the card body on %s', path => {
+    mount(path);
+    document.querySelectorAll('.package').forEach(card => {
+      expect(card.querySelector('.package-header .package-audience')).toBeNull();
+      expect(card.querySelector(':scope > .package-audience')).toBeInTheDocument();
+      expect(card.querySelector(':scope > .package-audience').compareDocumentPosition(
+        card.querySelector(':scope > .package-price'),
+      ) & Node.DOCUMENT_POSITION_FOLLOWING).toBeTruthy();
+    });
+  });
+  it('keeps the original four stages and three connectors on the Solutions circuit', () => {
+    mount('/solutions');
+    const workflow = screen.getByRole('region', { name: 'Connected workflow' });
+    const list = within(workflow).getByRole('list', { name: 'Illustrative enquiry workflow' });
+    const rows = within(list).getAllByRole('listitem');
+    expect(rows).toHaveLength(4);
+    expect(rows[0]).toHaveTextContent('A new enquiry arrives');
+    expect(rows[1]).toHaveTextContent('Check & organise the details');
+    expect(rows[2]).toHaveTextContent('Prepare a useful first draft');
+    expect(rows[3]).toHaveTextContent('A person reviews. Then send.');
+    expect(list.querySelectorAll('.workflow-circuit-connector')).toHaveLength(3);
+  });
+  it('shows the three AI consultancy steps with animated connectors', () => {
+    mount('/ai-consultancy');
+    const workflow = screen.getByRole('region', { name: 'How a session works' });
+    const list = within(workflow).getByRole('list', { name: 'AI consultancy session steps' });
+    expect(within(list).getAllByRole('listitem').map(row => row.querySelector('.workflow-circuit-label').textContent)).toEqual([
+      '01 / Book', '02 / Work together', '03 / Leave with a plan',
+    ]);
+    expect(list.querySelectorAll('.ai-map-vector-pulse')).toHaveLength(2);
   });
   it('shows the hourly AI consultancy rate on the home page', () => {
     mount('/');
@@ -154,7 +210,9 @@ describe('Reference redesign', () => {
     fireEvent.click(menuButton);
     expect(menuButton).toHaveAttribute('aria-expanded', 'true');
     expect(navigation).toBeVisible();
-    expect(within(navigation).getAllByRole('link')).toHaveLength(9);
+    const menuLinks = within(navigation).getAllByRole('link');
+    expect(menuLinks).toHaveLength(9);
+    menuLinks.forEach(link => expect(link.querySelector('.icon svg')).toBeInTheDocument());
     expect(screen.getAllByRole('heading', { level: 1 })).toHaveLength(1);
     expect(document.getElementById('mobile-websites')).toBeInTheDocument();
     expect(document.querySelector('#mobile-about .page-hero .eyebrow')).toHaveTextContent('About');
@@ -166,9 +224,16 @@ describe('Reference redesign', () => {
     fireEvent.click(within(navigation).getByRole('link', { name: 'Websites' }));
     expect(location.pathname).toBe('/');
     expect(location.hash).toBe('#mobile-websites');
+    expect(menuButton).toHaveAttribute('aria-expanded', 'false');
+    const websites = document.getElementById('mobile-websites');
     await waitFor(() => {
-      expect(document.getElementById('mobile-websites').scrollIntoView).toHaveBeenCalled();
+      expect(websites.scrollIntoView).toHaveBeenCalled();
     });
+    websites.scrollIntoView.mockClear();
+    fireEvent.click(menuButton);
+    fireEvent.click(within(navigation).getByRole('link', { name: 'Websites' }));
+    expect(menuButton).toHaveAttribute('aria-expanded', 'false');
+    await waitFor(() => expect(websites.scrollIntoView).toHaveBeenCalled());
   });
   it('navigates desktop links inside the app without a browser reload', () => {
     mount('/');

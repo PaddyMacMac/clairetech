@@ -1,6 +1,6 @@
 import { useEffect, useState } from "react";
 import { AppLink, useRouter } from "../routing/Router.jsx";
-import { mobileNavigation, navigation } from "../data/siteContent.jsx";
+import { mobileNavigation, mobileSectionByRoute, navigation, WHATSAPP_URL } from "../data/siteContent.jsx";
 import { Icon } from "./SiteComponents.jsx";
 
 export const Brand = () => (
@@ -26,10 +26,13 @@ export const Brand = () => (
 export const Header = () => {
   const [open, setOpen] = useState(false);
   const { path, hash } = useRouter();
+  const mobileSection = hash.startsWith("mobile-")
+    ? hash
+    : mobileSectionByRoute[path.split("#")[0]];
 
   useEffect(() => {
     setOpen(false);
-  }, [path]);
+  }, [path, hash]);
 
   useEffect(() => {
     const closeOnEscape = (event) => {
@@ -63,7 +66,7 @@ export const Header = () => {
         >
           <div className="navbar-nav">
             {navigation.map(([path, label, icon]) => (
-              <AppLink className="nav-link" key={path} to={path}>
+              <AppLink className="nav-link" key={path} to={path} onClick={() => setOpen(false)}>
                 <Icon name={icon} />
                 <span>{label}</span>
               </AppLink>
@@ -76,14 +79,16 @@ export const Header = () => {
           aria-label="Page sections"
           hidden={!open}
         >
-          {mobileNavigation.map(([to, label, sectionId]) => (
+          {mobileNavigation.map(([to, label, sectionId, icon]) => (
             <AppLink
               className="mobile-nav-link"
               key={to}
               to={`/#${sectionId}`}
-              aria-current={hash === sectionId ? "location" : undefined}
+              onClick={() => setOpen(false)}
+              aria-current={mobileSection === sectionId ? "location" : undefined}
             >
-              {label}
+              <Icon name={icon} />
+              <span>{label}</span>
             </AppLink>
           ))}
         </nav>
@@ -96,16 +101,33 @@ export const Footer = () => (
   <footer className="site-footer" aria-label="Site footer">
     <div className="container">
       <div className="footer-row">
-        <span className="footer-copyright">
-          © {new Date().getFullYear()} ClaireTech.uk
-        </span>
-        <p className="footer-tagline">
-          AI consultancy. Websites that work. Software that fits.
-        </p>
+        <div className="footer-brand">
+          <span className="footer-brandmark">
+            <img src="/assets/img/brandmark.svg?v=ct-ai-grid-12" alt="" width="29" height="29" />
+          </span>
+          <span className="footer-copyright">
+            © {new Date().getFullYear()} ClaireTech.uk
+          </span>
+        </div>
+        <div className="footer-centre">
+          <p className="footer-caption">AI consultancy. Websites that work. Software that fits.</p>
+          <div className="footer-info">
+            <span>Manchester, UK</span>
+            <span aria-hidden="true">·</span>
+            <AppLink to="/privacy">Privacy</AppLink>
+          </div>
+        </div>
         <div className="footer-meta">
-          <a href="mailto:info@clairetech.uk">
+          <a href="mailto:info@clairetech.uk" aria-label="Email ClaireTech">
             <Icon name="mail" />
-            info@clairetech.uk
+          </a>
+          <a
+            href={WHATSAPP_URL}
+            target="_blank"
+            rel="noopener noreferrer"
+            aria-label="Chat on WhatsApp"
+          >
+            <Icon name="whatsapp" />
           </a>
         </div>
       </div>

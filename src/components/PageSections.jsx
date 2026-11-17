@@ -54,6 +54,23 @@ const deliveryOutputs = [
   "A supported system",
 ];
 
+const DeliveryCard = ({ title, icon, text, output, outputLabel = "Outcome", step }) => (
+  <article role="listitem">
+    <header className="delivery-card-header">
+      <span className="icon-box">
+        <Icon name={icon} />
+      </span>
+      <h3>{title}</h3>
+      {step && <span className="delivery-card-step">0{step}</span>}
+    </header>
+    <p>{text}</p>
+    <footer className="delivery-card-footer">
+      <span className="delivery-output-label">{outputLabel}</span>
+      <span className="delivery-output">{output}</span>
+    </footer>
+  </article>
+);
+
 export const Sectors = () => (
   <section className="section sectors">
     <div className="container">
@@ -63,14 +80,16 @@ export const Sectors = () => (
         accent="Lasting usefulness."
         text="Working with small businesses, sole traders and community organisations across Greater Manchester and the North. Practical solutions, explained in plain English."
       />
-      <div className="sector-grid">
+      <div className="process delivery-infographic" role="list" aria-label="Organisations we work with">
         {sectors.map((sector) => (
-          <article key={sector.name}>
-            <Icon name={sector.icon} />
-            <h3>{sector.name}</h3>
-            <p>{sector.text}</p>
-            <span>{sector.example}</span>
-          </article>
+          <DeliveryCard
+            key={sector.name}
+            title={sector.name}
+            icon={sector.icon}
+            text={sector.text}
+            output={sector.example}
+            outputLabel="Example workflow"
+          />
         ))}
       </div>
       <p className="small">
@@ -88,18 +107,14 @@ export const Process = () => (
     aria-label="Project delivery stages"
   >
     {deliverySteps.map(([title, description], index) => (
-      <article key={title} role="listitem">
-        <div className="step-num">
-          <span>0{index + 1}</span>
-          <span className="delivery-icon">
-            <Icon name={deliveryIcons[index]} />
-          </span>
-          <Icon name="forward" />
-        </div>
-        <h3>{title}</h3>
-        <p>{description}</p>
-        <span className="delivery-output">{deliveryOutputs[index]}</span>
-      </article>
+      <DeliveryCard
+        key={title}
+        title={title}
+        icon={deliveryIcons[index]}
+        text={description}
+        output={deliveryOutputs[index]}
+        step={index + 1}
+      />
     ))}
   </div>
 );
@@ -136,17 +151,21 @@ export const PackageGrid = ({ items, columns = 3 }) => (
             {item.badge}
           </span>
         )}
-        <span className="tag">
-          <Icon name={item.icon} />
-          {item.tag}
-        </span>
-        <h3>{item.title}</h3>
+        <header className="package-header">
+          <span className="tag">{item.tag}</span>
+          <div className="package-heading">
+            <span className="icon-box">
+              <Icon name={item.icon} />
+            </span>
+            <h3>{item.title}</h3>
+          </div>
+        </header>
         <p className="package-audience">{item.audience}</p>
-        <PackageGraphic steps={item.steps} />
-        <div className="plan-price">
+        <div className="plan-price package-price">
           <strong>{item.price}</strong>
           {item.period && <span>{item.period}</span>}
         </div>
+        <PackageGraphic steps={item.steps} />
         <ul className="checklist">
           {item.items.map((feature) => (
             <li key={feature}>
@@ -155,16 +174,20 @@ export const PackageGrid = ({ items, columns = 3 }) => (
             </li>
           ))}
         </ul>
-        {item.terms?.length > 0 && (
-          <div className="package-terms">
-            {item.terms.map((term) => (
-              <p className="small" key={term}>
-                {term}
-              </p>
-            ))}
+        <footer className="package-footer">
+          {item.terms?.length > 0 && (
+            <div className="package-terms">
+              {item.terms.map((term) => (
+                <p className="small" key={term}>
+                  {term}
+                </p>
+              ))}
+            </div>
+          )}
+          <div className="package-footer-action">
+            <Button to={`/contact#${item.id}`}>{item.cta}</Button>
           </div>
-        )}
-        <Button to={`/contact#${item.id}`}>{item.cta}</Button>
+        </footer>
       </article>
     ))}
   </div>

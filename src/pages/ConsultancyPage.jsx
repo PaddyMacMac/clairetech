@@ -1,4 +1,5 @@
 import { Button, Eyebrow, HeadingLines, Icon, PageHero, SectionTitle } from "../components/SiteComponents.jsx";
+import WorkflowCircuit from "../components/WorkflowCircuit.jsx";
 import { HOURLY_RATE, VAT_NOTE } from "../data/siteContent.jsx";
 import { consultancySteps, consultancyTopics } from "../data/packages.jsx";
 
@@ -27,16 +28,12 @@ const ConsultancyPage = () => (
           <p className="small">{VAT_NOTE}</p>
           <Button to="/contact#consultancy">Book AI consultancy</Button>
         </div>
-        <div className="principles">
-          {consultancySteps.map(([title, text], index) => (
-            <article key={title}>
-              <span className="step-badge">0{index + 1}</span>
-              <div>
-                <h3>{title}</h3>
-                <p>{text}</p>
-              </div>
-            </article>
-          ))}
+        <div className="consultancy-session-circuit">
+          <WorkflowCircuit
+            title="How a session works"
+            listLabel="AI consultancy session steps"
+            steps={consultancySteps}
+          />
         </div>
       </div>
     </section>
@@ -53,13 +50,13 @@ const ConsultancyPage = () => (
             <div className="col-12 col-md-6 col-lg-4" key={title}>
               <article className="card service-card h-100">
                 <div className="card-body">
-                  <div className="card-top">
+                  <div className="card-top card-heading">
                     <span className="icon-box">
                       <Icon name={icon} />
                     </span>
+                    <h3>{title}</h3>
                   </div>
                   <div className="service-copy">
-                    <h3>{title}</h3>
                     <p>{text}</p>
                   </div>
                 </div>

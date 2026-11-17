@@ -1,8 +1,8 @@
 import { useEffect, useRef, useState } from "react";
 import { AppLink, useRouter } from "../routing/Router.jsx";
-import { Eyebrow, HeadingLines, Icon, PageHero } from "../components/SiteComponents.jsx";
+import { Eyebrow, Icon, PageHero } from "../components/SiteComponents.jsx";
 import { applicationPackages, fixedPriceWebsitePackages, websitePlans } from "../data/packages.jsx";
-import { BUSINESS_PHONE, HOURLY_RATE_LABEL } from "../data/siteContent.jsx";
+import { BUSINESS_PHONE, HOURLY_RATE_LABEL, WHATSAPP_URL } from "../data/siteContent.jsx";
 
 const displayPhone = BUSINESS_PHONE.replace(/^(\+44)(\d{4})(\d{6})$/, "$1 $2 $3");
 
@@ -41,6 +41,15 @@ const ContactPage = () => {
     return "";
   };
   const validateField = (field) => setErrors(current => ({...current, [field.name]: fieldError(field)}));
+  const handleFieldBlur = ({ target: field }) => {
+    if (!["name", "email", "message"].includes(field.name)) return;
+
+    setTouched(current => ({ ...current, [field.name]: true }));
+    validateField(field);
+  };
+  const handleFieldChange = ({ target: field }) => {
+    if (touched[field.name]) validateField(field);
+  };
 
   useEffect(() => {
     if (enquiryTarget !== "enquiry" && !hasSelectedService) return;
@@ -117,37 +126,44 @@ const ContactPage = () => {
         <div className="container contact-grid">
           <div className="contact-information">
             <Eyebrow>START A PROJECT</Eyebrow>
-            <h2 className="section-title">
-              <HeadingLines accent="Explore the options.">Bring the challenge.</HeadingLines>
-            </h2>
+            <h2 className="section-title">Explore the options.</h2>
+            <div className="contact-location">
+              <Icon name="pin" />
+              <span>
+                <strong>Manchester, UK</strong>
+                <small>Working with businesses across the UK</small>
+              </span>
+            </div>
             <div className="contact-methods">
               <a
                 className="contact-method card"
                 href="mailto:info@clairetech.uk"
                 aria-label="Email info@clairetech.uk"
               >
-                <span className="contact-method-icon">
-                  <Icon name="mail" />
-                </span>
-                <span>
+                <span className="contact-method-header">
+                  <span className="icon-box">
+                    <Icon name="mail" />
+                  </span>
                   <small>Email</small>
+                </span>
+                <span className="contact-method-footer">
                   <strong>info@clairetech.uk</strong>
                 </span>
-                <Icon className="contact-method-arrow" name="forward" />
               </a>
               <a
                 className="contact-method card"
                 href={`tel:${BUSINESS_PHONE}`}
                 aria-label={`Call us ${displayPhone}`}
               >
-                <span className="contact-method-icon">
-                  <Icon name="phone" />
-                </span>
-                <span>
+                <span className="contact-method-header">
+                  <span className="icon-box">
+                    <Icon name="phone" />
+                  </span>
                   <small>Call us</small>
+                </span>
+                <span className="contact-method-footer">
                   <strong>{displayPhone}</strong>
                 </span>
-                <Icon className="contact-method-arrow" name="forward" />
               </a>
               <details className="whatsapp-chat" open>
                 <summary>
@@ -162,36 +178,34 @@ const ContactPage = () => {
                   <form
                     className="whatsapp-chat-compose"
                     aria-label="WhatsApp chat"
-                    action={`https://wa.me/${BUSINESS_PHONE.slice(1)}`}
+                    action={WHATSAPP_URL}
                     method="get"
                     target="_blank"
                     rel="noopener noreferrer"
                   >
-                    <input
+                    <textarea
                       className="form-control"
                       aria-label="WhatsApp message"
                       name="text"
                       placeholder="Write your message…"
+                      rows="5"
                       required
                     />
-                    <button type="submit" aria-label="Continue in WhatsApp">
+                    <button
+                      className="btn btn-primary button"
+                      type="submit"
+                      aria-label="Continue in WhatsApp"
+                    >
                       <Icon name="send" />
                     </button>
                   </form>
                 </div>
               </details>
             </div>
-            <div className="contact-location">
-              <Icon name="pin" />
-              <span>
-                <strong>Manchester, UK</strong>
-                <small>Working with businesses across the UK</small>
-              </span>
-            </div>
             <div className="next-steps card">
               <div className="next-steps-heading">
-                <span className="contact-method-icon">
-                  <Icon name="check" />
+                <span className="icon-box">
+                  <Icon name="help" />
                 </span>
                 <h3>What happens next?</h3>
               </div>
@@ -209,8 +223,8 @@ const ContactPage = () => {
           <form
             className="enquiry card"
             onSubmit={sendEnquiry}
-            onBlur={(event) => { const field = event.target; if (["name","email","message"].includes(field.name)) { setTouched(current => ({...current,[field.name]:true})); validateField(field); } }}
-            onChange={(event) => { if (touched[event.target.name]) validateField(event.target); }}
+            onBlur={handleFieldBlur}
+            onChange={handleFieldChange}
             noValidate
             aria-busy={busy}
           >
@@ -218,9 +232,12 @@ const ContactPage = () => {
               <div>
                 <span className="enquiry-kicker">PROJECT ENQUIRY</span>
                 <h2>Tell us what you have in mind.</h2>
-                <p>Tell us what you need. We’ll help define the next step.</p><span className="form-required-note">Name, email and project details are required.</span>
+                <p>Tell us what you need. We’ll help define the next step.</p>
+                <span className="form-required-note">
+                  Name, email and project details are required.
+                </span>
               </div>
-              <span className="enquiry-header-icon">
+              <span className="icon-box enquiry-header-icon">
                 <Icon name="chat" />
               </span>
             </div>
@@ -277,20 +294,26 @@ const ContactPage = () => {
                 <textarea
                   className="form-control"
                   name="message"
-                    aria-label="About your project"
-                    aria-invalid={!!errors.message}
-                    aria-describedby={errors.message ? "message-error" : undefined}
+                  aria-label="About your project"
+                  aria-invalid={!!errors.message}
+                  aria-describedby={errors.message ? "message-error" : undefined}
                   required
                   maxLength="5000"
                   rows="6"
                   placeholder="What would you like to improve or build?"
                 />
-                  {errors.message && <span className="field-error" id="message-error">{errors.message}</span>}
+                {errors.message && (
+                  <span className="field-error" id="message-error">
+                    {errors.message}
+                  </span>
+                )}
               </label>
               <label className="honeypot" aria-hidden="true">
                 Website
                 <input name="website" tabIndex="-1" autoComplete="off" />
               </label>
+            </div>
+            <div className="enquiry-footer">
               <p className="small enquiry-privacy">
                 We use your details to respond about your project.{" "}
                 <AppLink to="/privacy">Enquiry privacy</AppLink>.

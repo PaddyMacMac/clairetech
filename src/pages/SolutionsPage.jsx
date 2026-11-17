@@ -1,6 +1,13 @@
 import { Sectors } from "../components/PageSections.jsx";
-import { Button, Eyebrow, HeadingLines, PageHero, Workflow } from "../components/SiteComponents.jsx";
-import { CTA } from "../components/SiteComponents.jsx";
+import { Button, Eyebrow, HeadingLines, PageHero } from "../components/SiteComponents.jsx";
+import WorkflowCircuit from "../components/WorkflowCircuit.jsx";
+
+const workflowSteps = [
+  { label: "Capture", icon: "mail", text: "A new enquiry arrives", status: "Received" },
+  { label: "Connect", icon: "flow", text: "Check & organise the details", statusIcon: "check" },
+  { label: "Assist", icon: "ai", text: "Prepare a useful first draft", status: "AI", highlight: true },
+  { label: "Approve", icon: "review", text: "A person reviews. Then send.", statusIcon: "check" },
+];
 
 const SolutionsPage = () => (
   <>
@@ -32,7 +39,13 @@ const SolutionsPage = () => (
           </p>
           <Button>Explore your use case</Button>
         </div>
-        <Workflow />
+        <WorkflowCircuit
+          title="Connected workflow"
+          listLabel="Illustrative enquiry workflow"
+          steps={workflowSteps}
+          caption="Illustration"
+          footer={["Your tools. Connected.", "Human control, built in."]}
+        />
       </div>
     </section>
   </>

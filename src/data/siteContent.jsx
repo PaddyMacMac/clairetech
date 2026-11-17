@@ -12,12 +12,14 @@ export const FIXED_PRICE_WEBSITE_STARTING_PRICE = selfHostedStatic.price;
 export const VAT_NOTE = "All prices are final. No VAT is added.";
 
 export const BUSINESS_PHONE = "+447514227397";
+export const WHATSAPP_URL = `https://wa.me/${BUSINESS_PHONE.slice(1)}`;
 
 export const navigation = [
   ["/", "Home", "home"],
   ["/ai-consultancy", "AI Consultancy", "ai"],
   ["/websites", "Websites", "web"],
   ["/applications", "Applications", "webapp"],
+  ["/solutions", "Solutions", "flow"],
   ["/portfolio", "Portfolio", "briefcase"],
   ["/about", "About", "about"],
   ["/faqs", "FAQs", "help"],
@@ -37,19 +39,12 @@ export const mobileSectionByRoute = {
   "/privacy": "mobile-privacy",
 };
 
-export const mobileNavigation = [
-  ...navigation.slice(0, 4).map(([path, label]) => [
-    path,
-    label,
-    mobileSectionByRoute[path],
-  ]),
-  ["/solutions", "Solutions", mobileSectionByRoute["/solutions"]],
-  ...navigation.slice(4).map(([path, label]) => [
-    path,
-    label,
-    mobileSectionByRoute[path],
-  ]),
-];
+export const mobileNavigation = navigation.map(([path, label, icon]) => [
+  path,
+  label,
+  mobileSectionByRoute[path],
+  icon,
+]);
 
 export const offerings = [
   {

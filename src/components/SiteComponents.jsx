@@ -175,7 +175,6 @@ export const SectionTitle = ({ label, title, accent, text }) => (
 
 const otherPageIcons = {
   "/privacy": "shield",
-  "/solutions": "flow",
 };
 
 export const HeroHeadingIntro = ({ icon, label, tagline }) => (
@@ -203,12 +202,24 @@ const heroScenes = {
   "/privacy": ["privacy", "Office professionals reviewing access to business documents"],
   "/solutions": ["solutions", "A team using connected business applications and reporting tools"],
 };
+const heroIntros = {
+  "/ai-consultancy": ["Build it yourself.", "With an expert beside you."],
+  "/websites": ["Websites that work.", "Built around your needs."],
+  "/applications": ["Software built", "Around how you work."],
+  "/solutions": ["Built around the work.", "And the people doing it."],
+  "/portfolio": ["Ideas made tangible.", "Explore practical examples."],
+  "/about": ["Clear thinking.", "Careful delivery."],
+  "/faqs": ["A little more clarity.", "Clear answers. No jargon."],
+  "/contact": ["Tell us what you need.", "Leave with a clear next step."],
+  "/privacy": ["Your information.", "Handled with care."],
+};
 export const HeroInfographic = () => { const {path} = useRouter(); const pageSectionRoute = useContext(PageSectionContext); const route = pageSectionRoute || path.split("#")[0]; const [scene,description] = heroScenes[route] || heroScenes["/"]; return <div className="hero-office-scene"><img src={`/assets/img/heroes/${scene}.webp`} alt={description} width="1200" height="900" decoding="async" fetchPriority="high" /></div>; };
 export const PageHero = ({ label, tagline, title, accent, text }) => {
   const { path } = useRouter();
   const pageSectionRoute = useContext(PageSectionContext);
   const route = pageSectionRoute || path.split("#")[0];
   const [, navLabel, navIcon] = navigation.find(([url]) => url === route) || [];
+  const [introTitle, introAccent] = heroIntros[route] || [title, accent || tagline];
   const Heading = pageSectionRoute ? "h2" : "h1";
   return (
     <section className="page-hero">
@@ -220,7 +231,7 @@ export const PageHero = ({ label, tagline, title, accent, text }) => {
             tagline={tagline}
           />
           <Heading className="hero-title">
-            <HeadingLines accent={accent}>{title}</HeadingLines>
+            <HeadingLines accent={introAccent}>{introTitle}</HeadingLines>
           </Heading>
           <p>{text}</p>
         </div>
@@ -229,60 +240,6 @@ export const PageHero = ({ label, tagline, title, accent, text }) => {
     </section>
   );
 };
-
-export const Workflow = () => (
-  <div
-    className="workflow"
-    role="img"
-    aria-label="Illustrative workflow: enquiry received, details checked, AI assisted draft, human approval, update sent"
-  >
-    <div className="diagram-header">
-      <span>
-        <span className="status-dot" /> CONNECTED WORKFLOW
-      </span>
-      <span>ILLUSTRATION</span>
-    </div>
-    <div className="workflow-row">
-      <Icon name="mail" />
-      <div>
-        <small>01 / CAPTURE</small>
-        <b>A new enquiry arrives</b>
-      </div>
-      <span className="node-status">Received</span>
-    </div>
-    <div className="connector" />
-    <div className="workflow-row">
-      <Icon name="flow" />
-      <div>
-        <small>02 / CONNECT</small>
-        <b>Check &amp; organise the details</b>
-      </div>
-      <Icon name="check" />
-    </div>
-    <div className="connector" />
-    <div className="workflow-row highlighted">
-      <Icon name="ai" />
-      <div>
-        <small>03 / ASSIST</small>
-        <b>Prepare a useful first draft</b>
-      </div>
-      <span className="node-status">AI</span>
-    </div>
-    <div className="connector" />
-    <div className="workflow-row">
-      <Icon name="review" />
-      <div>
-        <small>04 / APPROVE</small>
-        <b>A person reviews. Then send.</b>
-      </div>
-      <Icon name="check" />
-    </div>
-    <div className="diagram-footer">
-      <span>YOUR TOOLS. CONNECTED.</span>
-      <span>HUMAN CONTROL, BUILT IN.</span>
-    </div>
-  </div>
-);
 
 export const CTA = ({ children }) => (
   <section className="cta section">

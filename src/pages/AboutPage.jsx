@@ -1,29 +1,29 @@
 import { Process } from "../components/PageSections.jsx";
+import WorkflowCircuit from "../components/WorkflowCircuit.jsx";
 import {
   CTA,
   Eyebrow,
   HeadingLines,
-  Icon,
   PageHero,
   SectionTitle,
 } from "../components/SiteComponents.jsx";
 
 const principles = [
-  [
-    "code",
-    "Build for the long term",
-    "Maintainable code, documented decisions and a clear handover.",
-  ],
-  [
-    "shield",
-    "Keep control of your data",
-    "Agree access, providers and deployment choices before connecting information.",
-  ],
-  [
-    "spark",
-    "Prove value before scaling",
-    "Small pilots and defined success criteria help make better investment decisions.",
-  ],
+  {
+    label: "Build for the long term",
+    icon: "code",
+    text: "Maintainable code, documented decisions and a clear handover.",
+  },
+  {
+    label: "Keep control of your data",
+    icon: "shield",
+    text: "Agree access, providers and deployment choices before connecting information.",
+  },
+  {
+    label: "Prove value before scaling",
+    icon: "spark",
+    text: "Small pilots and defined success criteria help make better investment decisions.",
+  },
 ];
 
 const AboutPage = () => (
@@ -35,8 +35,8 @@ const AboutPage = () => (
       text="ClaireTech is an AI-focused software consultancy. We help clients build AI-driven websites and applications, and we build them ourselves when you would rather hand the work over."
     />
     <section className="section">
-      <div className="container split">
-        <div>
+      <div className="container about-approach-layout">
+        <div className="about-approach-copy">
           <Eyebrow>THE CLAIRETECH APPROACH</Eyebrow>
           <h2 className="section-title">
             <HeadingLines accent="Technology in service.">Business needs first.</HeadingLines>
@@ -51,16 +51,13 @@ const AboutPage = () => (
             We build with Java and Spring Boot, React, SQL databases and established cloud platforms. Code review, automated testing, documentation and a planned handover support reliable delivery and maintainable systems. Our hourly AI consultancy helps you plan, build and launch your own project with a developer beside you.
           </p>
         </div>
-        <div className="principles">
-          {principles.map(([icon, title, description]) => (
-            <article key={title}>
-              <Icon name={icon} />
-              <div>
-                <h3>{title}</h3>
-                <p>{description}</p>
-              </div>
-            </article>
-          ))}
+        <div className="about-principles-circuit">
+          <WorkflowCircuit
+            title="Guiding principles"
+            listLabel="ClaireTech principles"
+            steps={principles}
+            caption="How we work"
+          />
         </div>
       </div>
     </section>

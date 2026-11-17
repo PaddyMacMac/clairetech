@@ -90,6 +90,16 @@ export const RouterProvider = ({ children }) => {
   }, []);
 
   const navigate = useCallback((nextPath, { replace = false } = {}) => {
+    const targetId = nextPath.split("#")[1];
+    const currentUrl = navigationMode === "hash"
+      ? getCurrentPath()
+      : `${getCurrentPath()}${location.hash}`;
+
+    if (targetId && nextPath === currentUrl) {
+      window.requestAnimationFrame(() => scrollToHashTarget(targetId));
+      return;
+    }
+
     if (navigationMode === "hash") {
       if (replace) {
         location.replace(`#${nextPath}`);
