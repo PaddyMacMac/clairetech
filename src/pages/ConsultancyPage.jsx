@@ -1,6 +1,6 @@
 import { Button, Eyebrow, HeadingLines, Icon, PageHero, SectionTitle } from "../components/SiteComponents.jsx";
 import WorkflowCircuit from "../components/WorkflowCircuit.jsx";
-import { HOURLY_RATE, VAT_NOTE } from "../data/siteContent.jsx";
+import { HOURLY_RATE, READINESS_REVIEW_PRICE, VAT_NOTE } from "../data/siteContent.jsx";
 import { consultancySteps, consultancyTopics } from "../data/packages.jsx";
 
 const ConsultancyPage = () => (
@@ -9,8 +9,40 @@ const ConsultancyPage = () => (
       tagline="Hands-on help with your AI project."
       title="Build it yourself."
       accent="With an expert beside you."
-      text="Get hands-on help building your AI-driven website, hosting or web application. Pay by the hour, with no contract."
+      text="Not sure where to start with AI, or building your own site or app? Get a written plan, or hands-on help by the hour with no contract."
     />
+
+    <section className="section" id="readiness">
+      <div className="container split">
+        <div>
+          <Eyebrow>NOT SURE WHERE TO START?</Eyebrow>
+          <h2 className="section-title">
+            <HeadingLines accent="Fixed price. Written plan.">AI Readiness Review.</HeadingLines>
+          </h2>
+          <p>
+            A 90-minute session to understand how you work, followed by a
+            clear plan you can act on, with or without us. {READINESS_REVIEW_PRICE},
+            fixed, and credited against an AI Pilot or build booked within 30
+            days.
+          </p>
+          <p className="small">{VAT_NOTE}</p>
+          <Button to="/contact#readiness">Book a Readiness Review</Button>
+        </div>
+        <ul className="checklist">
+          {[
+            "Three practical uses of AI for your business, ranked by effort and payoff",
+            "The risks to manage, including UK GDPR and customer data",
+            "A one-page AI usage policy for your staff",
+            "A written plan within three working days",
+          ].map((item) => (
+            <li key={item}>
+              <Icon name="check" />
+              {item}
+            </li>
+          ))}
+        </ul>
+      </div>
+    </section>
 
     <section className="section" id="rate">
       <div className="container split">
@@ -26,7 +58,12 @@ const ConsultancyPage = () => (
             site or app and want it done properly.
           </p>
           <p className="small">{VAT_NOTE}</p>
-          <Button to="/contact#consultancy">Book AI consultancy</Button>
+          <div className="actions">
+            <Button to="/contact#consultancy">Book AI consultancy</Button>
+            <Button to="/ai-consultancy-cost" light>
+              What does AI consultancy cost?
+            </Button>
+          </div>
         </div>
         <div className="consultancy-session-circuit">
           <WorkflowCircuit

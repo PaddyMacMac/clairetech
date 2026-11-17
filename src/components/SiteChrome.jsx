@@ -105,7 +105,7 @@ export const Footer = () => (
           <span className="footer-brandmark">
             <img src="/assets/img/brandmark.svg?v=ct-ai-grid-12" alt="" width="29" height="29" />
           </span>
-          <span className="footer-copyright">
+          <span className="footer-copyright" suppressHydrationWarning>
             © {new Date().getFullYear()} ClaireTech.uk
           </span>
         </div>

@@ -1,6 +1,8 @@
 import { APPLICATION_QUOTE, fixedPriceWebsitePackages, websitePlans } from "./packages.jsx";
 
-export const HOURLY_RATE = "£40";
+export const HOURLY_RATE = "£65";
+// Fixed-price entry offer for owners who are not sure where to start.
+export const READINESS_REVIEW_PRICE = "£295";
 export const HOURLY_RATE_LABEL = `${HOURLY_RATE} per hour`;
 
 const [selfHostedStatic, hostedStatic, hostedWordPress] = fixedPriceWebsitePackages;
@@ -52,7 +54,7 @@ export const offerings = [
     title: "AI Consultancy",
     price: HOURLY_RATE,
     period: "per hour",
-    text: "Work one-to-one with a developer. Get help using AI to build, troubleshoot or launch your website or app.",
+    text: `Not sure where to start? Begin with a ${READINESS_REVIEW_PRICE} AI Readiness Review, then work one-to-one with a developer by the hour.`,
     to: "/contact#consultancy",
     cta: "Book a session",
     icon: "ai",
@@ -82,6 +84,18 @@ export const faqItems = [
   [
     `How does AI consultancy at ${HOURLY_RATE} an hour work?`,
     "You book a session, share your screen and we work through your project together: planning, building, hosting or fixing. You pay for the hours you use, with no contract. Afterwards you receive short notes and clear next steps.",
+  ],
+  [
+    "What is the AI Readiness Review?",
+    `A fixed-price ${READINESS_REVIEW_PRICE} session for owners who are unsure where to start. We spend 90 minutes understanding how you work, then within three working days send a written plan: three practical uses of AI ranked by effort and payoff, the risks to manage, and a one-page staff usage policy. If you book an AI Pilot or a build within 30 days, the fee is credited against it.`,
+  ],
+  [
+    "Is it safe to use AI with customer information?",
+    "It can be, with simple rules: which tools staff may use, what must never be pasted into them, and who checks the output. We cover this in the AI Readiness Review and can run a short staff briefing. We design around UK GDPR and agree providers and hosting before connecting any data.",
+  ],
+  [
+    "Can you automate repetitive work with AI?",
+    "Yes. Typical examples are an assistant that drafts replies to customer enquiries for a person to approve, quote requests that arrive already summarised, and documents that are filed and searchable. We connect the tools you already use and keep a person in charge. Quoted after a short review.",
   ],
   [
     "Can you help me build my own AI-driven website or web application?",

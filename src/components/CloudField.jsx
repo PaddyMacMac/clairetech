@@ -8,9 +8,9 @@ const CloudField = ({ children }) => {
   const videoRef = useRef(null);
   const [paused, setPaused] = useState(false);
   const [videoReady, setVideoReady] = useState(false);
-  const [reduceMotion, setReduceMotion] = useState(
-    () => window.matchMedia?.(reducedMotionPreference).matches ?? false,
-  );
+  // Starts false so the server HTML and the first browser render match;
+  // the effect below applies the visitor's real preference straight away.
+  const [reduceMotion, setReduceMotion] = useState(false);
 
   useEffect(() => {
     const media = window.matchMedia?.(reducedMotionPreference);
@@ -34,7 +34,20 @@ const CloudField = ({ children }) => {
       return undefined;
     }
 
-    if (paused || reduceMotion) {
+    const prefersReducedMotion = window.matchMedia?.(
+      reducedMotionPreference,
+    ).matches;
+
+    if (prefersReducedMotion && !reduceMotion) {
+      setReduceMotion(true);
+    }
+
+    // React leaves "muted" out of server-rendered HTML, and browsers only
+    // autoplay muted video, so set it directly before playing.
+    video.defaultMuted = true;
+    video.muted = true;
+
+    if (paused || reduceMotion || prefersReducedMotion) {
       video.pause();
       return undefined;
     }
@@ -83,6 +96,7 @@ const CloudField = ({ children }) => {
           <video
             ref={videoRef}
             muted
+            suppressHydrationWarning
             loop
             playsInline
             preload="auto"

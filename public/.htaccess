@@ -1,13 +1,63 @@
-DirectoryIndex index.php index.html
+DirectoryIndex index.html index.php
+Options -Indexes
+
+<IfModule mod_rewrite.c>
 RewriteEngine On
 RewriteBase /
+
+# 1. One canonical address: https and no "www". Stops Google treating
+#    http://, https://, www. and non-www as four different websites.
+RewriteCond %{HTTPS} !=on
+RewriteCond %{HTTP:X-Forwarded-Proto} !https
+RewriteRule ^ https://clairetech.uk%{REQUEST_URI} [L,R=301]
+
+RewriteCond %{HTTP_HOST} ^www\.clairetech\.uk$ [NC]
+RewriteRule ^ https://clairetech.uk%{REQUEST_URI} [L,R=301]
+
+# 2. Only one address per page: /index.html -> /, /websites.html -> /websites
+RewriteCond %{THE_REQUEST} \s/index\.(?:html|php)[\s?] [NC]
+RewriteRule ^ / [L,R=301]
+RewriteCond %{THE_REQUEST} \s/([a-z0-9-]+)\.html[\s?] [NC]
+RewriteRule ^ /%1 [L,R=301]
+
+# 3. /websites/ -> /websites (only for addresses that are not real folders)
+RewriteCond %{REQUEST_FILENAME} !-d
+RewriteRule ^(.+)/$ /$1 [L,R=301]
+
+# 4. Real files and folders (assets, /api) are served as they are.
 RewriteCond %{REQUEST_FILENAME} -f [OR]
 RewriteCond %{REQUEST_FILENAME} -d
 RewriteRule ^ - [L]
+
+# 5. Prerendered pages: /websites is served from websites.html
+RewriteCond %{DOCUMENT_ROOT}/$1.html -f
+RewriteRule ^([a-z0-9-]+)$ $1.html [L]
+
+# 6. Anything else: index.php sends redirects or a proper 404.
 RewriteRule ^ index.php [L]
+</IfModule>
+
+# Compression: smaller pages load faster, which Google rewards.
+<IfModule mod_deflate.c>
+  AddOutputFilterByType DEFLATE text/html text/plain text/css text/xml
+  AddOutputFilterByType DEFLATE application/javascript application/json
+  AddOutputFilterByType DEFLATE application/ld+json application/xml image/svg+xml
+</IfModule>
 
 <IfModule mod_headers.c>
+  # Pages are always re-checked so new deployments show immediately.
   <FilesMatch "\.(html|php)$">
     Header set Cache-Control "no-cache, max-age=0, must-revalidate"
   </FilesMatch>
+
+  # Hashed JS and CSS (app-AbC123.js) never change, so cache for a year.
+  <FilesMatch "^app-.*\.(js|css)$">
+    Header set Cache-Control "public, max-age=31536000, immutable"
+  </FilesMatch>
+  <FilesMatch "\.(webp|png|jpe?g|svg|mp4|ico)$">
+    Header set Cache-Control "public, max-age=2592000"
+  </FilesMatch>
+
+  Header always set X-Content-Type-Options "nosniff"
+  Header always set Referrer-Policy "strict-origin-when-cross-origin"
 </IfModule>

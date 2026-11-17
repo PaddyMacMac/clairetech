@@ -16,7 +16,10 @@ const PortfolioPage = () => (
               <img
                 src={project.image}
                 alt={`${project.title} demonstration interface`}
+                width={project.width}
+                height={project.height}
                 loading="lazy"
+                decoding="async"
               />
             </div>
             <div className="project-body">

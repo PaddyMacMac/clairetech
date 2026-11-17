@@ -2,11 +2,12 @@ import { useEffect, useRef, useState } from "react";
 import { AppLink, useRouter } from "../routing/Router.jsx";
 import { Eyebrow, Icon, PageHero } from "../components/SiteComponents.jsx";
 import { applicationPackages, fixedPriceWebsitePackages, websitePlans } from "../data/packages.jsx";
-import { BUSINESS_PHONE, HOURLY_RATE_LABEL, WHATSAPP_URL } from "../data/siteContent.jsx";
+import { BUSINESS_PHONE, HOURLY_RATE_LABEL, READINESS_REVIEW_PRICE, WHATSAPP_URL } from "../data/siteContent.jsx";
 
 const displayPhone = BUSINESS_PHONE.replace(/^(\+44)(\d{4})(\d{6})$/, "$1 $2 $3");
 
 const packageServices = {
+  readiness: `AI Readiness Review (${READINESS_REVIEW_PRICE}, fixed)`,
   consultancy: `AI consultancy (${HOURLY_RATE_LABEL})`,
   ...Object.fromEntries(
     [
@@ -15,6 +16,7 @@ const packageServices = {
       ...applicationPackages.map(({ id, title, price }) => [id, `${title} (${price.toLowerCase()})`]),
     ],
   ),
+  automation: "AI agents and workflow automation",
   modernise: "Modernise or support an old system",
 };
 

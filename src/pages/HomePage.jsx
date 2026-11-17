@@ -8,7 +8,7 @@ import {
   Icon,
   SectionTitle,
 } from "../components/SiteComponents.jsx";
-import { HOURLY_RATE, offerings } from "../data/siteContent.jsx";
+import { HOURLY_RATE, offerings, READINESS_REVIEW_PRICE } from "../data/siteContent.jsx";
 
 const HomePage = () => (
   <>
@@ -23,16 +23,19 @@ const HomePage = () => (
                 tagline="From first idea to launch."
               />
               <h1 className="hero-title">
-                <HeadingLines accent="Guided by experience.">Build with AI.</HeadingLines>
+                <HeadingLines accent="Guided by experience.">Put AI to work.</HeadingLines>
               </h1>
               <p className="hero-copy">
-                We help you build AI-driven websites, hosting and web
-                applications, or we build them for you. Work with us by the
-                hour at {HOURLY_RATE}, choose a website package, or ask for an
-                application quote.
+                Not sure where to start with AI? We help UK businesses use it
+                on the work that eats their week: enquiries, quotes, admin and
+                documents. Begin with a {READINESS_REVIEW_PRICE} AI Readiness
+                Review, work with a developer by the hour at {HOURLY_RATE}, or
+                have us build it for you.
               </p>
               <div className="actions">
-                <Button to="/ai-consultancy">AI consultancy · {HOURLY_RATE}/hr</Button>
+                <Button to="/ai-consultancy#readiness">
+                  AI Readiness Review · {READINESS_REVIEW_PRICE}
+                </Button>
                 <Button to="/contact" light>
                   Discuss your project
                 </Button>

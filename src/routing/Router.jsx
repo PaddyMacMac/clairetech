@@ -6,9 +6,16 @@ import {
   useState,
 } from "react";
 
-const navigationMode = location.protocol === "file:" ? "hash" : "history";
+// The prerender step renders pages in Node, where there is no `window`.
+const hasBrowser = typeof window !== "undefined";
+const navigationMode =
+  hasBrowser && location.protocol === "file:" ? "hash" : "history";
 
 const getCurrentPath = () => {
+  if (!hasBrowser) {
+    return "/";
+  }
+
   if (navigationMode === "hash") {
     const hashPath = location.hash.slice(1);
     return hashPath.startsWith("/") ? hashPath : "/";
@@ -38,9 +45,11 @@ const scrollToHashTarget = (hash) => {
   target.scrollIntoView();
 };
 
-export const RouterProvider = ({ children }) => {
-  const [path, setPath] = useState(getCurrentPath);
-  const [hash, setHash] = useState(location.hash.slice(1));
+export const RouterProvider = ({ children, initialPath }) => {
+  const [path, setPath] = useState(() => initialPath ?? getCurrentPath());
+  const [hash, setHash] = useState(() =>
+    hasBrowser && initialPath === undefined ? location.hash.slice(1) : "",
+  );
 
   useEffect(() => {
     if (

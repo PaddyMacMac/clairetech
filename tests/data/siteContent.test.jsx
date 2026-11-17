@@ -20,7 +20,7 @@ describe("offerings", () => {
   });
 
   it("states the hourly consultancy rate", () => {
-    expect(HOURLY_RATE).toBe("£40");
+    expect(HOURLY_RATE).toBe("£65");
     expect(offerings[0].price).toBe(HOURLY_RATE);
   });
 });

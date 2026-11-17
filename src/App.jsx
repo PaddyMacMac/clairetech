@@ -1,11 +1,6 @@
 import { useEffect, useState } from "react";
 import { Footer, Header } from "./components/SiteChrome.jsx";
-import {
-  FIXED_PRICE_WEBSITE_STARTING_PRICE,
-  HOURLY_RATE,
-  mobileSectionByRoute,
-  WEBSITE_PLAN_STARTING_PRICE,
-} from "./data/siteContent.jsx";
+import { mobileSectionByRoute } from "./data/siteContent.jsx";
 import { usePageMetadata } from "./hooks/usePageMetadata.jsx";
 import AboutPage from "./pages/AboutPage.jsx";
 import ContactPage from "./pages/ContactPage.jsx";
@@ -18,27 +13,28 @@ import ApplicationsPage from "./pages/ApplicationsPage.jsx";
 import ConsultancyPage from "./pages/ConsultancyPage.jsx";
 import WebsitesPage from "./pages/WebsitesPage.jsx";
 import SolutionsPage from "./pages/SolutionsPage.jsx";
+import CostGuidePage from "./pages/CostGuidePage.jsx";
 import MobileOnePage from "./pages/MobileOnePage.jsx";
 import { useRouter } from "./routing/Router.jsx";
 
+// Page titles and descriptions live in src/data/seo.jsx.
 const pageRoutes = {
-  "/": [HomePage, "ClaireTech.uk"],
-  "/ai-consultancy": [ConsultancyPage, `AI consultancy at ${HOURLY_RATE} an hour`],
-  "/websites": [WebsitesPage, "Website plans and fixed-price packages"],
-  "/applications": [ApplicationsPage, "AI assistants, web & desktop applications"],
-  "/solutions": [
-    SolutionsPage,
-    "Digital solutions for businesses & community organisations",
-  ],
-  "/portfolio": [PortfolioPage, "Software demonstrations"],
-  "/about": [AboutPage, "Our approach"],
-  "/faqs": [FaqPage, "Frequently asked questions"],
-  "/contact": [ContactPage, "Discuss your project"],
-  "/privacy": [PrivacyPage, "Enquiry privacy"],
+  "/": HomePage,
+  "/ai-consultancy": ConsultancyPage,
+  "/websites": WebsitesPage,
+  "/applications": ApplicationsPage,
+  "/solutions": SolutionsPage,
+  "/portfolio": PortfolioPage,
+  "/about": AboutPage,
+  "/faqs": FaqPage,
+  "/contact": ContactPage,
+  "/privacy": PrivacyPage,
+  "/ai-consultancy-cost": CostGuidePage,
 };
 
-const description =
-  `AI consultancy at ${HOURLY_RATE} an hour, managed websites from ${WEBSITE_PLAN_STARTING_PRICE} a month, fixed-price sites from ${FIXED_PRICE_WEBSITE_STARTING_PRICE}, and custom applications.`;
+// Pages that always show on their own, even on phones (the others are
+// sections of the one-page mobile layout).
+const standalonePaths = new Set(["/ai-consultancy-cost"]);
 
 // Old addresses that now point to the new pages.
 const redirects = { "/services": "/#services", "/packages": "/websites" };
@@ -65,13 +61,9 @@ const App = () => {
       navigate(redirectTo, { replace: true });
     }
   }, [redirectTo, navigate]);
-  const [Page, title] = pageRoutes[currentPath] || [];
+  const Page = pageRoutes[currentPath];
 
-  usePageMetadata({
-    path: currentPath,
-    title: title || "Page not found",
-    description,
-  });
+  usePageMetadata({ path: currentPath });
 
   useEffect(() => {
     const targetId =
@@ -93,7 +85,7 @@ const App = () => {
       <Header />
       <main id="main" tabIndex="-1">
         {Page ? (
-          isMobileLayout ? (
+          isMobileLayout && !standalonePaths.has(currentPath) ? (
             <MobileOnePage />
           ) : (
             <Page />

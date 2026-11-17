@@ -23,6 +23,21 @@ const ApplicationsPage = () => (
         <PriceNote />
         <aside className="consultancy-strip">
           <div>
+            <Eyebrow>REPETITIVE WORK?</Eyebrow>
+            <h3>Automate it, with a person still in charge.</h3>
+            <p>
+              AI that drafts replies to enquiries, summarises quote requests
+              and files documents, connected to the tools you already use.
+              Anything important is approved by a person. Support plans
+              available. Quoted after a short review.
+            </p>
+          </div>
+          <Button to="/contact#automation" light>
+            Ask about automation
+          </Button>
+        </aside>
+        <aside className="consultancy-strip">
+          <div>
             <Eyebrow>ALREADY HAVE A SYSTEM?</Eyebrow>
             <h3>Modernise it, then keep it running.</h3>
             <p>

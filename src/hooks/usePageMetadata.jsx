@@ -1,27 +1,35 @@
 import { useEffect } from "react";
-
-const canonicalSiteUrl = "https://clairetech.uk";
+import { canonicalFor, getRouteSeo } from "../data/seo.jsx";
 
 const updateMetaContent = (selector, content) => {
   document.querySelector(selector)?.setAttribute("content", content);
 };
 
-const updateCanonicalUrl = (url) => {
-  document
-    .querySelector('link[rel="canonical"]')
-    ?.setAttribute("href", url);
-};
-
-export const usePageMetadata = ({ path, title, description }) => {
+// The prerendered HTML already carries the right tags for each page. This
+// keeps them correct while visitors move between pages without a reload.
+export const usePageMetadata = ({ path }) => {
   useEffect(() => {
-    const pageTitle = path === "/" ? title : `${title} | ClaireTech.uk`;
-    const canonicalUrl = `${canonicalSiteUrl}${path}`;
+    const seo = getRouteSeo(path);
 
-    document.title = pageTitle;
-    updateMetaContent('meta[name="description"]', description);
-    updateMetaContent('meta[property="og:description"]', description);
-    updateMetaContent('meta[property="og:title"]', pageTitle);
+    if (!seo) {
+      document.title = "Page not found | ClaireTech.uk";
+      return;
+    }
+
+    const canonicalUrl = canonicalFor(path);
+
+    document.title = seo.title;
+    updateMetaContent('meta[name="description"]', seo.description);
+    updateMetaContent('meta[property="og:title"]', seo.title);
+    updateMetaContent('meta[property="og:description"]', seo.description);
     updateMetaContent('meta[property="og:url"]', canonicalUrl);
-    updateCanonicalUrl(canonicalUrl);
-  }, [description, path, title]);
+    updateMetaContent('meta[name="twitter:title"]', seo.title);
+    updateMetaContent('meta[name="twitter:description"]', seo.description);
+    document
+      .querySelector('link[rel="canonical"]')
+      ?.setAttribute("href", canonicalUrl);
+    document
+      .querySelector('link[rel="alternate"][hreflang="en-GB"]')
+      ?.setAttribute("href", canonicalUrl);
+  }, [path]);
 };

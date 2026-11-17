@@ -5,7 +5,7 @@
   "type": "module",
   "scripts": {
     "dev": "vite --config vite.config.jsx --host 127.0.0.1 --port 5173 --strictPort",
-    "build": "vite build --config vite.config.jsx",
+    "build": "vite build --config vite.config.jsx && node scripts/prerender.mjs",
     "preview": "vite preview --config vite.config.jsx --host 127.0.0.1 --port 4173 --strictPort",
     "test": "vitest run --config vite.config.jsx",
     "test:watch": "vitest --config vite.config.jsx"

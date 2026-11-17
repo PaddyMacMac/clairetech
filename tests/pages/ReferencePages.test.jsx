@@ -1,6 +1,7 @@
 import { fireEvent, render, screen, waitFor, within } from "@testing-library/react";
 import { describe, expect, it, vi } from "vitest";
 import App from "../../src/App.jsx";
+import { seoRoutes } from "../../src/data/seo.jsx";
 import { RouterProvider } from "../../src/routing/Router.jsx";
 
 const mount = (path = '/') => {
@@ -11,11 +12,13 @@ const mount = (path = '/') => {
 describe('Reference redesign', () => {
   it('uses a descriptive, branded homepage browser title', () => {
     mount();
-    expect(document.title).toBe('ClaireTech.uk');
+    expect(document.title).toBe(seoRoutes['/'].title);
+    expect(document.title).toContain('ClaireTech.uk');
   });
   it('keeps internal page titles descriptive and branded', () => {
     mount('/ai-consultancy');
-    expect(document.title).toBe('AI consultancy at £40 an hour | ClaireTech.uk');
+    expect(document.title).toBe(seoRoutes['/ai-consultancy'].title);
+    expect(document.title).toContain('£65');
   });
   it('shows location, privacy, and contact links in the footer', () => {
     mount();
@@ -160,7 +163,7 @@ describe('Reference redesign', () => {
   });
   it('shows the hourly AI consultancy rate on the home page', () => {
     mount('/');
-    expect(screen.getAllByText(/£40/).length).toBeGreaterThan(0);
+    expect(screen.getAllByText(/£65/).length).toBeGreaterThan(0);
   });
   it('opens a general enquiry at the name field', async () => {
     mount('/');

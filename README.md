@@ -23,6 +23,26 @@ directly. The old `/services` and `/packages` addresses redirect to the new page
 - `tests/`: Vitest and React Testing Library tests.
 - `dist/`: generated deployment files. Do not edit; rebuild from source.
 
+## SEO and prerendering
+
+`npm run build` does two things: Vite builds the React app, then
+`scripts/prerender.mjs` renders every page to a static HTML file
+(`dist/index.html`, `dist/websites.html`, ...). Each file already contains the
+page's content, title, description, canonical address, social tags and JSON-LD
+structured data, so Google and social-media scrapers do not need to run
+JavaScript. The browser then loads the React app on top and takes over.
+
+- Page titles, descriptions and structured data live in `src/data/seo.jsx`.
+  Edit them there; the sitemap is generated from the same list.
+- To add a page: add its route to `pageRoutes` in `src/App.jsx`, an entry in
+  `seoRoutes` in `src/data/seo.jsx`, and a mobile section in `siteContent.jsx`.
+- `dist/app-shell.html` is the empty shell that `index.php` serves, with a real
+  404 status and `noindex`, for addresses that do not exist.
+- `.htaccess` serves the prerendered files, redirects `http` and `www` to
+  `https://clairetech.uk`, and sets compression and caching headers.
+- To verify with Google or Bing using a meta tag, paste the token into
+  `GOOGLE_SITE_VERIFICATION` or `BING_SITE_VERIFICATION` in `src/data/seo.jsx`.
+
 ## Local development
 
 The frontend uses the components, layout and branding from the supplied refined
