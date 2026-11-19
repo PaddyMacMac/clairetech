@@ -61,7 +61,7 @@ const HomePage = () => {
 
       <section className="section services-section client-services" id="services">
         <div className="container">
-          <h2 className="section-title">Website, AI and software services</h2>
+          <h2 className="section-title">Our AI, website and software services</h2>
           <div className="row g-3 service-grid">
             {offerings.map((offer) => (
               <div className="col-12 col-lg-4" key={offer.id}>

@@ -52,7 +52,7 @@ import iconWhatsApp from "bootstrap-icons/icons/whatsapp.svg?raw";
 import iconSpringBoot from "./spring-boot.svg?raw";
 import iconFrontendDevices from "./frontend-devices.svg?raw";
 import { navigation } from "../data/siteContent.jsx";
-import { AppLink, useRouter } from "../routing/Router.jsx";
+import { AppLink, usePageScope, useRouter } from "../routing/Router.jsx";
 
 const icons = {
   pause: pauseIcon,
@@ -236,7 +236,9 @@ export const HeroOfficeScene = ({ scene, showOnMobile = false }) => (
 
 export const PageHero = ({ label, title, accent, text, children, className = "" }) => {
   const { path } = useRouter();
-  const pagePath = path.split("#")[0];
+  const scopedPath = usePageScope();
+  const pagePath = scopedPath ?? path.split("#")[0];
+  const Heading = scopedPath ? "h2" : "h1";
   const scene = pageScenes[pagePath];
   const [pageLabel, pageIcon] = navigation.find(([url]) => url === pagePath)?.slice(1) ??
     otherHeroPages[pagePath] ?? ["Page not found", "compass"];
@@ -246,9 +248,9 @@ export const PageHero = ({ label, title, accent, text, children, className = "" 
       <div className={`container ${scene ? "page-hero-layout" : ""}`}>
         <div className="page-hero-copy">
           <HeroHeadingIntro icon={pageIcon} label={label ?? pageLabel} />
-          <h1 className="hero-title">
+          <Heading className="hero-title">
             <HeadingLines accent={accent}>{title}</HeadingLines>
-          </h1>
+          </Heading>
           <p>{text}</p>
           {children && <div className="page-intro-actions">{children}</div>}
         </div>

@@ -1,6 +1,6 @@
 import { useEffect, useRef, useState } from "react";
 import { AppLink, useRouter } from "../routing/Router.jsx";
-import { BUSINESS_PHONE, navigation, WHATSAPP_URL } from "../data/siteContent.jsx";
+import { navigation, WHATSAPP_URL } from "../data/siteContent.jsx";
 import { Icon } from "./SiteComponents.jsx";
 
 export const Brand = () => (
@@ -51,17 +51,10 @@ export const Header = () => {
       <div className="container navbar navbar-expand-xl nav" data-bs-theme="light">
         <Brand />
         <div className="compact-nav-actions">
-          <AppLink className="nav-pill" to="/" trackCurrent onClick={() => setOpen(false)}>
+          <AppLink className="nav-pill compact-home" to="/" trackCurrent onClick={closeMenu}>
             <Icon name="home" />
             Home
           </AppLink>
-          <a
-            className="nav-pill compact-call"
-            href={`tel:${BUSINESS_PHONE}`}
-            aria-label="Call ClaireTech"
-          >
-            <Icon name="phone" />
-          </a>
           <button
             type="button"
             className="menu navbar-toggler nav-pill"
@@ -80,6 +73,10 @@ export const Header = () => {
           aria-label="Main navigation"
         >
           <div className="navbar-nav">
+            <AppLink className="nav-link menu-home" to="/" trackCurrent onClick={closeMenu}>
+              <Icon name="home" />
+              Home
+            </AppLink>
             <details className="services-menu" key={path + hash} ref={servicesMenu}>
               <summary className="nav-link">
                 <Icon name="services" /> Services
@@ -135,7 +132,7 @@ export const Footer = () => (
         </div>
         <div className="footer-centre">
           <p className="footer-caption">
-            Website design, hosting, AI consultancy and software development.
+            AI Consultancy, Software Development, Web Design &amp; Hosting.
           </p>
           <div className="footer-info">
             <span>Manchester, UK</span>

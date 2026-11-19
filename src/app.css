@@ -5374,6 +5374,14 @@ main .client-contact .contact-grid {
   display: flex;
   align-items: center;
 }
+.mobile-page-section {
+  scroll-margin-top: 6rem;
+}
+.mobile-page-section .page-hero h2.hero-title {
+  max-width: 24ch;
+  margin-bottom: 0.7rem;
+  text-wrap: pretty;
+}
 #root .page-hero .hero-title .heading-line {
   white-space: normal;
   overflow-wrap: anywhere;
@@ -5389,8 +5397,14 @@ main .client-contact .contact-grid {
   #root .compact-nav-actions {
     gap: 0.35rem;
   }
+  #root .header .compact-home {
+    display: none;
+  }
 }
 @media (min-width: 1200px) {
+  #root .header .menu-home {
+    display: none;
+  }
   .header .navbar-expand-xl.nav {
     column-gap: 0.4rem;
   }
@@ -5443,18 +5457,9 @@ main .client-contact .contact-grid {
   display: inline-grid;
   place-items: center;
 }
-#root .compact-call {
-  display: none;
-}
 #root .cookie-notice {
   background: #143943;
   border-color: #bcdce6;
-}
-@media (max-width: 767.98px) {
-  #root .compact-call {
-    display: inline-flex;
-    padding-inline: 0.7rem;
-  }
 }
 @media (max-width: 380px) {
   .header .navbar-expand-xl.nav {
@@ -5976,21 +5981,21 @@ main .client-contact .contact-grid {
   text-wrap: nowrap;
 }
 /* Every page hero uses one responsive headline size. */
-#root main :is(.hero, .page-hero) h1.hero-title {
+#root main :is(.hero, .page-hero) :is(h1, h2).hero-title {
   font-size: var(--page-title-size);
   font-weight: 600;
   letter-spacing: -0.035em;
   line-height: 1.15;
 }
 
-#root main h1.hero-title :is(.heading-lines, .heading-line) {
+#root main :is(h1, h2).hero-title :is(.heading-lines, .heading-line) {
   display: block;
   font: inherit;
   white-space: normal;
   text-wrap: balance;
 }
 
-#root main h1.hero-title .heading-line-accent {
+#root main :is(h1, h2).hero-title .heading-line-accent {
   color: #137764;
 }
 #root main .heading-lines-paired > .heading-line-accent {

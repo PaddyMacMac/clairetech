@@ -4,6 +4,9 @@ React and Vite frontend with a PHP enquiry endpoint, deployed to Namecheap
 cPanel. The homepage provides an overview; the AI Consultancy, Websites,
 Applications, Examples, About, FAQs, and Contact pages are also available
 directly. The old `/services`, `/packages`, `/work`, `/portfolio` and `/solutions` addresses redirect to the relevant pages.
+On phones (below 768px), the main navigation scrolls through those pages as
+sections of one document. Tablets and desktops retain the separate-page layout;
+direct links and contact enquiry selections work in both layouts.
 
 ## Services and pricing
 
@@ -36,6 +39,8 @@ JavaScript. The browser then loads the React app on top and takes over.
   Edit them there; the sitemap is generated from the same list.
 - To add a page: add its route to `pageRoutes` in `src/App.jsx`, an entry in
   `seoRoutes` in `src/data/seo.jsx`.
+- To include a page in the phone layout, add its route and section ID to
+  `src/routing/mobileSections.js`.
 - `dist/app-shell.html` is the empty shell that `index.php` serves, with a real
   404 status and `noindex`, for addresses that do not exist.
 - `.htaccess` serves the prerendered files, redirects `http` and `www` to

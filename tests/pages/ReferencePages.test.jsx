@@ -27,8 +27,11 @@ describe("Reference redesign", () => {
   it("shows location, privacy, and contact links in the footer", () => {
     mount();
     const header = screen.getByRole("navigation", { name: "Main navigation" });
-    expect(header.querySelectorAll("a")).toHaveLength(7);
-    expect(screen.getByRole("link", { name: "Home", exact: true })).toHaveAttribute("href", "/");
+    expect(header.querySelectorAll("a")).toHaveLength(8);
+    expect(within(header).getByRole("link", { name: "Home", exact: true })).toHaveAttribute(
+      "href",
+      "/",
+    );
     expect(within(header).getByText("Services")).toBeInTheDocument();
     expect(within(header).getByRole("link", { name: "Examples" })).toHaveAttribute(
       "href",
@@ -61,7 +64,7 @@ describe("Reference redesign", () => {
     );
     expect(document.querySelector(".site-footer .footer-info")).toHaveTextContent("Manchester, UK");
     expect(document.querySelector(".site-footer .footer-caption")).toHaveTextContent(
-      "Website design, hosting, AI consultancy and software development.",
+      "AI Consultancy, Software Development, Web Design & Hosting.",
     );
   });
   it("shows email, phone and WhatsApp in the contact column in order", () => {
@@ -248,17 +251,18 @@ describe("Reference redesign", () => {
     );
     expect(screen.getByRole("button", { name: /Menu/ })).toHaveAttribute("aria-expanded", "false");
   });
-  it("uses the same routed content on mobile and exposes click-to-call", () => {
-    vi.stubGlobal("matchMedia", vi.fn().mockReturnValue({ matches: true }));
+  it("uses the same routed content on mobile and navigates home from the menu", () => {
     mount("/about");
     expect(screen.getAllByRole("heading", { level: 1 })).toHaveLength(1);
     expect(screen.getByRole("heading", { level: 1 })).toHaveTextContent(
       "A Manchester software studio",
     );
-    expect(screen.getByRole("link", { name: "Call ClaireTech" })).toHaveAttribute(
-      "href",
-      "tel:+447514227397",
-    );
+    expect(screen.queryByRole("link", { name: "Call ClaireTech" })).not.toBeInTheDocument();
+    const navigation = screen.getByRole("navigation", { name: "Main navigation" });
+    fireEvent.click(screen.getByRole("button", { name: /Menu/ }));
+    fireEvent.click(within(navigation).getByRole("link", { name: "Home", exact: true }));
+    expect(location.pathname).toBe("/");
+    expect(screen.getByRole("button", { name: /Menu/ })).toHaveAttribute("aria-expanded", "false");
   });
   it("navigates desktop links inside the app without a browser reload", () => {
     mount("/");
