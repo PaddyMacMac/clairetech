@@ -117,11 +117,15 @@ const HomePage = () => {
               </figcaption>
             </figure>
           </div>
-          <WorkflowCircuit
-            title="Example workflows"
-            listLabel="Ways ClaireTech can help"
-            steps={scenarios.map(([icon, label, text]) => ({ icon, label, text }))}
-          />
+          <details className="client-details workflow-disclosure" open>
+            <summary className="site-button">
+              <Icon name="flow" /> Example workflows
+            </summary>
+            <WorkflowCircuit
+              listLabel="Ways ClaireTech can help"
+              steps={scenarios.map(([icon, label, text]) => ({ icon, label, text }))}
+            />
+          </details>
         </div>
       </section>
       <CTA />

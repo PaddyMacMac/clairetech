@@ -56,7 +56,6 @@ const AboutPage = () => (
             </summary>
             <div className="about-principles-circuit">
               <WorkflowCircuit
-                title="Technology stack"
                 listLabel="Technologies ClaireTech works with"
                 steps={technologyStack}
               />

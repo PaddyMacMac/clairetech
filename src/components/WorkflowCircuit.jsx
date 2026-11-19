@@ -17,16 +17,21 @@ export default function WorkflowCircuit({ title, listLabel, steps, caption, foot
   return (
     <section
       className="workflow-circuit"
-      aria-labelledby={titleId}
+      aria-labelledby={title ? titleId : undefined}
+      aria-label={title ? undefined : listLabel}
       style={{ "--wave-mask": circuitWaveMask }}
     >
-      <div className="workflow-circuit-header">
-        <h3 id={titleId}>
-          <span className="status-dot" aria-hidden="true" />
-          {title}
-        </h3>
-        {caption && <span>{caption}</span>}
-      </div>
+      {(title || caption) && (
+        <div className="workflow-circuit-header">
+          {title && (
+            <h3 id={titleId}>
+              <span className="status-dot" aria-hidden="true" />
+              {title}
+            </h3>
+          )}
+          {caption && <span>{caption}</span>}
+        </div>
+      )}
       <ol className="workflow-circuit-steps" aria-label={listLabel}>
         {steps.map(({ label, icon, text, status, statusIcon, highlight }, index) => (
           <li key={label} style={{ "--workflow-step": index }}>

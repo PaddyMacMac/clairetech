@@ -31,7 +31,7 @@ const FaqPage = () => {
               <div className="faq-list accordion">
                 {faqItems
                   .filter(([, , category]) => category === id)
-                  .map(([question, answer], index) => {
+                  .map(([question, answer, , questionIcon], index) => {
                     const isActive = activeQuestion === question;
                     const panelId = `faq-${id}-${index}`;
                     const headingId = `faq-heading-${id}-${index}`;
@@ -47,6 +47,7 @@ const FaqPage = () => {
                             id={headingId}
                             onClick={() => setActiveQuestion(isActive ? null : question)}
                           >
+                            <Icon name={questionIcon} />
                             <span>{question}</span>
                           </button>
                         </h3>

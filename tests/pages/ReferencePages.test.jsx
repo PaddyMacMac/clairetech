@@ -2,6 +2,7 @@ import { fireEvent, render, screen, waitFor, within } from "@testing-library/rea
 import { describe, expect, it, vi } from "vitest";
 import App from "../../src/App.jsx";
 import { seoRoutes } from "../../src/data/seo.jsx";
+import { faqItems } from "../../src/data/siteContent.jsx";
 import { RouterProvider } from "../../src/routing/Router.jsx";
 
 const mount = (path = "/") => {
@@ -198,7 +199,7 @@ describe("Reference redesign", () => {
   });
   it("shows the three AI consultancy steps with animated connectors", () => {
     mount("/ai-consultancy");
-    const workflow = screen.getByRole("region", { name: "How a session works" });
+    const workflow = screen.getByText("How a session works").closest("details");
     const list = within(workflow).getByRole("list", { name: "AI consultancy session steps" });
     expect(
       within(list)
@@ -206,10 +207,28 @@ describe("Reference redesign", () => {
         .map((row) => row.querySelector(".workflow-circuit-label").textContent),
     ).toEqual(["01 / Book", "02 / Work together", "03 / Leave with a plan"]);
     expect(list.querySelectorAll(".ai-map-vector-pulse")).toHaveLength(2);
+    const control = workflow.querySelector("summary");
+    expect(control).toHaveClass("site-button");
+    expect(workflow).toHaveAttribute("open");
+    fireEvent.click(control);
+    expect(workflow).not.toHaveAttribute("open");
+    fireEvent.click(control);
+    expect(workflow).toHaveAttribute("open");
   });
   it("shows the hourly AI consultancy rate on the home page", () => {
     mount("/");
     expect(screen.getAllByText(/£65/).length).toBeGreaterThan(0);
+  });
+  it("opens and closes the example workflows card", () => {
+    mount("/");
+    const control = screen.getByText("Example workflows").closest("summary");
+    expect(control).toHaveClass("site-button");
+    const card = control.parentElement;
+    expect(card).toHaveAttribute("open");
+    fireEvent.click(control);
+    expect(card).not.toHaveAttribute("open");
+    fireEvent.click(control);
+    expect(card).toHaveAttribute("open");
   });
   it("opens the free-call enquiry at the name field", async () => {
     mount("/");
@@ -277,6 +296,15 @@ describe("Reference redesign", () => {
     expect(screen.getByRole("heading", { level: 1 })).toHaveTextContent(
       "Website design and hosting",
     );
+  });
+  it("shows a decorative icon on every FAQ question", () => {
+    mount("/faqs");
+    for (const [question, , , icon] of faqItems) {
+      expect(icon).toBeTruthy();
+      const button = screen.getByRole("button", { name: question });
+      expect(button.querySelector(":scope > .icon")).toHaveAttribute("aria-hidden", "true");
+      expect(button.querySelector(":scope > .icon svg")).toBeInTheDocument();
+    }
   });
   it("reveals the selected FAQ answer with an associated accessible panel", () => {
     mount("/faqs");
