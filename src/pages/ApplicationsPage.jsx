@@ -43,8 +43,8 @@ const ApplicationsPage = () => (
             <Eyebrow>ALREADY HAVE A SYSTEM?</Eyebrow>
             <h3>Application modernisation and support</h3>
             <p>
-              We test existing features, upgrade the application in stages and deploy to Azure or AWS.
-              Monthly support is available. We quote after a short review.
+              We test existing features, upgrade the application in stages and deploy to Azure or
+              AWS. Monthly support is available. We quote after a short review.
             </p>
           </div>
           <Button to="/contact#modernise">Ask about modernising</Button>

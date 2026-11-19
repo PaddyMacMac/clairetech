@@ -31,7 +31,9 @@ const AssistantPreview = () => {
   const [selected, setSelected] = useState(null);
   return (
     <details className="assistant-preview card card-disclosure" open>
-      <summary><h2>Try a website assistant</h2></summary>
+      <summary>
+        <h2>Try a website assistant</h2>
+      </summary>
       <p>
         Choose one of three common questions. You’ll see a prepared example of how a website
         assistant could answer a visitor, plus a link to the page that supports the answer.
@@ -54,7 +56,10 @@ const AssistantPreview = () => {
           <div className="assistant-answer">
             <h3>Example answer</h3>
             <p>{answers[selected][1]}</p>
-            <p className="small mb-0"><strong>Source</strong> · <AppLink to={answers[selected][2]}>{answers[selected][3]}</AppLink></p>
+            <p className="small mb-0">
+              <strong>Source</strong> ·{" "}
+              <AppLink to={answers[selected][2]}>{answers[selected][3]}</AppLink>
+            </p>
           </div>
         )}
       </div>
@@ -87,7 +92,9 @@ const PortfolioGroup = ({ title, icon, examples, children }) => (
     <div className="portfolio-card-grid">
       {examples.map(({ title, url, description, image, action }) => (
         <details className="card project portfolio-card card-disclosure" key={url} open>
-          <summary className="portfolio-card-heading"><h3>{title}</h3></summary>
+          <summary className="portfolio-card-heading">
+            <h3>{title}</h3>
+          </summary>
           <img
             className="portfolio-card-image"
             src={image}

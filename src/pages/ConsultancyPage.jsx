@@ -78,10 +78,7 @@ const ConsultancyPage = () => (
 
     <section className="section services-section" id="consultancy-topics">
       <div className="container">
-        <SectionTitle
-          label="WHAT WE CAN HELP WITH"
-          title="What an AI consultant can help with"
-        />
+        <SectionTitle label="WHAT WE CAN HELP WITH" title="What an AI consultant can help with" />
         <div className="row g-4 service-grid consultancy-topics">
           {consultancyTopics.map(([icon, title, text]) => (
             <div className="col-12 col-md-6 col-lg-4" key={title}>

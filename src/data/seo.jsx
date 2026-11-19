@@ -119,7 +119,17 @@ const organization = {
   },
   areaServed: { "@type": "Country", name: "United Kingdom" },
   currenciesAccepted: "GBP",
-  knowsAbout: ["AI consultancy", "Website design", "Managed website hosting", "Application development", "Java", "Spring Boot", "React", "Azure", "AWS"],
+  knowsAbout: [
+    "AI consultancy",
+    "Website design",
+    "Managed website hosting",
+    "Application development",
+    "Java",
+    "Spring Boot",
+    "React",
+    "Azure",
+    "AWS",
+  ],
 };
 
 const website = {

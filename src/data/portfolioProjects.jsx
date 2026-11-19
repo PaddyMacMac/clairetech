@@ -36,7 +36,8 @@ export const portfolioWebsites = [
     title: "Bounce n Beyond",
     image: "/assets/img/portfolio/bounce-n-beyond-website.jpg",
     url: "https://bouncenbeyond.ie/",
-    description: "A Dublin trampoline and activity park with information on play sessions, parties and tickets.",
+    description:
+      "A Dublin trampoline and activity park with information on play sessions, parties and tickets.",
   },
   {
     title: "Prudent Financial",
@@ -48,6 +49,7 @@ export const portfolioWebsites = [
     title: "Renatus Capital Partners",
     image: "/assets/img/portfolio/renatus-capital-partners-website.jpg",
     url: "https://renatus.ie/",
-    description: "An Irish private equity firm’s website featuring its investment approach, portfolio and insights.",
+    description:
+      "An Irish private equity firm’s website featuring its investment approach, portfolio and insights.",
   },
 ];

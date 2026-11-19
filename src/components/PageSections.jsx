@@ -139,7 +139,11 @@ const PackageGraphic = ({ steps }) => (
 export const PackageGrid = ({ items, columns = 3 }) => (
   <div className={`package-grid package-grid-${columns}`}>
     {items.map((item) => (
-      <details className={`card package card-disclosure ${item.featured ? "featured" : ""}`} key={item.id} open>
+      <details
+        className={`card package card-disclosure ${item.featured ? "featured" : ""}`}
+        key={item.id}
+        open
+      >
         {item.badge && (
           <span className="package-badge">
             <Icon name="spark" />

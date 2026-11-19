@@ -2,7 +2,11 @@ import { Button, HeadingLines, Icon, PageHero } from "../components/SiteComponen
 import WorkflowCircuit from "../components/WorkflowCircuit.jsx";
 
 const technologyStack = [
-  { label: "Frontend", icon: "frontendDevices", text: "React and Vite with TypeScript or JavaScript" },
+  {
+    label: "Frontend",
+    icon: "frontendDevices",
+    text: "React and Vite with TypeScript or JavaScript",
+  },
   { label: "Backend", icon: "springBoot", text: "Java and Spring Boot" },
   { label: "Spring AI", icon: "ai", text: "OpenAI, Claude, Gemini, Ollama and others" },
   {
@@ -28,26 +32,24 @@ const AboutPage = () => (
             <HeadingLines accent="with our developers">Work directly</HeadingLines>
           </h2>
           <p>
-            Our developers bring over 15 years of full-stack software engineering experience,
-            backed by a first-class honours degree in Computer Science. We build and support
-            websites, web applications and desktop tools using React, TypeScript, Java,
-            Spring Boot and JavaFX.
+            Our developers bring over 15 years of full-stack software engineering experience, backed
+            by a first-class honours degree in Computer Science. We build and support websites, web
+            applications and desktop tools using React, TypeScript, Java, Spring Boot and JavaFX.
           </p>
           <p>
-            In AI consultancy sessions, we help you identify a task worth automating and test it
-            on real work. We build assistants that search your documents, connect AI to your
-            existing tools through MCP and deploy private models when data needs to stay in-house.
-            We review and test code produced with AI tools.
+            In AI consultancy sessions, we help you identify a task worth automating and test it on
+            real work. We build assistants that search your documents, connect AI to your existing
+            tools through MCP and deploy private models when data needs to stay in-house. We review
+            and test code produced with AI tools.
           </p>
           <p>
-            We also connect APIs and databases, modernise Java applications and deploy software
-            to Azure or AWS. Before development, we agree the scope and price with you. We test
-            the build together, then hand over the code and documentation.
+            We also connect APIs and databases, modernise Java applications and deploy software to
+            Azure or AWS. Before development, we agree the scope and price with you. We test the
+            build together, then hand over the code and documentation.
           </p>
           <Button to="/contact#intro">Book a free 30-minute call</Button>
         </div>
         <div>
-
           <details className="client-details" open>
             <summary className="site-button">
               <Icon name="frontendDevices" /> Technology we work with

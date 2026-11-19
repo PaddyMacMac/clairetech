@@ -86,13 +86,7 @@ export const Header = () => {
               </summary>
               <div className="services-menu-links">
                 {navigation.slice(0, 3).map(([to, label, icon]) => (
-                  <AppLink
-                    className="nav-link"
-                    key={to}
-                    to={to}
-                    trackCurrent
-                    onClick={closeMenu}
-                  >
+                  <AppLink className="nav-link" key={to} to={to} trackCurrent onClick={closeMenu}>
                     <Icon name={icon} />
                     {label}
                   </AppLink>
@@ -140,7 +134,9 @@ export const Footer = () => (
           </span>
         </div>
         <div className="footer-centre">
-          <p className="footer-caption">Website design, hosting, AI consultancy and software development.</p>
+          <p className="footer-caption">
+            Website design, hosting, AI consultancy and software development.
+          </p>
           <div className="footer-info">
             <span>Manchester, UK</span>
             <span aria-hidden="true">·</span>

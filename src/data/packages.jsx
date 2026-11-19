@@ -4,7 +4,8 @@ export const websitePlans = [
     icon: "web",
     tag: "STARTER",
     title: "Website Essentials",
-    audience: "A managed website with up to five pages for tradespeople, clubs and independent businesses.",
+    audience:
+      "A managed website with up to five pages for tradespeople, clubs and independent businesses.",
     price: "£29",
     period: "per month",
     items: [
@@ -24,7 +25,8 @@ export const websitePlans = [
     tag: "GROWING BUSINESS",
     badge: "Most popular",
     title: "Website Business",
-    audience: "A managed website with up to 15 pages, monthly content changes and priority support.",
+    audience:
+      "A managed website with up to 15 pages, monthly content changes and priority support.",
     price: "£59",
     period: "per month",
     items: [

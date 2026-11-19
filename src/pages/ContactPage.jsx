@@ -357,9 +357,9 @@ const ContactPage = () => {
             <details className="next-steps card card-disclosure" open>
               <summary className="next-steps-heading">
                 <h3>
-                <span className="icon-box">
-                  <Icon name="help" />
-                </span>
+                  <span className="icon-box">
+                    <Icon name="help" />
+                  </span>
                   What happens next?
                 </h3>
               </summary>

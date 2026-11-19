@@ -2,7 +2,10 @@ import { PackageGrid, PriceNote } from "../components/PageSections.jsx";
 import { Button, Icon, PageHero } from "../components/SiteComponents.jsx";
 import { AppLink } from "../routing/Router.jsx";
 import { fixedPriceWebsitePackages, websitePlans } from "../data/packages.jsx";
-import { FIXED_PRICE_WEBSITE_STARTING_PRICE, WEBSITE_PLAN_STARTING_PRICE } from "../data/siteContent.jsx";
+import {
+  FIXED_PRICE_WEBSITE_STARTING_PRICE,
+  WEBSITE_PLAN_STARTING_PRICE,
+} from "../data/siteContent.jsx";
 
 const features = [
   ["Pages", "Up to 5", "Up to 15", "Up to 15"],
@@ -157,7 +160,10 @@ const WebsitesPage = () => (
         <PriceNote />
         <p>
           Need help with a domain, email or an existing website?{" "}
-          <AppLink to="/ai-consultancy#consultancy-topics">Get website hosting and deployment help</AppLink>.
+          <AppLink to="/ai-consultancy#consultancy-topics">
+            Get website hosting and deployment help
+          </AppLink>
+          .
         </p>
       </div>
     </section>

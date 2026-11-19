@@ -253,7 +253,10 @@ export const PageHero = ({ label, title, accent, text, children, className = "" 
           {children && <div className="page-intro-actions">{children}</div>}
         </div>
         {scene && (
-          <HeroOfficeScene scene={scene} showOnMobile={scene === "packages" || scene === "contact"} />
+          <HeroOfficeScene
+            scene={scene}
+            showOnMobile={scene === "packages" || scene === "contact"}
+          />
         )}
       </div>
     </section>

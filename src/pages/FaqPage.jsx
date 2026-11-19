@@ -23,41 +23,45 @@ const FaqPage = () => {
           {faqGroups.map(({ id, title, accent, icon }) => (
             <section className="faq-group" aria-labelledby={`faq-group-${id}`} key={id}>
               <h2 className="faq-group-title section-title" id={`faq-group-${id}`}>
-                <span className="icon-box"><Icon name={icon} /></span>
+                <span className="icon-box">
+                  <Icon name={icon} />
+                </span>
                 <HeadingLines accent={accent}>{title}</HeadingLines>
               </h2>
               <div className="faq-list accordion">
-                {faqItems.filter(([, , category]) => category === id).map(([question, answer], index) => {
-                  const isActive = activeQuestion === question;
-                  const panelId = `faq-${id}-${index}`;
-                  const headingId = `faq-heading-${id}-${index}`;
+                {faqItems
+                  .filter(([, , category]) => category === id)
+                  .map(([question, answer], index) => {
+                    const isActive = activeQuestion === question;
+                    const panelId = `faq-${id}-${index}`;
+                    const headingId = `faq-heading-${id}-${index}`;
 
-                  return (
-                    <div className="accordion-item" key={question}>
-                      <h3 className="accordion-header">
-                        <button
-                          className={`accordion-button ${isActive ? "" : "collapsed"}`}
-                          type="button"
-                          aria-expanded={isActive}
-                          aria-controls={panelId}
-                          id={headingId}
-                          onClick={() => setActiveQuestion(isActive ? null : question)}
+                    return (
+                      <div className="accordion-item" key={question}>
+                        <h3 className="accordion-header">
+                          <button
+                            className={`accordion-button ${isActive ? "" : "collapsed"}`}
+                            type="button"
+                            aria-expanded={isActive}
+                            aria-controls={panelId}
+                            id={headingId}
+                            onClick={() => setActiveQuestion(isActive ? null : question)}
+                          >
+                            <span>{question}</span>
+                          </button>
+                        </h3>
+                        <div
+                          id={panelId}
+                          role="region"
+                          aria-labelledby={headingId}
+                          hidden={!isActive}
+                          className={`accordion-collapse collapse ${isActive ? "show" : ""}`}
                         >
-                          <span>{question}</span>
-                        </button>
-                      </h3>
-                      <div
-                        id={panelId}
-                        role="region"
-                        aria-labelledby={headingId}
-                        hidden={!isActive}
-                        className={`accordion-collapse collapse ${isActive ? "show" : ""}`}
-                      >
-                        <div className="accordion-body">{answer}</div>
+                          <div className="accordion-body">{answer}</div>
+                        </div>
                       </div>
-                    </div>
-                  );
-                })}
+                    );
+                  })}
               </div>
             </section>
           ))}

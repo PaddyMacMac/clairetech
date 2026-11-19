@@ -12,8 +12,8 @@ const CostGuidePage = () => (
       <div className="container prose">
         <h2>What affects the cost?</h2>
         <p>
-          A single screen-sharing session is usually enough for a focused task like choosing a tool or
-          reviewing a deployment. A build needs a separate quote that accounts for integrations,
+          A single screen-sharing session is usually enough for a focused task like choosing a tool
+          or reviewing a deployment. A build needs a separate quote that accounts for integrations,
           data preparation, hosting, testing and ongoing support.
         </p>
         <h2>Three ways to pay</h2>
@@ -31,9 +31,9 @@ const CostGuidePage = () => (
         </p>
         <h2>What to check before hiring</h2>
         <p>
-          Ask what you’ll receive, who owns the code and data, how customer information is handled and
-          what support costs after launch. Agree how you’ll measure savings or improvements before
-          committing to a build.
+          Ask what you’ll receive, who owns the code and data, how customer information is handled
+          and what support costs after launch. Agree how you’ll measure savings or improvements
+          before committing to a build.
         </p>
         <div className="actions">
           <Button to="/ai-consultancy#readiness">Book a Readiness Review</Button>

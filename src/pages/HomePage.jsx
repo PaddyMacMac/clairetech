@@ -45,8 +45,8 @@ const HomePage = () => {
                   <HeadingLines accent="Software that fits.">Websites that work.</HeadingLines>
                 </h1>
                 <p className="hero-copy">
-                  Website design, managed hosting, custom applications and one-to-one AI
-                  consultancy for businesses, organisations and charities across the UK.
+                  Website design, managed hosting, custom applications and one-to-one AI consultancy
+                  for businesses, organisations and charities across the UK.
                 </p>
                 <div className="actions">
                   <Button to="/contact#intro">Book a free 30-minute call</Button>
@@ -96,7 +96,10 @@ const HomePage = () => {
         <div className="container client-use-case-layout">
           <div>
             <h2 className="section-title">Examples of business automation</h2>
-            <p>Try the support portal demo to see how customers raise requests and staff track replies.</p>
+            <p>
+              Try the support portal demo to see how customers raise requests and staff track
+              replies.
+            </p>
             <figure className="client-showcase">
               <div className="client-showcase-image">
                 <img
