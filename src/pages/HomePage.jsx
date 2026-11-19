@@ -38,26 +38,23 @@ const HomePage = () => {
     <>
       <section className="hero restored-home-hero">
         <CloudField desktopOnly>
-          {(control) => (
-            <div className="container hero-content">
-              <div className="hero-copy-panel">
-                <HeroHeadingIntro icon="home">
-                  <h1 className="hero-title">
-                    <HeadingLines accent="Software that fits.">Websites that work.</HeadingLines>
-                  </h1>
-                </HeroHeadingIntro>
-                <p className="hero-copy">
-                  Website design, managed hosting, custom applications and one-to-one AI consultancy
-                  for businesses, organisations and charities across the UK.
-                </p>
-                <div className="actions">
-                  <Button to="/contact#intro">Book a free 30-minute call</Button>
-                  {control}
-                </div>
+          <div className="container hero-content">
+            <div className="hero-copy-panel">
+              <HeroHeadingIntro icon="home">
+                <h1 className="hero-title">
+                  <HeadingLines accent="Software that fits.">Websites that work.</HeadingLines>
+                </h1>
+              </HeroHeadingIntro>
+              <p className="hero-copy">
+                Website design, managed hosting, custom applications and one-to-one AI consultancy
+                for businesses, organisations and charities across the UK.
+              </p>
+              <div className="actions">
+                <Button to="/contact#intro">Book a free 30-minute call</Button>
               </div>
-              <HeroOfficeScene scene="solutions" showOnMobile />
             </div>
-          )}
+            <HeroOfficeScene scene="solutions" showOnMobile />
+          </div>
         </CloudField>
       </section>
 

@@ -1,5 +1,3 @@
-import pauseIcon from "bootstrap-icons/icons/pause.svg?raw";
-import playIcon from "bootstrap-icons/icons/play.svg?raw";
 import calendarIcon from "bootstrap-icons/icons/calendar3.svg?raw";
 import archiveIcon from "bootstrap-icons/icons/file-earmark-zip.svg?raw";
 import keyIcon from "bootstrap-icons/icons/key.svg?raw";
@@ -55,8 +53,6 @@ import { navigation } from "../data/siteContent.jsx";
 import { AppLink, usePageScope, useRouter } from "../routing/Router.jsx";
 
 const icons = {
-  pause: pauseIcon,
-  play: playIcon,
   calendar: calendarIcon,
   archive: archiveIcon,
   key: keyIcon,

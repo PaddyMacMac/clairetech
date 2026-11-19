@@ -229,33 +229,6 @@ small,
 .hero-copy {
   margin-bottom: 33px;
 }
-.motion-control {
-  position: absolute;
-  right: 52px;
-  bottom: 120px;
-  z-index: 3;
-  display: flex;
-  align-items: center;
-  gap: 9px;
-  border: 1px solid #d9f0dd2b;
-  border-radius: 30px;
-  background: #14231970;
-  backdrop-filter: blur(8px);
-  color: #c4d8c9;
-  padding: 8px 13px;
-  font-size: 9px;
-  letter-spacing: 0.2px;
-}
-.motion-control > span {
-  display: inline-flex;
-  width: 14px;
-  height: 14px;
-}
-.motion-control > span > svg {
-  width: 14px;
-  height: 14px;
-  fill: currentColor;
-}
 .section-heading {
   display: grid;
   grid-template-columns: 1.2fr 1fr;
@@ -635,9 +608,6 @@ button:disabled {
   .hero h1 {
     font-size: 82px;
   }
-  .motion-control {
-    right: 32px;
-  }
   .section {
     padding: 82px 0;
   }
@@ -705,11 +675,6 @@ button:disabled {
   }
   .hero h1 {
     max-width: 760px;
-  }
-  .motion-control {
-    right: 20px;
-    bottom: 115px;
-    font-size: 8px;
   }
   .section {
     padding: 65px 0;
@@ -791,10 +756,6 @@ button:disabled {
     padding: 15px 20px;
     font-size: 12px;
     gap: 26px;
-  }
-  .motion-control {
-    bottom: 105px;
-    padding: 7px 10px;
   }
   .hero .eyebrow {
     max-width: 300px;
@@ -1468,10 +1429,6 @@ footer {
     font-size: 14px;
     line-height: 1.8;
   }
-  .hero .motion-control {
-    top: 103px;
-    right: 22px;
-  }
 }
 :root {
   --dark: #fff;
@@ -1501,10 +1458,6 @@ body {
   background:
     linear-gradient(90deg, #fff 0%, #ffffff70 12%, transparent 42%),
     linear-gradient(0deg, #fff 0%, #ffffffa0 7%, transparent 24%);
-}
-.hero .motion-control {
-  background: #fffffff2;
-  box-shadow: 0 4px 16px #21374c0c;
 }
 .service-card,
 .workflow,
@@ -1582,10 +1535,6 @@ body {
     box-shadow:
       inset 0 1px 0 #fff,
       0 15px 45px #18303712;
-  }
-  .hero .motion-control {
-    right: 20px;
-    background: #fffffff2;
   }
 }
 @media (max-width: 575.98px) {
@@ -1671,10 +1620,6 @@ footer {
 }
 .hero .eyebrow {
   color: #285f70;
-}
-.hero .motion-control {
-  color: #285f70;
-  border-color: #bed7e1;
 }
 .package.featured {
   border-color: #9ac9d7;
@@ -1838,10 +1783,6 @@ footer {
   min-height: 0;
 }
 
-.hero .motion-control {
-  top: auto;
-  bottom: 72px;
-}
 .page-hero {
   padding-bottom: 36px;
 }
@@ -1858,10 +1799,6 @@ footer {
   .hero {
     min-height: 0;
   }
-  .hero .motion-control {
-    top: auto;
-    bottom: 76px;
-  }
   .page-hero {
     padding-bottom: 28px;
   }
@@ -1871,11 +1808,6 @@ footer {
   }
   .contact-grid {
     gap: 28px;
-  }
-}
-@media (max-width: 575.98px) {
-  .hero .motion-control {
-    bottom: 58px;
   }
 }
 .button,
@@ -2785,7 +2717,6 @@ main .package-graphic {
 .package .button,
 .package.featured .button,
 .menu.navbar-toggler,
-.hero .motion-control,
 .accordion-button,
 .accordion-button:not(.collapsed) {
   background: linear-gradient(135deg, var(--action-green), var(--action-green-deep));
@@ -2811,7 +2742,6 @@ main .package-graphic {
 }
 .button .icon,
 .menu .icon,
-.motion-control > span,
 .accordion-button > .icon {
   color: inherit;
   flex-shrink: 0;
@@ -2821,7 +2751,6 @@ main .package-graphic {
 .cta .button:hover,
 .package.featured .button:hover,
 .menu.navbar-toggler:hover,
-.hero .motion-control:hover,
 .accordion-button:hover {
   background: linear-gradient(135deg, #1f7d8d, #175d76);
   color: #fff;
@@ -2830,7 +2759,6 @@ main .package-graphic {
 }
 .button:focus-visible,
 .menu:focus-visible,
-.motion-control:focus-visible,
 .accordion-button:focus-visible {
   outline: 3px solid #79c4cd;
   outline-offset: 3px;
@@ -3118,8 +3046,7 @@ main .faq-list .accordion-body {
 .cta .button,
 .package .button,
 .package.featured .button,
-.header .menu.navbar-toggler,
-.hero .motion-control {
+.header .menu.navbar-toggler {
   background: linear-gradient(145deg, #fff, #e4f3f8);
   color: #197b91;
   border: 1px solid #bcdce6;
@@ -3141,8 +3068,7 @@ main .faq-list .accordion-body {
 .cta .button:hover,
 .package .button:hover,
 .package.featured .button:hover,
-.header .menu.navbar-toggler:hover,
-.hero .motion-control:hover {
+.header .menu.navbar-toggler:hover {
   background: linear-gradient(145deg, #f5fcff, #d5eaf3);
   color: #125e74;
   border-color: #96c3d4;
@@ -3151,8 +3077,7 @@ main .faq-list .accordion-body {
     0 10px 26px #245c741a;
 }
 .button .icon,
-.header .menu.navbar-toggler .icon,
-.hero .motion-control > span {
+.header .menu.navbar-toggler .icon {
   color: inherit;
 }
 .enquiry .button {
@@ -3160,12 +3085,10 @@ main .faq-list .accordion-body {
   font-weight: 600;
 }
 .button:focus-visible,
-.header .menu.navbar-toggler:focus-visible,
-.hero .motion-control:focus-visible {
+.header .menu.navbar-toggler:focus-visible {
   outline: 3px solid #79b6c8;
   outline-offset: 3px;
 }
-.hero .motion-control,
 .header .menu.navbar-toggler {
   font-size: 13px;
   padding: 10px 15px;
@@ -4479,10 +4402,6 @@ main .enquiry-header {
   border-bottom: 1px solid #dce8ed;
   background: linear-gradient(135deg, #edf7fa, #f6f5fb 72%, #fffaf1);
 }
-main .enquiry:not([open]) .enquiry-header {
-  border-bottom: 0;
-}
-
 main .enquiry-header h2 {
   margin: 7px 0;
 }
@@ -5301,7 +5220,7 @@ main .client-contact .contact-grid {
 #root .site-button:disabled {
   opacity: 0.65;
 }
-#root .site-button:is([aria-current="page"], [aria-pressed="true"]:not(.motion-control)) {
+#root .site-button:is([aria-current="page"], [aria-pressed="true"]) {
   text-decoration: underline;
   text-underline-offset: 0.25em;
 }
@@ -5583,9 +5502,6 @@ main .client-contact .contact-grid {
   flex-wrap: wrap;
   gap: 0.5rem;
   padding: 0.65rem 0.2rem 0.12rem;
-}
-.client-showcase .motion-control {
-  position: static;
 }
 .showcase-link {
   display: inline-flex;
@@ -5878,11 +5794,6 @@ main .client-contact .contact-grid {
 #root .restored-home-hero .hero-copy {
   max-width: 58ch;
 }
-#root .restored-home-hero .actions .motion-control {
-  position: static;
-  width: auto;
-  height: auto;
-}
 #root .client-services {
   padding-block: clamp(1.25rem, 2.5vw, 2rem);
 }
@@ -6082,10 +5993,6 @@ main .client-contact .contact-grid {
   position: relative;
   cursor: pointer;
   list-style: none;
-}
-
-main .enquiry.card-disclosure > summary {
-  padding-inline-end: 3rem;
 }
 
 .card-disclosure > summary::-webkit-details-marker {

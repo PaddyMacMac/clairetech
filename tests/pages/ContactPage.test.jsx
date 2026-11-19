@@ -1,4 +1,4 @@
-import { fireEvent, render, screen } from "@testing-library/react";
+import { render, screen, within } from "@testing-library/react";
 import userEvent from "@testing-library/user-event";
 import { beforeEach, describe, expect, it, vi } from "vitest";
 import App from "../../src/App.jsx";
@@ -26,14 +26,12 @@ const fillOutEnquiry = async () => {
 };
 
 describe("ContactPage enquiry form", () => {
-  it("starts open on desktop and can be collapsed and reopened", () => {
+  it("shows the form without a disclosure on desktop", () => {
     render(<ContactPage />);
     const card = document.querySelector(".enquiry");
-    expect(card).toHaveAttribute("open");
-    fireEvent.click(card.querySelector("summary"));
-    expect(card).not.toHaveAttribute("open");
-    fireEvent.click(card.querySelector("summary"));
-    expect(card).toHaveAttribute("open");
+    expect(card.tagName).toBe("FORM");
+    expect(within(card).getByLabelText("Your name")).toBeVisible();
+    expect(card.querySelector("summary")).not.toBeInTheDocument();
   });
 
   it("does not submit when required enquiry fields are missing", async () => {

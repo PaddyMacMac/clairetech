@@ -58,7 +58,6 @@ const enquiryServices = {
 const ContactPage = () => {
   const { path, hash, isPhone, navigationKey } = useRouter();
   const nameField = useRef(null);
-  const enquiryDisclosure = useRef(null);
   const enquiryTarget = path.split("#")[0] === "/contact" ? (path.split("#")[1] ?? hash) : "";
   const selectedEnquiry = Object.hasOwn(enquiryServices, enquiryTarget)
     ? enquiryServices[enquiryTarget]
@@ -83,7 +82,6 @@ const ContactPage = () => {
   useEffect(() => {
     if (enquiryTarget !== "enquiry" && !selectedEnquiry) return;
 
-    if (enquiryDisclosure.current) enquiryDisclosure.current.open = true;
     const frame = window.requestAnimationFrame(() => {
       const field = nameField.current;
       if (!field) return;
@@ -161,8 +159,15 @@ const ContactPage = () => {
       />
       <section className="section client-contact">
         <div className="container contact-grid">
-          <ResponsiveDetails className="enquiry card card-disclosure" ref={enquiryDisclosure}>
-            <summary className="enquiry-header">
+          <form
+            className="enquiry card"
+            onSubmit={sendEnquiry}
+            onBlur={handleFieldBlur}
+            onChange={handleFieldChange}
+            noValidate
+            aria-busy={busy}
+          >
+            <div className="enquiry-header">
               <div>
                 <h2>Contact ClaireTech.uk</h2>
                 {selectedPackage && <p>Enquiring about {selectedPackage}</p>}
@@ -173,114 +178,106 @@ const ContactPage = () => {
               <span className="icon-box enquiry-header-icon">
                 <Icon name="chat" />
               </span>
-            </summary>
-            <form
-              onSubmit={sendEnquiry}
-              onBlur={handleFieldBlur}
-              onChange={handleFieldChange}
-              noValidate
-              aria-busy={busy}
-            >
-              <div className="enquiry-body">
-                <div className="form-row">
-                  <label>
-                    Your name
-                    <input
-                      ref={nameField}
-                      className="form-control"
-                      name="name"
-                      aria-label="Your name"
-                      aria-invalid={!!errors.name}
-                      aria-describedby={errors.name ? "name-error" : undefined}
-                      autoComplete="name"
-                      required
-                      maxLength="100"
-                      placeholder="Your name"
-                    />
-                    {errors.name && (
-                      <span className="field-error" id="name-error">
-                        {errors.name}
-                      </span>
-                    )}
-                  </label>
-                  <label>
-                    Email address
-                    <input
-                      className="form-control"
-                      name="email"
-                      aria-label="Email address"
-                      aria-invalid={!!errors.email}
-                      aria-describedby={errors.email ? "email-error" : undefined}
-                      type="email"
-                      autoComplete="email"
-                      required
-                      maxLength="200"
-                      placeholder="you@yourbusiness.co.uk"
-                    />
-                    {errors.email && (
-                      <span className="field-error" id="email-error">
-                        {errors.email}
-                      </span>
-                    )}
-                  </label>
-                </div>
+            </div>
+            <div className="enquiry-body">
+              <div className="form-row">
                 <label>
-                  We’re interested in
-                  <select
-                    key={selectedService}
-                    className="form-select"
-                    name="service"
-                    defaultValue={selectedService}
-                  >
-                    {serviceOptions.map((service) => (
-                      <option key={service}>{service}</option>
-                    ))}
-                  </select>
-                </label>
-                <label>
-                  About your project
-                  <textarea
+                  Your name
+                  <input
+                    ref={nameField}
                     className="form-control"
-                    name="message"
-                    aria-label="About your project"
-                    aria-invalid={!!errors.message}
-                    aria-describedby={errors.message ? "message-error" : undefined}
+                    name="name"
+                    aria-label="Your name"
+                    aria-invalid={!!errors.name}
+                    aria-describedby={errors.name ? "name-error" : undefined}
+                    autoComplete="name"
                     required
-                    maxLength="5000"
-                    rows="6"
-                    placeholder="What would you like to improve or build?"
+                    maxLength="100"
+                    placeholder="Your name"
                   />
-                  {errors.message && (
-                    <span className="field-error" id="message-error">
-                      {errors.message}
+                  {errors.name && (
+                    <span className="field-error" id="name-error">
+                      {errors.name}
                     </span>
                   )}
                 </label>
-                <label className="honeypot" aria-hidden="true">
-                  Website
-                  <input name="website" tabIndex="-1" autoComplete="off" />
+                <label>
+                  Email address
+                  <input
+                    className="form-control"
+                    name="email"
+                    aria-label="Email address"
+                    aria-invalid={!!errors.email}
+                    aria-describedby={errors.email ? "email-error" : undefined}
+                    type="email"
+                    autoComplete="email"
+                    required
+                    maxLength="200"
+                    placeholder="you@yourbusiness.co.uk"
+                  />
+                  {errors.email && (
+                    <span className="field-error" id="email-error">
+                      {errors.email}
+                    </span>
+                  )}
                 </label>
               </div>
-              <div className="enquiry-footer">
-                <p className="small enquiry-privacy">
-                  We use your details to respond about your project.{" "}
-                  <AppLink to="/privacy">Enquiry privacy</AppLink>.
-                </p>
-                <button className="btn site-button button" disabled={busy} type="submit">
-                  {busy ? "Sending your enquiry…" : "Send your enquiry"}
-                  <Icon name="send" />
-                </button>
-                {status && (
-                  <div
-                    className={`alert mb-0 ${status.ok ? "alert-success" : "alert-danger"}`}
-                    role={status.ok ? "status" : "alert"}
-                  >
-                    {status.message}
-                  </div>
+              <label>
+                We’re interested in
+                <select
+                  key={selectedService}
+                  className="form-select"
+                  name="service"
+                  defaultValue={selectedService}
+                >
+                  {serviceOptions.map((service) => (
+                    <option key={service}>{service}</option>
+                  ))}
+                </select>
+              </label>
+              <label>
+                About your project
+                <textarea
+                  className="form-control"
+                  name="message"
+                  aria-label="About your project"
+                  aria-invalid={!!errors.message}
+                  aria-describedby={errors.message ? "message-error" : undefined}
+                  required
+                  maxLength="5000"
+                  rows="6"
+                  placeholder="What would you like to improve or build?"
+                />
+                {errors.message && (
+                  <span className="field-error" id="message-error">
+                    {errors.message}
+                  </span>
                 )}
-              </div>
-            </form>
-          </ResponsiveDetails>
+              </label>
+              <label className="honeypot" aria-hidden="true">
+                Website
+                <input name="website" tabIndex="-1" autoComplete="off" />
+              </label>
+            </div>
+            <div className="enquiry-footer">
+              <p className="small enquiry-privacy">
+                We use your details to respond about your project.{" "}
+                <AppLink to="/privacy">Enquiry privacy</AppLink>.
+              </p>
+              <button className="btn site-button button" disabled={busy} type="submit">
+                {busy ? "Sending your enquiry…" : "Send your enquiry"}
+                <Icon name="send" />
+              </button>
+              {status && (
+                <div
+                  className={`alert mb-0 ${status.ok ? "alert-success" : "alert-danger"}`}
+                  role={status.ok ? "status" : "alert"}
+                >
+                  {status.message}
+                </div>
+              )}
+            </div>
+          </form>
           <div className="contact-information">
             <div className="contact-methods">
               <a

@@ -1,14 +1,12 @@
 import { useEffect, useRef, useState } from "react";
-import { Icon } from "./SiteComponents.jsx";
 
 const reducedMotionPreference = "(prefers-reduced-motion: reduce)";
 
 const CloudField = ({ children, desktopOnly = false }) => {
   const [desktop, setDesktop] = useState(false);
-  const [requestedMotion, setRequestedMotion] = useState(false);
-  const motionAllowed = !desktopOnly || desktop || requestedMotion;
+  const motionAllowed = !desktopOnly || desktop;
   const videoRef = useRef(null);
-  const [paused, setPaused] = useState(false);
+  const [playbackFailed, setPlaybackFailed] = useState(false);
   const [videoReady, setVideoReady] = useState(false);
   // Starts false so the server HTML and the first browser render match;
   // the effect below applies the visitor's real preference straight away.
@@ -57,7 +55,7 @@ const CloudField = ({ children, desktopOnly = false }) => {
     video.defaultMuted = true;
     video.muted = true;
 
-    if (paused || reduceMotion || prefersReducedMotion) {
+    if (reduceMotion || prefersReducedMotion) {
       video.pause();
       return undefined;
     }
@@ -66,31 +64,14 @@ const CloudField = ({ children, desktopOnly = false }) => {
 
     video.play()?.catch(() => {
       if (!cancelled) {
-        setPaused(true);
+        setPlaybackFailed(true);
       }
     });
 
     return () => {
       cancelled = true;
     };
-  }, [paused, reduceMotion, motionAllowed]);
-
-  const motionPlaying = motionAllowed && !paused;
-  const control = !reduceMotion && (
-    <button
-      type="button"
-      className="motion-control btn site-button"
-      onClick={() => {
-        if (!motionAllowed) setRequestedMotion(true);
-        setPaused(motionPlaying);
-      }}
-      aria-label={motionPlaying ? "Pause background animation" : "Play background animation"}
-      aria-pressed={!motionPlaying}
-    >
-      <Icon name={motionPlaying ? "pause" : "play"} />
-      {motionPlaying ? "Pause motion" : "Play motion"}
-    </button>
-  );
+  }, [reduceMotion, motionAllowed, playbackFailed]);
 
   return (
     <>
@@ -98,12 +79,12 @@ const CloudField = ({ children, desktopOnly = false }) => {
         className="smoke-film"
         aria-hidden="true"
         style={
-          !motionAllowed || reduceMotion
+          !motionAllowed || reduceMotion || playbackFailed
             ? { background: "center / cover url('/assets/motion/lava-colour-poster.jpg')" }
             : undefined
         }
       >
-        {motionAllowed && !reduceMotion && (
+        {motionAllowed && !reduceMotion && !playbackFailed && (
           <video
             ref={videoRef}
             muted
@@ -127,7 +108,7 @@ const CloudField = ({ children, desktopOnly = false }) => {
         )}
         <div className="smoke-shade" />
       </div>
-      {children ? children(control) : control}
+      {children}
     </>
   );
 };

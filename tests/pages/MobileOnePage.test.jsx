@@ -92,39 +92,29 @@ describe("Phone one-page navigation", () => {
     fireEvent.click(within(home).getAllByRole("link", { name: /Book a free 30-minute call/ })[0]);
     expect(location.pathname).toBe("/contact");
     expect(location.hash).toBe("#intro");
-    expect(document.querySelector("#mobile-contact .enquiry")).toHaveAttribute("open");
     expect(screen.getByLabelText("We’re interested in")).toHaveValue("Free 30-minute intro call");
     await waitFor(() => expect(screen.getByLabelText("Your name")).toHaveFocus());
     expect(screen.getByLabelText("Your name").scrollIntoView).toHaveBeenCalled();
   });
 
-  it("opens and closes the contact form without losing entered information", () => {
+  it("shows the contact form without a disclosure on phones", () => {
     mountPhone();
     const formCard = document.querySelector("#mobile-contact .enquiry");
-    const control = formCard.querySelector("summary");
-    expect(formCard).not.toHaveAttribute("open");
-    fireEvent.click(control);
-    expect(formCard).toHaveAttribute("open");
-    const name = within(formCard).getByLabelText("Your name");
-    fireEvent.change(name, { target: { value: "Alex" } });
-    fireEvent.click(control);
-    expect(formCard).not.toHaveAttribute("open");
-    fireEvent.click(control);
-    expect(name).toHaveValue("Alex");
+    expect(formCard.tagName).toBe("FORM");
+    expect(within(formCard).getByLabelText("Your name")).toBeVisible();
+    expect(formCard.querySelector("summary")).not.toBeInTheDocument();
   });
 
-  it("reopens the form when the same enquiry link is selected again", async () => {
+  it("refocuses the form when the same enquiry link is selected again", async () => {
     mountPhone();
     const home = document.getElementById("mobile-home");
     const link = within(home).getAllByRole("link", { name: /Book a free 30-minute call/ })[0];
     fireEvent.click(link);
-    const formCard = document.querySelector("#mobile-contact .enquiry");
-    await waitFor(() => expect(formCard).toHaveAttribute("open"));
-    fireEvent.click(formCard.querySelector("summary"));
-    expect(formCard).not.toHaveAttribute("open");
+    const name = screen.getByLabelText("Your name");
+    await waitFor(() => expect(name).toHaveFocus());
+    name.blur();
     fireEvent.click(link);
-    await waitFor(() => expect(formCard).toHaveAttribute("open"));
-    await waitFor(() => expect(screen.getByLabelText("Your name")).toHaveFocus());
+    await waitFor(() => expect(name).toHaveFocus());
   });
 
   it("does not confuse a contact enquiry fragment with another page's section", async () => {

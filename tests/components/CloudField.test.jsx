@@ -14,8 +14,8 @@ const setup = (reduce = false) => {
 };
 
 describe("CloudField", () => {
-  it("pauses and resumes the ink animation at the current frame", () => {
-    const { play, pause } = setup();
+  it("plays the ink animation without displaying a motion button", () => {
+    const { play } = setup();
     render(<CloudField />);
     const video = document.querySelector("video");
     expect(play).toHaveBeenCalled();
@@ -24,16 +24,7 @@ describe("CloudField", () => {
     expect(video.style.opacity).toBe("0");
     fireEvent.loadedData(video);
     expect(video.style.opacity).toBe("1");
-    video.currentTime = 8;
-    fireEvent.click(screen.getByRole("button", { name: "Pause background animation" }));
-    expect(pause).toHaveBeenCalled();
-    expect(screen.getByRole("button", { name: "Play background animation" })).toHaveAttribute(
-      "aria-pressed",
-      "true",
-    );
-    fireEvent.click(screen.getByRole("button", { name: "Play background animation" }));
-    expect(video.currentTime).toBe(8);
-    expect(play).toHaveBeenCalledTimes(2);
+    expect(screen.queryByRole("button")).toBeNull();
   });
   it("uses a still background without loading the video for reduced motion", () => {
     const { play } = setup(true);
@@ -45,12 +36,25 @@ describe("CloudField", () => {
     expect(screen.queryByRole("button")).toBeNull();
     expect(play).not.toHaveBeenCalled();
   });
-  it("offers a play control when browser autoplay is blocked", async () => {
+  it("uses the still background on phones when motion is desktop-only", () => {
+    const { play } = setup();
+    const { container } = render(<CloudField desktopOnly />);
+    expect(container.querySelector("video")).toBeNull();
+    expect(container.querySelector(".smoke-film").style.background).toContain(
+      "/assets/motion/lava-colour-poster.jpg",
+    );
+    expect(play).not.toHaveBeenCalled();
+  });
+  it("uses the still background when browser autoplay is blocked", async () => {
     const { play } = setup();
     play.mockRejectedValue(new Error("Autoplay blocked"));
     await act(async () => {
       render(<CloudField />);
     });
-    expect(screen.getByRole("button", { name: "Play background animation" })).toBeInTheDocument();
+    expect(document.querySelector("video")).toBeNull();
+    expect(document.querySelector(".smoke-film").style.background).toContain(
+      "/assets/motion/lava-colour-poster.jpg",
+    );
+    expect(screen.queryByRole("button")).toBeNull();
   });
 });
