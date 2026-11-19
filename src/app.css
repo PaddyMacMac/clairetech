@@ -5428,9 +5428,6 @@ main .client-contact .contact-grid {
   .header .navbar-expand-xl.nav {
     gap: 0.35rem;
   }
-  .header .brand small {
-    display: none;
-  }
   #root .compact-nav-actions .nav-pill {
     padding-inline: 0.55rem !important;
   }
@@ -5479,12 +5476,6 @@ main .client-contact .contact-grid {
   #root .compact-nav-actions .nav-pill {
     gap: 0.3rem;
     padding-inline: 0.43rem !important;
-  }
-}
-
-@media (max-width: 350px) {
-  .header .brandmark {
-    display: none;
   }
 }
 
@@ -5763,17 +5754,9 @@ main .client-contact .contact-grid {
     width: 1.75rem;
     height: 1.75rem;
   }
-  .header .brand small {
-    display: none;
-  }
   #root .compact-nav-actions .nav-pill {
     padding-inline: 0.55rem;
     gap: 0.35rem;
-  }
-}
-@media (max-width: 405px) {
-  .header .brandmark {
-    display: none;
   }
 }
 @media (prefers-reduced-motion: reduce) {
