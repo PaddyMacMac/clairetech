@@ -15,6 +15,26 @@ const mount = (path = "/") => {
 };
 
 describe("Reference redesign", () => {
+  it.each([
+    "/",
+    "/ai-consultancy",
+    "/websites",
+    "/applications",
+    "/examples",
+    "/about",
+    "/faqs",
+    "/contact",
+    "/privacy",
+    "/ai-consultancy-cost",
+    "/unknown-page",
+  ])("places the page heading beside its icon on %s", (path) => {
+    mount(path);
+    const heading = screen.getByRole("heading", { level: 1 });
+    const intro = heading.closest(".hero-heading-intro");
+    expect(intro.querySelector(".hero-heading-mark .icon svg")).toBeInTheDocument();
+    expect(intro.querySelector(".eyebrow")).not.toBeInTheDocument();
+    expect(heading.parentElement).toBe(intro);
+  });
   it("uses a descriptive, branded homepage browser title", () => {
     mount();
     expect(document.title).toBe(seoRoutes["/"].title);
@@ -89,11 +109,29 @@ describe("Reference redesign", () => {
       "button",
     );
     expect(document.querySelector(".next-steps-heading .icon-box svg")).toBeInTheDocument();
-    expect(screen.getByRole("heading", { name: "What happens next?" })).toBeInTheDocument();
-    expect(document.querySelector(".contact-information .section-title")).toHaveTextContent(
-      "Contact ClaireTech",
+    expect(
+      screen.getByRole("heading", { name: "What happens next?", level: 2 }),
+    ).toBeInTheDocument();
+    const heroCopy = document.querySelector(".page-hero-copy > p");
+    expect(heroCopy).toHaveTextContent(
+      "Ask about website design, hosting, AI consultancy or custom software. We aim to reply within one working day.",
     );
-    expect(screen.getByRole("heading", { name: "Send an enquiry" })).toBeInTheDocument();
+    expect(document.querySelector(".page-hero-copy")).not.toHaveTextContent("Manchester, UK");
+    expect(document.querySelector(".page-hero-copy")).not.toHaveTextContent(
+      "Working with businesses across the UK",
+    );
+    expect(
+      within(document.querySelector(".enquiry")).getByRole("heading", {
+        name: "Contact ClaireTech.uk",
+        level: 2,
+      }),
+    ).toBeInTheDocument();
+    expect(
+      within(document.querySelector(".contact-information")).queryByRole("heading", {
+        name: "Contact ClaireTech.uk",
+      }),
+    ).not.toBeInTheDocument();
+    expect(screen.queryByRole("heading", { name: "Send an enquiry" })).not.toBeInTheDocument();
     expect(document.querySelector(".enquiry")).toHaveClass("card");
   });
   it.each([

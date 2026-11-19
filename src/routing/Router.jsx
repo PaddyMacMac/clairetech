@@ -67,6 +67,7 @@ export const RouterProvider = ({ children, initialPath }) => {
     hasBrowser && initialPath === undefined ? location.hash.slice(1) : "",
   );
   const [isPhone, setIsPhone] = useState(false);
+  const [navigationKey, setNavigationKey] = useState(0);
 
   useEffect(() => {
     const media = window.matchMedia?.("(max-width: 767.98px)");
@@ -145,6 +146,7 @@ export const RouterProvider = ({ children, initialPath }) => {
         navigationMode === "hash" ? getCurrentPath() : `${getCurrentPath()}${location.hash}`;
 
       if (nextPath === currentUrl && (targetId || isPhone)) {
+        setNavigationKey((key) => key + 1);
         window.requestAnimationFrame(() => {
           if (isPhone && scrollToPhoneDestination(nextPath.split("#")[0], targetId)) return;
           if (targetId) scrollToHashTarget(targetId);
@@ -176,7 +178,7 @@ export const RouterProvider = ({ children, initialPath }) => {
   );
 
   return (
-    <RouterContext.Provider value={{ path, hash, isPhone, navigate }}>
+    <RouterContext.Provider value={{ path, hash, isPhone, navigationKey, navigate }}>
       {children}
     </RouterContext.Provider>
   );

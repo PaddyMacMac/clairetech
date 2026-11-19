@@ -121,7 +121,6 @@ const PortfolioGroup = ({ title, icon, examples, children }) => (
 const ExamplesPage = () => (
   <>
     <PageHero
-      label="Selected samples"
       title="Sample websites"
       accent="and software demos"
       text="Browse a selection of sample websites and software demos. Try a support portal, SWAPI Explorer or a website assistant."

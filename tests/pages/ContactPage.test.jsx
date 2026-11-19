@@ -1,4 +1,4 @@
-import { render, screen } from "@testing-library/react";
+import { fireEvent, render, screen } from "@testing-library/react";
 import userEvent from "@testing-library/user-event";
 import { beforeEach, describe, expect, it, vi } from "vitest";
 import App from "../../src/App.jsx";
@@ -26,6 +26,16 @@ const fillOutEnquiry = async () => {
 };
 
 describe("ContactPage enquiry form", () => {
+  it("starts open on desktop and can be collapsed and reopened", () => {
+    render(<ContactPage />);
+    const card = document.querySelector(".enquiry");
+    expect(card).toHaveAttribute("open");
+    fireEvent.click(card.querySelector("summary"));
+    expect(card).not.toHaveAttribute("open");
+    fireEvent.click(card.querySelector("summary"));
+    expect(card).toHaveAttribute("open");
+  });
+
   it("does not submit when required enquiry fields are missing", async () => {
     const fetchMock = vi.fn();
     vi.stubGlobal("fetch", fetchMock);

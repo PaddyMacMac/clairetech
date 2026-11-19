@@ -41,10 +41,11 @@ const HomePage = () => {
           {(control) => (
             <div className="container hero-content">
               <div className="hero-copy-panel">
-                <HeroHeadingIntro icon="home" label="Home" />
-                <h1 className="hero-title">
-                  <HeadingLines accent="Software that fits.">Websites that work.</HeadingLines>
-                </h1>
+                <HeroHeadingIntro icon="home">
+                  <h1 className="hero-title">
+                    <HeadingLines accent="Software that fits.">Websites that work.</HeadingLines>
+                  </h1>
+                </HeroHeadingIntro>
                 <p className="hero-copy">
                   Website design, managed hosting, custom applications and one-to-one AI consultancy
                   for businesses, organisations and charities across the UK.

@@ -209,19 +209,19 @@ const pageScenes = {
 };
 
 const otherHeroPages = {
-  "/contact": ["Contact", "mail"],
-  "/ai-consultancy-cost": ["AI consultancy cost guide", "calculator"],
-  "/privacy": ["Privacy", "shield"],
+  "/contact": "mail",
+  "/ai-consultancy-cost": "calculator",
+  "/privacy": "shield",
 };
 
-export const HeroHeadingIntro = ({ icon, label }) => (
+export const HeroHeadingIntro = ({ icon, children }) => (
   <div className="hero-heading-intro">
     <div className="hero-heading-mark" aria-hidden="true">
       <span className="hero-mark-ring" />
       <Icon name={icon} />
       <span className="hero-mark-dot" />
     </div>
-    <Eyebrow>{label}</Eyebrow>
+    {children}
   </div>
 );
 
@@ -234,23 +234,24 @@ export const HeroOfficeScene = ({ scene, showOnMobile = false }) => (
   </div>
 );
 
-export const PageHero = ({ label, title, accent, text, children, className = "" }) => {
+export const PageHero = ({ title, accent, text, children, className = "" }) => {
   const { path } = useRouter();
   const scopedPath = usePageScope();
   const pagePath = scopedPath ?? path.split("#")[0];
   const Heading = scopedPath ? "h2" : "h1";
   const scene = pageScenes[pagePath];
-  const [pageLabel, pageIcon] = navigation.find(([url]) => url === pagePath)?.slice(1) ??
-    otherHeroPages[pagePath] ?? ["Page not found", "compass"];
+  const pageIcon =
+    navigation.find(([url]) => url === pagePath)?.[2] ?? otherHeroPages[pagePath] ?? "compass";
 
   return (
     <section className={["page-hero", className].filter(Boolean).join(" ")}>
       <div className={`container ${scene ? "page-hero-layout" : ""}`}>
         <div className="page-hero-copy">
-          <HeroHeadingIntro icon={pageIcon} label={label ?? pageLabel} />
-          <Heading className="hero-title">
-            <HeadingLines accent={accent}>{title}</HeadingLines>
-          </Heading>
+          <HeroHeadingIntro icon={pageIcon}>
+            <Heading className="hero-title">
+              <HeadingLines accent={accent}>{title}</HeadingLines>
+            </Heading>
+          </HeroHeadingIntro>
           <p>{text}</p>
           {children && <div className="page-intro-actions">{children}</div>}
         </div>

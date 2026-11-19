@@ -532,7 +532,7 @@ small,
   margin-top: 34px;
   padding-top: 27px;
 }
-.next-steps h3 {
+.next-steps h2 {
   font-size: 21px;
 }
 .next-steps ol {
@@ -2304,34 +2304,17 @@ footer {
   gap: 4px;
   min-width: 0;
 }
-.contact-method small,
-.contact-location small {
+.contact-method small {
   font-size: 11px;
   color: #60777e;
 }
-.contact-method strong,
-.contact-location strong {
+.contact-method strong {
   font-size: 14px;
   font-weight: 600;
   overflow-wrap: anywhere;
 }
 .enquiry-header-icon {
   flex: 0 0 48px;
-}
-.contact-location {
-  display: flex;
-  align-items: center;
-  gap: 12px;
-  margin: 20px 2px 28px;
-  color: #28778b;
-}
-.contact-location > .icon {
-  width: 20px;
-  height: 20px;
-}
-.contact-location > span {
-  display: grid;
-  gap: 4px;
 }
 .next-steps {
   margin: 0;
@@ -2347,7 +2330,7 @@ footer {
   gap: 12px;
   margin-bottom: 12px;
 }
-.next-steps-heading h3 {
+.next-steps-heading h2 {
   font-size: 18px;
 }
 .next-steps .list-group-item {
@@ -2731,11 +2714,6 @@ main .package-graphic {
   flex: 0 0 62px;
   margin-bottom: 0;
 }
-.hero-heading-intro .eyebrow,
-.hero .hero-heading-intro .eyebrow {
-  margin: 0;
-  line-height: 1.7;
-}
 @media (max-width: 800px) {
   .hero-heading-intro {
     gap: 17px;
@@ -2745,25 +2723,11 @@ main .package-graphic {
     flex-basis: 52px;
   }
 }
-@media (max-width: 575.98px) {
-  .hero .hero-heading-intro .eyebrow {
-    font-size: 9px;
-    letter-spacing: 0.7px;
-  }
-}
-
 /* Consistent spacing, landscape imagery and shared component finish. */
 .hero-heading-intro {
   margin-top: 0;
   margin-bottom: 12px;
   gap: 17px;
-}
-.hero-heading-intro .eyebrow > span:empty {
-  display: none;
-}
-.hero-heading-intro .eyebrow {
-  gap: 0;
-  padding: 0;
 }
 .hero-heading-intro .hero-heading-mark {
   width: 52px;
@@ -4103,7 +4067,7 @@ main .section-title .heading-line {
 main .service-card h3,
 main .package h3,
 main .process h3,
-main .next-steps h3,
+main .next-steps h2,
 main .project-body h2,
 main .enquiry-header h2 {
   font-size: clamp(22px, 1.8vw, 25px);
@@ -4338,6 +4302,7 @@ main .contact-information {
 main .contact-methods {
   grid-template-columns: repeat(2, minmax(0, 1fr));
   align-items: stretch;
+  margin-top: 0;
 }
 
 main .contact-methods > .whatsapp-chat {
@@ -4461,7 +4426,7 @@ main .whatsapp-chat-compose button .icon {
 
 main .next-steps.card {
   overflow: hidden;
-  margin-top: auto;
+  margin-top: 0;
   padding: 0;
   border-radius: 18px;
 }
@@ -4471,23 +4436,37 @@ main .next-steps-heading {
   align-items: center;
   gap: 12px;
   padding: 18px 20px;
+  margin: 0;
   border-bottom: 1px solid #dce8ed;
   background: linear-gradient(135deg, #eff8fb, #f8f6fc);
 }
 
-main .next-steps .list-group-item {
-  padding: 13px 20px 13px 48px;
-  border-color: #e4ecef;
-  background: transparent;
-  color: #3e5e68;
-  line-height: 1.55;
+main .next-steps ol {
+  display: grid;
+  grid-auto-rows: 1fr;
+  margin: 0;
+  padding: 0;
 }
 
-main .next-steps .list-group-item:last-child {
-  border-top: 1px solid #dce8ed;
+#root main .next-steps .list-group-item {
+  display: flex;
+  align-items: center;
+  gap: 0.4rem;
+  padding: 13px 20px 13px 48px;
+  border: 0;
+  border-radius: 0;
   background: transparent;
-  color: #48616b;
-  font-weight: 600;
+  color: var(--muted);
+  font-family: "DM Sans", Arial, sans-serif;
+  font-size: var(--content-text-size);
+  font-weight: 400;
+  line-height: 1.55;
+  text-align: start;
+}
+
+main .next-steps .list-group-item + .list-group-item {
+  margin-top: 0;
+  box-shadow: inset 0 1px #e4ecef;
 }
 
 main .enquiry.card {
@@ -4499,6 +4478,9 @@ main .enquiry-header {
   padding: 27px 30px 24px;
   border-bottom: 1px solid #dce8ed;
   background: linear-gradient(135deg, #edf7fa, #f6f5fb 72%, #fffaf1);
+}
+main .enquiry:not([open]) .enquiry-header {
+  border-bottom: 0;
 }
 
 main .enquiry-header h2 {
@@ -4686,13 +4668,6 @@ main
   ) {
   font-family: var(--bs-body-font-family, Inter, Arial, sans-serif);
   font-size: 16px;
-}
-
-main .contact-grid .contact-location strong,
-main .contact-grid .contact-location small {
-  font-family: var(--bs-body-font-family, Inter, Arial, sans-serif);
-  font-size: 16px;
-  line-height: 1.5;
 }
 
 main .next-steps-heading .icon-box {
@@ -5178,7 +5153,7 @@ main .next-steps-heading .icon-box .icon {
 }
 main .client-contact .contact-grid {
   grid-template-columns: minmax(0, 1.3fr) minmax(0, 1fr);
-  align-items: start;
+  align-items: stretch;
 }
 .assistant-preview {
   padding: clamp(1rem, 3vw, 2rem);
@@ -5516,6 +5491,14 @@ main .client-contact .contact-grid {
 }
 #root main :is(h3, .card h2, .enquiry-header h2) {
   font-size: var(--card-title-size);
+  line-height: 1.25;
+}
+#root main .client-contact :is(.enquiry-header h2, .next-steps-heading h2) {
+  color: var(--bs-body-color);
+  font-family: "Space Grotesk", Arial, sans-serif;
+  font-size: var(--card-title-size);
+  font-weight: 600;
+  letter-spacing: -0.035em;
   line-height: 1.25;
 }
 #root
@@ -5982,6 +5965,11 @@ main .client-contact .contact-grid {
   letter-spacing: -0.035em;
   line-height: 1.15;
 }
+#root main .hero-heading-intro > .hero-title {
+  flex: 1;
+  min-width: 0;
+  margin: 0;
+}
 
 #root main :is(h1, h2).hero-title :is(.heading-lines, .heading-line) {
   display: block;
@@ -6096,6 +6084,10 @@ main .client-contact .contact-grid {
   list-style: none;
 }
 
+main .enquiry.card-disclosure > summary {
+  padding-inline-end: 3rem;
+}
+
 .card-disclosure > summary::-webkit-details-marker {
   display: none;
 }
@@ -6136,7 +6128,7 @@ main .client-contact .contact-grid {
 }
 
 #root main .service-card.card-disclosure > summary h3,
-#root main .next-steps.card-disclosure > summary h3 {
+#root main .next-steps.card-disclosure > summary h2 {
   display: flex;
   align-items: center;
   gap: 0.75rem;

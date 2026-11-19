@@ -21,7 +21,6 @@ const technologyStack = [
 const AboutPage = () => (
   <>
     <PageHero
-      label="About"
       title="A Manchester"
       accent="software studio"
       text="We work with businesses, organisations and charities across the UK, with a focus on websites and software for tradespeople, sole traders, takeaways, cafés and restaurants."
