@@ -34,6 +34,32 @@ const mountPhone = (path = "/") => {
 };
 
 describe("Phone one-page navigation", () => {
+  it("starts every disclosure closed and preserves user choices when navigating", () => {
+    mountPhone();
+    const disclosures = [...document.querySelectorAll("main details")];
+    expect(disclosures.length).toBeGreaterThan(20);
+    disclosures.forEach((disclosure) => expect(disclosure).not.toHaveAttribute("open"));
+    expect(screen.getByRole("button", { name: /Menu/ })).toHaveAttribute("aria-expanded", "false");
+    const questions = document.querySelectorAll("#mobile-faqs .accordion-button");
+    expect(questions.length).toBeGreaterThan(0);
+    questions.forEach((question) => expect(question).toHaveAttribute("aria-expanded", "false"));
+
+    const workflow = within(document.getElementById("mobile-home"))
+      .getByText("Example workflows")
+      .closest("details");
+    fireEvent.click(workflow.querySelector("summary"));
+    expect(workflow).toHaveAttribute("open");
+    fireEvent.click(screen.getByRole("button", { name: /Menu/ }));
+    fireEvent.click(
+      within(screen.getByRole("navigation", { name: "Main navigation" })).getByRole("link", {
+        name: "About",
+      }),
+    );
+    expect(workflow).toHaveAttribute("open");
+    fireEvent.click(workflow.querySelector("summary"));
+    expect(workflow).not.toHaveAttribute("open");
+  });
+
   it("renders all menu pages once and scrolls to the selected section", async () => {
     mountPhone();
     for (const id of Object.values(mobileSectionIds)) {

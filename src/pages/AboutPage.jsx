@@ -1,5 +1,6 @@
 import { Button, HeadingLines, Icon, PageHero } from "../components/SiteComponents.jsx";
 import WorkflowCircuit from "../components/WorkflowCircuit.jsx";
+import ResponsiveDetails from "../components/ResponsiveDetails.jsx";
 
 const technologyStack = [
   {
@@ -50,7 +51,7 @@ const AboutPage = () => (
           <Button to="/contact#intro">Book a free 30-minute call</Button>
         </div>
         <div>
-          <details className="client-details" open>
+          <ResponsiveDetails className="client-details">
             <summary className="site-button">
               <Icon name="frontendDevices" /> Technology we work with
             </summary>
@@ -60,7 +61,7 @@ const AboutPage = () => (
                 steps={technologyStack}
               />
             </div>
-          </details>
+          </ResponsiveDetails>
         </div>
       </div>
     </section>

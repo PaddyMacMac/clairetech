@@ -2,6 +2,7 @@ import { useState } from "react";
 import { portfolioProjects, portfolioWebsites, swapiProject } from "../data/portfolioProjects.jsx";
 import { Button, Icon, PageHero } from "../components/SiteComponents.jsx";
 import { AppLink } from "../routing/Router.jsx";
+import ResponsiveDetails from "../components/ResponsiveDetails.jsx";
 
 const answers = [
   [
@@ -30,7 +31,7 @@ const answers = [
 const AssistantPreview = () => {
   const [selected, setSelected] = useState(null);
   return (
-    <details className="assistant-preview card card-disclosure" open>
+    <ResponsiveDetails className="assistant-preview card card-disclosure">
       <summary>
         <h2>Try a website assistant</h2>
       </summary>
@@ -63,7 +64,7 @@ const AssistantPreview = () => {
           </div>
         )}
       </div>
-    </details>
+    </ResponsiveDetails>
   );
 };
 
@@ -85,13 +86,13 @@ const appExamples = [
 ];
 
 const PortfolioGroup = ({ title, icon, examples, children }) => (
-  <details className="client-details" open>
+  <ResponsiveDetails className="client-details">
     <summary className="site-button w-100">
       <Icon name={icon} /> {title}
     </summary>
     <div className="portfolio-card-grid">
       {examples.map(({ title, url, description, image, action }) => (
-        <details className="card project portfolio-card card-disclosure" key={url} open>
+        <ResponsiveDetails className="card project portfolio-card card-disclosure" key={url}>
           <summary className="portfolio-card-heading">
             <h3>{title}</h3>
           </summary>
@@ -110,11 +111,11 @@ const PortfolioGroup = ({ title, icon, examples, children }) => (
               <Button href={url}>{action ?? `Visit ${title}`}</Button>
             </div>
           </div>
-        </details>
+        </ResponsiveDetails>
       ))}
     </div>
     {children}
-  </details>
+  </ResponsiveDetails>
 );
 
 const ExamplesPage = () => (

@@ -4,6 +4,7 @@ import { AppLink, useRouter } from "../routing/Router.jsx";
 import { Icon, PageHero } from "../components/SiteComponents.jsx";
 import { applicationPackages, fixedPriceWebsitePackages, websitePlans } from "../data/packages.jsx";
 import { BUSINESS_PHONE, WHATSAPP_URL } from "../data/siteContent.jsx";
+import ResponsiveDetails from "../components/ResponsiveDetails.jsx";
 
 const displayPhone = BUSINESS_PHONE.replace(/^(\+44)(\d{4})(\d{6})$/, "$1 $2 $3");
 
@@ -354,7 +355,7 @@ const ContactPage = () => {
                 </div>
               </details>
             </div>
-            <details className="next-steps card card-disclosure" open>
+            <ResponsiveDetails className="next-steps card card-disclosure">
               <summary className="next-steps-heading">
                 <h3>
                   <span className="icon-box">
@@ -368,7 +369,7 @@ const ContactPage = () => {
                 <li className="list-group-item">We discuss what you need and the options.</li>
                 <li className="list-group-item">You receive a written scope and quote.</li>
               </ol>
-            </details>
+            </ResponsiveDetails>
           </div>
         </div>
       </section>

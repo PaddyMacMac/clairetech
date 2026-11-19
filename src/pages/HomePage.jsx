@@ -1,5 +1,6 @@
 import CloudField from "../components/CloudField.jsx";
 import WorkflowCircuit from "../components/WorkflowCircuit.jsx";
+import ResponsiveDetails from "../components/ResponsiveDetails.jsx";
 import {
   Button,
   CTA,
@@ -65,7 +66,7 @@ const HomePage = () => {
           <div className="row g-3 service-grid">
             {offerings.map((offer) => (
               <div className="col-12 col-lg-4" key={offer.id}>
-                <details className="card service-card offer-card card-disclosure h-100" open>
+                <ResponsiveDetails className="card service-card offer-card card-disclosure h-100">
                   <summary className="card-heading client-service-heading">
                     <h3>
                       <span className="icon-box">
@@ -85,7 +86,7 @@ const HomePage = () => {
                     <p>{offer.text}</p>
                     <Button to={offer.to}>{offer.cta}</Button>
                   </div>
-                </details>
+                </ResponsiveDetails>
               </div>
             ))}
           </div>
@@ -117,7 +118,7 @@ const HomePage = () => {
               </figcaption>
             </figure>
           </div>
-          <details className="client-details workflow-disclosure" open>
+          <ResponsiveDetails className="client-details workflow-disclosure">
             <summary className="site-button">
               <Icon name="flow" /> Example workflows
             </summary>
@@ -125,7 +126,7 @@ const HomePage = () => {
               listLabel="Ways ClaireTech can help"
               steps={scenarios.map(([icon, label, text]) => ({ icon, label, text }))}
             />
-          </details>
+          </ResponsiveDetails>
         </div>
       </section>
       <CTA />

@@ -1,6 +1,7 @@
 import { PackageGrid, PriceNote } from "../components/PageSections.jsx";
 import { Button, Icon, PageHero } from "../components/SiteComponents.jsx";
 import { AppLink } from "../routing/Router.jsx";
+import ResponsiveDetails from "../components/ResponsiveDetails.jsx";
 import { fixedPriceWebsitePackages, websitePlans } from "../data/packages.jsx";
 import {
   FIXED_PRICE_WEBSITE_STARTING_PRICE,
@@ -16,7 +17,7 @@ const features = [
 ];
 
 const PricingDisclosure = ({ id, icon, title, description, initiallyOpen = false, children }) => (
-  <details className="pricing-disclosure" id={id} open={initiallyOpen}>
+  <ResponsiveDetails className="pricing-disclosure" id={id} initiallyOpen={initiallyOpen}>
     <summary className="pricing-summary">
       <span className="icon-box">
         <Icon name={icon} />
@@ -27,7 +28,7 @@ const PricingDisclosure = ({ id, icon, title, description, initiallyOpen = false
       </span>
     </summary>
     {children}
-  </details>
+  </ResponsiveDetails>
 );
 
 const WebsitesPage = () => (
@@ -125,7 +126,7 @@ const WebsitesPage = () => (
               <span>Enquire</span>
             </div>
             {fixedPriceWebsitePackages.map((plan) => (
-              <details className="fixed-price-plan card-disclosure" key={plan.id} open>
+              <ResponsiveDetails className="fixed-price-plan card-disclosure" key={plan.id}>
                 <summary className="fixed-price-heading">
                   <div className="fixed-price-meta">
                     <span className="icon-box">
@@ -153,7 +154,7 @@ const WebsitesPage = () => (
                 <div className="fixed-price-action">
                   <Button to={`/contact#${plan.id}`}>{plan.cta}</Button>
                 </div>
-              </details>
+              </ResponsiveDetails>
             ))}
           </div>
         </PricingDisclosure>

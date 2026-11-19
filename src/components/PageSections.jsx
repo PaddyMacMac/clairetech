@@ -1,5 +1,6 @@
 import { Button, Eyebrow, Icon, SectionTitle } from "./SiteComponents.jsx";
 import { HOURLY_RATE, VAT_NOTE } from "../data/siteContent.jsx";
+import ResponsiveDetails from "./ResponsiveDetails.jsx";
 
 const sectors = [
   {
@@ -139,10 +140,9 @@ const PackageGraphic = ({ steps }) => (
 export const PackageGrid = ({ items, columns = 3 }) => (
   <div className={`package-grid package-grid-${columns}`}>
     {items.map((item) => (
-      <details
+      <ResponsiveDetails
         className={`card package card-disclosure ${item.featured ? "featured" : ""}`}
         key={item.id}
-        open
       >
         {item.badge && (
           <span className="package-badge">
@@ -187,7 +187,7 @@ export const PackageGrid = ({ items, columns = 3 }) => (
             <Button to={`/contact#${item.id}`}>{item.cta}</Button>
           </div>
         </footer>
-      </details>
+      </ResponsiveDetails>
     ))}
   </div>
 );

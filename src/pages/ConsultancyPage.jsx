@@ -7,6 +7,7 @@ import {
   SectionTitle,
 } from "../components/SiteComponents.jsx";
 import WorkflowCircuit from "../components/WorkflowCircuit.jsx";
+import ResponsiveDetails from "../components/ResponsiveDetails.jsx";
 import { HOURLY_RATE, READINESS_REVIEW_PRICE, VAT_NOTE } from "../data/siteContent.jsx";
 import { consultancySteps, consultancyTopics } from "../data/packages.jsx";
 
@@ -67,12 +68,12 @@ const ConsultancyPage = () => (
           </div>
         </div>
         <div className="consultancy-session-circuit">
-          <details className="client-details workflow-disclosure" open>
+          <ResponsiveDetails className="client-details workflow-disclosure">
             <summary className="site-button">
               <Icon name="flow" /> How a session works
             </summary>
             <WorkflowCircuit listLabel="AI consultancy session steps" steps={consultancySteps} />
-          </details>
+          </ResponsiveDetails>
         </div>
       </div>
     </section>
@@ -83,7 +84,7 @@ const ConsultancyPage = () => (
         <div className="row g-4 service-grid consultancy-topics">
           {consultancyTopics.map(([icon, title, text]) => (
             <div className="col-12 col-md-6 col-lg-4" key={title}>
-              <details className="card service-card card-disclosure h-100" open>
+              <ResponsiveDetails className="card service-card card-disclosure h-100">
                 <summary className="card-top card-heading">
                   <h3>
                     <span className="icon-box">
@@ -97,7 +98,7 @@ const ConsultancyPage = () => (
                     <p>{text}</p>
                   </div>
                 </div>
-              </details>
+              </ResponsiveDetails>
             </div>
           ))}
         </div>
