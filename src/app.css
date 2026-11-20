@@ -1,35 +1,4 @@
 @import url("https://fonts.googleapis.com/css2?family=DM+Mono:wght@400;500&family=DM+Sans:wght@400;500;600;700&family=Space+Grotesk:wght@400;500;600;700&display=swap");
-.cookie-notice {
-  position: fixed;
-  z-index: 1100;
-  bottom: 1rem;
-  right: 1rem;
-  left: 1rem;
-  max-width: 32rem;
-  margin-left: auto;
-  padding: 1.25rem;
-  color: #fff;
-  background: #062d24;
-  border: 1px solid #a6e6be;
-  border-radius: 0.75rem;
-  box-shadow: 0 0.5rem 2rem #0005;
-}
-.cookie-notice p {
-  margin: 0.5rem 0 1rem;
-}
-.cookie-notice a {
-  text-decoration: underline;
-}
-.cookie-actions {
-  gap: 0.75rem;
-}
-.cookie-settings-link {
-  padding: 0;
-  border: 0;
-  background: none;
-  color: inherit;
-  text-decoration: underline;
-}
 :root {
   --mint: #a6e6be;
   --bs-body-font-family: "DM Sans", Arial, sans-serif;
@@ -3113,7 +3082,7 @@ main .faq-list .accordion-body {
 body {
   font-size: 16px;
 }
-main p:not(.eyebrow):not(.flow-label):not(.enquiry-kicker):not(.graphic-caption),
+main p:not(.eyebrow),
 main .card p,
 main .section-heading > p,
 main .checklist li,
@@ -4582,8 +4551,7 @@ main
     .small,
     .tag,
     .form-required-note,
-    .field-error,
-    .enquiry-kicker
+    .field-error
   ) {
   font-family: var(--bs-body-font-family, Inter, Arial, sans-serif);
   font-size: 16px;
@@ -4618,23 +4586,23 @@ main .next-steps-heading .icon-box .icon {
   height: auto;
   border-radius: inherit;
 }
-.portfolio-card-grid {
+.example-card-grid {
   display: grid;
   grid-auto-rows: 1fr;
   gap: clamp(1rem, 2.5vw, 1.75rem);
 }
 
 @media (min-width: 768px) {
-  .portfolio-card-grid {
+  .example-card-grid {
     grid-template-columns: repeat(2, minmax(0, 1fr));
   }
 }
 
-.portfolio-card {
+.example-card {
   overflow: hidden;
 }
 
-.portfolio-card > .portfolio-card-image {
+.example-card > .example-card-image {
   display: block;
   aspect-ratio: 16 / 9;
   object-fit: cover;
@@ -4642,15 +4610,15 @@ main .next-steps-heading .icon-box .icon {
   border-radius: 0;
 }
 
-.portfolio-card .project-body {
+.example-card .project-body {
   gap: 0.75rem;
 }
 
-.portfolio-card .project-body :is(h3, p) {
+.example-card .project-body :is(h3, p) {
   margin: 0;
 }
 
-.portfolio-card-action .site-button {
+.example-card-action .site-button {
   width: 100%;
   justify-content: space-between;
 }
@@ -5262,10 +5230,6 @@ main .client-contact .contact-grid {
 #root details[open] > summary.site-button::after {
   transform: translateY(20%) rotate(225deg);
 }
-#root .cookie-settings-link.site-button {
-  min-height: 0;
-  padding: 0.35rem 0.65rem;
-}
 #root .compact-nav-actions {
   display: flex;
   align-items: center;
@@ -5350,10 +5314,6 @@ main .client-contact .contact-grid {
   display: inline-grid;
   place-items: center;
 }
-#root .cookie-notice {
-  background: #143943;
-  border-color: #bcdce6;
-}
 @media (max-width: 380px) {
   .header .navbar-expand-xl.nav {
     display: grid;
@@ -5425,27 +5385,25 @@ main .client-contact .contact-grid {
   :is(p, li, .accordion-body, .client-plan-comparison td, .client-plan-comparison th):not(
     .eyebrow,
     .tag,
-    .small,
-    .hero-tagline,
-    .client-location
+    .small
   ) {
   color: var(--muted);
   font-family: "DM Sans", Arial, sans-serif;
   font-size: var(--content-text-size);
   line-height: 1.5;
 }
-#root main :is(.page-hero, .client-hero) {
+#root main .page-hero {
   padding-block: var(--intro-padding);
 }
-#root main :is(.page-hero-layout, .client-hero-layout) {
+#root main .page-hero-layout {
   grid-template-columns: minmax(0, 1.2fr) minmax(0, 1fr);
   gap: clamp(1.25rem, 4vw, 3rem);
   align-items: center;
 }
-#root main :is(.client-hero, .page-hero, .client-text-intro) h1 {
+#root main .page-hero h1 {
   max-width: 24ch;
 }
-#root main :is(.page-hero-copy, .client-hero-layout > div, .client-text-intro) > p {
+#root main .page-hero-copy > p {
   max-width: 58ch;
 }
 #root main .hero-office-scene img {
@@ -5454,7 +5412,7 @@ main .client-contact .contact-grid {
   object-fit: cover;
 }
 @media (max-width: 800px) {
-  #root main :is(.page-hero-layout, .client-hero-layout) {
+  #root main .page-hero-layout {
     grid-template-columns: minmax(0, 1fr);
   }
 }
@@ -5628,7 +5586,7 @@ main .client-contact .contact-grid {
   }
 }
 @media (min-width: 992px) {
-  #root main :is(.client-hero, .client-services) {
+  #root main .client-services {
     padding-block: 1.3rem;
   }
   #root main .client-showcase {
@@ -5899,11 +5857,6 @@ main .client-contact .contact-grid {
 #root main .client-cta-panel .section-title {
   font-size: clamp(1.25rem, 1rem + 1vw, 2.125rem);
 }
-#root main .project-body h3.h6 {
-  font-size: var(--content-text-size);
-  margin-bottom: 0.35rem;
-}
-
 /* Reuse the same sizes when cards use different markup. */
 #root main :is(.package-heading h3, .service-card .card-heading h3, .fixed-price-heading h3) {
   font-size: var(--card-title-size);
@@ -6068,7 +6021,7 @@ main .client-contact .contact-grid {
   border-bottom: 0;
 }
 
-.portfolio-card-heading {
+.example-card-heading {
   display: flex;
   align-items: center;
   min-height: 3.5rem;
@@ -6076,7 +6029,7 @@ main .client-contact .contact-grid {
   background: var(--ct-button-background);
 }
 
-#root main .portfolio-card-heading h3 {
+#root main .example-card-heading h3 {
   margin: 0;
 }
 

@@ -3,7 +3,7 @@
 React and Vite frontend with a PHP enquiry endpoint, deployed to Namecheap
 cPanel. The homepage provides an overview; the AI Consultancy, Websites,
 Applications, Examples, About, FAQs, and Contact pages are also available
-directly. The old `/services`, `/packages`, `/work`, `/portfolio` and `/solutions` addresses redirect to the relevant pages.
+directly. The old `/services`, `/packages`, `/work` and `/solutions` addresses redirect to the relevant pages.
 On phones (below 768px), the main navigation scrolls through those pages as
 sections of one document. Tablets and desktops retain the separate-page layout;
 direct links and contact enquiry selections work in both layouts.
@@ -51,11 +51,12 @@ JavaScript. The browser then loads the React app on top and takes over.
 ## Local development
 
 The frontend uses the components, layout and branding from the supplied refined
-redesign. Bootstrap 5.3.8 and Bootstrap Icons are bundled locally. The reference
+redesign. Bootstrap 5.3.8 and Bootstrap Icons are bundled locally.
 `src/App.jsx` handles routing and page metadata, while individual page
 components live in `src/pages/`. Shared navigation and visual components are in
-`src/components/`, including diagrams in `Infographics.jsx` and the ink video
-in `CloudField.jsx`. The shared `app.css` stylesheet provides the design;
+`src/components/`, including the ink video in `CloudField.jsx`. Example content
+is in `src/data/examples.jsx`. The shared `app.css` stylesheet provides the
+design;
 the three offerings, the hourly rate, the VAT note and the business phone number
 are in `src/data/siteContent.jsx`; package contents and prices are in
 `src/data/packages.jsx`.
@@ -86,26 +87,11 @@ review queries by page over the last 90 days and start with relevant searches
 that earn impressions but few clicks. Match each query to the page that best
 answers it before adjusting that page's title, description or copy.
 
-## Portfolio and business proof
+## Examples and business proof
 
-The Examples page uses a screenshot of the support portal demo. Add client
-names, testimonials, developer details, registration numbers and measured
+The Examples page uses screenshots of websites and the support portal demo. Add
+client names, testimonials, developer details, registration numbers and measured
 outcomes only once the details are verified and approved for publication.
-
-## Google Analytics
-
-The site loads Google Analytics measurement ID `G-H1DK1DMK8W` only after a visitor
-accepts analytics cookies on the production domain. Visitors can change their choice through the footer.
-Page views are sent explicitly for client-side route changes, without query
-strings or fragments. A successful enquiry sends `generate_lead` with no form fields. In Google Analytics, open the web stream's Enhanced
-measurement settings and disable **Page changes based on browser history
-events** to avoid duplicate page views. Review the other enhanced measurement
-options, including automatic form interactions, for personal data and signals that could be mistaken for successful enquiries. Mark `generate_lead` as a key event if you want submitted enquiries reported as conversions.
-
-After deployment, accept analytics cookies and check GA4 Realtime or Tag
-Assistant on the homepage and another page. Rejecting analytics cookies should
-prevent the Google tag from loading. Review the privacy notice and consent
-arrangements against applicable requirements.
 
 The build writes the cPanel-ready site to `dist/`. Vite copies `public/` into
 the build output. To preview the built frontend, run `npm run preview`.

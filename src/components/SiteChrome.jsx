@@ -138,14 +138,6 @@ export const Footer = () => (
             <span>Manchester, UK</span>
             <span aria-hidden="true">·</span>
             <AppLink to="/privacy">Privacy</AppLink>
-            <span aria-hidden="true">·</span>
-            <button
-              type="button"
-              className="cookie-settings-link site-button"
-              onClick={() => window.dispatchEvent(new Event("clairetech:cookie-settings"))}
-            >
-              <Icon name="shield" /> Cookie settings
-            </button>
           </div>
         </div>
         <div className="footer-meta">

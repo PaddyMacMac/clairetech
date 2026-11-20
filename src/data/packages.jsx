@@ -35,7 +35,6 @@ export const websitePlans = [
       "Three business mailboxes",
       "Monthly content changes included",
       "Uptime monitoring and monthly report",
-      "Analytics set-up and priority support",
     ],
     cta: "Choose Business",
     featured: true,

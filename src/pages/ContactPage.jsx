@@ -1,4 +1,3 @@
-import { trackEnquiry } from "../components/AnalyticsConsent.jsx";
 import { useEffect, useRef, useState } from "react";
 import { AppLink, useRouter } from "../routing/Router.jsx";
 import { Icon, PageHero } from "../components/SiteComponents.jsx";
@@ -128,7 +127,6 @@ const ContactPage = () => {
         throw new Error(data.message || "We could not send your enquiry. Please try again.");
       }
 
-      trackEnquiry();
       setStatus({
         ok: true,
         message:

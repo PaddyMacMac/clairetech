@@ -1,6 +1,5 @@
 import { useEffect } from "react";
 import { Footer, Header } from "./components/SiteChrome.jsx";
-import AnalyticsConsent from "./components/AnalyticsConsent.jsx";
 import { usePageMetadata } from "./hooks/usePageMetadata.jsx";
 import AboutPage from "./pages/AboutPage.jsx";
 import ContactPage from "./pages/ContactPage.jsx";
@@ -35,7 +34,6 @@ const redirects = {
   "/services": "/#services",
   "/packages": "/websites",
   "/work": "/examples",
-  "/portfolio": "/examples",
   "/solutions": "/applications#automation",
 };
 
@@ -78,7 +76,6 @@ const App = () => {
         )}
       </main>
       <Footer />
-      <AnalyticsConsent path={currentPath} />
     </>
   );
 };

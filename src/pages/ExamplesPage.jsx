@@ -1,5 +1,5 @@
 import { useState } from "react";
-import { portfolioProjects, portfolioWebsites, swapiProject } from "../data/portfolioProjects.jsx";
+import { exampleProjects, exampleWebsites, swapiProject } from "../data/examples.jsx";
 import { Button, Icon, PageHero } from "../components/SiteComponents.jsx";
 import { AppLink } from "../routing/Router.jsx";
 import ResponsiveDetails from "../components/ResponsiveDetails.jsx";
@@ -68,7 +68,7 @@ const AssistantPreview = () => {
   );
 };
 
-const [supportPortal] = portfolioProjects;
+const [supportPortal] = exampleProjects;
 
 const appExamples = [
   {
@@ -85,19 +85,19 @@ const appExamples = [
   },
 ];
 
-const PortfolioGroup = ({ title, icon, examples, children }) => (
+const ExampleGroup = ({ title, icon, examples, children }) => (
   <ResponsiveDetails className="client-details">
     <summary className="site-button w-100">
       <Icon name={icon} /> {title}
     </summary>
-    <div className="portfolio-card-grid">
+    <div className="example-card-grid">
       {examples.map(({ title, url, description, image, action }) => (
-        <ResponsiveDetails className="card project portfolio-card card-disclosure" key={url}>
-          <summary className="portfolio-card-heading">
+        <ResponsiveDetails className="card project example-card card-disclosure" key={url}>
+          <summary className="example-card-heading">
             <h3>{title}</h3>
           </summary>
           <img
-            className="portfolio-card-image"
+            className="example-card-image"
             src={image}
             alt={`Screenshot of ${title}`}
             width="1280"
@@ -107,7 +107,7 @@ const PortfolioGroup = ({ title, icon, examples, children }) => (
           />
           <div className="project-body">
             <p>{description}</p>
-            <div className="portfolio-card-action mt-auto pt-2">
+            <div className="example-card-action mt-auto pt-2">
               <Button href={url}>{action ?? `Visit ${title}`}</Button>
             </div>
           </div>
@@ -130,12 +130,12 @@ const ExamplesPage = () => (
         <h2 className="section-title" id="examples-list">
           Apps and websites
         </h2>
-        <PortfolioGroup title="Apps and demos" icon="webapp" examples={appExamples}>
+        <ExampleGroup title="Apps and demos" icon="webapp" examples={appExamples}>
           <div className="mt-4">
             <AssistantPreview />
           </div>
-        </PortfolioGroup>
-        <PortfolioGroup title="Websites" icon="web" examples={portfolioWebsites} />
+        </ExampleGroup>
+        <ExampleGroup title="Websites" icon="web" examples={exampleWebsites} />
       </div>
     </section>
   </>

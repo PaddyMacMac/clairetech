@@ -19,7 +19,6 @@ import iconSearch from "bootstrap-icons/icons/search.svg?raw";
 import iconReview from "bootstrap-icons/icons/person-check.svg?raw";
 import iconValidate from "bootstrap-icons/icons/clipboard-check.svg?raw";
 import iconSupport from "bootstrap-icons/icons/headset.svg?raw";
-import iconBackup from "bootstrap-icons/icons/arrow-counterclockwise.svg?raw";
 import iconReport from "bootstrap-icons/icons/bar-chart-line.svg?raw";
 import iconTrade from "bootstrap-icons/icons/tools.svg?raw";
 import iconCharity from "bootstrap-icons/icons/heart.svg?raw";
@@ -39,7 +38,6 @@ import iconHome from "bootstrap-icons/icons/house-door.svg?raw";
 import iconMail from "bootstrap-icons/icons/envelope.svg?raw";
 import iconMenu from "bootstrap-icons/icons/list.svg?raw";
 import iconPeople from "bootstrap-icons/icons/people.svg?raw";
-import iconPin from "bootstrap-icons/icons/geo-alt.svg?raw";
 import iconPhone from "bootstrap-icons/icons/telephone.svg?raw";
 import iconSend from "bootstrap-icons/icons/send.svg?raw";
 import iconServices from "bootstrap-icons/icons/gear.svg?raw";
@@ -77,7 +75,6 @@ const icons = {
   review: iconReview,
   validate: iconValidate,
   support: iconSupport,
-  backup: iconBackup,
   report: iconReport,
   trade: iconTrade,
   charity: iconCharity,
@@ -99,7 +96,6 @@ const icons = {
   mail: iconMail,
   menu: iconMenu,
   people: iconPeople,
-  pin: iconPin,
   phone: iconPhone,
   send: iconSend,
   services: iconServices,
@@ -198,7 +194,7 @@ const pageScenes = {
   "/websites": "home",
   "/applications": "packages",
   "/contact": "contact",
-  "/examples": "portfolio",
+  "/examples": "examples",
   "/about": "about",
   "/faqs": "faqs",
   "/privacy": "privacy",

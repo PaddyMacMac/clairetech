@@ -11,7 +11,7 @@ import {
 } from "../components/SiteComponents.jsx";
 import { AppLink } from "../routing/Router.jsx";
 import { offerings } from "../data/siteContent.jsx";
-import { portfolioProjects } from "../data/portfolioProjects.jsx";
+import { exampleProjects } from "../data/examples.jsx";
 
 const scenarios = [
   [
@@ -32,7 +32,7 @@ const scenarios = [
 ];
 
 const HomePage = () => {
-  const [portal] = portfolioProjects;
+  const [portal] = exampleProjects;
 
   return (
     <>
