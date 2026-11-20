@@ -26,35 +26,29 @@ describe("CloudField", () => {
     expect(video.style.opacity).toBe("1");
     expect(screen.queryByRole("button")).toBeNull();
   });
-  it("uses a still background without loading the video for reduced motion", () => {
+  it("uses a plain background without loading the video for reduced motion", () => {
     const { play } = setup(true);
     const { container } = render(<CloudField />);
     expect(container.querySelector("video")).toBeNull();
-    expect(container.querySelector(".smoke-film").style.background).toContain(
-      "/assets/motion/lava-colour-poster.jpg",
-    );
+    expect(container.querySelector(".smoke-film").style.background).toBe("");
     expect(screen.queryByRole("button")).toBeNull();
     expect(play).not.toHaveBeenCalled();
   });
-  it("uses the still background on phones when motion is desktop-only", () => {
+  it("omits the background image on phones when motion is desktop-only", () => {
     const { play } = setup();
     const { container } = render(<CloudField desktopOnly />);
     expect(container.querySelector("video")).toBeNull();
-    expect(container.querySelector(".smoke-film").style.background).toContain(
-      "/assets/motion/lava-colour-poster.jpg",
-    );
+    expect(container.querySelector(".smoke-film").style.background).toBe("");
     expect(play).not.toHaveBeenCalled();
   });
-  it("uses the still background when browser autoplay is blocked", async () => {
+  it("uses a plain background when browser autoplay is blocked", async () => {
     const { play } = setup();
     play.mockRejectedValue(new Error("Autoplay blocked"));
     await act(async () => {
       render(<CloudField />);
     });
     expect(document.querySelector("video")).toBeNull();
-    expect(document.querySelector(".smoke-film").style.background).toContain(
-      "/assets/motion/lava-colour-poster.jpg",
-    );
+    expect(document.querySelector(".smoke-film").style.background).toBe("");
     expect(screen.queryByRole("button")).toBeNull();
   });
 });

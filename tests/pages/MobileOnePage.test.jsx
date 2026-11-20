@@ -65,6 +65,10 @@ describe("Phone one-page navigation", () => {
     for (const id of Object.values(mobileSectionIds)) {
       expect(document.getElementById(id)).toBeInTheDocument();
     }
+    expect(document.querySelector("#mobile-home .hero-office-scene img")).toHaveAttribute(
+      "src",
+      "/assets/img/heroes/solutions.webp",
+    );
     const ids = [...document.querySelectorAll("[id]")].map((element) => element.id);
     expect(new Set(ids).size).toBe(ids.length);
     expect(screen.getAllByRole("heading", { level: 1 })).toHaveLength(1);

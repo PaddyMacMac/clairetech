@@ -75,15 +75,7 @@ const CloudField = ({ children, desktopOnly = false }) => {
 
   return (
     <>
-      <div
-        className="smoke-film"
-        aria-hidden="true"
-        style={
-          !motionAllowed || reduceMotion || playbackFailed
-            ? { background: "center / cover url('/assets/motion/lava-colour-poster.jpg')" }
-            : undefined
-        }
-      >
+      <div className="smoke-film" aria-hidden="true">
         {motionAllowed && !reduceMotion && !playbackFailed && (
           <video
             ref={videoRef}
