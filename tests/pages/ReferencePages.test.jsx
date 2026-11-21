@@ -235,6 +235,19 @@ describe("Reference redesign", () => {
     expect(location.hash).toBe("#automation");
     expect(document.getElementById("automation")).toBeInTheDocument();
   });
+  it("groups the six consultancy topics in an open desktop disclosure", () => {
+    mount("/ai-consultancy");
+    const section = document.getElementById("consultancy-topics");
+    const control = within(section).getByText("What an AI consultant can help with");
+    const disclosure = control.closest("details");
+    expect(control.tagName).toBe("SUMMARY");
+    expect(disclosure).toHaveAttribute("open");
+    expect(disclosure.querySelectorAll(".consultancy-topics > div")).toHaveLength(6);
+    fireEvent.click(control);
+    expect(disclosure).not.toHaveAttribute("open");
+    fireEvent.click(control);
+    expect(disclosure).toHaveAttribute("open");
+  });
   it("shows the three AI consultancy steps with animated connectors", () => {
     mount("/ai-consultancy");
     const workflow = screen.getByText("How a session works").closest("details");

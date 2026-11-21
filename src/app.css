@@ -2368,7 +2368,7 @@ footer {
     padding: 17px;
   }
 }
-/* Justify reading copy while leaving short labels aligned with their controls. */
+/* Keep reading copy aligned to the start on phones. */
 #root
   main
   :is(
@@ -2380,8 +2380,23 @@ footer {
     .next-steps li,
     .workflow-circuit-copy strong
   ) {
-  text-align: justify;
+  text-align: start;
   overflow-wrap: break-word;
+}
+@media (min-width: 768px) {
+  #root
+    main
+    :is(
+      p:not(.eyebrow):not(.tag),
+      .accordion-body,
+      .checklist li,
+      .package-terms,
+      .prose li,
+      .next-steps li,
+      .workflow-circuit-copy strong
+    ) {
+    text-align: justify;
+  }
 }
 /* Keep action controls and short interface labels easy to scan. */
 main .button,
@@ -5751,6 +5766,31 @@ main .client-contact .contact-grid {
 }
 #root .restored-home-hero .hero-copy {
   max-width: 58ch;
+}
+@media (max-width: 767.98px) {
+  #root main .page-hero {
+    padding-block: 0.25rem;
+  }
+  #root main :is(.page-hero-layout, .restored-home-hero .hero-content) {
+    gap: 0.5rem;
+  }
+  #root main :is(.page-hero, .restored-home-hero) .hero-heading-intro {
+    margin-bottom: 0.25rem;
+  }
+  #root main :is(.page-hero, .restored-home-hero) .hero-office-scene {
+    display: block !important;
+    width: 100%;
+    max-width: none;
+  }
+  #root .restored-home-hero {
+    padding-block: 0.5rem;
+  }
+  #root .restored-home-hero .hero-copy-panel {
+    padding-block: 0.5rem;
+  }
+  #root .restored-home-hero .hero-copy {
+    margin-bottom: 0.75rem;
+  }
 }
 #root .client-services {
   padding-block: clamp(1.25rem, 2.5vw, 2rem);

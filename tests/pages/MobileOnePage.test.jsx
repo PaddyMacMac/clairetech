@@ -69,6 +69,20 @@ describe("Phone one-page navigation", () => {
       "src",
       "/assets/img/heroes/solutions.webp",
     );
+    for (const [section, image] of Object.entries({
+      "mobile-ai-consultancy": "services",
+      "mobile-websites": "home",
+      "mobile-applications": "packages",
+      "mobile-examples": "examples",
+      "mobile-about": "about",
+      "mobile-faqs": "faqs",
+      "mobile-contact": "contact",
+    })) {
+      expect(document.querySelector(`#${section} .hero-office-scene img`)).toHaveAttribute(
+        "src",
+        `/assets/img/heroes/${image}.webp`,
+      );
+    }
     const ids = [...document.querySelectorAll("[id]")].map((element) => element.id);
     expect(new Set(ids).size).toBe(ids.length);
     expect(screen.getAllByRole("heading", { level: 1 })).toHaveLength(1);
@@ -107,6 +121,19 @@ describe("Phone one-page navigation", () => {
     expect(formCard.tagName).toBe("FORM");
     expect(within(formCard).getByLabelText("Your name")).toBeVisible();
     expect(formCard.querySelector("summary")).not.toBeInTheDocument();
+  });
+
+  it("keeps consultancy topics closed until opened on phones", () => {
+    mountPhone("/ai-consultancy");
+    const section = document.getElementById("consultancy-topics");
+    const control = within(section).getByText("What an AI consultant can help with");
+    const disclosure = control.closest("details");
+    expect(disclosure).not.toHaveAttribute("open");
+    expect(disclosure.querySelectorAll(".consultancy-topics > div")).toHaveLength(6);
+    fireEvent.click(control);
+    expect(disclosure).toHaveAttribute("open");
+    fireEvent.click(control);
+    expect(disclosure).not.toHaveAttribute("open");
   });
 
   it("refocuses the form when the same enquiry link is selected again", async () => {

@@ -80,28 +80,32 @@ const ConsultancyPage = () => (
 
     <section className="section services-section" id="consultancy-topics">
       <div className="container">
-        <SectionTitle label="WHAT WE CAN HELP WITH" title="What an AI consultant can help with" />
-        <div className="row g-4 service-grid consultancy-topics">
-          {consultancyTopics.map(([icon, title, text]) => (
-            <div className="col-12 col-md-6 col-lg-4" key={title}>
-              <ResponsiveDetails className="card service-card card-disclosure h-100">
-                <summary className="card-top card-heading">
-                  <h3>
-                    <span className="icon-box">
-                      <Icon name={icon} />
-                    </span>
-                    {title}
-                  </h3>
-                </summary>
-                <div className="card-body">
-                  <div className="service-copy">
-                    <p>{text}</p>
+        <ResponsiveDetails className="client-details">
+          <summary className="site-button w-100">
+            <Icon name="ai" /> What an AI consultant can help with
+          </summary>
+          <div className="row g-4 service-grid consultancy-topics">
+            {consultancyTopics.map(([icon, title, text]) => (
+              <div className="col-12 col-md-6 col-lg-4" key={title}>
+                <ResponsiveDetails className="card service-card card-disclosure h-100">
+                  <summary className="card-top card-heading">
+                    <h3>
+                      <span className="icon-box">
+                        <Icon name={icon} />
+                      </span>
+                      {title}
+                    </h3>
+                  </summary>
+                  <div className="card-body">
+                    <div className="service-copy">
+                      <p>{text}</p>
+                    </div>
                   </div>
-                </div>
-              </ResponsiveDetails>
-            </div>
-          ))}
-        </div>
+                </ResponsiveDetails>
+              </div>
+            ))}
+          </div>
+        </ResponsiveDetails>
       </div>
     </section>
 
