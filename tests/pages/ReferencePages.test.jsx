@@ -257,6 +257,22 @@ describe("Reference redesign", () => {
     fireEvent.click(control);
     expect(disclosure).toHaveAttribute("open");
   });
+  it("shows application support disclosures open on desktop and allows them to close", () => {
+    mount("/applications");
+    for (const title of [
+      "AI workflow automation",
+      "Application modernisation and support",
+      "Building an app with AI tools?",
+    ]) {
+      const summary = screen.getByText(title).closest("summary");
+      const disclosure = summary.parentElement;
+      expect(disclosure).toHaveAttribute("open");
+      fireEvent.click(summary);
+      expect(disclosure).not.toHaveAttribute("open");
+      fireEvent.click(summary);
+      expect(disclosure).toHaveAttribute("open");
+    }
+  });
   it("shows the three AI consultancy steps with animated connectors", () => {
     mount("/ai-consultancy");
     const workflow = screen.getByText("How a session works").closest("details");

@@ -91,7 +91,9 @@ const HomePage = () => {
       <section className="section client-use-cases">
         <div className="container client-use-case-layout">
           <div>
-            <h2 className="section-title">Examples of business automation</h2>
+            <h2 className="section-title">
+              <HeadingLines>Examples of business automation</HeadingLines>
+            </h2>
             <p>
               Try the support portal demo to see how customers raise requests and staff track
               replies.

@@ -1,8 +1,8 @@
 import { ConsultancyStrip, PackageGrid } from "../components/PageSections.jsx";
 import { AppLink } from "../routing/Router.jsx";
-import { Button, Eyebrow, PageHero, SectionTitle } from "../components/SiteComponents.jsx";
+import { PageHero, SectionTitle } from "../components/SiteComponents.jsx";
 import { applicationPackages } from "../data/packages.jsx";
-import { HOURLY_RATE_LABEL } from "../data/siteContent.jsx";
+import { HOURLY_RATE, HOURLY_RATE_LABEL } from "../data/siteContent.jsx";
 
 const ApplicationsPage = () => (
   <>
@@ -14,7 +14,6 @@ const ApplicationsPage = () => (
     <section className="section packages" id="applications">
       <div className="container">
         <SectionTitle
-          label="CUSTOM SOFTWARE"
           title="Compare application options"
           text="You own the code and data for your custom build."
         />
@@ -25,32 +24,30 @@ const ApplicationsPage = () => (
           plan before you commission a pilot.
         </p>
         <PackageGrid items={applicationPackages} />
-        <aside className="consultancy-strip" id="automation">
-          <div>
-            <Eyebrow>REPETITIVE WORK?</Eyebrow>
-            <h3>AI workflow automation</h3>
-            <p>
-              AI that drafts replies to enquiries, summarises quote requests and files documents,
-              connected to the tools you already use. Anything important is approved by a person.
-              Support plans available. Quoted after a short review.
-            </p>
-          </div>
-          <Button to="/contact#automation">Ask about automation</Button>
-        </aside>
-        <aside className="consultancy-strip">
-          <div>
-            <Eyebrow>ALREADY HAVE A SYSTEM?</Eyebrow>
-            <h3>Application modernisation and support</h3>
-            <p>
-              We test existing features, upgrade the application in stages and deploy to Azure or
-              AWS. Monthly support is available. We quote after a short review.
-            </p>
-          </div>
-          <Button to="/contact#modernise">Ask about modernising</Button>
-        </aside>
         <ConsultancyStrip
+          id="automation"
+          icon="automation"
+          label="REPETITIVE WORK?"
+          title="AI workflow automation"
+          text="AI that drafts replies to enquiries, summarises quote requests and files documents, connected to the tools you already use. Anything important is approved by a person. Support plans available. Quoted after a short review."
+          to="/contact#automation"
+          action="Ask about automation"
+        />
+        <ConsultancyStrip
+          icon="support"
+          label="ALREADY HAVE A SYSTEM?"
+          title="Application modernisation and support"
+          text="We test existing features, upgrade the application in stages and deploy to Azure or AWS. Monthly support is available. We quote after a short review."
+          to="/contact#modernise"
+          action="Ask about modernising"
+        />
+        <ConsultancyStrip
+          icon="ai"
+          label="PREFER TO BUILD IT YOURSELF?"
           title="Building an app with AI tools?"
           text={`Get an experienced developer to plan, review and deploy it with you. ${HOURLY_RATE_LABEL}, no contract.`}
+          to="/ai-consultancy"
+          action={`AI consultancy at ${HOURLY_RATE}/hour`}
         />
       </div>
     </section>

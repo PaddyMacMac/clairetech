@@ -180,7 +180,7 @@ export const HeadingLines = ({ children, accent }) => (
 export const SectionTitle = ({ label, title, accent, text }) => (
   <div className="section-heading section-heading-stacked">
     <div>
-      <Eyebrow>{label}</Eyebrow>
+      {label && <Eyebrow>{label}</Eyebrow>}
       <h2 className="section-title">
         <HeadingLines accent={accent}>{title}</HeadingLines>
       </h2>

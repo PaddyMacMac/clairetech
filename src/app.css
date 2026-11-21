@@ -125,6 +125,16 @@ small,
   gap: 30px;
   flex-wrap: wrap;
 }
+.consultancy-rate-actions {
+  display: grid;
+  grid-template-columns: repeat(2, minmax(0, 1fr));
+  align-items: stretch;
+  gap: 0.75rem;
+}
+.consultancy-rate-actions > .site-button {
+  min-width: 0;
+  text-align: center;
+}
 .nav {
   padding: 0;
   border-bottom: 1px solid #f5fff013;
@@ -3212,19 +3222,16 @@ main .service-card .button:hover {
   color: #fff;
 }
 .consultancy-strip {
+  margin-top: 1.5rem;
+  border-color: #cfe0e6;
+  background: linear-gradient(135deg, #f2fafb, #e4f3f6);
+}
+.consultancy-strip-content {
   display: flex;
   align-items: center;
   justify-content: space-between;
   gap: 32px;
-  margin-top: 28px;
-  padding: 28px 32px;
-  border: 1px solid #cfe0e6;
-  border-radius: 15px;
-  background: linear-gradient(135deg, #f2fafb, #e4f3f6);
-}
-.consultancy-strip h3 {
-  font-size: 24px;
-  margin: 0 0 8px;
+  padding: 0.75rem;
 }
 .consultancy-strip p {
   margin: 0;
@@ -3239,10 +3246,10 @@ main .service-card .button:hover {
   flex-shrink: 0;
 }
 @media (max-width: 767.98px) {
-  .consultancy-strip {
+  .consultancy-strip-content {
     flex-direction: column;
     align-items: flex-start;
-    padding: 24px 22px;
+    gap: 1rem;
   }
 }
 .offer-card .offer-price {
@@ -4320,6 +4327,7 @@ main .whatsapp-chat-compose button .icon {
 
 main .next-steps.card {
   overflow: hidden;
+  width: 100%;
   margin-top: 0;
   padding: 0;
   border-radius: 18px;
@@ -5382,6 +5390,13 @@ main .client-contact .contact-grid {
   letter-spacing: -0.035em;
   line-height: 1.25;
 }
+#root main .client-contact .next-steps-heading h2 {
+  font:
+    600 var(--control-text-size) / 1.35 "DM Sans",
+    Arial,
+    sans-serif;
+  letter-spacing: normal;
+}
 #root
   main
   :is(p, li, .accordion-body, .client-plan-comparison td, .client-plan-comparison th):not(
@@ -5754,7 +5769,49 @@ main .client-contact .contact-grid {
 #root .restored-home-hero .hero-copy {
   max-width: 58ch;
 }
+@media (min-width: 768px) {
+  #root main > .section,
+  #root main .page-hero {
+    padding-block: clamp(1.5rem, 2.4vw, 2rem);
+  }
+  #root main .client-details:first-child {
+    margin-top: 0;
+  }
+  #root main .client-details:last-child {
+    margin-bottom: 0;
+  }
+  #root main .prose h2 {
+    margin-bottom: 0.75rem;
+  }
+  #root main .prose p {
+    margin-bottom: 1.5rem;
+  }
+  #root main .prose > :last-child {
+    margin-bottom: 0;
+  }
+}
+@media (min-width: 801px) {
+  #root main .split {
+    align-items: start;
+    gap: clamp(2rem, 3vw, 3rem);
+  }
+  #root main .split > .checklist {
+    margin-block: 0;
+  }
+  #root main .split > div > :last-child {
+    margin-bottom: 0;
+  }
+}
+@media (min-width: 992px) and (max-width: 1050px) {
+  #root main .package-grid-3 > .package:last-child {
+    grid-column: auto;
+  }
+}
 @media (max-width: 767.98px) {
+  #root main .consultancy-rate-actions > .site-button {
+    gap: 0.25rem;
+    padding-inline: 0.5rem;
+  }
   #root main .section {
     padding-block: 1.25rem;
   }
@@ -6125,6 +6182,17 @@ main .client-contact .contact-grid {
 #root main :is(.service-card.card-disclosure, .next-steps.card-disclosure) > summary :is(h2, h3),
 #root main .package.card-disclosure > summary .package-heading {
   justify-content: center;
+}
+
+#root main .next-steps.card-disclosure > summary h2 {
+  display: grid;
+  grid-template-columns: 2.25rem minmax(0, 1fr) 2.25rem;
+  width: 100%;
+  text-align: center;
+}
+
+#root main .next-steps.card-disclosure > summary h2::after {
+  content: "";
 }
 
 #root main .package.card-disclosure > summary {

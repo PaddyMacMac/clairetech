@@ -136,6 +136,26 @@ describe("Phone one-page navigation", () => {
     expect(disclosure).not.toHaveAttribute("open");
   });
 
+  it("keeps application support disclosures closed until opened on phones", () => {
+    mountPhone("/applications");
+    const section = document.getElementById("applications");
+    for (const [title, action, href] of [
+      ["AI workflow automation", "Ask about automation", "/contact#automation"],
+      ["Application modernisation and support", "Ask about modernising", "/contact#modernise"],
+      ["Building an app with AI tools?", "AI consultancy at £65/hour", "/ai-consultancy"],
+    ]) {
+      const summary = within(section).getByText(title).closest("summary");
+      const disclosure = summary.parentElement;
+      expect(disclosure).not.toHaveAttribute("open");
+      fireEvent.click(summary);
+      expect(disclosure).toHaveAttribute("open");
+      expect(within(disclosure).getByRole("link", { name: action })).toHaveAttribute("href", href);
+      fireEvent.click(summary);
+      expect(disclosure).not.toHaveAttribute("open");
+    }
+    expect(document.getElementById("automation")).toHaveClass("consultancy-strip");
+  });
+
   it("refocuses the form when the same enquiry link is selected again", async () => {
     mountPhone();
     const home = document.getElementById("mobile-home");

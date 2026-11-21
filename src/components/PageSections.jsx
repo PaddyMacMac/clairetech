@@ -1,5 +1,4 @@
 import { Button, Eyebrow, Icon, SectionTitle } from "./SiteComponents.jsx";
-import { HOURLY_RATE } from "../data/siteContent.jsx";
 import ResponsiveDetails from "./ResponsiveDetails.jsx";
 
 const sectors = [
@@ -192,13 +191,17 @@ export const PackageGrid = ({ items, columns = 3 }) => (
   </div>
 );
 
-export const ConsultancyStrip = ({ title, text }) => (
-  <aside className="consultancy-strip">
-    <div>
-      <Eyebrow>PREFER TO BUILD IT YOURSELF?</Eyebrow>
-      <h3>{title}</h3>
-      <p>{text}</p>
+export const ConsultancyStrip = ({ id, icon, label, title, text, to, action }) => (
+  <ResponsiveDetails className="client-details consultancy-strip" id={id}>
+    <summary className="site-button">
+      <Icon name={icon} /> {title}
+    </summary>
+    <div className="consultancy-strip-content">
+      <div>
+        <Eyebrow>{label}</Eyebrow>
+        <p>{text}</p>
+      </div>
+      <Button to={to}>{action}</Button>
     </div>
-    <Button to="/ai-consultancy">AI consultancy at {HOURLY_RATE}/hour</Button>
-  </aside>
+  </ResponsiveDetails>
 );
