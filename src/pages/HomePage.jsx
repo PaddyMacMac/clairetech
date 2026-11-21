@@ -49,9 +49,6 @@ const HomePage = () => {
                 Website design, managed hosting, custom applications and one-to-one AI consultancy
                 for businesses, organisations and charities across the UK.
               </p>
-              <div className="actions">
-                <Button to="/contact#intro">Book a free 30-minute call</Button>
-              </div>
             </div>
             <HeroOfficeScene scene="solutions" showOnMobile />
           </div>

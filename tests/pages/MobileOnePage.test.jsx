@@ -107,7 +107,7 @@ describe("Phone one-page navigation", () => {
   it("preserves contact selections and scrolls to the enquiry field", async () => {
     mountPhone();
     const home = document.getElementById("mobile-home");
-    fireEvent.click(within(home).getAllByRole("link", { name: /Book a free 30-minute call/ })[0]);
+    fireEvent.click(within(home).getByRole("link", { name: "Book a free 30-minute call" }));
     expect(location.pathname).toBe("/contact");
     expect(location.hash).toBe("#intro");
     expect(screen.getByLabelText("We’re interested in")).toHaveValue("Free 30-minute intro call");
@@ -139,7 +139,7 @@ describe("Phone one-page navigation", () => {
   it("refocuses the form when the same enquiry link is selected again", async () => {
     mountPhone();
     const home = document.getElementById("mobile-home");
-    const link = within(home).getAllByRole("link", { name: /Book a free 30-minute call/ })[0];
+    const link = within(home).getByRole("link", { name: "Book a free 30-minute call" });
     fireEvent.click(link);
     const name = screen.getByLabelText("Your name");
     await waitFor(() => expect(name).toHaveFocus());

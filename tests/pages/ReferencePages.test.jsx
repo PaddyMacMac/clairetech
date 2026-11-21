@@ -15,6 +15,15 @@ const mount = (path = "/") => {
 };
 
 describe("Reference redesign", () => {
+  it.each(["/ai-consultancy", "/websites", "/applications", "/ai-consultancy-cost"])(
+    "does not show the removed VAT price note on %s",
+    (path) => {
+      mount(path);
+      expect(document.querySelector("main")).not.toHaveTextContent(
+        "No VAT is added to the prices shown",
+      );
+    },
+  );
   it.each([
     "/",
     "/ai-consultancy",
@@ -281,10 +290,19 @@ describe("Reference redesign", () => {
     fireEvent.click(control);
     expect(card).toHaveAttribute("open");
   });
+  it.each(["/ai-consultancy", "/about"])("does not show a free-call button on %s", (path) => {
+    mount(path);
+    expect(
+      screen.queryByRole("link", { name: "Book a free 30-minute call" }),
+    ).not.toBeInTheDocument();
+  });
   it("opens the free-call enquiry at the name field", async () => {
     mount("/");
     const hero = within(screen.getByRole("heading", { level: 1 }).closest("section"));
-    fireEvent.click(hero.getByRole("link", { name: "Book a free 30-minute call" }));
+    expect(
+      hero.queryByRole("link", { name: "Book a free 30-minute call" }),
+    ).not.toBeInTheDocument();
+    fireEvent.click(screen.getByRole("link", { name: "Book a free 30-minute call" }));
     expect(location.pathname).toBe("/contact");
     expect(location.hash).toBe("#intro");
     expect([...document.querySelectorAll('[aria-current="page"]')]).toEqual([

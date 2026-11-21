@@ -3211,19 +3211,6 @@ main .service-card .button:hover {
   height: 13px;
   color: #fff;
 }
-.price-note {
-  display: flex;
-  align-items: center;
-  gap: 10px;
-  margin: 26px 0 0;
-  font-size: 14px;
-  color: #48616b;
-}
-.price-note .icon {
-  width: 18px;
-  height: 18px;
-  color: #27697a;
-}
 .consultancy-strip {
   display: flex;
   align-items: center;
@@ -5768,6 +5755,27 @@ main .client-contact .contact-grid {
   max-width: 58ch;
 }
 @media (max-width: 767.98px) {
+  #root main .section {
+    padding-block: 1.25rem;
+  }
+  #root main .split {
+    gap: 1rem;
+  }
+  #root main .split > div > :last-child {
+    margin-bottom: 0;
+  }
+  #root main .split > .checklist {
+    margin-block: 0;
+  }
+  #root main .client-details {
+    margin-block: 1rem;
+  }
+  #root main .client-details:first-child {
+    margin-top: 0;
+  }
+  #root main .client-details:last-child {
+    margin-bottom: 0;
+  }
   #root main .page-hero {
     padding-block: 0.25rem;
   }
@@ -5905,7 +5913,7 @@ main .client-contact .contact-grid {
 #root main .package .plan-price strong {
   font-size: var(--card-price-size);
 }
-#root main :is(.package .plan-price span, .package-footer .small, .price-note, .card .small) {
+#root main :is(.package .plan-price span, .package-footer .small, .card .small) {
   font-size: var(--detail-text-size);
   line-height: 1.5;
 }
@@ -6083,4 +6091,83 @@ main .client-contact .contact-grid {
 
 .assistant-preview .assistant-answer h3 {
   margin-bottom: 0.5rem;
+}
+
+/* Keep disclosure controls as wide as their cards and center their labels. */
+#root main :is(.client-details, .whatsapp-chat) > summary.site-button {
+  position: relative;
+  width: 100%;
+  padding-inline: 2rem;
+  justify-content: center;
+  text-align: center;
+}
+
+#root main .whatsapp-chat > summary.site-button::after {
+  position: absolute;
+  inset-inline-end: 1rem;
+  margin: 0;
+}
+
+#root main :is(.card-disclosure, .pricing-disclosure) > summary {
+  width: 100%;
+  text-align: center;
+}
+
+#root main .package.card-disclosure > summary {
+  width: calc(100% + 2 * var(--package-card-gutter));
+}
+
+#root main :is(.service-card.card-disclosure, .next-steps.card-disclosure) > summary {
+  padding-inline: 2.25rem;
+  justify-content: center;
+}
+
+#root main :is(.service-card.card-disclosure, .next-steps.card-disclosure) > summary :is(h2, h3),
+#root main .package.card-disclosure > summary .package-heading {
+  justify-content: center;
+}
+
+#root main .package.card-disclosure > summary {
+  padding-inline: max(2.25rem, var(--package-card-gutter));
+}
+
+#root main .example-card-heading {
+  justify-content: center;
+  padding-inline: 2.25rem;
+}
+
+#root main .assistant-preview.card-disclosure > summary {
+  padding-inline: 2rem;
+}
+
+#root main .fixed-price-plan.card-disclosure > summary {
+  justify-items: center;
+  padding-inline: 2.25rem;
+}
+
+#root main .fixed-price-heading p {
+  text-align: center;
+}
+
+#root main .pricing-summary {
+  position: relative;
+  justify-content: center;
+  padding-inline: 2.25rem;
+}
+
+#root main .pricing-summary::after {
+  position: absolute;
+  inset-inline-end: 1rem;
+  margin: 0;
+}
+
+#root main .faq-list .accordion-button {
+  display: grid;
+  grid-template-columns: 38px minmax(0, 1fr) 38px;
+  text-align: center;
+}
+
+#root main .faq-list .accordion-button::after {
+  justify-self: center;
+  margin: 0;
 }

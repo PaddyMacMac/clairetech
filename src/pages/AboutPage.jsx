@@ -1,4 +1,4 @@
-import { Button, HeadingLines, Icon, PageHero } from "../components/SiteComponents.jsx";
+import { HeadingLines, Icon, PageHero } from "../components/SiteComponents.jsx";
 import WorkflowCircuit from "../components/WorkflowCircuit.jsx";
 import ResponsiveDetails from "../components/ResponsiveDetails.jsx";
 
@@ -47,7 +47,6 @@ const AboutPage = () => (
             Azure or AWS. Before development, we agree the scope and price with you. We test the
             build together, then hand over the code and documentation.
           </p>
-          <Button to="/contact#intro">Book a free 30-minute call</Button>
         </div>
         <div>
           <ResponsiveDetails className="client-details">

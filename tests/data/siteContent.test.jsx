@@ -1,5 +1,5 @@
 import { describe, expect, it } from "vitest";
-import { HOURLY_RATE, VAT_NOTE, faqItems, offerings } from "../../src/data/siteContent.jsx";
+import { HOURLY_RATE, faqItems, offerings } from "../../src/data/siteContent.jsx";
 import { applicationPackages, websitePlans } from "../../src/data/packages.jsx";
 
 describe("offerings", () => {
@@ -25,8 +25,7 @@ describe("packages", () => {
 });
 
 describe("pricing copy", () => {
-  it("says prices carry no VAT and answers the question in the FAQs", () => {
-    expect(VAT_NOTE).toMatch(/No VAT/);
+  it("answers the VAT question in the FAQs", () => {
     expect(faqItems.some(([question]) => /VAT/.test(question))).toBe(true);
   });
 });

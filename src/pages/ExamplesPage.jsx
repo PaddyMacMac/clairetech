@@ -87,7 +87,7 @@ const appExamples = [
 
 const ExampleGroup = ({ title, icon, examples, children }) => (
   <ResponsiveDetails className="client-details">
-    <summary className="site-button w-100">
+    <summary className="site-button">
       <Icon name={icon} /> {title}
     </summary>
     <div className="example-card-grid">

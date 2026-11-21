@@ -9,10 +9,6 @@ const [selfHostedStatic, hostedStatic, hostedWordPress] = fixedPriceWebsitePacka
 export const WEBSITE_PLAN_STARTING_PRICE = websitePlans[0].price;
 export const FIXED_PRICE_WEBSITE_STARTING_PRICE = selfHostedStatic.price;
 
-// Shown on pricing pages.
-// Change this one line if you ever register for VAT.
-export const VAT_NOTE = "No VAT is added to the prices shown.";
-
 export const BUSINESS_PHONE = "+447514227397";
 export const WHATSAPP_URL = `https://wa.me/${BUSINESS_PHONE.slice(1)}`;
 

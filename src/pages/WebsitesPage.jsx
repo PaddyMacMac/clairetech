@@ -1,4 +1,4 @@
-import { PackageGrid, PriceNote } from "../components/PageSections.jsx";
+import { PackageGrid } from "../components/PageSections.jsx";
 import { Button, Icon, PageHero } from "../components/SiteComponents.jsx";
 import { AppLink } from "../routing/Router.jsx";
 import ResponsiveDetails from "../components/ResponsiveDetails.jsx";
@@ -158,7 +158,6 @@ const WebsitesPage = () => (
             ))}
           </div>
         </PricingDisclosure>
-        <PriceNote />
         <p>
           Need help with a domain, email or an existing website?{" "}
           <AppLink to="/ai-consultancy#consultancy-topics">

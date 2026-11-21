@@ -1,5 +1,5 @@
 import { Button, PageHero } from "../components/SiteComponents.jsx";
-import { HOURLY_RATE, READINESS_REVIEW_PRICE, VAT_NOTE } from "../data/siteContent.jsx";
+import { HOURLY_RATE, READINESS_REVIEW_PRICE } from "../data/siteContent.jsx";
 
 const CostGuidePage = () => (
   <>
@@ -27,7 +27,7 @@ const CostGuidePage = () => (
         <p>
           An AI Readiness Review is {READINESS_REVIEW_PRICE}, fixed. Hands-on consultancy is{" "}
           {HOURLY_RATE} an hour with no contract. Applications are quoted in writing after a free
-          scoping call. {VAT_NOTE}
+          scoping call.
         </p>
         <h2>What to check before hiring</h2>
         <p>

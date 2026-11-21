@@ -1,4 +1,4 @@
-import { ConsultancyStrip, PackageGrid, PriceNote } from "../components/PageSections.jsx";
+import { ConsultancyStrip, PackageGrid } from "../components/PageSections.jsx";
 import { AppLink } from "../routing/Router.jsx";
 import { Button, Eyebrow, PageHero, SectionTitle } from "../components/SiteComponents.jsx";
 import { applicationPackages } from "../data/packages.jsx";
@@ -25,7 +25,6 @@ const ApplicationsPage = () => (
           plan before you commission a pilot.
         </p>
         <PackageGrid items={applicationPackages} />
-        <PriceNote />
         <aside className="consultancy-strip" id="automation">
           <div>
             <Eyebrow>REPETITIVE WORK?</Eyebrow>

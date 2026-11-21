@@ -1,5 +1,5 @@
 import { Button, Eyebrow, Icon, SectionTitle } from "./SiteComponents.jsx";
-import { HOURLY_RATE, VAT_NOTE } from "../data/siteContent.jsx";
+import { HOURLY_RATE } from "../data/siteContent.jsx";
 import ResponsiveDetails from "./ResponsiveDetails.jsx";
 
 const sectors = [
@@ -190,13 +190,6 @@ export const PackageGrid = ({ items, columns = 3 }) => (
       </ResponsiveDetails>
     ))}
   </div>
-);
-
-export const PriceNote = () => (
-  <p className="price-note">
-    <Icon name="check" />
-    <span>{VAT_NOTE}</span>
-  </p>
 );
 
 export const ConsultancyStrip = ({ title, text }) => (
