@@ -153,15 +153,6 @@ small,
   display: grid;
   place-items: center;
 }
-.brandmark svg {
-  width: 39px;
-  height: 39px;
-  fill: none;
-  stroke: currentColor;
-  stroke-width: 2.2;
-  stroke-linecap: round;
-  stroke-linejoin: round;
-}
 .brand small {
   margin-top: 8px;
 }
@@ -766,9 +757,6 @@ button:disabled {
     overflow-wrap: break-word;
   }
   .brandmark {
-    width: 34px;
-  }
-  .brandmark svg {
     width: 34px;
   }
 }
@@ -1575,8 +1563,7 @@ footer {
   font-size: inherit;
 }
 @media (max-width: 575.98px) {
-  .brandmark,
-  .brandmark svg {
+  .brandmark {
     width: 29px;
   }
 }
