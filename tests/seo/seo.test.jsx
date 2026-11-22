@@ -1,6 +1,9 @@
+import { existsSync } from "node:fs";
+import { resolve } from "node:path";
 import { describe, expect, it } from "vitest";
 import { faqItems, navigation } from "../../src/data/siteContent.jsx";
 import { buildJsonLd, canonicalFor, seoPaths, seoRoutes } from "../../src/data/seo.jsx";
+import { buildHead, renderApp } from "../../src/entry-server.jsx";
 
 describe("SEO metadata", () => {
   it("covers every page in the navigation", () => {
@@ -30,6 +33,19 @@ describe("SEO metadata", () => {
   it("builds canonical addresses without a trailing slash, except home", () => {
     expect(canonicalFor("/")).toBe("https://clairetech.uk/");
     expect(canonicalFor("/websites")).toBe("https://clairetech.uk/websites");
+  });
+
+  it("only references local image and media files that exist", () => {
+    for (const path of seoPaths) {
+      const markup = `${buildHead(path)}${renderApp(path)}${JSON.stringify(buildJsonLd(path))}`;
+      const assets = markup.match(
+        /\/assets\/(?:img|motion)\/[\w./-]+\.(?:png|jpe?g|svg|webp|mp4)/g,
+      );
+      for (const asset of assets ?? []) {
+        expect(existsSync(resolve("public", `.${asset}`)), `${path}: ${asset}`).toBe(true);
+      }
+      expect(buildHead(path)).toContain('<meta name="twitter:card" content="summary">');
+    }
   });
 });
 

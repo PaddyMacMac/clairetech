@@ -156,6 +156,60 @@ describe("Phone one-page navigation", () => {
     expect(document.getElementById("automation")).toHaveClass("consultancy-strip");
   });
 
+  it("opens website assistant answers independently on phones", () => {
+    mountPhone("/examples");
+    const examples = document.getElementById("mobile-examples");
+    const apps = within(examples).getByText("Apps and demos").closest("details");
+    const assistant = within(examples).getByText("Try a website assistant").closest("details");
+    expect(apps).not.toHaveAttribute("open");
+    expect(apps).not.toContainElement(assistant);
+    expect(assistant).not.toHaveAttribute("open");
+    fireEvent.click(assistant.querySelector("summary"));
+    expect(assistant).toHaveAttribute("open");
+    expect(apps).not.toHaveAttribute("open");
+    const cards = assistant.querySelectorAll(".assistant-question-card");
+    expect(cards).toHaveLength(3);
+    for (const [index, [source, href]] of [
+      ["Website plans", "/websites"],
+      ["Readiness Review", "/ai-consultancy#readiness"],
+      ["Applications", "/applications"],
+    ].entries()) {
+      expect(cards[index]).not.toHaveAttribute("open");
+      fireEvent.click(cards[index].querySelector("summary"));
+      expect(cards[index]).toHaveAttribute("open");
+      expect(within(cards[index]).getByRole("link", { name: source })).toHaveAttribute(
+        "href",
+        href,
+      );
+    }
+    expect([...cards].every((card) => card.hasAttribute("open"))).toBe(true);
+    fireEvent.click(cards[0].querySelector("summary"));
+    expect(cards[0]).not.toHaveAttribute("open");
+    expect(cards[1]).toHaveAttribute("open");
+    expect(cards[2]).toHaveAttribute("open");
+  });
+
+  it("hides app example content again after each mobile card is closed", () => {
+    mountPhone("/examples");
+    const examples = document.getElementById("mobile-examples");
+    const apps = within(examples).getByText("Apps and demos").closest("details");
+    fireEvent.click(apps.querySelector("summary"));
+    const cards = [...apps.querySelectorAll(".example-card")];
+    expect(cards).toHaveLength(2);
+    for (const card of cards) {
+      expect(card).not.toHaveAttribute("open");
+      fireEvent.click(card.querySelector("summary"));
+      expect(card).toHaveAttribute("open");
+      expect(card.querySelector(".project-body")).toBeVisible();
+    }
+    for (const card of cards) {
+      fireEvent.click(card.querySelector("summary"));
+      expect(card).not.toHaveAttribute("open");
+      expect(card.querySelector(".project-body")).not.toBeVisible();
+      expect(card.querySelector("img")).not.toBeVisible();
+    }
+  });
+
   it("refocuses the form when the same enquiry link is selected again", async () => {
     mountPhone();
     const home = document.getElementById("mobile-home");

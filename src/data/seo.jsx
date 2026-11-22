@@ -12,11 +12,9 @@ import {
 // Used by the React app (live title updates), the build-time prerender
 // (static HTML per page), the sitemap and the JSON-LD structured data.
 
-export const SITE_URL = "https://clairetech.uk";
+const SITE_URL = "https://clairetech.uk";
 export const SITE_NAME = "ClaireTech.uk";
-export const SITE_EMAIL = "info@clairetech.uk";
-export const SOCIAL_IMAGE = `${SITE_URL}/assets/img/social-preview.jpg`;
-export const SOCIAL_IMAGE_ALT = "ClaireTech: AI consultancy, websites and applications";
+const SITE_EMAIL = "info@clairetech.uk";
 
 // Paste the token Google Search Console gives you ("HTML tag" method) here
 // if you verify with a meta tag instead of DNS. Leave empty otherwise.
@@ -107,7 +105,6 @@ const organization = {
     width: 256,
     height: 256,
   },
-  image: SOCIAL_IMAGE,
   email: SITE_EMAIL,
   telephone: BUSINESS_PHONE,
   description:
@@ -264,7 +261,6 @@ export const buildJsonLd = (path) => {
     inLanguage: "en-GB",
     isPartOf: { "@id": websiteId },
     about: { "@id": organizationId },
-    primaryImageOfPage: { "@type": "ImageObject", url: SOCIAL_IMAGE },
   };
   const graph = [organization, website, page];
 

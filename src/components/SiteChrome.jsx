@@ -3,7 +3,7 @@ import { AppLink, useRouter } from "../routing/Router.jsx";
 import { navigation, WHATSAPP_URL } from "../data/siteContent.jsx";
 import { Icon } from "./SiteComponents.jsx";
 
-export const Brand = () => (
+const Brand = () => (
   <AppLink to="/" className="brand" aria-label="ClaireTech.uk home">
     <span className="brandmark">
       <img src="/assets/img/brandmark.svg?v=ct-monogram-1" alt="" width="52" height="52" />

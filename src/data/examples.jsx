@@ -11,8 +11,6 @@ export const exampleProjects = [
 export const swapiProject = {
   title: "SWAPI Explorer",
   image: "/assets/img/project-swapi.png",
-  width: 1270,
-  height: 714,
   demo: "https://paddymacmac.github.io/swapi-explorer/",
   description:
     "An interactive explorer with resource tabs, a jump-to selector and detailed views for characters, films, planets and starships.",

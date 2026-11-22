@@ -273,6 +273,41 @@ describe("Reference redesign", () => {
       expect(disclosure).toHaveAttribute("open");
     }
   });
+  it("uses the same button styling and an AI icon for the website assistant disclosure", () => {
+    mount("/examples");
+    const summary = screen.getByText("Try a website assistant").closest("summary");
+    expect(summary).toHaveClass("site-button");
+    expect(summary.querySelector(".icon svg")).toBeInTheDocument();
+    expect(summary.parentElement).toHaveAttribute("open");
+    fireEvent.click(summary);
+    expect(summary.parentElement).not.toHaveAttribute("open");
+  });
+  it("displays assistant answers in independently collapsible package cards", () => {
+    mount("/examples");
+    const assistant = screen.getByText("Try a website assistant").closest("details");
+    const cards = assistant.querySelectorAll(".assistant-question-card");
+    expect(cards).toHaveLength(3);
+    for (const [index, [source, href]] of [
+      ["Website plans", "/websites"],
+      ["Readiness Review", "/ai-consultancy#readiness"],
+      ["Applications", "/applications"],
+    ].entries()) {
+      expect(cards[index]).toHaveClass("package", "card-disclosure");
+      expect(cards[index]).toHaveAttribute("open");
+      expect(cards[index].querySelector(".package-heading .icon-box svg")).toBeInTheDocument();
+      expect(within(cards[index]).getByText("Example answer")).toBeVisible();
+      expect(within(cards[index]).getByRole("link", { name: source })).toHaveAttribute(
+        "href",
+        href,
+      );
+    }
+    fireEvent.click(cards[0].querySelector("summary"));
+    expect(cards[0]).not.toHaveAttribute("open");
+    expect(cards[1]).toHaveAttribute("open");
+    expect(cards[2]).toHaveAttribute("open");
+    fireEvent.click(cards[0].querySelector("summary"));
+    expect(cards[0]).toHaveAttribute("open");
+  });
   it("shows the three AI consultancy steps with animated connectors", () => {
     mount("/ai-consultancy");
     const workflow = screen.getByText("How a session works").closest("details");
@@ -290,6 +325,15 @@ describe("Reference redesign", () => {
     expect(workflow).not.toHaveAttribute("open");
     fireEvent.click(control);
     expect(workflow).toHaveAttribute("open");
+  });
+  it("groups the website and applications links as paired actions", () => {
+    mount("/ai-consultancy");
+    const websites = screen.getByRole("link", { name: "Compare website packages" });
+    const applications = screen.getByRole("link", { name: "See applications" });
+    expect(websites.parentElement).toHaveClass("paired-actions");
+    expect(applications.parentElement).toBe(websites.parentElement);
+    expect(websites).toHaveAttribute("href", "/websites");
+    expect(applications).toHaveAttribute("href", "/applications");
   });
   it("shows the hourly AI consultancy rate on the home page", () => {
     mount("/");

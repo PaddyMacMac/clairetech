@@ -15,15 +15,11 @@ import iconDesktop from "bootstrap-icons/icons/pc-display.svg?raw";
 import iconWordpress from "bootstrap-icons/icons/wordpress.svg?raw";
 import iconConsultancy from "bootstrap-icons/icons/chat-square-text.svg?raw";
 import iconDocuments from "bootstrap-icons/icons/file-earmark-text.svg?raw";
-import iconSearch from "bootstrap-icons/icons/search.svg?raw";
 import iconReview from "bootstrap-icons/icons/person-check.svg?raw";
 import iconValidate from "bootstrap-icons/icons/clipboard-check.svg?raw";
 import iconSupport from "bootstrap-icons/icons/headset.svg?raw";
-import iconReport from "bootstrap-icons/icons/bar-chart-line.svg?raw";
 import iconTrade from "bootstrap-icons/icons/tools.svg?raw";
-import iconCharity from "bootstrap-icons/icons/heart.svg?raw";
 import iconLaunch from "bootstrap-icons/icons/rocket-takeoff.svg?raw";
-import iconArrow from "bootstrap-icons/icons/arrow-up-right.svg?raw";
 import iconBriefcase from "bootstrap-icons/icons/briefcase.svg?raw";
 import iconChat from "bootstrap-icons/icons/chat-dots.svg?raw";
 import iconCheck from "bootstrap-icons/icons/check2.svg?raw";
@@ -71,17 +67,11 @@ const icons = {
   consultancy: iconConsultancy,
   maintenance: iconTrade,
   documents: iconDocuments,
-  search: iconSearch,
   review: iconReview,
   validate: iconValidate,
   support: iconSupport,
-  report: iconReport,
-  trade: iconTrade,
-  charity: iconCharity,
-  members: iconPeople,
   plan: iconValidate,
   launch: iconLaunch,
-  arrow: iconArrow,
   briefcase: iconBriefcase,
   chat: iconChat,
   check: iconCheck,

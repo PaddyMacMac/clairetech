@@ -1,4 +1,3 @@
-import { useState } from "react";
 import { exampleProjects, exampleWebsites, swapiProject } from "../data/examples.jsx";
 import { Button, Icon, PageHero } from "../components/SiteComponents.jsx";
 import { AppLink } from "../routing/Router.jsx";
@@ -28,45 +27,41 @@ const answers = [
   ],
 ];
 
-const AssistantPreview = () => {
-  const [selected, setSelected] = useState(null);
-  return (
-    <ResponsiveDetails className="assistant-preview card card-disclosure">
-      <summary>
-        <h2>Try a website assistant</h2>
-      </summary>
-      <p>
-        Choose one of three common questions. You’ll see a prepared example of how a website
-        assistant could answer a visitor, plus a link to the page that supports the answer.
-      </p>
-      <div className="assistant-questions d-grid">
-        {answers.map(([question, , , , icon], index) => (
-          <button
-            className="btn site-button"
-            key={question}
-            type="button"
-            aria-pressed={selected === index}
-            onClick={() => setSelected(index)}
-          >
-            <Icon name={icon} /> {question}
-          </button>
-        ))}
-      </div>
-      <div aria-live="polite">
-        {selected !== null && (
+const AssistantPreview = () => (
+  <ResponsiveDetails className="assistant-preview card card-disclosure">
+    <summary className="site-button">
+      <Icon name="ai" /> Try a website assistant
+    </summary>
+    <p>
+      Explore three common questions to see prepared examples of how a website assistant could
+      answer a visitor, with links to the pages that support the answers.
+    </p>
+    <div className="assistant-questions package-grid package-grid-3">
+      {answers.map(([question, answer, url, source, icon]) => (
+        <ResponsiveDetails
+          className="card package card-disclosure assistant-question-card"
+          key={question}
+        >
+          <summary className="package-header">
+            <h3 className="package-heading">
+              <span className="icon-box">
+                <Icon name={icon} />
+              </span>
+              {question}
+            </h3>
+          </summary>
           <div className="assistant-answer">
-            <h3>Example answer</h3>
-            <p>{answers[selected][1]}</p>
+            <h4>Example answer</h4>
+            <p>{answer}</p>
             <p className="small mb-0">
-              <strong>Source</strong> ·{" "}
-              <AppLink to={answers[selected][2]}>{answers[selected][3]}</AppLink>
+              <strong>Source</strong> · <AppLink to={url}>{source}</AppLink>
             </p>
           </div>
-        )}
-      </div>
-    </ResponsiveDetails>
-  );
-};
+        </ResponsiveDetails>
+      ))}
+    </div>
+  </ResponsiveDetails>
+);
 
 const [supportPortal] = exampleProjects;
 
@@ -85,7 +80,7 @@ const appExamples = [
   },
 ];
 
-const ExampleGroup = ({ title, icon, examples, children }) => (
+const ExampleGroup = ({ title, icon, examples }) => (
   <ResponsiveDetails className="client-details">
     <summary className="site-button">
       <Icon name={icon} /> {title}
@@ -114,7 +109,6 @@ const ExampleGroup = ({ title, icon, examples, children }) => (
         </ResponsiveDetails>
       ))}
     </div>
-    {children}
   </ResponsiveDetails>
 );
 
@@ -130,11 +124,8 @@ const ExamplesPage = () => (
         <h2 className="section-title" id="examples-list">
           Apps and websites
         </h2>
-        <ExampleGroup title="Apps and demos" icon="webapp" examples={appExamples}>
-          <div className="mt-4">
-            <AssistantPreview />
-          </div>
-        </ExampleGroup>
+        <ExampleGroup title="Apps and demos" icon="webapp" examples={appExamples} />
+        <AssistantPreview />
         <ExampleGroup title="Websites" icon="web" examples={exampleWebsites} />
       </div>
     </section>

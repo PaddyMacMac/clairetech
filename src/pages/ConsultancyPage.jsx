@@ -59,7 +59,7 @@ const ConsultancyPage = () => (
             Share your screen and work through a specific task with a developer. Pay for the hours
             you use, with no contract.
           </p>
-          <div className="actions consultancy-rate-actions">
+          <div className="actions paired-actions">
             <Button to="/contact#consultancy">Book AI consultancy</Button>
             <Button to="/ai-consultancy-cost">What does AI consultancy cost?</Button>
           </div>
@@ -113,7 +113,7 @@ const ConsultancyPage = () => (
           title="Website design and software development"
           text="Compare managed and fixed-price websites, or request a quote for a custom application."
         />
-        <div className="actions">
+        <div className="actions paired-actions paired-actions-compact">
           <Button to="/websites">Compare website packages</Button>
           <Button to="/applications">See applications</Button>
         </div>

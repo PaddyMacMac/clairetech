@@ -1,6 +1,5 @@
 @import url("https://fonts.googleapis.com/css2?family=DM+Mono:wght@400;500&family=DM+Sans:wght@400;500;600;700&family=Space+Grotesk:wght@400;500;600;700&display=swap");
 :root {
-  --mint: #a6e6be;
   --bs-body-font-family: "DM Sans", Arial, sans-serif;
   --bs-border-color: #ffffff17;
   --bs-primary: #a6e6be;
@@ -125,15 +124,18 @@ small,
   gap: 30px;
   flex-wrap: wrap;
 }
-.consultancy-rate-actions {
+.paired-actions {
   display: grid;
   grid-template-columns: repeat(2, minmax(0, 1fr));
   align-items: stretch;
   gap: 0.75rem;
 }
-.consultancy-rate-actions > .site-button {
+.paired-actions > .site-button {
   min-width: 0;
   text-align: center;
+}
+.paired-actions-compact {
+  max-width: 40rem;
 }
 .nav {
   padding: 0;
@@ -322,18 +324,6 @@ small,
   height: 5px;
   border-radius: 50%;
   flex-shrink: 0;
-}
-.process {
-  display: grid;
-  grid-template-columns: repeat(4, 1fr);
-  gap: 30px;
-}
-.process h3 {
-  font-size: 23px;
-  margin-bottom: 16px;
-}
-.process p {
-  margin: 0;
 }
 .package {
   border: 1px solid #cee4b226;
@@ -674,10 +664,6 @@ button:disabled {
     width: 100%;
     margin: auto;
   }
-  .process {
-    grid-template-columns: 1fr 1fr;
-    gap: 30px;
-  }
   .package {
     padding: 31px;
   }
@@ -762,15 +748,6 @@ button:disabled {
   }
   .service-card p {
     font-size: 14px;
-  }
-  .process {
-    gap: 30px 22px;
-  }
-  .process h3 {
-    font-size: 21px;
-  }
-  .process p {
-    font-size: 12px;
   }
   .workflow {
     padding: 20px;
@@ -1057,13 +1034,6 @@ small {
 }
 .status-dot {
   background: #2d7986;
-}
-.process {
-  color: #26454c;
-}
-.process p {
-  color: #405b60;
-  font-size: 14px;
 }
 .packages {
   background: linear-gradient(180deg, #f8fbfc, #e3f5f7 55%, #f6feff);
@@ -1410,7 +1380,6 @@ footer {
   }
 }
 :root {
-  --dark: #fff;
   --bs-body-bg: #fff;
 }
 body {
@@ -1528,7 +1497,6 @@ body {
   }
 }
 :root {
-  --ink: #193d49;
   --muted: #48616b;
   --line: #d8e5eb;
   --bs-body-color: #193d49;
@@ -3111,7 +3079,6 @@ main p:not(.eyebrow),
 main .card p,
 main .section-heading > p,
 main .checklist li,
-main .process p,
 main .project-body p,
 main .accordion-body,
 main .contact-grid p,
@@ -3967,7 +3934,6 @@ main .section-title .heading-line {
 
 main .service-card h3,
 main .package h3,
-main .process h3,
 main .next-steps h2,
 main .project-body h2,
 main .enquiry-header h2 {
@@ -3985,8 +3951,7 @@ main .service-card p,
 main .package p,
 main .project-body > p,
 main .split p,
-main .contact-grid p,
-main .process p {
+main .contact-grid p {
   font-size: var(--type-body);
 }
 
@@ -4598,18 +4563,22 @@ main .next-steps-heading .icon-box .icon {
 }
 .example-card-grid {
   display: grid;
-  grid-auto-rows: 1fr;
   gap: clamp(1rem, 2.5vw, 1.75rem);
 }
 
 @media (min-width: 768px) {
   .example-card-grid {
     grid-template-columns: repeat(2, minmax(0, 1fr));
+    grid-auto-rows: 1fr;
   }
 }
 
 .example-card {
   overflow: hidden;
+}
+
+.example-card:not([open]) > :not(summary) {
+  display: none;
 }
 
 .example-card > .example-card-image {
@@ -4683,6 +4652,7 @@ main .next-steps-heading .icon-box .icon {
 .client-plan-comparison tr > :nth-child(2),
 .client-services .service-grid > :nth-child(1),
 .consultancy-topics > :nth-child(1),
+.assistant-questions > :nth-child(1),
 #applications .package-grid > .package:nth-child(1),
 .fixed-price-plan:nth-of-type(1),
 .client-plan-cards .package:nth-child(2),
@@ -4696,6 +4666,7 @@ main .next-steps-heading .icon-box .icon {
 .client-plan-comparison tr > :nth-child(3),
 .client-services .service-grid > :nth-child(2),
 .consultancy-topics > :nth-child(2),
+.assistant-questions > :nth-child(2),
 #applications .package-grid > .package:nth-child(2),
 .fixed-price-plan:nth-of-type(2),
 .client-plan-cards .package:nth-child(1),
@@ -4709,6 +4680,7 @@ main .next-steps-heading .icon-box .icon {
 .client-plan-comparison tr > :nth-child(4),
 .client-services .service-grid > :nth-child(3),
 .consultancy-topics > :nth-child(3),
+.assistant-questions > :nth-child(3),
 #applications .package-grid > .package:nth-child(3),
 .fixed-price-plan:nth-of-type(3),
 .client-plan-cards .package:nth-child(3),
@@ -5053,17 +5025,32 @@ main .client-contact .contact-grid {
   align-items: stretch;
 }
 .assistant-preview {
+  margin-block: 1.5rem;
   padding: clamp(1rem, 3vw, 2rem);
 }
 .assistant-questions {
-  gap: 0.55rem;
-  justify-items: start;
+  gap: 1rem;
+  align-items: start;
 }
-.assistant-answer {
-  margin-top: 1rem;
-  padding: 1rem;
-  border-radius: 0.75rem;
-  background: #eef7f3;
+main .assistant-question-card {
+  border-color: var(--plan-edge);
+  background: var(--plan-tint);
+}
+main .assistant-question-card .package-header {
+  border-color: var(--plan-edge);
+  background: #ffffff80;
+}
+main .assistant-question-card .icon-box {
+  border-color: var(--plan-edge);
+  background: #fff;
+  color: var(--plan-accent);
+}
+.assistant-answer h4 {
+  font-size: var(--content-text-size);
+  margin-bottom: 0.5rem;
+}
+.assistant-answer p:last-child {
+  margin-bottom: 0;
 }
 @media (min-width: 992px) {
   .client-services {
@@ -5260,9 +5247,6 @@ main .client-contact .contact-grid {
 .page-hero-layout > .page-hero-copy {
   min-width: 0;
 }
-.assistant-answer {
-  background: #edf6f9;
-}
 @media (max-width: 1199.98px) {
   #root .compact-nav-actions {
     gap: 0.35rem;
@@ -5441,7 +5425,6 @@ main .client-contact .contact-grid {
   --ct-accent: #14586b;
   --ct-border: #d5e5e8;
   --ct-wash: #f1f7f8;
-  --ct-panel: #fff;
   --ct-radius: 1rem;
 }
 #root main {
@@ -5808,7 +5791,7 @@ main .client-contact .contact-grid {
   }
 }
 @media (max-width: 767.98px) {
-  #root main .consultancy-rate-actions > .site-button {
+  #root main .paired-actions > .site-button {
     gap: 0.25rem;
     padding-inline: 0.5rem;
   }
@@ -5825,6 +5808,9 @@ main .client-contact .contact-grid {
     margin-block: 0;
   }
   #root main .client-details {
+    margin-block: 1rem;
+  }
+  #root main .assistant-preview {
     margin-block: 1rem;
   }
   #root main .client-details:first-child {
@@ -6138,18 +6124,6 @@ main .client-contact .contact-grid {
   margin: 0;
 }
 
-.assistant-preview.card-disclosure > summary {
-  padding-inline-end: 2rem;
-}
-
-.assistant-preview.card-disclosure > summary::after {
-  inset-inline-end: 0.25rem;
-}
-
-.assistant-preview .assistant-answer h3 {
-  margin-bottom: 0.5rem;
-}
-
 /* Keep disclosure controls as wide as their cards and center their labels. */
 #root main :is(.client-details, .whatsapp-chat) > summary.site-button {
   position: relative;
@@ -6206,6 +6180,11 @@ main .client-contact .contact-grid {
 
 #root main .assistant-preview.card-disclosure > summary {
   padding-inline: 2rem;
+}
+
+#root main .assistant-preview.card-disclosure > summary::after {
+  position: static;
+  flex-shrink: 0;
 }
 
 #root main .fixed-price-plan.card-disclosure > summary {

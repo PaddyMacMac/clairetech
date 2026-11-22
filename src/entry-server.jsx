@@ -8,8 +8,6 @@ import {
   getRouteSeo,
   GOOGLE_SITE_VERIFICATION,
   SITE_NAME,
-  SOCIAL_IMAGE,
-  SOCIAL_IMAGE_ALT,
   seoPaths,
 } from "./data/seo.jsx";
 
@@ -70,16 +68,9 @@ export const buildHead = (path) => {
     `<meta property="og:title" content="${title}">`,
     `<meta property="og:description" content="${description}">`,
     `<meta property="og:url" content="${canonical}">`,
-    `<meta property="og:image" content="${SOCIAL_IMAGE}">`,
-    `<meta property="og:image:type" content="image/jpeg">`,
-    `<meta property="og:image:width" content="1200">`,
-    `<meta property="og:image:height" content="630">`,
-    `<meta property="og:image:alt" content="${escapeAttribute(SOCIAL_IMAGE_ALT)}">`,
-    `<meta name="twitter:card" content="summary_large_image">`,
+    `<meta name="twitter:card" content="summary">`,
     `<meta name="twitter:title" content="${title}">`,
     `<meta name="twitter:description" content="${description}">`,
-    `<meta name="twitter:image" content="${SOCIAL_IMAGE}">`,
-    `<meta name="twitter:image:alt" content="${escapeAttribute(SOCIAL_IMAGE_ALT)}">`,
   ];
 
   if (GOOGLE_SITE_VERIFICATION) {
