@@ -24,6 +24,8 @@ direct links and contact enquiry selections work in both layouts.
 - `src/`: React application, pages, components, routing, content, and styles.
 - `public/`: PHP files, hosting configuration, SEO files, and static assets.
 - `tests/`: Vitest and React Testing Library tests.
+- `docs/`: supporting documentation, including the
+  [AI assistant knowledge base](docs/AI-ASSISTANT-KNOWLEDGE.md).
 - `dist/`: generated deployment files. Do not edit; rebuild from source.
 
 ## SEO and prerendering
