@@ -100,7 +100,7 @@ describe("Phone one-page navigation", () => {
       "Website design and hosting",
     );
     expect(document.querySelector("#mobile-about .page-hero")).toHaveTextContent(
-      "A Manchester software studio",
+      "Technology that works. Less admin. More impact.",
     );
   });
 
@@ -126,10 +126,26 @@ describe("Phone one-page navigation", () => {
   it("keeps consultancy topics closed until opened on phones", () => {
     mountPhone("/ai-consultancy");
     const section = document.getElementById("consultancy-topics");
-    const control = within(section).getByText("What an AI consultant can help with");
+    const control = section.querySelector(".consultancy-topics-toggle");
+    expect(control).toHaveTextContent("What an AI consultant can help with");
     const disclosure = control.closest("details");
     expect(disclosure).not.toHaveAttribute("open");
     expect(disclosure.querySelectorAll(".consultancy-topics > div")).toHaveLength(6);
+    fireEvent.click(control);
+    expect(disclosure).toHaveAttribute("open");
+    fireEvent.click(control);
+    expect(disclosure).not.toHaveAttribute("open");
+  });
+
+  it("keeps the consultancy session steps closed until opened on phones", () => {
+    mountPhone("/ai-consultancy");
+    const section = document.getElementById("rate");
+    const control = within(section).getByText("Example Workflows").closest("summary");
+    const disclosure = control.closest("details");
+    expect(disclosure).not.toHaveAttribute("open");
+    expect(
+      within(disclosure).getByRole("list", { name: "AI consultancy session steps", hidden: true }),
+    ).toBeInTheDocument();
     fireEvent.click(control);
     expect(disclosure).toHaveAttribute("open");
     fireEvent.click(control);
@@ -247,7 +263,7 @@ describe("Phone one-page navigation", () => {
     expect(document.getElementById("mobile-home")).not.toBeInTheDocument();
     expect(screen.getAllByRole("heading", { level: 1 })).toHaveLength(1);
     expect(screen.getByRole("heading", { level: 1 })).toHaveTextContent(
-      "A Manchester software studio",
+      "Technology that works. Less admin. More impact.",
     );
   });
 });

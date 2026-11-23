@@ -18,7 +18,11 @@ describe("Home page sections", () => {
     mount("/");
     const hero = screen.getByRole("heading", { level: 1 }).closest("section");
     expect(within(hero).queryByRole("link")).not.toBeInTheDocument();
-    expect(within(hero).getAllByRole("listitem")).toHaveLength(4);
+    expect(
+      within(hero)
+        .getAllByRole("listitem")
+        .map((item) => item.textContent.trim()),
+    ).toEqual(["Fixed scope and price", "You own your code"]);
   });
 
   it("lists every audience and process step", () => {

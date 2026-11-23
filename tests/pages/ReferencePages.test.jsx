@@ -175,11 +175,9 @@ describe("Reference redesign", () => {
       .querySelectorAll("select")
       .forEach((field) => expect(field).toHaveClass("form-select"));
   });
-  it("shows the About page's working approach and example", () => {
+  it("shows the About page's working approach", () => {
     mount("/about");
-    expect(
-      screen.getByRole("heading", { name: "Engineering experience grounded in delivery" }),
-    ).toBeInTheDocument();
+    expect(screen.getByRole("heading", { name: "Experience you can rely on" })).toBeInTheDocument();
     expect(screen.queryByRole("link", { name: "Explore the examples" })).not.toBeInTheDocument();
   });
   it("opens monthly and fixed-price packages by default", () => {
@@ -244,18 +242,18 @@ describe("Reference redesign", () => {
     expect(location.hash).toBe("#automation");
     expect(document.getElementById("automation")).toBeInTheDocument();
   });
-  it("groups the six consultancy topics in an open desktop disclosure", () => {
+  it("shows the six consultancy topics without disclosures on desktop", () => {
     mount("/ai-consultancy");
     const section = document.getElementById("consultancy-topics");
-    const control = within(section).getByText("What an AI consultant can help with");
-    const disclosure = control.closest("details");
-    expect(control.tagName).toBe("SUMMARY");
-    expect(disclosure).toHaveAttribute("open");
-    expect(disclosure.querySelectorAll(".consultancy-topics > div")).toHaveLength(6);
-    fireEvent.click(control);
-    expect(disclosure).not.toHaveAttribute("open");
-    fireEvent.click(control);
-    expect(disclosure).toHaveAttribute("open");
+    expect(
+      within(section).getByRole("heading", { name: "What an AI consultant can help with" }),
+    ).toBeVisible();
+    const cards = section.querySelectorAll(".consultancy-topics > div");
+    expect(cards).toHaveLength(6);
+    cards.forEach((card) => {
+      expect(card.querySelector(".service-copy")).toBeVisible();
+      expect(card.querySelector("details")).not.toBeInTheDocument();
+    });
   });
   it("shows application support cards and their actions on desktop", () => {
     mount("/applications");
@@ -307,7 +305,8 @@ describe("Reference redesign", () => {
   });
   it("shows the three AI consultancy steps with animated connectors", () => {
     mount("/ai-consultancy");
-    const workflow = screen.getByText("How a session works").closest("details");
+    const workflow = document.querySelector(".consultancy-workflow-disclosure");
+    expect(within(workflow).getByRole("heading", { name: "Example Workflows" })).toBeVisible();
     const list = within(workflow).getByRole("list", { name: "AI consultancy session steps" });
     expect(
       within(list)
@@ -315,13 +314,8 @@ describe("Reference redesign", () => {
         .map((row) => row.querySelector(".workflow-circuit-label").textContent),
     ).toEqual(["01 / Book", "02 / Work together", "03 / Leave with a plan"]);
     expect(list.querySelectorAll(".ai-map-vector-pulse")).toHaveLength(2);
-    const control = workflow.querySelector("summary");
-    expect(control).toHaveClass("site-button");
-    expect(workflow).toHaveAttribute("open");
-    fireEvent.click(control);
-    expect(workflow).not.toHaveAttribute("open");
-    fireEvent.click(control);
-    expect(workflow).toHaveAttribute("open");
+    expect(list).toBeVisible();
+    expect(workflow.querySelector("summary")).not.toBeInTheDocument();
   });
   it("groups the website and applications links as paired actions", () => {
     mount("/ai-consultancy");
@@ -336,16 +330,13 @@ describe("Reference redesign", () => {
     mount("/");
     expect(screen.getAllByText(/£65/).length).toBeGreaterThan(0);
   });
-  it("opens and closes the example workflows card", () => {
+  it("shows the example workflows card without a disclosure on desktop", () => {
     mount("/");
-    const control = screen.getByText("Example workflows").closest("summary");
-    expect(control).toHaveClass("site-button");
-    const card = control.parentElement;
-    expect(card).toHaveAttribute("open");
-    fireEvent.click(control);
-    expect(card).not.toHaveAttribute("open");
-    fireEvent.click(control);
-    expect(card).toHaveAttribute("open");
+    const heading = screen.getByRole("heading", { name: "Example Workflows" });
+    const card = heading.closest(".workflow-disclosure");
+    expect(heading).toBeVisible();
+    expect(within(card).getByRole("list", { name: "Ways ClaireTech can help" })).toBeVisible();
+    expect(card.querySelector("summary")).not.toBeInTheDocument();
   });
   it.each(["/ai-consultancy", "/about"])("does not show a free-call button on %s", (path) => {
     mount(path);
@@ -400,7 +391,7 @@ describe("Reference redesign", () => {
     mount("/about");
     expect(screen.getAllByRole("heading", { level: 1 })).toHaveLength(1);
     expect(screen.getByRole("heading", { level: 1 })).toHaveTextContent(
-      "A Manchester software studio",
+      "Technology that works. Less admin. More impact.",
     );
     expect(screen.queryByRole("link", { name: "Call ClaireTech" })).not.toBeInTheDocument();
     const navigation = screen.getByRole("navigation", { name: "Main navigation" });
