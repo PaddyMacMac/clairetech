@@ -14,17 +14,14 @@ const FaqPage = () => {
   // Phones: one answer open at a time, all closed to start.
   // All answers start closed; larger screens can open answers independently.
   const [activeQuestion, setActiveQuestion] = useState(null);
-  const [desktopOpenQuestions, setDesktopOpenQuestions] = useState(
-    () => new Set(["Can you redesign our existing website or keep our domain and email?"]),
-  );
-  const isOpen = (question) =>
-    isPhone ? activeQuestion === question : desktopOpenQuestions.has(question);
+  const [collapsed, setCollapsed] = useState(() => new Set());
+  const isOpen = (question) => (isPhone ? activeQuestion === question : collapsed.has(question));
   const toggle = (question) => {
     if (isPhone) {
       setActiveQuestion(activeQuestion === question ? null : question);
       return;
     }
-    setDesktopOpenQuestions((current) => {
+    setCollapsed((current) => {
       const next = new Set(current);
       if (next.has(question)) next.delete(question);
       else next.add(question);

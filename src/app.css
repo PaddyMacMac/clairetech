@@ -6435,6 +6435,7 @@ main .assistant-question-card .icon-box {
   margin: 0.6rem 0.2rem 0.2rem;
 }
 
+/* ---- Service-area band ---------------------------------------------------------- */
 .service-area {
   display: flex;
   flex-wrap: wrap;
@@ -6445,6 +6446,7 @@ main .assistant-question-card .icon-box {
   border: 1px solid var(--ct-border);
   border-radius: 1rem;
   background: #fff;
+  box-shadow: 0 12px 30px -24px #174b6066;
 }
 .service-area-label {
   display: flex;
@@ -6586,6 +6588,12 @@ main .assistant-question-card .icon-box {
     gap: 0.45rem;
     padding-top: 0.8rem;
   }
+  .service-area {
+    padding: 0.75rem 0.9rem;
+  }
+  .service-area-label {
+    font-size: 0.875rem;
+  }
   #root main :is(.actions, .paired-actions) {
     width: 100%;
     gap: 0.5rem;
@@ -6629,6 +6637,7 @@ main .assistant-question-card .icon-box {
     .client-cta-panel,
     .client-showcase,
     .next-steps,
+    .service-area,
     .assistant-preview,
     .workflow-circuit,
     .enquiry,
@@ -6651,21 +6660,6 @@ main .assistant-question-card .icon-box {
   border-radius: 0.75rem;
 }
 
-#root main .restored-home-hero .hero-title {
-  font-size: clamp(1.35rem, 3.4vw, 2.5rem);
-}
-@media (min-width: 768px) {
-  #root main .restored-home-hero .hero-title .heading-line {
-    white-space: nowrap;
-  }
-}
-@media (max-width: 767.98px) {
-  #root main .restored-home-hero .hero-title .heading-line {
-    white-space: normal;
-    overflow-wrap: anywhere;
-    text-wrap: balance;
-  }
-}
 @media (max-width: 767.98px) {
   #root main .restored-home-hero .hero-copy {
     text-align: left;
@@ -6688,6 +6682,13 @@ main .assistant-question-card .icon-box {
     width: 4.375rem;
     height: 4.375rem;
     justify-self: start;
+  }
+  #root main .client-services .section-title .heading-lines-paired {
+    display: flex;
+    flex-wrap: nowrap;
+    align-items: baseline;
+    gap: 0.25em;
+    white-space: nowrap;
   }
 }
 .workflow-card-heading {
@@ -6794,11 +6795,6 @@ main .assistant-question-card .icon-box {
   gap: 0.85rem;
   width: 100%;
   margin-bottom: 1rem;
-  cursor: pointer;
-  list-style: none;
-}
-#root main #applications .application-service-card-heading::-webkit-details-marker {
-  display: none;
 }
 #root main #applications .application-service-card-heading .icon-box {
   flex: 0 0 2.75rem;
@@ -6816,13 +6812,7 @@ main .assistant-question-card .icon-box {
   line-height: 1.25;
   text-align: left;
 }
-#root main #applications .application-service-card-body {
-  display: flex;
-  flex: 1 1 auto;
-  flex-direction: column;
-  width: 100%;
-}
-#root main #applications .application-service-card-body > .eyebrow {
+#root main #applications .application-service-card > .eyebrow {
   margin: 0 0 0.7rem;
   color: var(--application-card-accent);
 }
@@ -6831,7 +6821,7 @@ main .assistant-question-card .icon-box {
   margin-bottom: 1.25rem;
   line-height: 1.6;
 }
-#root main #applications .application-service-card-body > .button {
+#root main #applications .application-service-card > .button {
   margin-top: auto;
 }
 @media (max-width: 767.98px) {
@@ -6866,21 +6856,15 @@ main .assistant-question-card .icon-box {
 }
 
 @media (max-width: 767.98px) {
+  #root main #who-we-help .section-title .heading-lines-paired,
+  #root main #ai-use-cases .section-title .heading-lines-paired {
+    display: flex;
+    flex-wrap: nowrap;
+    gap: 0.25em;
+    align-items: baseline;
+    white-space: nowrap;
+  }
   #root main :is(#who-we-help, #ai-use-cases) .section-title {
     max-width: 100%;
-  }
-}
-
-@media (max-width: 767.98px) {
-  #root main .section-title .heading-lines-paired {
-    display: block;
-    font-size: min(var(--section-title-size), 8cqi);
-    white-space: normal;
-  }
-
-  #root main .section-title .heading-lines > .heading-line {
-    white-space: normal;
-    text-wrap: pretty;
-    overflow-wrap: anywhere;
   }
 }

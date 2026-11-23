@@ -47,15 +47,17 @@ const HomePage = () => {
             <div className="hero-copy-panel">
               <HeroHeadingIntro icon="home">
                 <h1 className="hero-title">
-                  <HeadingLines accent="built around you.">
-                    AI, websites &amp; software
+                  <HeadingLines accent="that work for you.">
+                    AI, Websites &amp; Apps
                   </HeadingLines>
                 </h1>
               </HeroHeadingIntro>
               <p className="hero-copy">
-                From Greater Manchester to the North West, North East and across the UK, we help
-                SMEs, sole traders, charities, NGOs and associations use AI with confidence, win
-                more online and replace manual work with software that fits.
+                We design and build websites and software, and help SMEs, sole traders, charities
+                and associations use AI with confidence, win more online and replace manual work
+                with software that fits.
+                <br />
+                <em>Based in Manchester, serving clients across the UK.</em>
               </p>
               <TrustPoints items={trustPoints} />
             </div>

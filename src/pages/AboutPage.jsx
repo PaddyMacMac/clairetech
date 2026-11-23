@@ -1,15 +1,7 @@
-import { CTA, Icon, PageHero, SectionTitle } from "../components/SiteComponents.jsx";
-import { InfoDisclosure } from "../components/HomeSections.jsx";
+import { CTA, HeadingLines, Icon, PageHero, SectionTitle } from "../components/SiteComponents.jsx";
+import { InfoDisclosure, ServiceAreaBand } from "../components/HomeSections.jsx";
 import WorkflowCircuit from "../components/WorkflowCircuit.jsx";
 import ResponsiveDetails from "../components/ResponsiveDetails.jsx";
-
-const serviceAreas = [
-  "Greater Manchester",
-  "North West",
-  "North East",
-  "UK-wide, online",
-  "Ireland, online",
-];
 
 const technologyStack = [
   {
@@ -64,23 +56,13 @@ const AboutPage = () => (
     />
     <section className="section">
       <div className="container">
-        <aside className="service-area" aria-label="Where we work">
-          <div className="service-area-label">
-            <span className="icon-box">
-              <Icon name="ukIreland" />
-            </span>
-            <span>Based in Manchester. Working with clients across</span>
-          </div>
-          <ul aria-label="Areas we serve">
-            {serviceAreas.map((area) => (
-              <li key={area}>{area}</li>
-            ))}
-          </ul>
-        </aside>
+        <ServiceAreaBand />
       </div>
       <div className="container split">
         <div>
-          <h2 className="section-title">Work directly with our engineers</h2>
+          <h2 className="section-title">
+            <HeadingLines accent="grounded in delivery">Engineering experience</HeadingLines>
+          </h2>
           <p>
             ClaireTech combines more than 15 years of full-stack software delivery with a
             first-class honours degree in Computer Science. Our experience spans production

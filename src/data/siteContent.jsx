@@ -160,6 +160,14 @@ export const processSteps = [
   ["launch", "Launch and support", "Go-live, handover and ongoing support whenever you want it."],
 ];
 
+export const serviceAreas = [
+  "Greater Manchester",
+  "North West",
+  "North East",
+  "UK-wide, online",
+  "Ireland, online",
+];
+
 export const faqItems = [
   [
     "Who do you work with?",

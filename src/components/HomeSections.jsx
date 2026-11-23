@@ -1,5 +1,6 @@
 import { Icon, SectionTitle } from "./SiteComponents.jsx";
 import ResponsiveDetails from "./ResponsiveDetails.jsx";
+import { serviceAreas } from "../data/siteContent.jsx";
 
 // Short reassurance row shown directly under the hero copy.
 export const TrustPoints = ({ items }) => (
@@ -39,6 +40,22 @@ export const InfoDisclosure = ({ icon, summary, ...gridProps }) => (
     </summary>
     <InfoGrid {...gridProps} />
   </ResponsiveDetails>
+);
+
+export const ServiceAreaBand = () => (
+  <aside className="service-area" aria-label="Where we work">
+    <div className="service-area-label">
+      <span className="icon-box">
+        <Icon name="ukIreland" />
+      </span>
+      <span>Based in Manchester. Working with clients across</span>
+    </div>
+    <ul aria-label="Areas we serve">
+      {serviceAreas.map((area) => (
+        <li key={area}>{area}</li>
+      ))}
+    </ul>
+  </aside>
 );
 
 export const HomeBand = ({ id, className = "", label, title, accent, text, children }) => (

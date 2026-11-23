@@ -2,7 +2,6 @@ import { PackageGrid } from "../components/PageSections.jsx";
 import { AppLink } from "../routing/Router.jsx";
 import { Button, CTA, Icon, PageHero, SectionTitle } from "../components/SiteComponents.jsx";
 import { InfoDisclosure } from "../components/HomeSections.jsx";
-import ResponsiveDetails from "../components/ResponsiveDetails.jsx";
 import { applicationPackages } from "../data/packages.jsx";
 import { HOURLY_RATE, HOURLY_RATE_LABEL } from "../data/siteContent.jsx";
 
@@ -112,19 +111,17 @@ const ApplicationsPage = () => (
         <PackageGrid items={applicationPackages} />
         <div className="application-service-grid">
           {applicationServices.map(({ id, icon, label, title, text, to, action }) => (
-            <ResponsiveDetails className="card application-service-card" id={id} key={id}>
-              <summary className="application-service-card-heading">
+            <article className="card application-service-card" key={id}>
+              <div className="application-service-card-heading">
                 <span className="icon-box">
                   <Icon name={icon} />
                 </span>
                 <h3>{title}</h3>
-              </summary>
-              <div className="application-service-card-body">
-                <p className="eyebrow">{label}</p>
-                <p className="application-service-copy">{text}</p>
-                <Button to={to}>{action}</Button>
               </div>
-            </ResponsiveDetails>
+              <p className="eyebrow">{label}</p>
+              <p className="application-service-copy">{text}</p>
+              <Button to={to}>{action}</Button>
+            </article>
           ))}
         </div>
       </div>
