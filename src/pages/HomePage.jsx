@@ -63,14 +63,6 @@ const HomePage = () => {
                 more online and replace manual work with software that fits.
               </p>
               <TrustPoints items={trustPoints} />
-              <div className="hero-actions">
-                <Button to="/contact#intro" icon="chat">
-                  Talk to us
-                </Button>
-                <AppLink to="/#services" className="button button-outline">
-                  <Icon name="services" /> Our services
-                </AppLink>
-              </div>
             </div>
             <HeroOfficeScene scene="solutions" showOnMobile />
           </div>

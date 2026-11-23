@@ -14,14 +14,10 @@ const mount = (path = "/") => {
 };
 
 describe("Home page sections", () => {
-  it("shows hero actions and trust points without the lower call-to-action label", () => {
+  it("shows hero trust points without action buttons", () => {
     mount("/");
     const hero = screen.getByRole("heading", { level: 1 }).closest("section");
-    expect(within(hero).getByRole("link", { name: "Talk to us" })).toBeInTheDocument();
-    expect(within(hero).getByRole("link", { name: "Our services" })).toHaveAttribute(
-      "href",
-      "/#services",
-    );
+    expect(within(hero).queryByRole("link")).not.toBeInTheDocument();
     expect(within(hero).getAllByRole("listitem")).toHaveLength(4);
   });
 
