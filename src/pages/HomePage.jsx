@@ -47,9 +47,7 @@ const HomePage = () => {
             <div className="hero-copy-panel">
               <HeroHeadingIntro icon="home">
                 <h1 className="hero-title">
-                  <HeadingLines accent="that work for you.">
-                    AI, Websites &amp; Apps
-                  </HeadingLines>
+                  <HeadingLines accent="that work for you.">AI, Websites &amp; Apps</HeadingLines>
                 </h1>
               </HeroHeadingIntro>
               <p className="hero-copy">

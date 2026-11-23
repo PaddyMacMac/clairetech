@@ -14,29 +14,42 @@ const mount = (path = "/") => {
 };
 
 describe("Home page sections", () => {
-  it("shows hero actions and trust points without the lower call-to-action label", () => {
+  it("shows hero trust points without action buttons", () => {
     mount("/");
     const hero = screen.getByRole("heading", { level: 1 }).closest("section");
-    expect(within(hero).getByRole("link", { name: "Talk to us" })).toBeInTheDocument();
-    expect(within(hero).getByRole("link", { name: "Our services" })).toHaveAttribute(
-      "href",
-      "/#services",
-    );
+    expect(within(hero).queryByRole("link")).not.toBeInTheDocument();
     expect(within(hero).getAllByRole("listitem")).toHaveLength(4);
   });
 
-  it("lists every audience, service area and process step", () => {
+  it("lists every audience and process step", () => {
     mount("/");
     const who = document.getElementById("who-we-help");
     expect(within(who).getAllByRole("heading", { level: 3 })).toHaveLength(audiences.length);
-    expect(within(who).getAllByRole("listitem").length).toBeGreaterThanOrEqual(
-      audiences.length + serviceAreas.length,
-    );
+    expect(
+      within(within(who).getByRole("list", { name: "Organisations we work with" })).getAllByRole(
+        "listitem",
+      ),
+    ).toHaveLength(audiences.length);
     const how = document.getElementById("how-we-work");
     expect(within(how).getAllByRole("heading", { level: 3 })).toHaveLength(processSteps.length);
   });
 
-  it("keeps one free-call link and adds the private AI option on applications", () => {
+  it("shows the service areas on the About page below the hero", () => {
+    mount("/about");
+    const hero = screen.getByRole("heading", { level: 1 });
+    const banner = screen.getByRole("complementary", { name: "Where we work" });
+    expect(banner).toHaveTextContent("Based in Manchester. Working with clients across");
+    expect(banner.querySelector("svg #united-kingdom")).toBeInTheDocument();
+    expect(banner.querySelector("svg #ireland")).toBeInTheDocument();
+    expect(
+      within(banner)
+        .getAllByRole("listitem")
+        .map((item) => item.textContent),
+    ).toEqual(serviceAreas);
+    expect(hero.compareDocumentPosition(banner) & Node.DOCUMENT_POSITION_FOLLOWING).toBeTruthy();
+  });
+
+  it("keeps one free-call link on the home page", () => {
     mount("/");
     expect(screen.getAllByRole("link", { name: "Book a free 30-minute call" })).toHaveLength(1);
   });

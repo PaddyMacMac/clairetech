@@ -178,7 +178,7 @@ describe("Reference redesign", () => {
   it("shows the About page's working approach and example", () => {
     mount("/about");
     expect(
-      screen.getByRole("heading", { name: "Work directly with our engineers" }),
+      screen.getByRole("heading", { name: "Engineering experience grounded in delivery" }),
     ).toBeInTheDocument();
     expect(screen.queryByRole("link", { name: "Explore the examples" })).not.toBeInTheDocument();
   });
@@ -257,20 +257,17 @@ describe("Reference redesign", () => {
     fireEvent.click(control);
     expect(disclosure).toHaveAttribute("open");
   });
-  it("shows application support disclosures open on desktop and allows them to close", () => {
+  it("shows application support cards and their actions on desktop", () => {
     mount("/applications");
-    for (const title of [
-      "AI workflow automation",
-      "Application modernisation and support",
-      "Building an app with AI tools?",
+    for (const [title, action, href] of [
+      ["AI workflow automation", "Ask about automation", "/contact#automation"],
+      ["Application modernisation and support", "Ask about modernising", "/contact#modernise"],
+      ["Private AI and integrations", "Ask about private AI", "/contact#automation"],
+      ["Building an app with AI tools?", "AI consultancy at £65/hour", "/ai-consultancy"],
     ]) {
-      const summary = screen.getByText(title).closest("summary");
-      const disclosure = summary.parentElement;
-      expect(disclosure).toHaveAttribute("open");
-      fireEvent.click(summary);
-      expect(disclosure).not.toHaveAttribute("open");
-      fireEvent.click(summary);
-      expect(disclosure).toHaveAttribute("open");
+      const card = screen.getByRole("heading", { name: title }).closest("article");
+      expect(card).toBeVisible();
+      expect(within(card).getByRole("link", { name: action })).toHaveAttribute("href", href);
     }
   });
   it("uses the same button styling and an AI icon for the website assistant disclosure", () => {
@@ -441,9 +438,12 @@ describe("Reference redesign", () => {
       name: "Can you redesign our existing website or keep our domain and email?",
     });
     const panel = document.getElementById(control.getAttribute("aria-controls"));
+    expect(control).toHaveAttribute("aria-expanded", "false");
+    expect(panel).not.toBeVisible();
+    expect(panel).toHaveAttribute("aria-labelledby", control.id);
+    fireEvent.click(control);
     expect(control).toHaveAttribute("aria-expanded", "true");
     expect(panel).toBeVisible();
-    expect(panel).toHaveAttribute("aria-labelledby", control.id);
     fireEvent.click(control);
     expect(control).toHaveAttribute("aria-expanded", "false");
     expect(panel).not.toBeVisible();

@@ -111,7 +111,7 @@ const ApplicationsPage = () => (
         <PackageGrid items={applicationPackages} />
         <div className="application-service-grid">
           {applicationServices.map(({ id, icon, label, title, text, to, action }) => (
-            <article className="card application-service-card" key={id}>
+            <article className="card application-service-card" id={id} key={id}>
               <div className="application-service-card-heading">
                 <span className="icon-box">
                   <Icon name={icon} />

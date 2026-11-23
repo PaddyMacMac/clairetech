@@ -136,24 +136,20 @@ describe("Phone one-page navigation", () => {
     expect(disclosure).not.toHaveAttribute("open");
   });
 
-  it("keeps application support disclosures closed until opened on phones", () => {
+  it("shows application support cards and their actions on phones", () => {
     mountPhone("/applications");
     const section = document.getElementById("applications");
     for (const [title, action, href] of [
       ["AI workflow automation", "Ask about automation", "/contact#automation"],
       ["Application modernisation and support", "Ask about modernising", "/contact#modernise"],
+      ["Private AI and integrations", "Ask about private AI", "/contact#automation"],
       ["Building an app with AI tools?", "AI consultancy at £65/hour", "/ai-consultancy"],
     ]) {
-      const summary = within(section).getByText(title).closest("summary");
-      const disclosure = summary.parentElement;
-      expect(disclosure).not.toHaveAttribute("open");
-      fireEvent.click(summary);
-      expect(disclosure).toHaveAttribute("open");
-      expect(within(disclosure).getByRole("link", { name: action })).toHaveAttribute("href", href);
-      fireEvent.click(summary);
-      expect(disclosure).not.toHaveAttribute("open");
+      const card = within(section).getByRole("heading", { name: title }).closest("article");
+      expect(card).toBeVisible();
+      expect(within(card).getByRole("link", { name: action })).toHaveAttribute("href", href);
     }
-    expect(document.getElementById("automation")).toHaveClass("consultancy-strip");
+    expect(document.getElementById("automation")).toHaveClass("application-service-card");
   });
 
   it("opens website assistant answers independently on phones", () => {
