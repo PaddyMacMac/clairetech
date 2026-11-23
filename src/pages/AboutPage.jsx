@@ -3,6 +3,14 @@ import { InfoDisclosure } from "../components/HomeSections.jsx";
 import WorkflowCircuit from "../components/WorkflowCircuit.jsx";
 import ResponsiveDetails from "../components/ResponsiveDetails.jsx";
 
+const serviceAreas = [
+  "Greater Manchester",
+  "North West",
+  "North East",
+  "UK-wide, online",
+  "Ireland, online",
+];
+
 const technologyStack = [
   {
     label: "Frontend",
@@ -55,6 +63,21 @@ const AboutPage = () => (
       text="We help SMEs, sole traders, charities, NGOs and associations across Greater Manchester, the North East and the UK use AI, websites and custom software to do more with less."
     />
     <section className="section">
+      <div className="container">
+        <aside className="service-area" aria-label="Where we work">
+          <div className="service-area-label">
+            <span className="icon-box">
+              <Icon name="ukIreland" />
+            </span>
+            <span>Based in Manchester. Working with clients across</span>
+          </div>
+          <ul aria-label="Areas we serve">
+            {serviceAreas.map((area) => (
+              <li key={area}>{area}</li>
+            ))}
+          </ul>
+        </aside>
+      </div>
       <div className="container split">
         <div>
           <h2 className="section-title">Work directly with our engineers</h2>

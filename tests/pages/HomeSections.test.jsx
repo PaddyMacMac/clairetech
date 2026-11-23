@@ -34,14 +34,10 @@ describe("Home page sections", () => {
     expect(within(how).getAllByRole("heading", { level: 3 })).toHaveLength(processSteps.length);
   });
 
-  it("shows service areas above the audience heading", () => {
-    mount("/");
-    const section = document.getElementById("who-we-help");
-    const heading = within(section).getByRole("heading", {
-      name: /Made for organisations like yours/i,
-    });
-    const banner = within(section).getByRole("complementary", { name: "Where we work" });
-    const cards = within(section).getByRole("list", { name: "Organisations we work with" });
+  it("shows service areas on the About page below the hero", () => {
+    mount("/about");
+    const hero = screen.getByRole("heading", { level: 1 });
+    const banner = screen.getByRole("complementary", { name: "Where we work" });
     expect(banner).toHaveTextContent("Based in Manchester. Working with clients across");
     expect(banner.querySelector("svg #united-kingdom")).toBeInTheDocument();
     expect(banner.querySelector("svg #ireland")).toBeInTheDocument();
@@ -56,12 +52,11 @@ describe("Home page sections", () => {
       "UK-wide, online",
       "Ireland, online",
     ]);
-    expect(banner.compareDocumentPosition(heading) & Node.DOCUMENT_POSITION_FOLLOWING).toBeTruthy();
-    expect(banner.compareDocumentPosition(cards) & Node.DOCUMENT_POSITION_FOLLOWING).toBeTruthy();
+    expect(hero.compareDocumentPosition(banner) & Node.DOCUMENT_POSITION_FOLLOWING).toBeTruthy();
   });
 
-  it("does not show the service-area banner on the About page", () => {
-    mount("/about");
+  it("does not show the service-area banner on the Home page", () => {
+    mount("/");
     expect(screen.queryByRole("list", { name: "Areas we serve" })).not.toBeInTheDocument();
   });
 

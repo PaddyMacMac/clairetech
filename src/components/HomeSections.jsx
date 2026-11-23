@@ -41,19 +41,9 @@ export const InfoDisclosure = ({ icon, summary, ...gridProps }) => (
   </ResponsiveDetails>
 );
 
-export const HomeBand = ({
-  id,
-  className = "",
-  label,
-  title,
-  accent,
-  text,
-  beforeTitle,
-  children,
-}) => (
+export const HomeBand = ({ id, className = "", label, title, accent, text, children }) => (
   <section className={`section home-band ${className}`} id={id}>
     <div className="container">
-      {beforeTitle}
       <SectionTitle label={label} title={title} accent={accent} text={text} />
       {children}
     </div>
