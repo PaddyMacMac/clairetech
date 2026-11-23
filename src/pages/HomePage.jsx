@@ -19,12 +19,7 @@ import {
   processSteps,
   trustPoints,
 } from "../data/siteContent.jsx";
-import {
-  HomeBand,
-  InfoDisclosure,
-  ServiceAreaBand,
-  TrustPoints,
-} from "../components/HomeSections.jsx";
+import { HomeBand, InfoDisclosure, TrustPoints } from "../components/HomeSections.jsx";
 import { exampleProjects } from "../data/examples.jsx";
 
 const scenarios = [
@@ -39,6 +34,14 @@ const scenarios = [
     "Key facts are pulled out and a suggested response is prepared.",
   ],
   ["review", "Your team approves and sends", "A person checks every reply before it goes out."],
+];
+
+const serviceAreas = [
+  "Greater Manchester",
+  "North West",
+  "North East",
+  "UK-wide, online",
+  "Ireland, online",
 ];
 
 const HomePage = () => {
@@ -110,6 +113,21 @@ const HomePage = () => {
         title="Made for organisations"
         accent="like yours"
         text="Whether you are a sole trader, a growing business or a charity with a small team, we match the solution to your budget, skills and obligations."
+        beforeTitle={
+          <aside className="service-area" aria-label="Where we work">
+            <div className="service-area-label">
+              <span className="icon-box">
+                <Icon name="ukIreland" />
+              </span>
+              <span>Based in Manchester. Working with clients across</span>
+            </div>
+            <ul aria-label="Areas we serve">
+              {serviceAreas.map((area) => (
+                <li key={area}>{area}</li>
+              ))}
+            </ul>
+          </aside>
+        }
       >
         <InfoDisclosure
           icon="people"
@@ -118,7 +136,6 @@ const HomePage = () => {
           variant="audience"
           label="Organisations we work with"
         />
-        <ServiceAreaBand />
       </HomeBand>
 
       <HomeBand

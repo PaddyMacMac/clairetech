@@ -1,5 +1,5 @@
 import { CTA, Icon, PageHero, SectionTitle } from "../components/SiteComponents.jsx";
-import { InfoDisclosure, ServiceAreaBand } from "../components/HomeSections.jsx";
+import { InfoDisclosure } from "../components/HomeSections.jsx";
 import WorkflowCircuit from "../components/WorkflowCircuit.jsx";
 import ResponsiveDetails from "../components/ResponsiveDetails.jsx";
 
@@ -120,11 +120,6 @@ const AboutPage = () => (
           variant="pillar"
           label="Our working principles"
         />
-      </div>
-    </section>
-    <section className="section" id="where-we-work">
-      <div className="container">
-        <ServiceAreaBand />
       </div>
     </section>
     <CTA

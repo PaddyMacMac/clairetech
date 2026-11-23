@@ -43,6 +43,7 @@ import iconWeb from "bootstrap-icons/icons/window.svg?raw";
 import iconWhatsApp from "bootstrap-icons/icons/whatsapp.svg?raw";
 import iconSpringBoot from "./spring-boot.svg?raw";
 import iconFrontendDevices from "./frontend-devices.svg?raw";
+import iconUkIreland from "./uk-ireland.svg?raw";
 import { navigation } from "../data/siteContent.jsx";
 import { AppLink, usePageScope, useRouter } from "../routing/Router.jsx";
 
@@ -60,6 +61,7 @@ const icons = {
   calculator: iconCalculator,
   springBoot: iconSpringBoot,
   frontendDevices: iconFrontendDevices,
+  ukIreland: iconUkIreland,
   automation: iconAutomation,
   webapp: iconWebapp,
   desktop: iconDesktop,
