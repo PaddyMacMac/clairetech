@@ -6619,7 +6619,9 @@ main .assistant-question-card .icon-box {
 }
 
 /* ---- Corner-radius scale: 12px controls, 20px cards and panels ------------ */
-#root main :is(
+#root
+  main
+  :is(
     .card,
     .info-card,
     .client-details,
@@ -6637,7 +6639,9 @@ main .assistant-question-card .icon-box {
   ) {
   border-radius: 1.25rem;
 }
-#root main :is(
+#root
+  main
+  :is(
     .accordion-item,
     .contact-method,
     .website-help,
@@ -6789,6 +6793,11 @@ main .assistant-question-card .icon-box {
   gap: 0.85rem;
   width: 100%;
   margin-bottom: 1rem;
+  cursor: pointer;
+  list-style: none;
+}
+#root main #applications .application-service-card-heading::-webkit-details-marker {
+  display: none;
 }
 #root main #applications .application-service-card-heading .icon-box {
   flex: 0 0 2.75rem;
@@ -6806,7 +6815,13 @@ main .assistant-question-card .icon-box {
   line-height: 1.25;
   text-align: left;
 }
-#root main #applications .application-service-card > .eyebrow {
+#root main #applications .application-service-card-body {
+  display: flex;
+  flex: 1 1 auto;
+  flex-direction: column;
+  width: 100%;
+}
+#root main #applications .application-service-card-body > .eyebrow {
   margin: 0 0 0.7rem;
   color: var(--application-card-accent);
 }
@@ -6815,7 +6830,7 @@ main .assistant-question-card .icon-box {
   margin-bottom: 1.25rem;
   line-height: 1.6;
 }
-#root main #applications .application-service-card > .button {
+#root main #applications .application-service-card-body > .button {
   margin-top: auto;
 }
 @media (max-width: 767.98px) {
@@ -6862,6 +6877,3 @@ main .assistant-question-card .icon-box {
     max-width: 100%;
   }
 }
-
-
-

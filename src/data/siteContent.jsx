@@ -142,9 +142,21 @@ export const pillars = [
 ];
 
 export const processSteps = [
-  ["videoCall", "Free intro call", "Thirty minutes to understand your goals, constraints and budget."],
-  ["plan", "Written plan and price", "A clear scope, timescale and price, agreed before work begins."],
-  ["code", "Build and test together", "Regular demonstrations on your real content, with a person always in charge of AI."],
+  [
+    "videoCall",
+    "Free intro call",
+    "Thirty minutes to understand your goals, constraints and budget.",
+  ],
+  [
+    "plan",
+    "Written plan and price",
+    "A clear scope, timescale and price, agreed before work begins.",
+  ],
+  [
+    "code",
+    "Build and test together",
+    "Regular demonstrations on your real content, with a person always in charge of AI.",
+  ],
   ["launch", "Launch and support", "Go-live, handover and ongoing support whenever you want it."],
 ];
 

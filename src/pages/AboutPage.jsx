@@ -1,4 +1,4 @@
-import { CTA, HeadingLines, Icon, PageHero, SectionTitle } from "../components/SiteComponents.jsx";
+import { CTA, Icon, PageHero, SectionTitle } from "../components/SiteComponents.jsx";
 import { InfoDisclosure, ServiceAreaBand } from "../components/HomeSections.jsx";
 import WorkflowCircuit from "../components/WorkflowCircuit.jsx";
 import ResponsiveDetails from "../components/ResponsiveDetails.jsx";
@@ -57,9 +57,7 @@ const AboutPage = () => (
     <section className="section">
       <div className="container split">
         <div>
-          <h2 className="section-title">
-            <HeadingLines accent="grounded in delivery">Engineering experience</HeadingLines>
-          </h2>
+          <h2 className="section-title">Work directly with our engineers</h2>
           <p>
             ClaireTech combines more than 15 years of full-stack software delivery with a
             first-class honours degree in Computer Science. Our experience spans production
@@ -72,18 +70,17 @@ const AboutPage = () => (
           <p>
             Our software work includes React applications, Java and Spring Boot services, desktop
             utilities, APIs and data pipelines. We connect systems that need to share information
-            and modernise legacy Java applications in careful stages. Delivery can include
-            automated testing, CI/CD and deployment to Azure, AWS or hosting agreed with you. We
-            focus on building software that is understandable, dependable and practical to run
-            after launch.
+            and modernise legacy Java applications in careful stages. Delivery can include automated
+            testing, CI/CD and deployment to Azure, AWS or hosting agreed with you. We focus on
+            building software that is understandable, dependable and practical to run after launch.
           </p>
           <p>
             For AI projects, we start with a real task and a clear way to judge whether the result
-            helps. We build document search that links answers to their sources, automate
-            workflows while keeping people responsible for important decisions, and connect AI to
-            existing systems. Our experience includes retrieval-augmented generation, Spring AI,
-            MCP integrations and locally hosted language models for organisations that need data
-            to stay within their own environment.
+            helps. We build document search that links answers to their sources, automate workflows
+            while keeping people responsible for important decisions, and connect AI to existing
+            systems. Our experience includes retrieval-augmented generation, Spring AI, MCP
+            integrations and locally hosted language models for organisations that need data to stay
+            within their own environment.
           </p>
           <p>
             We take privacy, security and accountability seriously. We design around UK GDPR,
@@ -93,9 +90,9 @@ const AboutPage = () => (
           </p>
           <p>
             Our commitments are straightforward: scope, ownership, support and price are set out
-            before work begins; progress is shared as we build; and the finished work is tested
-            with you. At handover, you receive the code and documentation, with ongoing support
-            available on agreed terms. Your software, content and data remain under your control.
+            before work begins; progress is shared as we build; and the finished work is tested with
+            you. At handover, you receive the code and documentation, with ongoing support available
+            on agreed terms. Your software, content and data remain under your control.
           </p>
         </div>
         <div>

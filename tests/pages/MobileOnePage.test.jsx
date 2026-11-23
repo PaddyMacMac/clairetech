@@ -153,7 +153,7 @@ describe("Phone one-page navigation", () => {
       fireEvent.click(summary);
       expect(disclosure).not.toHaveAttribute("open");
     }
-    expect(document.getElementById("automation")).toHaveClass("consultancy-strip");
+    expect(document.getElementById("automation")).toHaveClass("application-service-card");
   });
 
   it("opens website assistant answers independently on phones", () => {

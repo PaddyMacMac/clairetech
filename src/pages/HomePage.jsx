@@ -22,13 +22,22 @@ import {
 import {
   HomeBand,
   InfoDisclosure,
+  ServiceAreaBand,
   TrustPoints,
 } from "../components/HomeSections.jsx";
 import { exampleProjects } from "../data/examples.jsx";
 
 const scenarios = [
-  ["mail", "Customer sends a request", "A short online form collects the job details, photos and postcode."],
-  ["ai", "AI summarises and drafts a reply", "Key facts are pulled out and a suggested response is prepared."],
+  [
+    "mail",
+    "Customer sends a request",
+    "A short online form collects the job details, photos and postcode.",
+  ],
+  [
+    "ai",
+    "AI summarises and drafts a reply",
+    "Key facts are pulled out and a suggested response is prepared.",
+  ],
   ["review", "Your team approves and sends", "A person checks every reply before it goes out."],
 ];
 
@@ -43,15 +52,25 @@ const HomePage = () => {
             <div className="hero-copy-panel">
               <HeroHeadingIntro icon="home">
                 <h1 className="hero-title">
-                  <HeadingLines accent="built around you.">AI, websites &amp; software</HeadingLines>
+                  <HeadingLines accent="built around you.">
+                    AI, websites &amp; software
+                  </HeadingLines>
                 </h1>
               </HeroHeadingIntro>
               <p className="hero-copy">
-                From Greater Manchester to the North West, North East and across the UK, we help SMEs,
-                sole traders, charities, NGOs and associations use AI with confidence, win more
-                online and replace manual work with software that fits.
+                From Greater Manchester to the North West, North East and across the UK, we help
+                SMEs, sole traders, charities, NGOs and associations use AI with confidence, win
+                more online and replace manual work with software that fits.
               </p>
               <TrustPoints items={trustPoints} />
+              <div className="hero-actions">
+                <Button to="/contact#intro" icon="chat">
+                  Talk to us
+                </Button>
+                <AppLink to="/#services" className="button button-outline">
+                  <Icon name="services" /> Our services
+                </AppLink>
+              </div>
             </div>
             <HeroOfficeScene scene="solutions" showOnMobile />
           </div>
@@ -60,10 +79,7 @@ const HomePage = () => {
 
       <section className="section services-section client-services" id="services">
         <div className="container">
-          <SectionTitle
-            title="AI, web & software"
-            accent="solutions we offer"
-          />
+          <SectionTitle title="AI, web & software" accent="solutions we offer" />
           <ResponsiveDetails className="client-details info-disclosure service-disclosure">
             <summary className="site-button">
               <Icon name="services" /> Services we offer
@@ -110,6 +126,7 @@ const HomePage = () => {
           variant="audience"
           label="Organisations we work with"
         />
+        <ServiceAreaBand />
       </HomeBand>
 
       <HomeBand
@@ -173,11 +190,7 @@ const HomePage = () => {
           </ResponsiveDetails>
         </div>
       </section>
-      <HomeBand
-        id="why-clairetech"
-        title="Experienced engineers."
-        accent="Straightforward terms."
-      >
+      <HomeBand id="why-clairetech" title="Experienced engineers." accent="Straightforward terms.">
         <InfoDisclosure
           icon="shield"
           summary="Why organisations choose ClaireTech"

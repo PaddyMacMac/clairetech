@@ -25,11 +25,7 @@ const websiteStandards = [
     "Fast on every device",
     "Lightweight pages that load quickly on phones, tablets and desktops.",
   ],
-  [
-    "key",
-    "Yours to keep",
-    "Your domain, content and code remain yours. There is no lock-in.",
-  ],
+  ["key", "Yours to keep", "Your domain, content and code remain yours. There is no lock-in."],
 ];
 
 const features = [

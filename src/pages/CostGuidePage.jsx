@@ -31,15 +31,15 @@ const CostGuidePage = () => (
         </p>
         <h2>What to check before hiring</h2>
         <p>
-          Ask what you’ll receive, who owns the code and data, how customer or supporter
-          information is handled and what support costs after launch. Agree how you’ll measure
-          savings or improvements before committing to a build.
+          Ask what you’ll receive, who owns the code and data, how customer or supporter information
+          is handled and what support costs after launch. Agree how you’ll measure savings or
+          improvements before committing to a build.
         </p>
         <h2>Budgeting as a charity or association</h2>
         <p>
           Start with the fixed-price Readiness Review so trustees and funders can see a clear,
-          costed plan. We state scope and price in writing, which makes reporting simple, and we
-          can break larger projects into stages that match your funding.
+          costed plan. We state scope and price in writing, which makes reporting simple, and we can
+          break larger projects into stages that match your funding.
         </p>
         <div className="actions">
           <Button to="/ai-consultancy#readiness" icon="calendar">
