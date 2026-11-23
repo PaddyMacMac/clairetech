@@ -26,52 +26,52 @@ export const BING_SITE_VERIFICATION = "";
 // or Google will cut them off in results.
 export const seoRoutes = {
   "/": {
-    title: `Website Design, Hosting & AI Consultancy | ${SITE_NAME}`,
-    description: `Website design, managed hosting, AI consultancy and custom software for businesses, organisations and charities across the UK. Based in Manchester.`,
+    title: `AI Consultancy, Websites & Software | ${SITE_NAME}`,
+    description: `Manchester AI consultancy, website design, hosting and custom software for SMEs, charities, NGOs and associations across Greater Manchester and the UK.`,
     name: "Home",
   },
   "/ai-consultancy": {
     title: `AI Consultancy at ${HOURLY_RATE} an Hour | ${SITE_NAME}`,
-    description: `Book one-to-one AI consultancy at ${HOURLY_RATE} an hour or an AI Readiness Review for ${READINESS_REVIEW_PRICE}. Get practical help with automation, AI tools and deployment.`,
+    description: `Practical AI consultancy at ${HOURLY_RATE} an hour, or a fixed-price AI Readiness Review for ${READINESS_REVIEW_PRICE}. For UK SMEs, charities, NGOs and associations.`,
     name: "AI Consultancy",
   },
   "/websites": {
     title: `Website Design & Managed Hosting | ${SITE_NAME}`,
-    description: `Managed website design and hosting from ${WEBSITE_PLAN_STARTING_PRICE} a month. Compare fixed-price five-page websites from ${FIXED_PRICE_WEBSITE_STARTING_PRICE} and hosted WordPress packages.`,
+    description: `Accessible, search-ready websites for UK SMEs, charities and associations. Managed hosting from ${WEBSITE_PLAN_STARTING_PRICE} a month, or fixed-price sites from ${FIXED_PRICE_WEBSITE_STARTING_PRICE}.`,
     name: "Websites",
   },
   "/applications": {
     title: `Custom Web & Desktop App Development | ${SITE_NAME}`,
     description:
-      "Custom web and desktop apps, customer portals and AI document assistants. Built with Java, Spring Boot and React. Get a written quote.",
+      "Custom web and desktop apps, customer and member portals and AI document assistants for UK organisations. Built with Java, Spring Boot and React.",
     name: "Applications",
   },
   "/examples": {
     title: `Website and Software Examples | ${SITE_NAME}`,
     description:
-      "Browse a selection of sample websites and try the support portal, SWAPI Explorer and website assistant demos.",
+      "See sample websites and try our support portal, SWAPI Explorer and AI website assistant demos. Examples of the websites and software we build.",
     name: "Examples",
   },
   "/about": {
-    title: `About Our Manchester Software Consultancy | ${SITE_NAME}`,
+    title: `About Our Manchester Software Studio | ${SITE_NAME}`,
     description:
-      "Manchester web design and software specialists for tradespeople, sole traders, takeaways, cafés, restaurants and independent businesses across the UK.",
+      "A Manchester software studio with over 15 years of full-stack engineering experience, helping UK businesses, charities and associations use AI and software.",
     name: "About",
   },
   "/faqs": {
     title: `FAQs: AI Consultancy, Websites & Pricing | ${SITE_NAME}`,
-    description: `Answers on ${HOURLY_RATE}-an-hour AI consultancy, website plans, the AI Pilot, UK GDPR and data privacy, ownership and ongoing support.`,
+    description: `Answers on ${HOURLY_RATE}-an-hour AI consultancy, website plans, the AI Pilot, UK GDPR and data privacy, charity budgets, ownership and ongoing support.`,
     name: "FAQs",
   },
   "/contact": {
     title: `Book a Free Intro Call | ${SITE_NAME}`,
     description:
-      "Request a free 30-minute call with ClaireTech about AI consultancy, a website or a custom application for your business.",
+      "Request a free 30-minute call with ClaireTech about AI consultancy, a website or custom software for your business, charity or association.",
     name: "Contact",
   },
   "/ai-consultancy-cost": {
     title: `How Much Does AI Consultancy Cost in the UK? | ${SITE_NAME}`,
-    description: `Compare hourly AI consultancy, a fixed-price readiness review and quoted development. See what affects cost and what to ask before hiring.`,
+    description: `Compare hourly AI consultancy at ${HOURLY_RATE}, a fixed-price readiness review and quoted development. See what affects cost and what to ask before hiring.`,
     name: "AI consultancy cost",
   },
   "/privacy": {
@@ -108,16 +108,23 @@ const organization = {
   email: SITE_EMAIL,
   telephone: BUSINESS_PHONE,
   description:
-    "Manchester software consultancy offering website design, managed hosting, AI consultancy and custom application development across the UK.",
+    "Manchester software studio offering AI consultancy, website design, managed hosting and custom application development to SMEs, charities, NGOs and associations across the UK.",
   address: {
     "@type": "PostalAddress",
     addressLocality: "Manchester",
     addressCountry: "GB",
   },
-  areaServed: { "@type": "Country", name: "United Kingdom" },
+  areaServed: [
+    { "@type": "AdministrativeArea", name: "Greater Manchester" },
+    { "@type": "AdministrativeArea", name: "North East England" },
+    { "@type": "Country", name: "United Kingdom" },
+  ],
   currenciesAccepted: "GBP",
   knowsAbout: [
     "AI consultancy",
+    "AI readiness",
+    "AI workflow automation",
+    "Private AI assistants",
     "Website design",
     "Managed website hosting",
     "Application development",
@@ -165,7 +172,7 @@ const consultancyService = {
   name: "AI consultancy",
   serviceType: "AI consultancy",
   description:
-    "One-to-one sessions with a developer to plan, build, host and fix your own AI-driven website or web application.",
+    "One-to-one sessions with experienced engineers to plan, build, host and fix your own AI-driven website or web application, plus fixed-price AI readiness reviews.",
   provider: { "@id": organizationId },
   areaServed: { "@type": "Country", name: "United Kingdom" },
   url: canonicalFor("/ai-consultancy"),

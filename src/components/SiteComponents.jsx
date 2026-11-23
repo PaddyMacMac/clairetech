@@ -160,7 +160,10 @@ export const Eyebrow = ({ children }) => (
 export const HeadingLines = ({ children, accent }) => (
   <span
     className={accent ? "heading-lines heading-lines-paired" : "heading-lines"}
-    style={{ "--heading-measure": Math.max(String(children).length, accent?.length ?? 0) }}
+    style={{
+      "--heading-measure": Math.max(String(children).length, accent?.length ?? 0),
+      "--heading-total": String(children).length + (accent?.length ?? 0) + 1,
+    }}
   >
     <span className="heading-line">{children}</span>{" "}
     {accent && <span className="heading-line heading-line-accent">{accent}</span>}
@@ -248,18 +251,23 @@ export const PageHero = ({ title, accent, text, children, className = "" }) => {
   );
 };
 
-export const CTA = () => (
+export const CTA = ({
+  title = "Ready to see what is possible?",
+  text = "In a free 30-minute call, we’ll listen to what is taking your time, explain your options in plain English and suggest a practical first step, with a price.",
+  action = "Book a free 30-minute call",
+  to = "/contact#intro",
+  icon = "videoCall",
+}) => (
   <section className="section client-cta">
     <div className="container">
       <div className="client-cta-panel">
         <div>
-          <h2 className="section-title">What would you like to improve?</h2>
-          <p>
-            In a free 30-minute call, we’ll talk through what’s taking your time and what a
-            practical first step would cost.
-          </p>
+          <h2 className="section-title">{title}</h2>
+          <p>{text}</p>
         </div>
-        <Button to="/contact#intro">Book a free 30-minute call</Button>
+        <Button to={to} icon={icon}>
+          {action}
+        </Button>
       </div>
     </div>
   </section>

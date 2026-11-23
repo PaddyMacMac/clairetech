@@ -8,27 +8,28 @@ import {
   HeroHeadingIntro,
   HeroOfficeScene,
   Icon,
+  SectionTitle,
 } from "../components/SiteComponents.jsx";
 import { AppLink } from "../routing/Router.jsx";
-import { offerings } from "../data/siteContent.jsx";
+import {
+  aiUseCases,
+  audiences,
+  offerings,
+  pillars,
+  processSteps,
+  trustPoints,
+} from "../data/siteContent.jsx";
+import {
+  HomeBand,
+  InfoDisclosure,
+  TrustPoints,
+} from "../components/HomeSections.jsx";
 import { exampleProjects } from "../data/examples.jsx";
 
 const scenarios = [
-  [
-    "mail",
-    "Handle quotes sooner",
-    "Collect postcodes, photos and job details in one form. Review a summary and draft reply before sending.",
-  ],
-  [
-    "documents",
-    "Find answers in your documents",
-    "Let staff ask questions about policies and check the source document.",
-  ],
-  [
-    "support",
-    "Keep support requests in view",
-    "Let customers submit support requests and track their status in one portal.",
-  ],
+  ["mail", "Customer sends a request", "A short online form collects the job details, photos and postcode."],
+  ["ai", "AI summarises and drafts a reply", "Key facts are pulled out and a suggested response is prepared."],
+  ["review", "Your team approves and sends", "A person checks every reply before it goes out."],
 ];
 
 const HomePage = () => {
@@ -42,13 +43,15 @@ const HomePage = () => {
             <div className="hero-copy-panel">
               <HeroHeadingIntro icon="home">
                 <h1 className="hero-title">
-                  <HeadingLines accent="Software that fits.">Websites that work.</HeadingLines>
+                  <HeadingLines accent="built around you.">AI, websites &amp; software</HeadingLines>
                 </h1>
               </HeroHeadingIntro>
               <p className="hero-copy">
-                Website design, managed hosting, custom applications and one-to-one AI consultancy
-                for businesses, organisations and charities across the UK.
+                From Greater Manchester to the North West, North East and across the UK, we help SMEs,
+                sole traders, charities, NGOs and associations use AI with confidence, win more
+                online and replace manual work with software that fits.
               </p>
+              <TrustPoints items={trustPoints} />
             </div>
             <HeroOfficeScene scene="solutions" showOnMobile />
           </div>
@@ -57,46 +60,82 @@ const HomePage = () => {
 
       <section className="section services-section client-services" id="services">
         <div className="container">
-          <h2 className="section-title">Our AI, website and software services</h2>
-          <div className="row g-3 service-grid">
-            {offerings.map((offer) => (
-              <div className="col-12 col-lg-4" key={offer.id}>
-                <ResponsiveDetails className="card service-card offer-card card-disclosure h-100">
-                  <summary className="card-heading client-service-heading">
-                    <h3>
+          <SectionTitle
+            title="AI, web & software"
+            accent="solutions we offer"
+          />
+          <ResponsiveDetails className="client-details info-disclosure service-disclosure">
+            <summary className="site-button">
+              <Icon name="services" /> Services we offer
+            </summary>
+            <div className="row g-3 service-grid">
+              {offerings.map((offer) => (
+                <div className="col-12 col-lg-4" key={offer.id}>
+                  <ResponsiveDetails className="card service-card offer-card card-disclosure h-100">
+                    <summary className="card-heading client-service-heading">
                       <span className="icon-box">
                         <Icon name={offer.icon} />
                       </span>
-                      {offer.title}
-                    </h3>
-                  </summary>
-                  <div className="card-body">
-                    <p className="offer-price">
-                      {offer.pricePrefix && <span>{offer.pricePrefix}</span>}
-                      <strong className={offer.period ? "offer-amount" : "offer-quote"}>
-                        {offer.price}
-                      </strong>
-                      {offer.period && <span>{offer.period}</span>}
-                    </p>
-                    <p>{offer.text}</p>
-                    <Button to={offer.to}>{offer.cta}</Button>
-                  </div>
-                </ResponsiveDetails>
-              </div>
-            ))}
-          </div>
+                      <h3>{offer.title}</h3>
+                    </summary>
+                    <div className="card-body">
+                      <p className="offer-price">
+                        {offer.pricePrefix && <span>{offer.pricePrefix}</span>}
+                        <strong className={offer.period ? "offer-amount" : "offer-quote"}>
+                          {offer.price}
+                        </strong>
+                        {offer.period && <span>{offer.period}</span>}
+                      </p>
+                      <p>{offer.text}</p>
+                      <Button to={offer.to}>{offer.cta}</Button>
+                    </div>
+                  </ResponsiveDetails>
+                </div>
+              ))}
+            </div>
+          </ResponsiveDetails>
         </div>
       </section>
+
+      <HomeBand
+        id="who-we-help"
+        title="Made for organisations"
+        accent="like yours"
+        text="Whether you are a sole trader, a growing business or a charity with a small team, we match the solution to your budget, skills and obligations."
+      >
+        <InfoDisclosure
+          icon="people"
+          summary="Organisations we work with"
+          items={audiences}
+          variant="audience"
+          label="Organisations we work with"
+        />
+      </HomeBand>
+
+      <HomeBand
+        id="ai-use-cases"
+        title="What AI can do"
+        accent="for your organisation"
+        text="Start with a problem worth solving. We help you choose the right use of AI, test it on real work and keep a person in charge."
+      >
+        <InfoDisclosure
+          icon="ai"
+          summary="Practical uses of AI"
+          items={aiUseCases}
+          variant="usecase"
+          label="Practical uses of AI"
+        />
+      </HomeBand>
 
       <section className="section client-use-cases">
         <div className="container client-use-case-layout">
           <div>
             <h2 className="section-title">
-              <HeadingLines>Examples of business automation</HeadingLines>
+              <HeadingLines>See it working</HeadingLines>
             </h2>
             <p>
-              Try the support portal demo to see how customers raise requests and staff track
-              replies.
+              Follow one enquiry from first message to approved reply, or try our support portal
+              demo to see requests raised, tracked and answered in one place.
             </p>
             <figure className="client-showcase">
               <div className="client-showcase-image">
@@ -110,7 +149,7 @@ const HomePage = () => {
               </div>
               <figcaption>
                 <AppLink to="/examples" className="showcase-link">
-                  <Icon name="webapp" /> Support portal demo <Icon name="forward" />
+                  <Icon name="webapp" /> Support portal demo
                 </AppLink>
               </figcaption>
             </figure>
@@ -119,6 +158,14 @@ const HomePage = () => {
             <summary className="site-button">
               <Icon name="flow" /> Example workflows
             </summary>
+            <div className="card-heading workflow-card-heading">
+              <h3>
+                <span className="icon-box">
+                  <Icon name="flow" />
+                </span>
+                Example Workflows
+              </h3>
+            </div>
             <WorkflowCircuit
               listLabel="Ways ClaireTech can help"
               steps={scenarios.map(([icon, label, text]) => ({ icon, label, text }))}
@@ -126,6 +173,35 @@ const HomePage = () => {
           </ResponsiveDetails>
         </div>
       </section>
+      <HomeBand
+        id="why-clairetech"
+        title="Experienced engineers."
+        accent="Straightforward terms."
+      >
+        <InfoDisclosure
+          icon="shield"
+          summary="Why organisations choose ClaireTech"
+          items={pillars}
+          variant="pillar"
+          label="Why organisations choose ClaireTech"
+        />
+      </HomeBand>
+
+      <HomeBand
+        id="how-we-work"
+        className="home-band-alt"
+        title="From first call"
+        accent="to go-live"
+      >
+        <InfoDisclosure
+          icon="plan"
+          summary="Our four-step process"
+          items={processSteps}
+          variant="usecase"
+          label="How a ClaireTech project works"
+          numbered
+        />
+      </HomeBand>
       <CTA />
     </>
   );

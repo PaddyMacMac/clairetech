@@ -6,7 +6,7 @@ const CostGuidePage = () => (
     <PageHero
       title="AI consultancy"
       accent="UK pricing guide"
-      text="Compare hourly advice, a fixed-price review and a custom build. See ClaireTech’s prices and what affects a project quote."
+      text="Compare hourly advice, a fixed-price review and a custom build, and see what affects a project quote. Prices are for SMEs, charities, NGOs and associations."
     />
     <section className="section">
       <div className="container prose">
@@ -31,12 +31,20 @@ const CostGuidePage = () => (
         </p>
         <h2>What to check before hiring</h2>
         <p>
-          Ask what you’ll receive, who owns the code and data, how customer information is handled
-          and what support costs after launch. Agree how you’ll measure savings or improvements
-          before committing to a build.
+          Ask what you’ll receive, who owns the code and data, how customer or supporter
+          information is handled and what support costs after launch. Agree how you’ll measure
+          savings or improvements before committing to a build.
+        </p>
+        <h2>Budgeting as a charity or association</h2>
+        <p>
+          Start with the fixed-price Readiness Review so trustees and funders can see a clear,
+          costed plan. We state scope and price in writing, which makes reporting simple, and we
+          can break larger projects into stages that match your funding.
         </p>
         <div className="actions">
-          <Button to="/ai-consultancy#readiness">Book a Readiness Review</Button>
+          <Button to="/ai-consultancy#readiness" icon="calendar">
+            Book a Readiness Review
+          </Button>
           <Button to="/contact">Discuss your project</Button>
         </div>
       </div>

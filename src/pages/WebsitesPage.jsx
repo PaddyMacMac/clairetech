@@ -1,5 +1,5 @@
 import { PackageGrid } from "../components/PageSections.jsx";
-import { Button, Icon, PageHero } from "../components/SiteComponents.jsx";
+import { Button, CTA, Icon, PageHero, SectionTitle } from "../components/SiteComponents.jsx";
 import { AppLink } from "../routing/Router.jsx";
 import ResponsiveDetails from "../components/ResponsiveDetails.jsx";
 import { fixedPriceWebsitePackages, websitePlans } from "../data/packages.jsx";
@@ -7,6 +7,30 @@ import {
   FIXED_PRICE_WEBSITE_STARTING_PRICE,
   WEBSITE_PLAN_STARTING_PRICE,
 } from "../data/siteContent.jsx";
+import { InfoDisclosure } from "../components/HomeSections.jsx";
+
+const websiteStandards = [
+  [
+    "compass",
+    "Found in search and AI answers",
+    "Clear structure, fast pages and the metadata that Google and AI assistants rely on.",
+  ],
+  [
+    "shield",
+    "Accessible and secure",
+    "Designed for everyone to use, with SSL, backups and security updates handled for you.",
+  ],
+  [
+    "launch",
+    "Fast on every device",
+    "Lightweight pages that load quickly on phones, tablets and desktops.",
+  ],
+  [
+    "key",
+    "Yours to keep",
+    "Your domain, content and code remain yours. There is no lock-in.",
+  ],
+];
 
 const features = [
   ["Pages", "Up to 5", "Up to 15", "Up to 15"],
@@ -36,7 +60,7 @@ const WebsitesPage = () => (
     <PageHero
       title="Website design"
       accent="and hosting"
-      text={`Managed plans start at ${WEBSITE_PLAN_STARTING_PRICE} a month and include a domain, SSL, backups, a contact form, basic SEO and support. Fixed-price websites start at ${FIXED_PRICE_WEBSITE_STARTING_PRICE}.`}
+      text={`Professional, accessible websites for SMEs, charities, associations and sole traders, with hosting, security and support included. From ${WEBSITE_PLAN_STARTING_PRICE} a month, or ${FIXED_PRICE_WEBSITE_STARTING_PRICE} fixed price.`}
     />
     <section className="section packages website-packages" id="plans">
       <div className="container">
@@ -44,7 +68,7 @@ const WebsitesPage = () => (
           id="monthly-plans"
           icon="calendar"
           title="Monthly website plans"
-          description="Compare page limits, business email, content updates and AI assistant features."
+          description="Every plan includes hosting, SSL, backups, a contact form and SEO. Compare pages, email and support."
           initiallyOpen
         >
           <div className="client-plan-comparison">
@@ -158,7 +182,7 @@ const WebsitesPage = () => (
             ))}
           </div>
         </PricingDisclosure>
-        <p>
+        <p className="website-help">
           Need help with a domain, email or an existing website?{" "}
           <AppLink to="/ai-consultancy#consultancy-topics">
             Get website hosting and deployment help
@@ -167,6 +191,29 @@ const WebsitesPage = () => (
         </p>
       </div>
     </section>
+    <section className="section home-band" id="website-standards">
+      <div className="container">
+        <SectionTitle
+          title="Built for today’s search,"
+          accent="and tomorrow’s AI"
+          text="Visitors now arrive from search engines and AI assistants. Every plan is built to be understood by both."
+        />
+        <InfoDisclosure
+          icon="web"
+          summary="Standards for every website"
+          items={websiteStandards}
+          variant="pillar"
+          label="Standards for every website"
+        />
+      </div>
+    </section>
+    <CTA
+      title="Not sure which plan fits?"
+      text="Tell us about your organisation. We’ll recommend the right option and confirm the price in writing."
+      action="Discuss your project"
+      to="/contact#enquiry"
+      icon="chat"
+    />
   </>
 );
 

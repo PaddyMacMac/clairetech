@@ -104,6 +104,17 @@ writing before work begins.
 
 ## AI consultancy
 
+### Who does ClaireTech work with, and where?
+
+ClaireTech works with small and medium-sized businesses, sole traders, charities,
+NGOs, associations, community groups, social enterprises and professional
+services. It is based in Manchester and works with clients across Greater
+Manchester, the North West, the North East and the UK. Work is online by
+default, with in-person meetings in Greater Manchester and the North East by
+arrangement. Charity and association projects can be staged and costed in
+writing to support trustee and funder reporting. Do not promise discounts or
+search rankings.
+
 ### How does hourly consultancy work?
 
 Consultancy costs **£65 per hour**, with no contract. The client sends an

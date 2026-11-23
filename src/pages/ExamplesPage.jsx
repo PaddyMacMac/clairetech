@@ -1,5 +1,5 @@
 import { exampleProjects, exampleWebsites, swapiProject } from "../data/examples.jsx";
-import { Button, Icon, PageHero } from "../components/SiteComponents.jsx";
+import { Button, CTA, Icon, PageHero } from "../components/SiteComponents.jsx";
 import { AppLink } from "../routing/Router.jsx";
 import ResponsiveDetails from "../components/ResponsiveDetails.jsx";
 
@@ -20,7 +20,7 @@ const answers = [
   ],
   [
     "Can you build a customer portal?",
-    "Yes. ClaireTech builds portals that give customers a place to submit requests and staff a shared queue. Try the support request portal on this page.",
+    "Yes. We build portals that give customers a place to submit requests and staff a shared queue. Try the support request portal on this page.",
     "/applications",
     "Applications",
     "webapp",
@@ -33,8 +33,8 @@ const AssistantPreview = () => (
       <Icon name="ai" /> Try a website assistant
     </summary>
     <p>
-      Explore three common questions to see prepared examples of how a website assistant could
-      answer a visitor, with links to the pages that support the answers.
+      See how an assistant on your own website could answer visitor questions, with a link to the
+      page behind every answer.
     </p>
     <div className="assistant-questions package-grid package-grid-3">
       {answers.map(([question, answer, url, source, icon]) => (
@@ -117,7 +117,7 @@ const ExamplesPage = () => (
     <PageHero
       title="Sample websites"
       accent="and software demos"
-      text="Browse a selection of sample websites and software demos. Try a support portal, SWAPI Explorer or a website assistant."
+      text="See the kind of work we do. Try a customer support portal, explore an interactive data app or ask a sample website assistant a question."
     />
     <section className="section" aria-labelledby="examples-list">
       <div className="container">
@@ -129,6 +129,13 @@ const ExamplesPage = () => (
         <ExampleGroup title="Websites" icon="web" examples={exampleWebsites} />
       </div>
     </section>
+    <CTA
+      title="Want something similar?"
+      text="Tell us what you need. We’ll recommend a sensible first step and agree scope and price in writing."
+      action="Discuss your project"
+      to="/contact#enquiry"
+      icon="chat"
+    />
   </>
 );
 

@@ -1,4 +1,5 @@
 import { useState } from "react";
+import { useRouter } from "../routing/Router.jsx";
 import { faqItems } from "../data/siteContent.jsx";
 import { HeadingLines, Icon, PageHero } from "../components/SiteComponents.jsx";
 
@@ -9,7 +10,24 @@ const faqGroups = [
 ];
 
 const FaqPage = () => {
+  const { isPhone } = useRouter();
+  // Phones: one answer open at a time, all closed to start.
+  // All answers start closed; larger screens can open answers independently.
   const [activeQuestion, setActiveQuestion] = useState(null);
+  const [collapsed, setCollapsed] = useState(() => new Set());
+  const isOpen = (question) => (isPhone ? activeQuestion === question : collapsed.has(question));
+  const toggle = (question) => {
+    if (isPhone) {
+      setActiveQuestion(activeQuestion === question ? null : question);
+      return;
+    }
+    setCollapsed((current) => {
+      const next = new Set(current);
+      if (next.has(question)) next.delete(question);
+      else next.add(question);
+      return next;
+    });
+  };
 
   return (
     <>
@@ -32,7 +50,7 @@ const FaqPage = () => {
                 {faqItems
                   .filter(([, , category]) => category === id)
                   .map(([question, answer, , questionIcon], index) => {
-                    const isActive = activeQuestion === question;
+                    const isActive = isOpen(question);
                     const panelId = `faq-${id}-${index}`;
                     const headingId = `faq-heading-${id}-${index}`;
 
@@ -45,7 +63,7 @@ const FaqPage = () => {
                             aria-expanded={isActive}
                             aria-controls={panelId}
                             id={headingId}
-                            onClick={() => setActiveQuestion(isActive ? null : question)}
+                            onClick={() => toggle(question)}
                           >
                             <Icon name={questionIcon} />
                             <span>{question}</span>

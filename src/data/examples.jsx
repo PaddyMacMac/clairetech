@@ -13,7 +13,7 @@ export const swapiProject = {
   image: "/assets/img/project-swapi.png",
   demo: "https://paddymacmac.github.io/swapi-explorer/",
   description:
-    "An interactive explorer with resource tabs, a jump-to selector and detailed views for characters, films, planets and starships.",
+    "A sample data app that shows how we turn a live data source into a fast, searchable tool, with tabs, a jump-to selector and detailed record views.",
 };
 
 export const exampleWebsites = [

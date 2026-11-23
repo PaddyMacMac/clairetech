@@ -48,7 +48,7 @@ export const Header = () => {
 
   return (
     <header className="header">
-      <div className="container navbar navbar-expand-xl nav" data-bs-theme="light">
+      <div className="container navbar navbar-expand-lg nav" data-bs-theme="light">
         <Brand />
         <div className="compact-nav-actions">
           <AppLink className="nav-pill compact-home" to="/" trackCurrent onClick={closeMenu}>
@@ -133,6 +133,9 @@ export const Footer = () => (
         <div className="footer-centre">
           <p className="footer-caption">
             AI Consultancy, Software Development, Web Design &amp; Hosting.
+          </p>
+          <p className="footer-regions">
+            Serving Greater Manchester, the North West, the North East and the whole of the UK.
           </p>
           <div className="footer-info">
             <span>Manchester, UK</span>

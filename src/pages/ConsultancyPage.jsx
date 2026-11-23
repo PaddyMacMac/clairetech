@@ -9,14 +9,38 @@ import {
 import WorkflowCircuit from "../components/WorkflowCircuit.jsx";
 import ResponsiveDetails from "../components/ResponsiveDetails.jsx";
 import { HOURLY_RATE, READINESS_REVIEW_PRICE } from "../data/siteContent.jsx";
+import { InfoDisclosure } from "../components/HomeSections.jsx";
+
+const safeguards = [
+  [
+    "review",
+    "People stay in charge",
+    "AI drafts and suggests. Your team approves anything that matters before it reaches a customer, member or funder.",
+  ],
+  [
+    "documents",
+    "Answers show their sources",
+    "Every answer links back to the document it came from, so staff can check it in seconds.",
+  ],
+  [
+    "key",
+    "Private when it needs to be",
+    "Where information is sensitive, assistants can run on a private model that you control.",
+  ],
+  [
+    "shield",
+    "Written staff policy",
+    "A clear one-page policy on which tools to use, what never to paste into them and who checks the output.",
+  ],
+];
 import { consultancySteps, consultancyTopics } from "../data/packages.jsx";
 
 const ConsultancyPage = () => (
   <>
     <PageHero
       title="AI consultancy"
-      accent="across the UK"
-      text={`Book one-to-one AI consultancy at ${HOURLY_RATE} an hour. Get help choosing AI tools, automating tasks, reviewing code or deploying a website or application.`}
+      accent="for UK organisations"
+      text={`Hands-on AI consultancy at ${HOURLY_RATE} an hour. We help SMEs, charities, NGOs and associations choose the right tools, automate routine work, build safely with AI and put the results live.`}
     />
 
     <section className="section" id="readiness">
@@ -27,15 +51,16 @@ const ConsultancyPage = () => (
             <HeadingLines accent="Fixed price, written plan.">AI Readiness Review.</HeadingLines>
           </h2>
           <p>
-            The {READINESS_REVIEW_PRICE} review includes a 90-minute session and a written plan for
-            your business. We credit the fee against an AI Pilot or build booked within 30 days.
+            For owners, directors and trustees who want a clear, safe starting point. The{" "}
+            {READINESS_REVIEW_PRICE} review includes a 90-minute session and a written plan for your
+            organisation. We credit the fee against an AI Pilot or build booked within 30 days.
           </p>
         </div>
         <ul className="checklist">
           {[
-            "Preparation using the workflow and tools you outline on the intro call",
-            "Three practical uses of AI for your business, ranked by effort and payoff",
-            "The risks to manage, including UK GDPR and customer data",
+            "Preparation based on the workflows and tools you outline on the intro call",
+            "Three practical uses of AI for your organisation, ranked by effort and payoff",
+            "The risks to manage, including UK GDPR and customer or supporter data",
             "A one-page AI usage policy for your staff",
             "A written plan within three working days",
           ].map((item) => (
@@ -56,11 +81,14 @@ const ConsultancyPage = () => (
             <HeadingLines accent="Book only what you need.">{HOURLY_RATE} an hour.</HeadingLines>
           </h2>
           <p>
-            Share your screen and work through a specific task with a developer. Pay for the hours
-            you use, with no contract.
+            Share your screen and work through a specific task with our engineers, whether that is
+            planning, building, reviewing or getting unstuck. Pay for the hours you use, with no
+            contract.
           </p>
           <div className="actions paired-actions">
-            <Button to="/contact#consultancy">Book AI consultancy</Button>
+            <Button to="/contact#consultancy" icon="calendar">
+              Book AI consultancy
+            </Button>
             <Button to="/ai-consultancy-cost">What does AI consultancy cost?</Button>
           </div>
         </div>
@@ -106,12 +134,29 @@ const ConsultancyPage = () => (
       </div>
     </section>
 
+    <section className="section home-band" id="responsible-ai">
+      <div className="container">
+        <SectionTitle
+          title="AI you can"
+          accent="stand behind"
+          text="Every engagement is built around the same four safeguards."
+        />
+        <InfoDisclosure
+          icon="shield"
+          summary="Our four AI safeguards"
+          items={safeguards}
+          variant="pillar"
+          label="Our AI safeguards"
+        />
+      </div>
+    </section>
+
     <section className="section">
       <div className="container">
         <SectionTitle
           label="WHEN YOU NEED MORE THAN ADVICE"
           title="Website design and software development"
-          text="Compare managed and fixed-price websites, or request a quote for a custom application."
+          text="Compare managed and fixed-price websites, or request a quote for a custom application built and supported by us."
         />
         <div className="actions paired-actions paired-actions-compact">
           <Button to="/websites">Compare website packages</Button>

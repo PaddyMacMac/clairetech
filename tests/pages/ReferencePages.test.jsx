@@ -178,7 +178,7 @@ describe("Reference redesign", () => {
   it("shows the About page's working approach and example", () => {
     mount("/about");
     expect(
-      screen.getByRole("heading", { name: "Work directly with our developers" }),
+      screen.getByRole("heading", { name: "Work directly with our engineers" }),
     ).toBeInTheDocument();
     expect(screen.queryByRole("link", { name: "Explore the examples" })).not.toBeInTheDocument();
   });
@@ -441,10 +441,11 @@ describe("Reference redesign", () => {
       name: "Can you redesign our existing website or keep our domain and email?",
     });
     const panel = document.getElementById(control.getAttribute("aria-controls"));
-    expect(panel).not.toBeVisible();
-    fireEvent.click(control);
     expect(control).toHaveAttribute("aria-expanded", "true");
     expect(panel).toBeVisible();
     expect(panel).toHaveAttribute("aria-labelledby", control.id);
+    fireEvent.click(control);
+    expect(control).toHaveAttribute("aria-expanded", "false");
+    expect(panel).not.toBeVisible();
   });
 });

@@ -355,9 +355,13 @@ const ContactPage = () => {
                 </h2>
               </summary>
               <ol className="list-group list-group-numbered list-group-flush">
-                <li className="list-group-item">We review your enquiry.</li>
-                <li className="list-group-item">We discuss what you need and the options.</li>
-                <li className="list-group-item">You receive a written scope and quote.</li>
+                <li className="list-group-item">We review your enquiry within one working day.</li>
+                <li className="list-group-item">
+                  We talk through what you need and the options, in plain English.
+                </li>
+                <li className="list-group-item">
+                  You receive a written scope and price, with no obligation.
+                </li>
               </ol>
             </ResponsiveDetails>
           </div>
