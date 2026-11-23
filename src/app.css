@@ -6681,13 +6681,6 @@ main .assistant-question-card .icon-box {
     height: 4.375rem;
     justify-self: start;
   }
-  #root main .client-services .section-title .heading-lines-paired {
-    display: flex;
-    flex-wrap: nowrap;
-    align-items: baseline;
-    gap: 0.25em;
-    white-space: nowrap;
-  }
 }
 .workflow-card-heading {
   display: none;
@@ -6865,15 +6858,21 @@ main .assistant-question-card .icon-box {
 }
 
 @media (max-width: 767.98px) {
-  #root main #who-we-help .section-title .heading-lines-paired,
-  #root main #ai-use-cases .section-title .heading-lines-paired {
-    display: flex;
-    flex-wrap: nowrap;
-    gap: 0.25em;
-    align-items: baseline;
-    white-space: nowrap;
-  }
   #root main :is(#who-we-help, #ai-use-cases) .section-title {
     max-width: 100%;
+  }
+}
+
+@media (max-width: 767.98px) {
+  #root main .section-title .heading-lines-paired {
+    display: block;
+    font-size: min(var(--section-title-size), 8cqi);
+    white-space: normal;
+  }
+
+  #root main .section-title .heading-lines > .heading-line {
+    white-space: normal;
+    text-wrap: pretty;
+    overflow-wrap: anywhere;
   }
 }
