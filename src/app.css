@@ -5896,9 +5896,17 @@ main .assistant-question-card .icon-box {
 /* Every page hero uses one responsive headline size. */
 #root main :is(.hero, .page-hero) :is(h1, h2).hero-title {
   font-size: var(--page-title-size);
+  font-family: "Space Grotesk", Arial, sans-serif;
   font-weight: 600;
   letter-spacing: -0.035em;
   line-height: 1.15;
+}
+#root
+  main
+  :is(.hero, .page-hero)
+  :is(h1, h2).hero-title
+  :is(.heading-lines, .heading-line, .heading-line-accent) {
+  font-family: "Space Grotesk", Arial, sans-serif;
 }
 #root main .hero-heading-intro > .hero-title {
   flex: 1;
@@ -6707,11 +6715,13 @@ main .assistant-question-card .icon-box {
   #root main .workflow-card-heading h3 {
     display: flex;
     align-items: center;
+    justify-content: center;
     gap: 0.75rem;
     margin: 0;
     color: var(--ct-ink);
     font-size: var(--card-title-size);
     line-height: 1.25;
+    text-align: center;
   }
   #root main .workflow-card-heading .icon-box {
     flex: 0 0 2.5rem;
@@ -6828,6 +6838,18 @@ main .assistant-question-card .icon-box {
   #root main #applications .application-service-grid {
     grid-template-columns: minmax(0, 1fr);
   }
+}
+#root main .about-story-heading {
+  margin: 1.35rem 0 0.55rem;
+  color: var(--ct-ink);
+  font-size: var(--card-title-size);
+  line-height: 1.25;
+}
+#root main .about-story-heading:first-child {
+  margin-top: 0;
+}
+#root main .about-story-heading:nth-of-type(even) {
+  color: #137764;
 }
 @media (min-width: 0px) {
   #root main .client-services .service-grid > div:nth-child(1) {

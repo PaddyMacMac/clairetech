@@ -1,4 +1,4 @@
-import { CTA, HeadingLines, Icon, PageHero, SectionTitle } from "../components/SiteComponents.jsx";
+import { CTA, Icon, PageHero, SectionTitle } from "../components/SiteComponents.jsx";
 import { InfoDisclosure, ServiceAreaBand } from "../components/HomeSections.jsx";
 import WorkflowCircuit from "../components/WorkflowCircuit.jsx";
 import ResponsiveDetails from "../components/ResponsiveDetails.jsx";
@@ -50,9 +50,9 @@ const principles = [
 const AboutPage = () => (
   <>
     <PageHero
-      title="A Manchester"
-      accent="software studio"
-      text="We help SMEs, sole traders, charities, NGOs and associations across Greater Manchester, the North East and the UK use AI, websites and custom software to do more with less."
+      title="Technology that works."
+      accent="Less admin. More impact."
+      text="We help SMEs, sole traders, charities, NGOs and associations across Greater Manchester, the North, the wider UK and Ireland get more from AI, websites and custom software, so you can spend less time on admin and more on what matters."
     />
     <section className="section">
       <div className="container">
@@ -60,51 +60,49 @@ const AboutPage = () => (
       </div>
       <div className="container split">
         <div>
-          <h2 className="section-title">
-            <HeadingLines accent="grounded in delivery">Engineering experience</HeadingLines>
-          </h2>
+          <h2 className="about-story-heading">Experience you can rely on</h2>
           <p>
-            ClaireTech combines more than 15 years of full-stack software delivery with a
-            first-class honours degree in Computer Science. Our experience spans production
-            platforms for telecoms, utilities, assessment and insurance, as well as practical
-            software for SMEs. It gives us a strong engineering foundation and the judgement to
-            choose an approach that fits the work, the people who will use it and the resources
-            available. You work directly with experienced engineers from the first conversation
-            through delivery and support.
+            ClaireTech brings more than 15 years of full-stack software delivery and a first-class
+            honours degree in Computer Science to every project. We've built production platforms
+            for telecoms, utilities, assessment and insurance, as well as practical software for
+            SMEs. You work directly with experienced engineers, from your first conversation through
+            to delivery and support.
           </p>
+          <h2 className="about-story-heading">Software built to last</h2>
           <p>
-            Our software work includes React applications, Java and Spring Boot services, desktop
-            utilities, APIs and data pipelines. We connect systems that need to share information
-            and modernise legacy Java applications in careful stages. Delivery can include automated
-            testing, CI/CD and deployment to Azure, AWS or hosting agreed with you. We focus on
-            building software that is understandable, dependable and practical to run after launch.
+            We build websites, React applications, Java and Spring Boot services, APIs, data
+            pipelines and desktop tools. We connect systems that need to share information and
+            modernise legacy applications in careful stages. Everything is tested and deployed to
+            Azure, AWS or hosting agreed with you, and built to be easy to run long after launch.
           </p>
+          <h2 className="about-story-heading">AI that starts with a real task</h2>
           <p>
-            For AI projects, we start with a real task and a clear way to judge whether the result
-            helps. We build document search that links answers to their sources, automate workflows
-            while keeping people responsible for important decisions, and connect AI to existing
-            systems. Our experience includes retrieval-augmented generation, Spring AI, MCP
-            integrations and locally hosted language models for organisations that need data to stay
-            within their own environment.
+            We start with a real problem and a clear way to tell whether the result helps. That
+            might be document search that links answers back to their sources, workflows that take
+            care of the routine while your people keep the important decisions, or AI connected to
+            the systems you already use. Where data needs to stay in-house, we can use locally
+            hosted language models.
           </p>
+          <h2 className="about-story-heading">Privacy, security and accountability</h2>
           <p>
-            We take privacy, security and accountability seriously. We design around UK GDPR,
-            discuss data and access requirements before connecting systems, and explain the limits
-            and risks of an approach in plain English. AI is there to assist your team; a person
-            remains responsible for decisions that matter.
-          </p>
-          <p>
-            Our commitments are straightforward: scope, ownership, support and price are set out
-            before work begins; progress is shared as we build; and the finished work is tested with
-            you. At handover, you receive the code and documentation, with ongoing support available
-            on agreed terms. Your software, content and data remain under your control.
+            We design around UK GDPR, agree data and access requirements before connecting anything,
+            and explain risks and limits in plain English. AI is there to assist your team, and a
+            person always stays accountable for the decisions that matter.
           </p>
         </div>
         <div>
-          <ResponsiveDetails className="client-details">
+          <ResponsiveDetails className="client-details workflow-disclosure about-tech-disclosure">
             <summary className="site-button">
-              <Icon name="frontendDevices" /> Technology we work with
+              <Icon name="frontendDevices" /> Technologies we work with
             </summary>
+            <div className="card-heading workflow-card-heading">
+              <h3>
+                <span className="icon-box">
+                  <Icon name="frontendDevices" />
+                </span>
+                Technologies we work with
+              </h3>
+            </div>
             <div className="about-principles-circuit">
               <WorkflowCircuit
                 listLabel="Technologies ClaireTech works with"

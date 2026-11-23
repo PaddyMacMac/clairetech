@@ -53,9 +53,9 @@ export const seoRoutes = {
     name: "Examples",
   },
   "/about": {
-    title: `About Our Manchester Software Studio | ${SITE_NAME}`,
+    title: `About ClaireTech | Manchester Software Studio`,
     description:
-      "A Manchester software studio with over 15 years of full-stack engineering experience, helping UK businesses, charities and associations use AI and software.",
+      "Manchester software studio with 15+ years of engineering experience, building AI, websites and custom software for UK businesses, charities and associations.",
     name: "About",
   },
   "/faqs": {

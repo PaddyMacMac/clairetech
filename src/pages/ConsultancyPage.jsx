@@ -93,10 +93,18 @@ const ConsultancyPage = () => (
           </div>
         </div>
         <div className="consultancy-session-circuit">
-          <ResponsiveDetails className="client-details workflow-disclosure">
+          <ResponsiveDetails className="client-details workflow-disclosure consultancy-workflow-disclosure">
             <summary className="site-button">
-              <Icon name="flow" /> How a session works
+              <Icon name="flow" /> Example Workflows
             </summary>
+            <div className="card-heading workflow-card-heading">
+              <h3>
+                <span className="icon-box">
+                  <Icon name="flow" />
+                </span>
+                Example Workflows
+              </h3>
+            </div>
             <WorkflowCircuit listLabel="AI consultancy session steps" steps={consultancySteps} />
           </ResponsiveDetails>
         </div>
