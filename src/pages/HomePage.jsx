@@ -10,7 +10,7 @@ import {
   Icon,
   SectionTitle,
 } from "../components/SiteComponents.jsx";
-import { AppLink } from "../routing/Router.jsx";
+import { AppLink, useRouter } from "../routing/Router.jsx";
 import {
   aiUseCases,
   audiences,
@@ -38,6 +38,11 @@ const scenarios = [
 
 const HomePage = () => {
   const [portal] = exampleProjects;
+  const { isPhone } = useRouter();
+  const Disclosure = isPhone ? ResponsiveDetails : "div";
+  const OfferCard = isPhone ? ResponsiveDetails : "div";
+  const CardHeading = isPhone ? "summary" : "div";
+  const offerDisclosureProps = isPhone ? { initiallyOpen: false } : {};
 
   return (
     <>
@@ -51,11 +56,13 @@ const HomePage = () => {
                 </h1>
               </HeroHeadingIntro>
               <p className="hero-copy">
-                We design and build websites and software, and help SMEs, sole traders, charities
-                and associations use AI with confidence, win more online and replace manual work
-                with software that fits.
+                We build practical AI, smart websites and custom apps that win you more customers
+                and take the busywork off your plate.
                 <br />
-                <em>Based in Manchester, serving clients across the UK.</em>
+                <em>
+                  Based in Manchester, serving businesses, charities and associations across the UK
+                  and Ireland.
+                </em>
               </p>
               <TrustPoints items={trustPoints} />
             </div>
@@ -67,20 +74,25 @@ const HomePage = () => {
       <section className="section services-section client-services" id="services">
         <div className="container">
           <SectionTitle title="AI, web & software" accent="solutions we offer" />
-          <ResponsiveDetails className="client-details info-disclosure service-disclosure">
-            <summary className="site-button">
-              <Icon name="services" /> Services we offer
-            </summary>
+          <Disclosure className="client-details info-disclosure service-disclosure">
+            {isPhone && (
+              <summary className="site-button service-disclosure-toggle">
+                <Icon name="services" /> Services we offer
+              </summary>
+            )}
             <div className="row g-3 service-grid">
               {offerings.map((offer) => (
                 <div className="col-12 col-lg-4" key={offer.id}>
-                  <ResponsiveDetails className="card service-card offer-card card-disclosure h-100">
-                    <summary className="card-heading client-service-heading">
+                  <OfferCard
+                    {...offerDisclosureProps}
+                    className={`card service-card offer-card h-100${isPhone ? " card-disclosure offer-card-disclosure" : ""}`}
+                  >
+                    <CardHeading className="card-heading client-service-heading">
                       <span className="icon-box">
                         <Icon name={offer.icon} />
                       </span>
                       <h3>{offer.title}</h3>
-                    </summary>
+                    </CardHeading>
                     <div className="card-body">
                       <p className="offer-price">
                         {offer.pricePrefix && <span>{offer.pricePrefix}</span>}
@@ -92,11 +104,11 @@ const HomePage = () => {
                       <p>{offer.text}</p>
                       <Button to={offer.to}>{offer.cta}</Button>
                     </div>
-                  </ResponsiveDetails>
+                  </OfferCard>
                 </div>
               ))}
             </div>
-          </ResponsiveDetails>
+          </Disclosure>
         </div>
       </section>
 
@@ -132,7 +144,7 @@ const HomePage = () => {
 
       <section className="section client-use-cases">
         <div className="container client-use-case-layout">
-          <div>
+          <div className="client-demo-panel">
             <h2 className="section-title">
               <HeadingLines>See it working</HeadingLines>
             </h2>
@@ -157,23 +169,26 @@ const HomePage = () => {
               </figcaption>
             </figure>
           </div>
-          <ResponsiveDetails className="client-details workflow-disclosure">
-            <summary className="site-button">
-              <Icon name="flow" /> Example workflows
-            </summary>
-            <div className="card-heading workflow-card-heading">
-              <h3>
-                <span className="icon-box">
-                  <Icon name="flow" />
-                </span>
-                Example Workflows
-              </h3>
-            </div>
+          <Disclosure className="client-details workflow-disclosure">
+            {isPhone ? (
+              <summary className="site-button">
+                <Icon name="flow" /> Example workflows
+              </summary>
+            ) : (
+              <div className="card-heading workflow-card-heading">
+                <h3>
+                  <span className="icon-box">
+                    <Icon name="flow" />
+                  </span>
+                  Example Workflows
+                </h3>
+              </div>
+            )}
             <WorkflowCircuit
               listLabel="Ways ClaireTech can help"
               steps={scenarios.map(([icon, label, text]) => ({ icon, label, text }))}
             />
-          </ResponsiveDetails>
+          </Disclosure>
         </div>
       </section>
       <HomeBand id="why-clairetech" title="Experienced engineers." accent="Straightforward terms.">

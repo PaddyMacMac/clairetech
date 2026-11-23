@@ -5559,6 +5559,61 @@ main .assistant-question-card .icon-box {
   #root main .client-services {
     padding-block: 1.3rem;
   }
+  #root main .client-use-case-layout {
+    grid-template-columns: repeat(2, minmax(0, 1fr));
+    gap: clamp(1.25rem, 2.5vw, 2.25rem);
+    align-items: stretch;
+  }
+  #root main .client-demo-panel {
+    display: flex;
+    min-width: 0;
+    flex-direction: column;
+    padding: clamp(1.15rem, 2vw, 1.6rem);
+    border: 1px solid var(--ct-border);
+    border-radius: 1.25rem;
+    background: linear-gradient(145deg, #fff, var(--ct-wash));
+    box-shadow: 0 12px 30px -22px #17495355;
+  }
+  #root main .client-demo-panel .section-title {
+    margin-bottom: 0.55rem;
+  }
+  #root main .client-demo-panel > p {
+    max-width: 52ch;
+    margin-bottom: 1rem;
+    line-height: 1.55;
+  }
+  #root main .client-demo-panel .client-showcase {
+    display: flex;
+    width: 100%;
+    max-width: none;
+    flex: 1 1 auto;
+    flex-direction: column;
+    justify-content: flex-end;
+    margin-top: auto;
+    padding: 0;
+    border: 0;
+    background: transparent;
+    box-shadow: none;
+  }
+  #root main .client-demo-panel .client-showcase-image {
+    display: grid;
+    aspect-ratio: 16 / 10;
+    place-items: center;
+  }
+  #root main .client-demo-panel .client-showcase-image img {
+    width: 100%;
+    height: 100%;
+    object-fit: contain;
+  }
+  #root main .client-demo-panel .client-showcase figcaption {
+    padding: 0.8rem 0 0;
+  }
+  #root main .client-use-case-layout > .workflow-disclosure {
+    width: 100%;
+    height: auto;
+    justify-self: stretch;
+    align-self: start;
+  }
   #root main .client-showcase {
     width: min(100%, 30.5rem);
     justify-self: end;
@@ -5726,6 +5781,13 @@ main .assistant-question-card .icon-box {
 }
 #root .restored-home-hero .hero-copy {
   max-width: 58ch;
+}
+#root main .restored-home-hero .hero-copy-panel > * {
+  position: relative;
+  top: 2.75rem;
+}
+#root main .restored-home-hero .hero-copy-panel > .trust-points {
+  top: 1rem;
 }
 @media (min-width: 768px) {
   #root main > .section,
@@ -6442,6 +6504,24 @@ main .assistant-question-card .icon-box {
 #root main .info-disclosure > .info-grid {
   margin: 0.6rem 0.2rem 0.2rem;
 }
+#root main .service-disclosure-toggle {
+  gap: 0.4rem;
+  padding-inline: 2rem;
+}
+#root main .service-disclosure-toggle::after {
+  position: absolute;
+  inset-inline-end: 1rem;
+  width: 0.5rem;
+  height: 0.5rem;
+  border-right: 2px solid currentColor;
+  border-bottom: 2px solid currentColor;
+  content: "";
+  transform: translateY(-25%) rotate(45deg);
+  transition: transform 160ms ease;
+}
+#root main .service-disclosure[open] > .service-disclosure-toggle::after {
+  transform: translateY(15%) rotate(225deg);
+}
 
 /* ---- Service-area band ---------------------------------------------------------- */
 .service-area {
@@ -6674,36 +6754,19 @@ main .assistant-question-card .icon-box {
   }
 }
 @media (max-width: 767.98px) {
-  #root main .client-service-heading {
-    justify-content: flex-start;
-  }
-  #root main .client-service-heading h3 {
-    display: grid;
-    grid-template-columns: 4.375rem minmax(0, 1fr);
-    align-items: center;
-    gap: 0.9rem;
-    width: 100%;
-    padding-right: 2rem;
-    text-align: left;
-  }
-  #root main .client-service-heading h3 .icon-box {
-    width: 4.375rem;
-    height: 4.375rem;
-    justify-self: start;
-  }
   #root main .client-services .section-title .heading-lines-paired {
     display: flex;
-    flex-wrap: nowrap;
+    flex-wrap: wrap;
     align-items: baseline;
     gap: 0.25em;
-    white-space: nowrap;
+    white-space: normal;
   }
 }
 .workflow-card-heading {
   display: none;
 }
 @media (min-width: 768px) {
-  #root main .workflow-disclosure > summary {
+  #root main :is(.workflow-disclosure, .consultancy-topics-disclosure) > summary {
     display: none;
   }
   #root main .workflow-card-heading {
@@ -6739,21 +6802,22 @@ main .assistant-question-card .icon-box {
 #root main .service-card > .client-service-heading {
   display: flex;
   align-items: center;
-  justify-content: flex-start;
+  justify-content: center;
   gap: 0.8rem;
   width: 100%;
   padding: 1rem 1.1rem;
-  text-align: left !important;
+  text-align: center;
 }
 #root main .client-service-heading h3 {
-  flex: 1 1 auto;
+  display: block;
+  flex: 0 1 auto;
   min-width: 0;
   margin: 0;
-  padding-right: 2rem;
+  padding-right: 0;
   color: var(--service-card-accent, var(--ct-ink)) !important;
   font-size: var(--card-title-size);
   line-height: 1.25;
-  text-align: left;
+  text-align: center;
 }
 #root main .client-service-heading > .icon-box {
   flex: 0 0 2.75rem;
@@ -6762,6 +6826,72 @@ main .assistant-question-card .icon-box {
   border-color: var(--service-card-edge, var(--ct-border));
   background: var(--service-card-tint, var(--ct-button-background));
   color: var(--service-card-accent, var(--ct-accent));
+}
+@media (min-width: 768px) {
+  #root main .client-services .offer-card .card-body {
+    min-height: 0;
+    padding: 0.8rem 1rem 0.9rem;
+  }
+  #root main .client-services .offer-card .offer-price {
+    margin-bottom: 0.45rem;
+  }
+  #root main .client-services .offer-card .card-body > p:not(.offer-price) {
+    margin-bottom: 0.55rem;
+    line-height: 1.5;
+  }
+}
+@media (max-width: 767.98px) {
+  #root main .client-services .offer-card .card-body {
+    min-height: 0;
+    padding: 1rem 0.9rem 0.75rem;
+  }
+  #root main .client-services .offer-card .offer-price {
+    margin-bottom: 0.4rem;
+  }
+  #root main .client-services .offer-card .card-body > p:not(.offer-price) {
+    margin-bottom: 0.5rem;
+    line-height: 1.45;
+  }
+}
+#root main .client-services .offer-card {
+  display: flex;
+  flex-direction: column;
+  width: 100%;
+  height: 100%;
+  min-height: 0;
+}
+#root main .client-services .service-grid {
+  align-items: stretch;
+}
+#root main .client-services .service-grid > div {
+  display: flex;
+  align-items: stretch;
+}
+#root main .client-services .offer-card > .client-service-heading {
+  flex: 0 0 auto;
+  min-height: 0;
+  margin: 0;
+  padding: 0.65rem 1rem;
+}
+#root main .client-services .offer-card .card-body {
+  display: flex;
+  flex: 1 1 auto;
+  flex-direction: column;
+  align-items: flex-start;
+}
+#root main .client-services .offer-card .offer-price {
+  display: flex;
+  flex-wrap: wrap;
+  align-items: baseline;
+  gap: 0.15rem 0.3rem;
+  min-height: 0;
+  margin: 0 0 0.4rem;
+}
+#root main .client-services .offer-card .card-body > p:not(.offer-price) {
+  flex: 1 1 auto;
+}
+#root main .client-services .offer-card .card-body > :is(.button, .site-button) {
+  margin-top: auto;
 }
 #root main #applications .application-service-grid {
   display: grid;
@@ -6851,42 +6981,464 @@ main .assistant-question-card .icon-box {
 #root main .about-story-heading:nth-of-type(even) {
   color: #137764;
 }
-@media (min-width: 0px) {
-  #root main .client-services .service-grid > div:nth-child(1) {
-    --service-card-accent: #245b75;
-    --service-card-tint: var(--ct-tint-blue);
-    --service-card-edge: var(--ct-edge-blue);
+#root main :is(.about-tech-disclosure, .consultancy-workflow-disclosure) .workflow-circuit {
+  border: 0;
+  border-radius: 0;
+  background: transparent;
+  box-shadow: none;
+}
+#root main .workflow-disclosure .workflow-circuit {
+  width: 100%;
+  padding: 0;
+  border: 0;
+  border-radius: 0;
+  background: transparent;
+  box-shadow: none;
+}
+@media (min-width: 768px) {
+  #root main #responsible-ai .section-title {
+    font-size: var(--section-title-size);
+    line-height: 1.1;
   }
-  #root main .client-services .service-grid > div:nth-child(2) {
-    --service-card-accent: #55416f;
-    --service-card-tint: var(--ct-tint-purple);
-    --service-card-edge: var(--ct-edge-purple);
+  #root main .consultancy-topics-disclosure {
+    margin: 0;
+    padding: 0;
+    border: 0;
+    background: transparent;
+    box-shadow: none;
   }
-  #root main .client-services .service-grid > div:nth-child(3) {
-    --service-card-accent: #665020;
-    --service-card-tint: var(--ct-tint-amber);
-    --service-card-edge: var(--ct-edge-amber);
+  #root main .consultancy-topics-disclosure .workflow-card-heading {
+    margin: 0 0 0.75rem;
+    padding: 0;
+    border: 0;
+  }
+  #root main .consultancy-topics-disclosure > .consultancy-topics {
+    display: grid;
+    grid-template-columns: repeat(2, minmax(0, 1fr));
+    grid-auto-rows: 14rem;
+    gap: 0.75rem !important;
+    margin: 0;
+    align-content: start;
+    align-items: stretch;
+  }
+  #root main .consultancy-topics-disclosure > .consultancy-topics > [class*="col-"] {
+    width: auto;
+    max-width: none;
+    margin: 0;
+    padding: 0;
+  }
+  #root main .consultancy-topics-disclosure .consultancy-topic-card {
+    display: flex;
+    height: 14rem;
+    min-height: 14rem;
+    max-height: 14rem;
+    flex-direction: column;
+    overflow: hidden;
+  }
+  #root main .consultancy-topics-disclosure .consultancy-topic-card > .card-body {
+    flex: 1 1 auto;
+  }
+  #root main .consultancy-topics-disclosure .workflow-card-heading h3 {
+    display: block;
+    font-size: var(--section-title-size);
+    line-height: 1.1;
+    justify-content: flex-start;
+    text-align: left;
+    white-space: nowrap;
+  }
+  #root main .consultancy-topics-title .heading-line-accent {
+    color: var(--heading-accent, #137764);
+  }
+  #root main :is(.about-tech-disclosure, .consultancy-workflow-disclosure) {
+    padding: 0.75rem;
+  }
+  #root main :is(.about-tech-disclosure, .consultancy-workflow-disclosure) .workflow-card-heading {
+    margin: -0.75rem -0.75rem 0.75rem;
+    padding: 0.75rem;
+  }
+  #root main :is(.about-tech-disclosure, .consultancy-workflow-disclosure) .workflow-circuit {
+    padding: 0.5rem;
+  }
+  #root main #consultancy-topics .consultancy-topics .service-card .card-top.card-heading {
+    display: flex;
+    min-height: 4.5rem;
+    align-items: center;
+    margin: 0;
+    padding: 0.85rem 1rem 0.65rem;
+    border-bottom-color: var(--plan-edge);
+  }
+  #root main #consultancy-topics .consultancy-topics .service-card .card-top h3 {
+    color: var(--plan-accent);
+    font-size: var(--card-title-size);
+    line-height: 1.25;
+  }
+  #root main #consultancy-topics .consultancy-topics .service-card .card-top .icon-box {
+    flex: 0 0 2.6rem;
+    width: 2.6rem;
+    height: 2.6rem;
+    border-color: var(--plan-edge);
+    background: #ffffffb8;
+    color: var(--plan-accent);
+  }
+  #root main #consultancy-topics .consultancy-topics .service-card .card-body {
+    min-height: 0;
+    padding: 0.8rem 1rem 1rem;
+  }
+  #root main #consultancy-topics .consultancy-topics .service-card .card-body p {
+    margin: 0;
+    color: var(--ct-ink);
+    line-height: 1.5;
+  }
+}
+@media (min-width: 992px) {
+  #root main .consultancy-topics-disclosure > .consultancy-topics {
+    grid-template-columns: repeat(3, minmax(0, 1fr));
+  }
+}
+#root main .consultancy-topic-desktop-heading {
+  display: none;
+}
+@media (min-width: 768px) {
+  #root main .consultancy-topic-card > summary {
+    display: none;
+  }
+  #root main .consultancy-topic-card > .consultancy-topic-desktop-heading {
+    display: flex;
+    cursor: default;
+  }
+}
+@media (max-width: 767.98px) {
+  #root main .consultancy-topics-disclosure > .consultancy-topics {
+    --bs-gutter-y: 0;
+    margin-top: 0.6rem;
+    row-gap: 0.75rem;
+  }
+  #root main .consultancy-topics-disclosure > .consultancy-topics-toggle {
+    justify-content: flex-start;
+    gap: 0.75rem;
+    padding-inline: 1rem 2.25rem;
+    font-size: var(--control-text-size);
+    line-height: 1.25;
+    text-align: left;
+  }
+  #root main .consultancy-topics-toggle .heading-line-accent {
+    color: var(--heading-accent, #137764);
+  }
+  #root main .consultancy-topics-disclosure > .consultancy-topics-toggle::after {
+    position: absolute;
+    inset-inline-end: 1rem;
+    width: 0.5rem;
+    height: 0.5rem;
+    border-right: 2px solid currentColor;
+    border-bottom: 2px solid currentColor;
+    content: "";
+    transform: translateY(-25%) rotate(45deg);
+    transition: transform 160ms ease;
+  }
+  #root main .consultancy-topics-disclosure[open] > .consultancy-topics-toggle::after {
+    transform: translateY(15%) rotate(225deg);
+  }
+  #root main #consultancy-topics .consultancy-topics .service-card .card-top.card-heading {
+    justify-content: flex-start;
+    margin: 0;
+    min-height: 4.25rem;
+    padding: 0.65rem 2.25rem 0.65rem 1rem;
+    border-bottom-color: var(--plan-edge);
+  }
+  #root main #consultancy-topics .consultancy-topics .service-card .card-top h3 {
+    display: grid;
+    grid-template-columns: 2.4rem minmax(0, 1fr);
+    align-items: center;
+    justify-content: initial;
+    gap: 0.75rem;
+    width: 100%;
+    color: var(--plan-accent);
+    font-size: var(--card-title-size);
+    line-height: 1.25;
+    text-align: left;
+  }
+  #root main #consultancy-topics .consultancy-topics .service-card .card-top .icon-box {
+    flex: 0 0 2.4rem;
+    width: 2.4rem;
+    height: 2.4rem;
+    border-color: var(--plan-edge);
+    background: #ffffffb8;
+    color: var(--plan-accent);
+  }
+  #root main #consultancy-topics .consultancy-topics .service-card .card-body {
+    min-height: 0;
+    padding: 0.75rem 0.85rem 0.9rem;
+  }
+  #root main #consultancy-topics .consultancy-topics .service-card .card-body p {
+    margin: 0;
+    color: var(--ct-ink);
+    line-height: 1.5;
+  }
+}
+#root main .consultancy-topic-card .card-top h3 {
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  gap: 0.75rem;
+  text-align: center;
+}
+#root main .consultancy-topic-card .card-top.card-heading {
+  justify-content: center;
+}
+#root main .client-services .service-grid > div:nth-child(1) {
+  --service-card-accent: #245b75;
+  --service-card-tint: var(--ct-tint-blue);
+  --service-card-edge: var(--ct-edge-blue);
+}
+#root main .client-services .service-grid > div:nth-child(2) {
+  --service-card-accent: #55416f;
+  --service-card-tint: var(--ct-tint-purple);
+  --service-card-edge: var(--ct-edge-purple);
+}
+#root main .client-services .service-grid > div:nth-child(3) {
+  --service-card-accent: #665020;
+  --service-card-tint: var(--ct-tint-amber);
+  --service-card-edge: var(--ct-edge-amber);
+}
+@media (max-width: 767.98px) {
+  #root main .client-services .service-grid {
+    --bs-gutter-y: 0;
+    margin-top: 0.6rem;
+    row-gap: 0.75rem;
+  }
+  #root main .client-services .offer-card > .client-service-heading {
+    display: flex;
+    align-items: center;
+    justify-content: flex-start;
+    gap: 0.5rem;
+    min-height: 4.25rem;
+    padding: 0.65rem 2.25rem 0.65rem 1rem;
+    text-align: left;
+  }
+  #root main .client-services .offer-card > .client-service-heading h3 {
+    flex: 1 1 auto;
+    min-width: 0;
+    justify-content: flex-start;
+    text-align: left;
   }
 }
 @media (min-width: 768px) {
-  #root main .restored-home-hero .hero-copy {
-    margin-bottom: 0.45rem;
+  #root main .client-services > .container > .section-heading {
+    margin-bottom: 0.4rem;
   }
-  #root main .restored-home-hero .trust-points {
-    padding-top: 0.4rem;
+  #root main .client-services > .container > .section-heading h2 {
+    margin-bottom: 0;
+  }
+  #root main .client-services > .container > .service-disclosure {
+    margin-block: 0;
+  }
+  #root main .client-services .service-grid {
+    margin-top: 0;
+  }
+}
+
+@media (min-width: 992px) {
+}
+
+/* Keep the home hero image and text panel aligned. */
+@media (min-width: 992px) {
+  #root main .restored-home-hero :is(.hero-copy-panel, .hero-office-scene) {
+    aspect-ratio: 16 / 9;
+    min-height: 0;
+  }
+  #root main .restored-home-hero .hero-copy-panel {
+    display: flex;
+    flex-direction: column;
+    justify-content: flex-start;
+    padding-bottom: 0.4rem;
+  }
+  #root main .restored-home-hero .hero-office-scene {
+    position: relative;
+    height: auto;
+    min-width: 0;
+    overflow: hidden;
+  }
+  #root main .restored-home-hero .hero-office-scene img {
+    position: absolute;
+    inset: 0;
+    width: 100%;
+    height: 100%;
+    aspect-ratio: auto;
+    object-fit: contain;
+  }
+}
+
+@media (max-width: 991.98px) {
+  #root main .restored-home-hero .hero-content {
+    grid-template-columns: minmax(0, 1fr);
+    align-items: stretch;
+    gap: clamp(0.75rem, 3vw, 1.5rem);
+  }
+  #root main .restored-home-hero .hero-copy-panel {
+    aspect-ratio: auto;
+    min-height: 0;
+  }
+  #root main .restored-home-hero .hero-office-scene {
+    position: relative;
+    width: 100%;
+    max-width: none;
+    aspect-ratio: auto;
+  }
+  #root main .restored-home-hero .hero-office-scene img {
+    position: static;
+    display: block;
+    width: 100%;
+    height: auto;
+    aspect-ratio: auto;
+    object-fit: contain;
   }
 }
 
 @media (max-width: 767.98px) {
+  #root
+    main
+    :is(#how-we-work, #responsible-ai, #our-principles)
+    .section-title
+    .heading-lines-paired {
+    display: flex;
+    flex-wrap: nowrap;
+    align-items: baseline;
+    gap: 0.18em;
+    width: max-content;
+    white-space: nowrap;
+  }
+  #root
+    main
+    :is(#how-we-work, #responsible-ai, #our-principles)
+    .section-title
+    .heading-lines-paired
+    > .heading-line {
+    display: inline;
+    white-space: nowrap;
+  }
   #root main #who-we-help .section-title .heading-lines-paired,
   #root main #ai-use-cases .section-title .heading-lines-paired {
     display: flex;
-    flex-wrap: nowrap;
+    flex-wrap: wrap;
     gap: 0.25em;
     align-items: baseline;
-    white-space: nowrap;
+    white-space: normal;
   }
   #root main :is(#who-we-help, #ai-use-cases) .section-title {
     max-width: 100%;
+  }
+}
+@media (min-width: 360px) and (max-width: 379.98px) {
+  #root main #our-principles .section-title .heading-lines-paired {
+    transform: scaleX(0.82);
+    transform-origin: left center;
+  }
+}
+@media (min-width: 380px) and (max-width: 419.98px) {
+  #root main #our-principles .section-title .heading-lines-paired {
+    transform: scaleX(0.87);
+    transform-origin: left center;
+  }
+}
+@media (min-width: 420px) and (max-width: 439.98px) {
+  #root main #our-principles .section-title .heading-lines-paired {
+    transform: scaleX(0.92);
+    transform-origin: left center;
+  }
+}
+@media (max-width: 359.98px) {
+  #root main :is(#how-we-work, #responsible-ai) .section-title .heading-lines-paired {
+    transform: scaleX(0.96);
+    transform-origin: left center;
+  }
+  #root main #our-principles .section-title .heading-lines-paired {
+    transform: scaleX(0.73);
+    transform-origin: left center;
+  }
+}
+
+@media (hover: hover) and (pointer: fine) {
+  #root main :is(.card, .info-card, .package, .project) {
+    transition:
+      transform 180ms ease,
+      border-color 180ms ease,
+      box-shadow 180ms ease;
+  }
+  #root main :is(.card, .info-card, .package, .project):hover {
+    transform: translateY(-2px);
+    border-color: #8fbac1;
+    box-shadow: 0 10px 26px #2b5b6310;
+  }
+}
+
+@media (prefers-reduced-motion: reduce) {
+  #root main :is(.card, .info-card, .package, .project) {
+    transition: none;
+  }
+  #root main :is(.card, .info-card, .package, .project):hover {
+    transform: none;
+  }
+}
+
+/* Restore the home hero layout from before the recent sizing changes. */
+@media (min-width: 992px) {
+  #root main .restored-home-hero .hero-content {
+    grid-template-columns: repeat(2, minmax(0, 1fr));
+    align-items: center;
+    gap: 30px;
+  }
+  #root .restored-home-hero :is(.hero-copy-panel, .hero-office-scene) {
+    align-self: stretch;
+    aspect-ratio: 16 / 9;
+  }
+  #root main .restored-home-hero .hero-copy-panel {
+    justify-content: center;
+    padding: clamp(1rem, 2.5vw, 2rem);
+  }
+  #root main .restored-home-hero .hero-copy-panel > * {
+    position: relative;
+    top: 2.75rem;
+    transform: none;
+  }
+  #root main .restored-home-hero .hero-office-scene img {
+    position: absolute;
+    inset: 0;
+    width: 100%;
+    height: 100%;
+    object-fit: cover;
+  }
+}
+
+@media (min-width: 992px) and (max-width: 1000px) {
+  #root main .restored-home-hero .hero-content {
+    grid-template-columns: repeat(2, minmax(0, 1fr));
+    align-items: center;
+    gap: 22px;
+  }
+}
+
+@media (max-width: 991.98px) {
+  #root main .restored-home-hero .hero-content {
+    grid-template-columns: minmax(0, 1fr);
+    gap: 22px;
+  }
+}
+
+@media (max-width: 800px) {
+  #root main .restored-home-hero .hero-content {
+    gap: 24px;
+  }
+}
+
+@media (max-width: 767.98px) {
+  #root main .restored-home-hero .hero-content {
+    gap: 0.5rem;
+  }
+  #root main .restored-home-hero .hero-office-scene img {
+    position: static;
+    width: 100%;
+    height: auto;
+    aspect-ratio: 16 / 9;
+    object-fit: cover;
   }
 }

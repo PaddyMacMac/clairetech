@@ -56,8 +56,6 @@ export const offerings = [
 
 // Hero reassurance points: each one is a commitment we can stand behind.
 export const trustPoints = [
-  ["code", "15+ years’ experience"],
-  ["shield", "UK GDPR-aware design"],
   ["calculator", "Fixed scope and price"],
   ["key", "You own your code"],
 ];
