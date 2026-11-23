@@ -5095,9 +5095,7 @@ main .assistant-question-card .icon-box {
   }
 
   .header .navlinks .nav-contact {
-    margin: 0.25rem 0 0;
-    background: var(--ct-button-background);
-    border-color: var(--ct-border);
+    margin: 0;
   }
 }
 @media (max-width: 991.98px) {
