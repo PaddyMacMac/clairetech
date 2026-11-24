@@ -69,10 +69,21 @@ Use Node.js 24, then run:
 ```sh
 npm ci
 npm run dev
-npm run format:check
-npm test
-npm run build
+npm run check
 ```
+
+`npm run check` runs the formatting check, tests and production build used by
+GitHub Actions. To run these checks automatically before each push, enable the
+repository's hook once:
+
+```sh
+git config --local core.hooksPath .githooks
+```
+
+The hook requires a clean working tree and checks the currently checked-out
+commit. Commit or clear any other changes first, and check out the commit you
+want to push. A failed check blocks the push; GitHub Actions still runs its own
+checks after a successful push.
 
 Open `http://127.0.0.1:5173/` while `npm run dev` is running. Opening the source
 `index.html` directly does not run the React application. The source and Vite

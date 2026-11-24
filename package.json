@@ -9,6 +9,7 @@
     "preview": "vite preview --config vite.config.jsx --host 127.0.0.1 --port 4173 --strictPort",
     "format": "prettier --write .",
     "format:check": "prettier --check .",
+    "check": "npm run format:check && npm test && npm run build",
     "test": "vitest run --config vite.config.jsx",
     "test:watch": "vitest --config vite.config.jsx"
   },
