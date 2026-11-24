@@ -5783,11 +5783,18 @@ main .assistant-question-card .icon-box {
   max-width: 58ch;
 }
 #root main .restored-home-hero .hero-copy-panel > * {
-  position: relative;
-  top: 2.75rem;
+  position: static;
+  top: auto;
 }
 #root main .restored-home-hero .hero-copy-panel > .trust-points {
-  top: 1rem;
+  top: auto;
+}
+@media (min-width: 992px) {
+  #root main .restored-home-hero .hero-copy-panel > * {
+    position: static !important;
+    top: auto !important;
+    transform: none !important;
+  }
 }
 @media (min-width: 768px) {
   #root main > .section,
