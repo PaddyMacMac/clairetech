@@ -1,8 +1,10 @@
 import { createRoot, hydrateRoot } from "react-dom/client";
 import App from "./App.jsx";
 import { RouterProvider } from "./routing/Router.jsx";
-import "bootstrap/dist/css/bootstrap.min.css";
-import "./app.css";
+import "./styles/base.css";
+import "./styles/layout.css";
+import "./styles/components.css";
+import "./styles/pages.css";
 
 const root = document.getElementById("root");
 const app = (

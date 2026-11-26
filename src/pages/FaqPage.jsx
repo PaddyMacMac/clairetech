@@ -1,7 +1,8 @@
 import { useState } from "react";
-import { useRouter } from "../routing/Router.jsx";
+import { HeadingLines, PageHero } from "../components/SiteComponents.jsx";
+import { Icon } from "../components/Icon.jsx";
 import { faqItems } from "../data/siteContent.jsx";
-import { HeadingLines, Icon, PageHero } from "../components/SiteComponents.jsx";
+import { useRouter } from "../routing/Router.jsx";
 
 const faqGroups = [
   { id: "ai", title: "AI, automation", accent: "and consultancy", icon: "ai" },
@@ -11,56 +12,49 @@ const faqGroups = [
 
 const FaqPage = () => {
   const { isPhone } = useRouter();
-  // Phones: one answer open at a time, all closed to start.
-  // All answers start closed; larger screens can open answers independently.
-  const [activeQuestion, setActiveQuestion] = useState(null);
-  const [collapsed, setCollapsed] = useState(() => new Set());
-  const isOpen = (question) => (isPhone ? activeQuestion === question : collapsed.has(question));
-  const toggle = (question) => {
-    if (isPhone) {
-      setActiveQuestion(activeQuestion === question ? null : question);
-      return;
-    }
-    setCollapsed((current) => {
-      const next = new Set(current);
-      if (next.has(question)) next.delete(question);
-      else next.add(question);
+  // Every answer starts closed. Phones keep one open at a time.
+  const [openQuestions, setOpenQuestions] = useState(() => new Set());
+
+  const toggle = (question) =>
+    setOpenQuestions((current) => {
+      const next = new Set(isPhone ? [] : current);
+      if (!current.has(question)) next.add(question);
+      else next.delete(question);
       return next;
     });
-  };
 
   return (
     <>
       <PageHero
         title="Your questions."
         accent="Our answers."
-        text="Answers about AI consultancy, website design and hosting, application development, and ongoing support."
+        text="Answers about AI and automation, custom software, website design and hosting, pricing and ongoing support."
       />
       <section className="section">
         <div className="container faq-groups" id="service-questions">
           {faqGroups.map(({ id, title, accent, icon }) => (
             <section className="faq-group" aria-labelledby={`faq-group-${id}`} key={id}>
-              <h2 className="faq-group-title section-title" id={`faq-group-${id}`}>
+              <h2 className="section-title faq-group-title" id={`faq-group-${id}`}>
                 <span className="icon-box">
                   <Icon name={icon} />
                 </span>
                 <HeadingLines accent={accent}>{title}</HeadingLines>
               </h2>
-              <div className="faq-list accordion">
+              <div className="faq-list">
                 {faqItems
                   .filter(([, , category]) => category === id)
                   .map(([question, answer, , questionIcon], index) => {
-                    const isActive = isOpen(question);
+                    const isOpen = openQuestions.has(question);
                     const panelId = `faq-${id}-${index}`;
                     const headingId = `faq-heading-${id}-${index}`;
 
                     return (
-                      <div className="accordion-item" key={question}>
-                        <h3 className="accordion-header">
+                      <div className="faq-item" key={question}>
+                        <h3>
                           <button
-                            className={`accordion-button ${isActive ? "" : "collapsed"}`}
+                            className="faq-question"
                             type="button"
-                            aria-expanded={isActive}
+                            aria-expanded={isOpen}
                             aria-controls={panelId}
                             id={headingId}
                             onClick={() => toggle(question)}
@@ -73,10 +67,10 @@ const FaqPage = () => {
                           id={panelId}
                           role="region"
                           aria-labelledby={headingId}
-                          hidden={!isActive}
-                          className={`accordion-collapse collapse ${isActive ? "show" : ""}`}
+                          hidden={!isOpen}
+                          className="faq-answer"
                         >
-                          <div className="accordion-body">{answer}</div>
+                          {answer}
                         </div>
                       </div>
                     );

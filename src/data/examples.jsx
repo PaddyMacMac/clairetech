@@ -1,19 +1,17 @@
-export const exampleProjects = [
-  {
-    title: "Support request portal",
-    image: "/assets/img/project-tickets.png",
-    width: 1265,
-    height: 712,
-    demo: "https://calm-cliff-05a01740f.3.azurestaticapps.net/demo",
-  },
-];
+export const supportPortal = {
+  title: "Support request portal",
+  image: "/assets/img/project-tickets.png",
+  demo: "https://calm-cliff-05a01740f.3.azurestaticapps.net/demo",
+  description:
+    "A sample client portal built with sample data. Raise a request and track its status, then switch to the engineer view to see the shared queue and reply deadlines.",
+};
 
 export const swapiProject = {
   title: "SWAPI Explorer",
   image: "/assets/img/project-swapi.png",
   demo: "https://paddymacmac.github.io/swapi-explorer/",
   description:
-    "A sample data app that shows how we turn a live data source into a fast, searchable tool, with tabs, a jump-to selector and detailed record views.",
+    "A technical demo showing how we turn a live data source into a fast, searchable tool, with tabs, a jump-to selector and detailed record views.",
 };
 
 export const exampleWebsites = [

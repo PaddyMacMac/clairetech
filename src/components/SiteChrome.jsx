@@ -1,7 +1,7 @@
 import { useEffect, useRef, useState } from "react";
 import { AppLink, useRouter } from "../routing/Router.jsx";
 import { navigation, WHATSAPP_URL } from "../data/siteContent.jsx";
-import { Icon } from "./SiteComponents.jsx";
+import { Icon } from "./Icon.jsx";
 
 const Brand = () => (
   <AppLink to="/" className="brand" aria-label="ClaireTech.uk home">
@@ -13,7 +13,7 @@ const Brand = () => (
         Claire<span className="brand-tech">Tech</span>
         <span className="brand-dot">.uk</span>
       </span>
-      <small>AI CONSULTANCY · WEBSITES · APPS</small>
+      <small>AI · AUTOMATION · SOFTWARE · WEBSITES</small>
     </span>
   </AppLink>
 );
@@ -46,18 +46,16 @@ export const Header = () => {
     return () => window.removeEventListener("keydown", closeOnEscape);
   }, [open]);
 
+  const servicesActive = navigation.slice(0, 3).some(([to]) => to === path.split("#")[0]);
+
   return (
     <header className="header">
-      <div className="container navbar navbar-expand-lg nav" data-bs-theme="light">
+      <div className="container nav">
         <Brand />
         <div className="compact-nav-actions">
-          <AppLink className="nav-pill compact-home" to="/" trackCurrent onClick={closeMenu}>
-            <Icon name="home" />
-            Home
-          </AppLink>
           <button
             type="button"
-            className="menu navbar-toggler nav-pill"
+            className="menu-toggle nav-pill"
             aria-expanded={open}
             aria-controls="navigation"
             ref={menuButton}
@@ -69,15 +67,19 @@ export const Header = () => {
         </div>
         <nav
           id="navigation"
-          className={`collapse navbar-collapse navlinks ${open ? "show" : ""}`}
+          className={open ? "navlinks is-open" : "navlinks"}
           aria-label="Main navigation"
         >
-          <div className="navbar-nav">
+          <div className="navlinks-list">
             <AppLink className="nav-link menu-home" to="/" trackCurrent onClick={closeMenu}>
               <Icon name="home" />
               Home
             </AppLink>
-            <details className="services-menu" key={path + hash} ref={servicesMenu}>
+            <details
+              className={servicesActive ? "services-menu is-current" : "services-menu"}
+              key={path + hash}
+              ref={servicesMenu}
+            >
               <summary className="nav-link">
                 <Icon name="services" /> Services
               </summary>
@@ -102,12 +104,7 @@ export const Header = () => {
                 <span>{label}</span>
               </AppLink>
             ))}
-            <AppLink
-              className="nav-link nav-contact"
-              to="/contact"
-              trackCurrent
-              onClick={() => setOpen(false)}
-            >
+            <AppLink className="nav-link" to="/contact" trackCurrent onClick={() => setOpen(false)}>
               <Icon name="mail" />
               Contact
             </AppLink>
@@ -132,7 +129,7 @@ export const Footer = () => (
         </div>
         <div className="footer-centre">
           <p className="footer-caption">
-            AI Consultancy, Software Development, Web Design &amp; Hosting.
+            AI &amp; Automation, Custom Software, Websites &amp; Hosting.
           </p>
           <p className="footer-regions">
             Serving Greater Manchester, the North West, the North East and the whole of the UK.
@@ -144,11 +141,15 @@ export const Footer = () => (
           </div>
         </div>
         <div className="footer-meta">
-          <a className="site-button" href="mailto:info@clairetech.uk" aria-label="Email ClaireTech">
+          <a
+            className="button button-icon"
+            href="mailto:info@clairetech.uk"
+            aria-label="Email ClaireTech"
+          >
             <Icon name="mail" />
           </a>
           <a
-            className="site-button"
+            className="button button-icon"
             href={WHATSAPP_URL}
             target="_blank"
             rel="noopener noreferrer"

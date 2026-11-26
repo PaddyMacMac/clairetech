@@ -1,23 +1,28 @@
 # ClaireTech website
 
 React and Vite frontend with a PHP enquiry endpoint, deployed to Namecheap
-cPanel. The homepage provides an overview; the AI Consultancy, Websites,
-Applications, Examples, About, FAQs, and Contact pages are also available
-directly. The old `/services`, `/packages`, `/work` and `/solutions` addresses redirect to the relevant pages.
+cPanel. ClaireTech is a Manchester studio offering AI and automation
+consultancy, custom software and websites to small businesses, charities and
+associations in Greater Manchester, the North and across the UK. The homepage
+provides an overview; the AI & Automation, Software, Websites, Our Work, About,
+FAQs, and Contact pages are also available directly (their addresses are
+`/ai-consultancy`, `/applications`, `/websites` and `/examples`). The old `/services`, `/packages`, `/work` and `/solutions` addresses redirect to the relevant pages.
 On phones (below 768px), the main navigation scrolls through those pages as
 sections of one document. Tablets and desktops retain the separate-page layout;
 direct links and contact enquiry selections work in both layouts.
 
 ## Services and pricing
 
-- AI consultancy costs £65 per hour.
+- AI consultancy costs £65 per hour, and the AI Readiness Review is £295.
 - Managed website plans are Website Essentials (£29/month), Website Business
   (£59/month), and AI Website (£99/month).
 - Fixed-price website packages are self-hosted five-page website (£149), hosted
   five-page website (£199), and hosted WordPress (£249). The hosted packages
   include one year of hosting. The hosted five-page package excludes post-launch
   changes and business email.
-- AI Pilot, Web Application, and Desktop Application are quoted after scoping.
+- Workflow automation, the AI Pilot and web applications are quoted after
+  scoping, as are the specialist services (AI-built app review, modernisation,
+  private AI and desktop applications).
 
 ## Project layout
 
@@ -52,17 +57,47 @@ JavaScript. The browser then loads the React app on top and takes over.
 
 ## Local development
 
-The frontend uses the components, layout and branding from the supplied refined
-redesign. Bootstrap 5.3.8 and Bootstrap Icons are bundled locally.
 `src/App.jsx` handles routing and page metadata, while individual page
-components live in `src/pages/`. Shared navigation and visual components are in
-`src/components/`, including the ink video in `CloudField.jsx`. Example content
-is in `src/data/examples.jsx`. The shared `app.css` stylesheet provides the
-design;
-the three offerings, the hourly rate, the VAT note and the business phone number
+components live in `src/pages/`. Shared components are in `src/components/`:
+`Icon.jsx` (Bootstrap Icons, bundled locally), `Cards.jsx` (feature and plan
+cards), `CardGroups.jsx` (icon-card grids and bands), `Disclosure.jsx`,
+`SiteComponents.jsx` (buttons, headings, heroes), and the ink video in
+`CloudField.jsx`. Example content is in `src/data/examples.jsx`; the three
+offerings, the hourly rate, the VAT note, the FAQs and the business phone number
 are in `src/data/siteContent.jsx`; package contents and prices are in
-`src/data/packages.jsx`.
-Enquiries retain the PHP endpoint.
+`src/data/packages.jsx`. Enquiries retain the PHP endpoint.
+
+### Services ticker
+
+The strip under the home hero (`ServiceTicker.jsx`) scrolls every service,
+package, price and skill. Its content comes from `src/data/ticker.jsx`, which
+reads the offerings, packages and `skills` lists, so it stays in step when
+prices or packages change. It pauses on hover and focus, and becomes a static
+wrapped list when the visitor prefers reduced motion.
+
+### Styles
+
+There is no CSS framework. Four files in `src/styles/` hold the design:
+
+- `base.css`: design tokens (colours, fonts, radii), reset and typography.
+- `layout.css`: container, header, heroes, sections, call to action, footer.
+- `components.css`: the single silver button style, card colours, cards, panels,
+  the animated workflow infographic, FAQ.
+- `pages.css`: reading text, example cards, and the contact form.
+
+Styles are mobile-first with three breakpoints (768px, 992px and 1200px).
+Card colours come from the `tone` class and a `data-tone` attribute; change a
+colour in one place and every card group follows. Fonts load from Google Fonts
+in `index.html`.
+
+### Phones
+
+Below 768px the pages join into one scrolling document. Every card group sits
+behind a toggle (`GroupDisclosure` in `CardGroups.jsx`), and plan cards, example
+cards, workflow cards, the assistant preview and the contact steps collapse into
+disclosures. All of them always start closed. `Disclosure.jsx` renders a
+`<details>` on phones and a plain block on larger screens, so desktop visitors
+never see toggles. Home sits in the menu, not beside the Menu button.
 
 Use Node.js 24, then run:
 
@@ -95,14 +130,16 @@ Production asset filenames include content hashes to prevent stale JS/CSS caches
 
 After publishing, submit `https://clairetech.uk/sitemap.xml` in the verified
 ClaireTech property in Google Search Console. Use URL Inspection on Home,
-AI Consultancy, Websites, Applications, Examples and Contact. In Performance,
+AI & Automation, Websites, Software, Our Work and Contact. In Performance,
 review queries by page over the last 90 days and start with relevant searches
 that earn impressions but few clicks. Match each query to the page that best
 answers it before adjusting that page's title, description or copy.
 
 ## Examples and business proof
 
-The Examples page uses screenshots of websites and the support portal demo. Add
+The Our Work page uses screenshots of websites, the support portal demo and the
+SWAPI Explorer. The home page "See it working" panel is an illustrative example
+with sample data and says so. Do not describe it as a client result. Add
 client names, testimonials, developer details, registration numbers and measured
 outcomes only once the details are verified and approved for publication.
 

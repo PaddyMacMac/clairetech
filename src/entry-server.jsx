@@ -8,6 +8,7 @@ import {
   getRouteSeo,
   GOOGLE_SITE_VERIFICATION,
   SITE_NAME,
+  SOCIAL_IMAGE,
   seoPaths,
 } from "./data/seo.jsx";
 
@@ -32,8 +33,8 @@ const escapeAttribute = (value) =>
 const serialiseJsonLd = (data) => JSON.stringify(data).replace(/</g, "\\u003c");
 
 const fallbackSeo = {
-  title: `${SITE_NAME} | AI consultancy, websites & applications`,
-  description: "AI consultancy, websites and custom applications from ClaireTech, Manchester.",
+  title: `${SITE_NAME} | AI automation, software & websites`,
+  description: "AI automation, custom software and websites from ClaireTech, Manchester.",
 };
 
 // Everything that goes in <head> for one page, as an HTML string.
@@ -68,9 +69,14 @@ export const buildHead = (path) => {
     `<meta property="og:title" content="${title}">`,
     `<meta property="og:description" content="${description}">`,
     `<meta property="og:url" content="${canonical}">`,
-    `<meta name="twitter:card" content="summary">`,
+    `<meta property="og:image" content="${SOCIAL_IMAGE.url}">`,
+    `<meta property="og:image:width" content="${SOCIAL_IMAGE.width}">`,
+    `<meta property="og:image:height" content="${SOCIAL_IMAGE.height}">`,
+    `<meta property="og:image:alt" content="${escapeAttribute(SOCIAL_IMAGE.alt)}">`,
+    `<meta name="twitter:card" content="summary_large_image">`,
     `<meta name="twitter:title" content="${title}">`,
     `<meta name="twitter:description" content="${description}">`,
+    `<meta name="twitter:image" content="${SOCIAL_IMAGE.url}">`,
   ];
 
   if (GOOGLE_SITE_VERIFICATION) {

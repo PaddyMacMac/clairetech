@@ -35,6 +35,20 @@ describe("SEO metadata", () => {
     expect(canonicalFor("/websites")).toBe("https://clairetech.uk/websites");
   });
 
+  it("keeps Manchester and the services in the home page title and description", () => {
+    const { title, description } = seoRoutes["/"];
+
+    expect(title).toMatch(/AI/);
+    expect(description).toMatch(/Manchester/);
+    expect(description).toMatch(/Greater Manchester/);
+  });
+
+  it("does not repeat personal experience claims in search results", () => {
+    for (const path of seoPaths) {
+      expect(JSON.stringify(seoRoutes[path])).not.toMatch(/15\+? years|first[- ]class/i);
+    }
+  });
+
   it("only references local image and media files that exist", () => {
     for (const path of seoPaths) {
       const markup = `${buildHead(path)}${renderApp(path)}${JSON.stringify(buildJsonLd(path))}`;
@@ -44,7 +58,10 @@ describe("SEO metadata", () => {
       for (const asset of assets ?? []) {
         expect(existsSync(resolve("public", `.${asset}`)), `${path}: ${asset}`).toBe(true);
       }
-      expect(buildHead(path)).toContain('<meta name="twitter:card" content="summary">');
+      expect(buildHead(path)).toContain('<meta name="twitter:card" content="summary_large_image">');
+      expect(buildHead(path)).toContain(
+        '<meta property="og:image" content="https://clairetech.uk/assets/img/heroes/home.webp">',
+      );
     }
   });
 });
@@ -78,6 +95,17 @@ describe("structured data", () => {
       priceCurrency: "GBP",
       unitCode: "HUR",
     });
+  });
+
+  it("lists the Manchester and North West areas served", () => {
+    const business = buildJsonLd("/")["@graph"].find(
+      (node) => node["@type"] === "ProfessionalService",
+    );
+    const areas = business.areaServed.map(({ name }) => name);
+
+    expect(areas).toEqual(
+      expect.arrayContaining(["Manchester", "Greater Manchester", "North West England"]),
+    );
   });
 
   it("returns nothing for unknown pages", () => {

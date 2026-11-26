@@ -3,7 +3,6 @@ import { APPLICATION_QUOTE, fixedPriceWebsitePackages, websitePlans } from "./pa
 export const HOURLY_RATE = "£65";
 // Fixed-price entry offer for owners who are not sure where to start.
 export const READINESS_REVIEW_PRICE = "£295";
-export const HOURLY_RATE_LABEL = `${HOURLY_RATE} per hour`;
 
 const [selfHostedStatic, hostedStatic, hostedWordPress] = fixedPriceWebsitePackages;
 export const WEBSITE_PLAN_STARTING_PRICE = websitePlans[0].price;
@@ -12,11 +11,12 @@ export const FIXED_PRICE_WEBSITE_STARTING_PRICE = selfHostedStatic.price;
 export const BUSINESS_PHONE = "+447514227397";
 export const WHATSAPP_URL = `https://wa.me/${BUSINESS_PHONE.slice(1)}`;
 
+// Path, label and icon. The first three entries form the Services menu.
 export const navigation = [
-  ["/ai-consultancy", "AI Consultancy", "ai"],
+  ["/ai-consultancy", "AI & Automation", "ai"],
+  ["/applications", "Software", "webapp"],
   ["/websites", "Websites", "web"],
-  ["/applications", "Applications", "webapp"],
-  ["/examples", "Examples", "briefcase"],
+  ["/examples", "Our Work", "briefcase"],
   ["/about", "About", "about"],
   ["/faqs", "FAQs", "help"],
 ];
@@ -24,33 +24,33 @@ export const navigation = [
 export const offerings = [
   {
     id: "consultancy",
-    title: "AI Consultancy",
+    title: "AI & Automation",
     price: HOURLY_RATE,
     period: "per hour",
-    text: "Hands-on guidance from experienced engineers. Choose the right AI tools, automate routine work and have AI-built software reviewed before it goes live.",
+    text: "Take repetitive admin off your team. We help you choose the right AI tools, automate routine work and use AI safely, with a fixed-price Readiness Review to start.",
     to: "/ai-consultancy",
-    cta: "Explore AI consultancy",
+    cta: "Explore AI & automation",
     icon: "ai",
   },
   {
+    id: "applications",
+    title: "Custom Software",
+    price: APPLICATION_QUOTE,
+    text: "Portals, dashboards, integrations and AI document assistants that replace spreadsheets and connect the systems you already use. Designed, built and supported by us.",
+    to: "/applications",
+    cta: "See software options",
+    icon: "webapp",
+  },
+  {
     id: "websites",
-    title: "Websites",
+    title: "Websites & Hosting",
     pricePrefix: "From",
     price: WEBSITE_PLAN_STARTING_PRICE,
     period: "per month",
-    text: `Fast, accessible websites built to be found in search and by AI assistants, with hosting, security and support managed for you. Fixed-price options from ${FIXED_PRICE_WEBSITE_STARTING_PRICE}.`,
+    text: `Fast, accessible websites built to win enquiries and be found in search and by AI assistants, with hosting, security and support managed for you. Fixed-price builds from ${FIXED_PRICE_WEBSITE_STARTING_PRICE}.`,
     to: "/websites",
-    cta: "Compare website packages",
+    cta: "Compare website plans",
     icon: "web",
-  },
-  {
-    id: "applications",
-    title: "Applications",
-    price: APPLICATION_QUOTE,
-    text: "Customer and member portals, dashboards, desktop tools and AI assistants that answer questions from your own documents. Designed, built and supported by us.",
-    to: "/applications",
-    cta: "See applications",
-    icon: "webapp",
   },
 ];
 
@@ -58,6 +58,7 @@ export const offerings = [
 export const trustPoints = [
   ["calculator", "Fixed scope and price"],
   ["key", "You own your code"],
+  ["videoCall", "Free 30-min intro call"],
 ];
 
 export const audiences = [
@@ -69,7 +70,7 @@ export const audiences = [
   [
     "maintenance",
     "Sole traders and local trades",
-    "A professional website and quote forms that arrive already summarised.",
+    "A professional website, plus quote and booking forms that arrive already summarised.",
   ],
   [
     "people",
@@ -88,12 +89,17 @@ export const audiences = [
   ],
   [
     "review",
-    "Professional services and hospitality",
-    "Booking, enquiry handling and document search that save hours every week.",
+    "Professional and training services",
+    "Client portals, document search and joined-up systems that save hours every week.",
   ],
 ];
 
 export const aiUseCases = [
+  [
+    "automation",
+    "Automate routine admin",
+    "Quote requests, forms and reports arrive summarised and filed, linked to the tools you already use.",
+  ],
   [
     "mail",
     "Answer enquiries faster",
@@ -105,11 +111,6 @@ export const aiUseCases = [
     "Staff and members ask questions of your policies and guidance and see the source of every answer.",
   ],
   [
-    "automation",
-    "Automate routine admin",
-    "Quote requests, forms and reports arrive summarised and filed, linked to the tools you already use.",
-  ],
-  [
     "web",
     "Be found in search and AI answers",
     "Clear, well-structured website content helps Google and AI assistants understand what you offer.",
@@ -119,8 +120,8 @@ export const aiUseCases = [
 export const pillars = [
   [
     "code",
-    "Senior engineering",
-    "Over 15 years of full-stack delivery and a first-class honours degree in Computer Science, applied to every project.",
+    "Hands-on engineering",
+    "Automated testing, secure design and clean architecture, applied to projects of every size.",
   ],
   [
     "calculator",
@@ -210,6 +211,12 @@ export const faqItems = [
     "code",
   ],
   [
+    "I built an app with AI tools. Can you check it before customers use it?",
+    "Yes. We review AI-generated code for security, dependencies, accessibility and performance, test it against real use, and send a written report with prioritised fixes. We can then repair it, deploy it or hand the plan to your own developer.",
+    "ai",
+    "validate",
+  ],
+  [
     "What does the AI Pilot involve?",
     "After a free call and, where useful, a Readiness Review, we quote for a working assistant on up to 50 of your documents. The pilot usually takes about two weeks. If you continue to a full build, the pilot fee is credited against it.",
     "ai",
@@ -259,7 +266,7 @@ export const faqItems = [
   ],
   [
     "Can you build a portal, replace a spreadsheet or connect our systems?",
-    "Yes. We build customer and member portals, workflow tools and integrations with Java, Spring Boot and React. We agree features, users, data and hosting before giving you a fixed quote.",
+    "Yes. We build customer and member portals, workflow tools and integrations with Java, Spring Boot and React. We agree features, users, data and hosting before giving you a written quote.",
     "projects",
     "flow",
   ],
@@ -293,4 +300,23 @@ export const faqItems = [
     "projects",
     "chat",
   ],
+];
+
+// Technologies and capabilities we work with, shown in the home page ticker.
+export const skills = [
+  "Java",
+  "Spring Boot",
+  "React",
+  "TypeScript",
+  "Spring AI",
+  "OpenAI, Claude, Gemini and Ollama",
+  "MCP integrations",
+  "SQL and APIs",
+  "Document search",
+  "Azure",
+  "AWS",
+  "GitHub Actions CI/CD",
+  "WordPress",
+  "Accessible, SEO-ready builds",
+  "UK GDPR-aware design",
 ];

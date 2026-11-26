@@ -114,7 +114,33 @@ export const fixedPriceWebsitePackages = [
 
 export const APPLICATION_QUOTE = "Quoted after scoping";
 
+// Lead software offers: one defined process, a document assistant, or a full application.
 export const applicationPackages = [
+  {
+    id: "automation",
+    icon: "automation",
+    tag: "WORKFLOW AUTOMATION",
+    title: "Workflow automation",
+    audience:
+      "Take one repetitive process off your team, such as enquiries, quotes, forms or reports, with a person approving anything important.",
+    price: APPLICATION_QUOTE,
+    items: [
+      "One clearly defined workflow automated",
+      "AI drafts and summaries your team approves",
+      "Connected to the tools you already use",
+      "Tested on your real examples",
+      "Handover and optional support plan",
+    ],
+    terms: [
+      "Scope, hosting and any subscription costs are agreed in a written quote after a short review.",
+    ],
+    steps: [
+      ["mail", "Pick a process"],
+      ["automation", "Automate it"],
+      ["validate", "Test & hand over"],
+    ],
+    cta: "Discuss automation",
+  },
   {
     id: "pilot",
     icon: "ai",
@@ -134,12 +160,13 @@ export const applicationPackages = [
       "Suited to documents you are able to share. Hosting costs for a full build are agreed before you commit.",
     ],
     steps: [
-      ["documents", "Choose your documents"],
+      ["documents", "Choose documents"],
       ["ai", "Build the assistant"],
-      ["validate", "Test with real questions"],
+      ["validate", "Test with questions"],
     ],
     cta: "Choose the AI Pilot",
     featured: true,
+    badge: "Popular starting point",
   },
   {
     id: "web-app",
@@ -167,38 +194,49 @@ export const applicationPackages = [
     ],
     cta: "Discuss a web application",
   },
+];
+
+// More specialist software services, shown beneath the lead offers.
+export const specialistServices = [
+  {
+    id: "ai-review",
+    icon: "validate",
+    tag: "BUILT SOMETHING WITH AI?",
+    title: "AI-built app review",
+    text: "An experienced engineer checks AI-generated code for security, dependencies, accessibility and performance, then sends a written report with prioritised fixes before customers rely on it.",
+    action: "Ask about a review",
+  },
+  {
+    id: "modernise",
+    icon: "support",
+    tag: "ALREADY HAVE A SYSTEM?",
+    title: "Modernisation and support",
+    text: "We test what your system does today, upgrade it in careful stages and deploy it securely to Azure or AWS. Monthly support is available, quoted after a short review.",
+    action: "Ask about modernising",
+  },
+  {
+    id: "private-ai",
+    icon: "shield",
+    tag: "DATA MUST STAY IN-HOUSE?",
+    title: "Private AI and integrations",
+    text: "Connect AI to your existing systems through APIs and MCP, or run a private model on infrastructure you control. Designed around UK GDPR and quoted after a short review.",
+    action: "Ask about private AI",
+  },
   {
     id: "desktop-app",
     icon: "desktop",
-    tag: "DESKTOP APPLICATION",
-    title: "Desktop application",
-    audience:
-      "Custom Java desktop software that processes data, produces reports and automates repeatable tasks.",
-    price: APPLICATION_QUOTE,
-    items: [
-      "Interface tailored to your process",
-      "CSV imports, validation and checked exports",
-      "Reports and database connections",
-      "Testing and installation guidance",
-      "Documentation and handover",
-    ],
-    terms: [
-      "Supported operating systems, data formats and update requirements are agreed before development. The price is confirmed in a written quote.",
-    ],
-    steps: [
-      ["people", "Define the task"],
-      ["code", "Build & validate"],
-      ["download", "Install & hand over"],
-    ],
-    cta: "Discuss a desktop application",
+    tag: "DESKTOP SOFTWARE",
+    title: "Desktop applications",
+    text: "Dependable Java desktop tools that import and check CSV data, connect to databases and produce reports. Operating systems, formats and updates are agreed before development.",
+    action: "Ask about desktop software",
   },
 ];
 
 export const consultancyTopics = [
   [
-    "ai",
-    "AI strategy and staff policy",
-    "Identify where AI pays off for your organisation and agree safe, practical rules for staff and data.",
+    "automation",
+    "Workflow automation",
+    "Connect forms, email and the tools you already use so routine work is drafted, summarised and filed for approval.",
   ],
   [
     "documents",
@@ -206,19 +244,19 @@ export const consultancyTopics = [
     "Plan and test AI search across your policies, guidance and knowledge base, with the source of every answer shown.",
   ],
   [
-    "automation",
-    "Workflow automation",
-    "Connect forms, email and the tools you already use so routine work is drafted, summarised and filed for approval.",
-  ],
-  [
-    "code",
-    "Build with AI coding tools",
-    "Use GitHub Copilot, Claude Code, Cursor or Codex effectively, with an experienced engineer guiding the design and reviewing the code.",
+    "ai",
+    "AI strategy and staff policy",
+    "Identify where AI pays off for your organisation and agree safe, practical rules for staff and data.",
   ],
   [
     "validate",
     "Review AI-built software",
     "Check AI-generated code for security, accessibility and performance before it reaches your customers.",
+  ],
+  [
+    "code",
+    "Build with AI coding tools",
+    "Use GitHub Copilot, Claude Code, Cursor or Codex effectively, with an experienced engineer guiding the design and reviewing the code.",
   ],
   [
     "cloud",
@@ -227,21 +265,29 @@ export const consultancyTopics = [
   ],
 ];
 
-export const consultancySteps = [
+// What happens in an hourly session, shown as a workflow card on the AI & Automation page.
+export const sessionSteps = [
   {
-    label: "Book",
     icon: "mail",
+    label: "Book",
     text: "Send a short enquiry describing what you want to build, fix or understand.",
   },
   {
-    label: "Work together",
     icon: "videoCall",
+    label: "Work together",
     text: "We meet online, share screens and make real progress on your project.",
-    highlight: true,
   },
   {
-    label: "Leave with a plan",
     icon: "plan",
+    label: "Leave with a plan",
     text: "You receive brief notes and clear next steps. Book more hours only if you need them.",
   },
+];
+
+export const readinessDeliverables = [
+  "Preparation based on the workflows and tools you outline on the intro call",
+  "Three practical uses of AI for your organisation, ranked by effort and payoff",
+  "The risks to manage, including UK GDPR and customer or supporter data",
+  "A one-page AI usage policy for your staff",
+  "A written plan within three working days",
 ];

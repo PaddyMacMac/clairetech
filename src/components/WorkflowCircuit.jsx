@@ -1,6 +1,8 @@
-import { useId } from "react";
-import { Icon } from "./SiteComponents.jsx";
+import Disclosure from "./Disclosure.jsx";
+import { Icon } from "./Icon.jsx";
+import { toneAt } from "./SiteComponents.jsx";
 
+// A wavy line clipped into the pulse that travels along each connector.
 const waveSamples = Array.from({ length: 41 }, (_, index) => {
   const progress = index / 40;
   const amplitude = Math.sin(progress * Math.PI) * 36;
@@ -11,29 +13,17 @@ const circuitWaveMask = `polygon(${[
   ...[...waveSamples].reverse().map(([x, y]) => `${x}% ${(y + 5).toFixed(2)}%`),
 ].join(", ")})`;
 
-export default function WorkflowCircuit({ title, listLabel, steps, caption, footer }) {
-  const titleId = useId();
-
+// Numbered steps joined by connectors. A pulse and a spark travel down the
+// steps in turn, and each step flashes as the spark arrives.
+export default function WorkflowCircuit({ listLabel, steps }) {
   return (
     <section
       className="workflow-circuit"
-      aria-labelledby={title ? titleId : undefined}
-      aria-label={title ? undefined : listLabel}
+      aria-label={listLabel}
       style={{ "--wave-mask": circuitWaveMask }}
     >
-      {(title || caption) && (
-        <div className="workflow-circuit-header">
-          {title && (
-            <h3 id={titleId}>
-              <span className="status-dot" aria-hidden="true" />
-              {title}
-            </h3>
-          )}
-          {caption && <span>{caption}</span>}
-        </div>
-      )}
-      <ol className="workflow-circuit-steps" aria-label={listLabel}>
-        {steps.map(({ label, icon, text, status, statusIcon, highlight }, index) => (
+      <ol className="workflow-circuit-steps">
+        {steps.map(({ label, icon, text, extra }, index) => (
           <li key={label} style={{ "--workflow-step": index }}>
             {index > 0 && (
               <div className="workflow-circuit-connector" aria-hidden="true">
@@ -43,27 +33,37 @@ export default function WorkflowCircuit({ title, listLabel, steps, caption, foot
                 <span className="ai-map-spark" />
               </div>
             )}
-            <div className="workflow-circuit-node" data-highlight={highlight || undefined}>
+            <div className="workflow-circuit-node tone" data-tone={toneAt(index)}>
               <Icon name={icon} />
               <div className="workflow-circuit-copy">
                 <span className="workflow-circuit-label">
                   0{index + 1} / {label}
                 </span>
                 <strong>{text}</strong>
+                {extra}
               </div>
-              {status && <span className="workflow-circuit-status">{status}</span>}
-              {statusIcon && <Icon className="workflow-circuit-status-icon" name={statusIcon} />}
             </div>
           </li>
         ))}
       </ol>
-      {footer && (
-        <div className="workflow-circuit-footer">
-          {footer.map((item) => (
-            <span key={item}>{item}</span>
-          ))}
-        </div>
-      )}
     </section>
   );
 }
+
+// A framed card holding a circuit; it collapses on phones.
+export const WorkflowCard = ({ icon, title, ...circuit }) => (
+  <Disclosure
+    className="panel workflow-card"
+    summaryClassName="panel-head"
+    summary={
+      <>
+        <span className="icon-box">
+          <Icon name={icon} />
+        </span>
+        <h3>{title}</h3>
+      </>
+    }
+  >
+    <WorkflowCircuit {...circuit} />
+  </Disclosure>
+);

@@ -1,4 +1,9 @@
-import { applicationPackages, fixedPriceWebsitePackages, websitePlans } from "./packages.jsx";
+import {
+  applicationPackages,
+  fixedPriceWebsitePackages,
+  specialistServices,
+  websitePlans,
+} from "./packages.jsx";
 import {
   BUSINESS_PHONE,
   FIXED_PRICE_WEBSITE_STARTING_PRICE,
@@ -7,6 +12,14 @@ import {
   WEBSITE_PLAN_STARTING_PRICE,
   faqItems,
 } from "./siteContent.jsx";
+
+// Social sharing image. Absolute because crawlers need a full address.
+export const SOCIAL_IMAGE = {
+  url: "https://clairetech.uk/assets/img/heroes/home.webp",
+  width: 1200,
+  height: 900,
+  alt: "ClaireTech consultants reviewing dashboards and workflows with a client",
+};
 
 // Single source of truth for everything search engines read.
 // Used by the React app (live title updates), the build-time prerender
@@ -26,47 +39,47 @@ export const BING_SITE_VERIFICATION = "";
 // or Google will cut them off in results.
 export const seoRoutes = {
   "/": {
-    title: `AI Consultancy, Websites & Software | ${SITE_NAME}`,
-    description: `Manchester AI consultancy, website design, hosting and custom software for SMEs, charities, NGOs and associations across Greater Manchester and the UK.`,
+    title: `AI Automation, Software & Websites | ${SITE_NAME}`,
+    description: `Manchester studio for AI automation, custom software and websites, serving small businesses, charities and associations across Greater Manchester and the UK.`,
     name: "Home",
   },
   "/ai-consultancy": {
-    title: `AI Consultancy at ${HOURLY_RATE} an Hour | ${SITE_NAME}`,
-    description: `Practical AI consultancy at ${HOURLY_RATE} an hour, or a fixed-price AI Readiness Review for ${READINESS_REVIEW_PRICE}. For UK SMEs, charities, NGOs and associations.`,
-    name: "AI Consultancy",
-  },
-  "/websites": {
-    title: `Website Design & Managed Hosting | ${SITE_NAME}`,
-    description: `Accessible, search-ready websites for UK SMEs, charities and associations. Managed hosting from ${WEBSITE_PLAN_STARTING_PRICE} a month, or fixed-price sites from ${FIXED_PRICE_WEBSITE_STARTING_PRICE}.`,
-    name: "Websites",
+    title: `AI Consultancy & Automation, ${HOURLY_RATE}/hr | ${SITE_NAME}`,
+    description: `Practical AI and automation for UK small businesses and charities. ${HOURLY_RATE} an hour, or a fixed-price ${READINESS_REVIEW_PRICE} AI Readiness Review. Manchester-based.`,
+    name: "AI & Automation",
   },
   "/applications": {
-    title: `Custom Web & Desktop App Development | ${SITE_NAME}`,
+    title: `Custom Software & Automation Development | ${SITE_NAME}`,
     description:
-      "Custom web and desktop apps, customer and member portals and AI document assistants for UK organisations. Built with Java, Spring Boot and React.",
-    name: "Applications",
+      "Custom portals, dashboards, workflow automation and AI document assistants for UK organisations. Built in Java, Spring Boot and React by a Manchester studio.",
+    name: "Software",
+  },
+  "/websites": {
+    title: `Business Website Design & Hosting | ${SITE_NAME}`,
+    description: `Accessible, search-ready websites for UK small businesses, charities and associations. Managed hosting from ${WEBSITE_PLAN_STARTING_PRICE} a month, or fixed-price builds from ${FIXED_PRICE_WEBSITE_STARTING_PRICE}.`,
+    name: "Websites",
   },
   "/examples": {
-    title: `Website and Software Examples | ${SITE_NAME}`,
+    title: `Our Work: Websites, Demos & Software | ${SITE_NAME}`,
     description:
-      "See sample websites and try our support portal, SWAPI Explorer and AI website assistant demos. Examples of the websites and software we build.",
-    name: "Examples",
+      "Explore sample websites and software demos, including a customer support portal, an AI website assistant and an interactive data app built by ClaireTech.",
+    name: "Our Work",
   },
   "/about": {
     title: `About ClaireTech | Manchester Software Studio`,
     description:
-      "Manchester software studio with 15+ years of engineering experience, building AI, websites and custom software for UK businesses, charities and associations.",
+      "A Manchester software studio building AI automation, custom software and websites for small businesses, charities and associations across the North and the UK.",
     name: "About",
   },
   "/faqs": {
-    title: `FAQs: AI Consultancy, Websites & Pricing | ${SITE_NAME}`,
-    description: `Answers on ${HOURLY_RATE}-an-hour AI consultancy, website plans, the AI Pilot, UK GDPR and data privacy, charity budgets, ownership and ongoing support.`,
+    title: `FAQs: AI, Software, Websites & Pricing | ${SITE_NAME}`,
+    description: `Answers on ${HOURLY_RATE}-an-hour AI consultancy, automation, custom software, website plans, UK GDPR and data privacy, charity budgets, ownership and support.`,
     name: "FAQs",
   },
   "/contact": {
     title: `Book a Free Intro Call | ${SITE_NAME}`,
     description:
-      "Request a free 30-minute call with ClaireTech about AI consultancy, a website or custom software for your business, charity or association.",
+      "Request a free 30-minute call with ClaireTech about AI automation, custom software or a website for your business, charity or association in Greater Manchester.",
     name: "Contact",
   },
   "/ai-consultancy-cost": {
@@ -108,14 +121,17 @@ const organization = {
   email: SITE_EMAIL,
   telephone: BUSINESS_PHONE,
   description:
-    "Manchester software studio offering AI consultancy, website design, managed hosting and custom application development to SMEs, charities, NGOs and associations across the UK.",
+    "Manchester software studio offering AI consultancy and automation, custom software, website design and managed hosting to small businesses, charities, NGOs and associations across the UK.",
   address: {
     "@type": "PostalAddress",
     addressLocality: "Manchester",
+    addressRegion: "Greater Manchester",
     addressCountry: "GB",
   },
   areaServed: [
+    { "@type": "City", name: "Manchester" },
     { "@type": "AdministrativeArea", name: "Greater Manchester" },
+    { "@type": "AdministrativeArea", name: "North West England" },
     { "@type": "AdministrativeArea", name: "North East England" },
     { "@type": "Country", name: "United Kingdom" },
   ],
@@ -125,9 +141,10 @@ const organization = {
     "AI readiness",
     "AI workflow automation",
     "Private AI assistants",
+    "AI-generated code review",
+    "Custom software development",
     "Website design",
     "Managed website hosting",
-    "Application development",
     "Java",
     "Spring Boot",
     "React",
@@ -172,7 +189,7 @@ const consultancyService = {
   name: "AI consultancy",
   serviceType: "AI consultancy",
   description:
-    "One-to-one sessions with experienced engineers to plan, build, host and fix your own AI-driven website or web application, plus fixed-price AI readiness reviews.",
+    "One-to-one sessions to plan AI and automation, review AI-built software, and host and fix your own web application, plus fixed-price AI readiness reviews.",
   provider: { "@id": organizationId },
   areaServed: { "@type": "Country", name: "United Kingdom" },
   url: canonicalFor("/ai-consultancy"),
@@ -222,7 +239,7 @@ const websiteService = {
 const applicationsService = {
   "@type": "Service",
   "@id": `${SITE_URL}/applications#service`,
-  name: "AI assistants, web and desktop applications",
+  name: "Custom software, workflow automation and AI assistants",
   serviceType: "Custom software development",
   provider: { "@id": organizationId },
   areaServed: { "@type": "Country", name: "United Kingdom" },
@@ -230,11 +247,18 @@ const applicationsService = {
   hasOfferCatalog: {
     "@type": "OfferCatalog",
     name: "Applications",
-    itemListElement: applicationPackages.map((pack) => ({
-      "@type": "Offer",
-      name: pack.title,
-      description: pack.audience,
-    })),
+    itemListElement: [
+      ...applicationPackages.map(({ title, audience }) => ({
+        "@type": "Offer",
+        name: title,
+        description: audience,
+      })),
+      ...specialistServices.map(({ title, text }) => ({
+        "@type": "Offer",
+        name: title,
+        description: text,
+      })),
+    ],
   },
 };
 

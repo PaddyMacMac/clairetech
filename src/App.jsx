@@ -19,8 +19,8 @@ import { mobileSectionIds } from "./routing/mobileSections.js";
 const pageRoutes = {
   "/": HomePage,
   "/ai-consultancy": ConsultancyPage,
-  "/websites": WebsitesPage,
   "/applications": ApplicationsPage,
+  "/websites": WebsitesPage,
   "/examples": ExamplesPage,
   "/about": AboutPage,
   "/faqs": FaqPage,
@@ -34,7 +34,7 @@ const redirects = {
   "/services": "/#services",
   "/packages": "/websites",
   "/work": "/examples",
-  "/solutions": "/applications#automation",
+  "/solutions": "/applications",
 };
 
 const App = () => {

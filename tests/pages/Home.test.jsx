@@ -1,0 +1,147 @@
+import { fireEvent, screen, waitFor, within } from "@testing-library/react";
+import { describe, expect, it } from "vitest";
+import { audiences, processSteps, serviceAreas } from "../../src/data/siteContent.jsx";
+import { mount } from "../helpers.jsx";
+
+describe("Home page", () => {
+  it("opens with a benefit-led headline and a clear first action", () => {
+    mount("/");
+    const heading = screen.getByRole("heading", { level: 1 });
+    expect(heading).toHaveTextContent(
+      "Less admin. Better systems. Practical AI for your business.",
+    );
+    const hero = within(heading.closest("section"));
+    expect(hero.getByRole("link", { name: "Book a free intro call" })).toHaveAttribute(
+      "href",
+      "/contact#intro",
+    );
+    expect(hero.getByRole("link", { name: "Explore our services" })).toHaveAttribute(
+      "href",
+      "/#services",
+    );
+    expect(hero.getAllByRole("listitem").map((item) => item.textContent.trim())).toEqual([
+      "Fixed scope and price",
+      "You own your code",
+      "Free 30-min intro call",
+    ]);
+  });
+
+  it("names Manchester and the areas served in the opening copy", () => {
+    mount("/");
+    expect(document.querySelector(".hero-copy")).toHaveTextContent(
+      "A Manchester studio helping small businesses, charities and associations across Greater Manchester and the UK",
+    );
+  });
+
+  it("shows the three services with their prices and links", () => {
+    mount("/");
+    const services = document.getElementById("services");
+    const cards = services.querySelectorAll(".feature-card");
+    expect([...cards].map((card) => card.querySelector("h3").textContent)).toEqual([
+      "AI & Automation",
+      "Custom Software",
+      "Websites & Hosting",
+    ]);
+    expect(within(services).getByText("£65")).toBeInTheDocument();
+    expect(within(services).getByText("£29")).toBeInTheDocument();
+    expect(within(services).getByRole("link", { name: "See software options" })).toHaveAttribute(
+      "href",
+      "/applications",
+    );
+  });
+
+  it("lists every audience and process step", () => {
+    mount("/");
+    const who = document.getElementById("who-we-help");
+    expect(within(who).getAllByRole("heading", { level: 3 })).toHaveLength(audiences.length);
+    const how = document.getElementById("how-we-work");
+    expect(within(how).getAllByRole("heading", { level: 3 })).toHaveLength(processSteps.length);
+  });
+
+  it("shows the enquiry demonstration as one animated circuit, not the support portal", () => {
+    mount("/");
+    const demo = document.getElementById("see-it-working");
+    const circuit = within(demo).getByRole("region", { name: "From enquiry to approved reply" });
+    expect(demo.querySelector("details")).toBeNull();
+    expect(within(circuit).getAllByRole("listitem").length).toBeGreaterThanOrEqual(3);
+    expect(circuit.querySelectorAll(".ai-map-spark")).toHaveLength(2);
+    expect(
+      within(demo).getByRole("list", { name: "Details pulled from the enquiry" }),
+    ).toBeInTheDocument();
+    expect(within(demo).getByText("Waiting for your team to approve")).toBeInTheDocument();
+    expect(within(demo).getByText(/Illustrative example with sample data/)).toBeInTheDocument();
+    expect(demo.querySelector("img")).not.toBeInTheDocument();
+    expect(screen.queryByText("Support portal demo")).not.toBeInTheDocument();
+    expect(screen.queryByRole("heading", { name: "Example workflow" })).toBeNull();
+  });
+
+  it("does not repeat the circuit style with the same content on the AI page", () => {
+    mount("/");
+    expect(screen.queryByRole("heading", { name: "How a session works" })).toBeNull();
+  });
+
+  it("keeps one free-call link in the closing call to action", () => {
+    mount("/");
+    expect(screen.getAllByRole("link", { name: "Book a free 30-minute call" })).toHaveLength(1);
+  });
+
+  it("opens the free-call enquiry at the name field", async () => {
+    mount("/");
+    fireEvent.click(screen.getByRole("link", { name: "Book a free 30-minute call" }));
+    expect(location.pathname).toBe("/contact");
+    expect(location.hash).toBe("#intro");
+    expect([...document.querySelectorAll('[aria-current="page"]')]).toEqual([
+      screen.getByRole("link", { name: "Contact", exact: true }),
+    ]);
+    const nameField = screen.getByRole("textbox", { name: "Your name" });
+    await waitFor(() => expect(nameField).toHaveFocus());
+    expect(nameField.scrollIntoView).toHaveBeenCalledWith({ block: "center", behavior: "instant" });
+  });
+});
+
+describe("Services ticker", () => {
+  it("scrolls our services and skills directly under the hero, without prices", () => {
+    mount("/");
+    const ticker = screen.getByRole("region", { name: "What we do and what we build with" });
+    expect(document.querySelector(".home-hero").nextElementSibling).toBe(ticker);
+    const services = within(ticker).getByRole("list", { name: "Our services" });
+    const skills = within(ticker).getByRole("list", { name: "Our skills" });
+    expect(services.textContent).toContain("Custom Software");
+    expect(services.textContent).toContain("Workflow automation");
+    expect(skills.textContent).toContain("Spring Boot");
+    expect(skills.textContent).toContain("UK GDPR-aware design");
+    expect(ticker.textContent).not.toMatch(/£|Quoted|per month|per hour/);
+    ticker.querySelectorAll(".ticker-row").forEach((row) => {
+      const [list, copy] = row.querySelectorAll(".ticker-list");
+      expect(copy).toHaveAttribute("aria-hidden", "true");
+      expect(list.children).toHaveLength(copy.children.length);
+    });
+  });
+});
+
+describe("About page", () => {
+  it("shows the service areas below the hero", () => {
+    mount("/about");
+    const hero = screen.getByRole("heading", { level: 1 });
+    const banner = screen.getByRole("complementary", { name: "Where we work" });
+    expect(banner).toHaveTextContent("Based in Manchester. Working with clients across");
+    expect(banner.querySelector("svg #united-kingdom")).toBeInTheDocument();
+    expect(banner.querySelector("svg #ireland")).toBeInTheDocument();
+    expect(
+      within(banner)
+        .getAllByRole("listitem")
+        .map((item) => item.textContent),
+    ).toEqual(serviceAreas);
+    expect(hero.compareDocumentPosition(banner) & Node.DOCUMENT_POSITION_FOLLOWING).toBeTruthy();
+  });
+
+  it("speaks as one studio, without personal experience claims", () => {
+    mount("/about");
+    const main = document.querySelector("main");
+    expect(main).not.toHaveTextContent(/15\+? years|first[- ]class|honours|Computer Science/i);
+    expect(main).not.toHaveTextContent(/\bI\b(?!\.)/);
+    expect(
+      screen.getByRole("heading", { name: "Engineering you can rely on" }),
+    ).toBeInTheDocument();
+  });
+});

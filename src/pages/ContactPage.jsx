@@ -1,9 +1,10 @@
 import { useEffect, useRef, useState } from "react";
 import { AppLink, useRouter } from "../routing/Router.jsx";
-import { Icon, PageHero } from "../components/SiteComponents.jsx";
+import Disclosure from "../components/Disclosure.jsx";
+import { Icon } from "../components/Icon.jsx";
+import { PageHero } from "../components/SiteComponents.jsx";
 import { applicationPackages, fixedPriceWebsitePackages, websitePlans } from "../data/packages.jsx";
 import { BUSINESS_PHONE, WHATSAPP_URL } from "../data/siteContent.jsx";
-import ResponsiveDetails from "../components/ResponsiveDetails.jsx";
 
 const displayPhone = BUSINESS_PHONE.replace(/^(\+44)(\d{4})(\d{6})$/, "$1 $2 $3");
 
@@ -35,9 +36,9 @@ const getFormPayload = (form) =>
 
 const [intro, consultancy, websites, applications, other] = [
   "Free 30-minute intro call",
-  "AI consultancy or Readiness Review",
+  "AI and automation consultancy",
   "A website",
-  "An application or AI pilot",
+  "Custom software or an AI pilot",
   "Something else",
 ];
 const serviceOptions = [intro, consultancy, websites, applications, other];
@@ -46,8 +47,10 @@ const enquiryServices = {
   intro: [intro],
   readiness: [consultancy, "AI Readiness Review"],
   consultancy: [consultancy, "Hourly developer help"],
-  automation: [applications, "Workflow automation"],
+  "ai-review": [consultancy, "AI-built app review"],
   modernise: [applications, "Modernising an existing system"],
+  "private-ai": [applications, "Private AI and integrations"],
+  "desktop-app": [applications, "Desktop application"],
   ...Object.fromEntries(
     [...websitePlans, ...fixedPriceWebsitePackages].map(({ id, title }) => [id, [websites, title]]),
   ),
@@ -153,9 +156,9 @@ const ContactPage = () => {
       <PageHero
         title="Request a free"
         accent="30-minute intro call"
-        text="Ask about website design, hosting, AI consultancy or custom software. We aim to reply within one working day."
+        text="Ask about AI and automation, custom software, website design or hosting. We aim to reply within one working day."
       />
-      <section className="section client-contact">
+      <section className="section">
         <div className="container contact-grid">
           <form
             className="enquiry card"
@@ -262,13 +265,13 @@ const ContactPage = () => {
                 We use your details to respond about your project.{" "}
                 <AppLink to="/privacy">Enquiry privacy</AppLink>.
               </p>
-              <button className="btn site-button button" disabled={busy} type="submit">
+              <button className="button" disabled={busy} type="submit">
                 {busy ? "Sending your enquiry…" : "Send your enquiry"}
                 <Icon name="send" />
               </button>
               {status && (
                 <div
-                  className={`alert mb-0 ${status.ok ? "alert-success" : "alert-danger"}`}
+                  className={status.ok ? "alert alert-success" : "alert alert-danger"}
                   role={status.ok ? "status" : "alert"}
                 >
                   {status.message}
@@ -309,7 +312,7 @@ const ContactPage = () => {
                 </span>
               </a>
               <details className="whatsapp-chat">
-                <summary className="site-button">
+                <summary className="button">
                   <Icon name="whatsapp" />
                   Chat on WhatsApp
                 </summary>
@@ -334,36 +337,31 @@ const ContactPage = () => {
                       rows="5"
                       required
                     />
-                    <button
-                      className="btn site-button button"
-                      type="submit"
-                      aria-label="Continue in WhatsApp"
-                    >
+                    <button className="button" type="submit" aria-label="Continue in WhatsApp">
                       <Icon name="send" />
                     </button>
                   </form>
                 </div>
               </details>
             </div>
-            <ResponsiveDetails className="next-steps card card-disclosure">
-              <summary className="next-steps-heading">
-                <h2>
+            <Disclosure
+              className="card next-steps"
+              summaryClassName="next-steps-head"
+              summary={
+                <>
                   <span className="icon-box">
                     <Icon name="help" />
                   </span>
-                  What happens next?
-                </h2>
-              </summary>
-              <ol className="list-group list-group-numbered list-group-flush">
-                <li className="list-group-item">We review your enquiry within one working day.</li>
-                <li className="list-group-item">
-                  We talk through what you need and the options, in plain English.
-                </li>
-                <li className="list-group-item">
-                  You receive a written scope and price, with no obligation.
-                </li>
+                  <h2>What happens next?</h2>
+                </>
+              }
+            >
+              <ol className="next-steps-list">
+                <li>We review your enquiry within one working day.</li>
+                <li>We talk through what you need and the options, in plain English.</li>
+                <li>You receive a written scope and price, with no obligation.</li>
               </ol>
-            </ResponsiveDetails>
+            </Disclosure>
           </div>
         </div>
       </section>

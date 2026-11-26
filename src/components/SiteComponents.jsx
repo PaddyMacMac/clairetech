@@ -1,119 +1,34 @@
-import calendarIcon from "bootstrap-icons/icons/calendar3.svg?raw";
-import archiveIcon from "bootstrap-icons/icons/file-earmark-zip.svg?raw";
-import keyIcon from "bootstrap-icons/icons/key.svg?raw";
-import iconExternal from "bootstrap-icons/icons/box-arrow-up-right.svg?raw";
-import iconAbout from "bootstrap-icons/icons/info-circle.svg?raw";
-import iconForward from "bootstrap-icons/icons/arrow-right.svg?raw";
-import iconPackages from "bootstrap-icons/icons/tags.svg?raw";
-import iconAi from "bootstrap-icons/icons/robot.svg?raw";
-import iconVideoCall from "bootstrap-icons/icons/person-video3.svg?raw";
-import iconDownload from "bootstrap-icons/icons/download.svg?raw";
-import iconCalculator from "bootstrap-icons/icons/calculator.svg?raw";
-import iconAutomation from "bootstrap-icons/icons/gear-wide-connected.svg?raw";
-import iconWebapp from "bootstrap-icons/icons/window-stack.svg?raw";
-import iconDesktop from "bootstrap-icons/icons/pc-display.svg?raw";
-import iconWordpress from "bootstrap-icons/icons/wordpress.svg?raw";
-import iconConsultancy from "bootstrap-icons/icons/chat-square-text.svg?raw";
-import iconDocuments from "bootstrap-icons/icons/file-earmark-text.svg?raw";
-import iconReview from "bootstrap-icons/icons/person-check.svg?raw";
-import iconValidate from "bootstrap-icons/icons/clipboard-check.svg?raw";
-import iconSupport from "bootstrap-icons/icons/headset.svg?raw";
-import iconTrade from "bootstrap-icons/icons/tools.svg?raw";
-import iconLaunch from "bootstrap-icons/icons/rocket-takeoff.svg?raw";
-import iconBriefcase from "bootstrap-icons/icons/briefcase.svg?raw";
-import iconChat from "bootstrap-icons/icons/chat-dots.svg?raw";
-import iconCheck from "bootstrap-icons/icons/check2.svg?raw";
-import iconClose from "bootstrap-icons/icons/x-lg.svg?raw";
-import iconCloud from "bootstrap-icons/icons/cloud-check.svg?raw";
-import iconCode from "bootstrap-icons/icons/code-slash.svg?raw";
-import iconCompass from "bootstrap-icons/icons/compass.svg?raw";
-import iconData from "bootstrap-icons/icons/database.svg?raw";
-import iconFlow from "bootstrap-icons/icons/diagram-3.svg?raw";
-import iconHelp from "bootstrap-icons/icons/question-circle.svg?raw";
-import iconHome from "bootstrap-icons/icons/house-door.svg?raw";
-import iconMail from "bootstrap-icons/icons/envelope.svg?raw";
-import iconMenu from "bootstrap-icons/icons/list.svg?raw";
-import iconPeople from "bootstrap-icons/icons/people.svg?raw";
-import iconPhone from "bootstrap-icons/icons/telephone.svg?raw";
-import iconSend from "bootstrap-icons/icons/send.svg?raw";
-import iconServices from "bootstrap-icons/icons/gear.svg?raw";
-import iconShield from "bootstrap-icons/icons/shield-check.svg?raw";
-import iconSpark from "bootstrap-icons/icons/stars.svg?raw";
-import iconWeb from "bootstrap-icons/icons/window.svg?raw";
-import iconWhatsApp from "bootstrap-icons/icons/whatsapp.svg?raw";
-import iconSpringBoot from "./spring-boot.svg?raw";
-import iconFrontendDevices from "./frontend-devices.svg?raw";
-import iconUkIreland from "./uk-ireland.svg?raw";
 import { navigation } from "../data/siteContent.jsx";
 import { AppLink, usePageScope, useRouter } from "../routing/Router.jsx";
+import { Icon } from "./Icon.jsx";
 
-const icons = {
-  calendar: calendarIcon,
-  archive: archiveIcon,
-  key: keyIcon,
-  external: iconExternal,
-  about: iconAbout,
-  forward: iconForward,
-  packages: iconPackages,
-  ai: iconAi,
-  videoCall: iconVideoCall,
-  download: iconDownload,
-  calculator: iconCalculator,
-  springBoot: iconSpringBoot,
-  frontendDevices: iconFrontendDevices,
-  ukIreland: iconUkIreland,
-  automation: iconAutomation,
-  webapp: iconWebapp,
-  desktop: iconDesktop,
-  wordpress: iconWordpress,
-  consultancy: iconConsultancy,
-  maintenance: iconTrade,
-  documents: iconDocuments,
-  review: iconReview,
-  validate: iconValidate,
-  support: iconSupport,
-  plan: iconValidate,
-  launch: iconLaunch,
-  briefcase: iconBriefcase,
-  chat: iconChat,
-  check: iconCheck,
-  close: iconClose,
-  cloud: iconCloud,
-  code: iconCode,
-  compass: iconCompass,
-  data: iconData,
-  flow: iconFlow,
-  help: iconHelp,
-  home: iconHome,
-  mail: iconMail,
-  menu: iconMenu,
-  people: iconPeople,
-  phone: iconPhone,
-  send: iconSend,
-  services: iconServices,
-  shield: iconShield,
-  spark: iconSpark,
-  web: iconWeb,
-  whatsapp: iconWhatsApp,
+// Soft card colours, applied by position so every card group looks alike.
+const tones = ["blue", "violet", "amber", "green", "pink", "orange"];
+export const toneAt = (index) => tones[index % tones.length];
+
+const routeIcons = {
+  "/contact": "chat",
+  "/": "home",
+  "/websites": "packages",
+  "/applications": "webapp",
+  "/examples": "briefcase",
+  "/ai-consultancy-cost": "calculator",
+  "/ai-consultancy": "ai",
 };
 
-export const Icon = ({ name = "spark", className = "" }) => (
-  <span
-    className={`icon ${className}`}
-    aria-hidden="true"
-    dangerouslySetInnerHTML={{ __html: icons[name] || icons.spark }}
-  />
-);
+const getButtonIcon = (destination) => {
+  if (destination.startsWith("mailto:")) return "mail";
+  if (destination.startsWith("tel:")) return "phone";
+  if (/^https?:/.test(destination)) return "external";
+  return routeIcons[destination.split("#")[0]] ?? "forward";
+};
 
 export const Button = ({ to = "/contact", href, children = "Let’s talk", icon }) => {
   const destination = href || to;
-  const route = destination.split("#")[0];
-  const actionIcon = icon || getButtonActionIcon(destination, route);
-  const className = "btn button site-button";
   const content = (
     <>
       {children}
-      <Icon name={actionIcon} />
+      <Icon name={icon || getButtonIcon(destination)} />
     </>
   );
 
@@ -123,7 +38,7 @@ export const Button = ({ to = "/contact", href, children = "Let’s talk", icon 
     return (
       <a
         href={href}
-        className={className}
+        className="button"
         {...(external ? { target: "_blank", rel: "noopener noreferrer" } : {})}
       >
         {content}
@@ -132,24 +47,10 @@ export const Button = ({ to = "/contact", href, children = "Let’s talk", icon 
   }
 
   return (
-    <AppLink to={to === "/contact" ? "/contact#enquiry" : to} className={className}>
+    <AppLink to={to === "/contact" ? "/contact#enquiry" : to} className="button">
       {content}
     </AppLink>
   );
-};
-
-const getButtonActionIcon = (destination, route) => {
-  if (destination.startsWith("mailto:")) return "mail";
-  if (destination.startsWith("tel:")) return "phone";
-  if (/^https?:/.test(destination)) return "external";
-  if (route === "/contact") return "chat";
-  if (route === "/") return "home";
-  if (route === "/websites") return "packages";
-  if (route === "/applications") return "webapp";
-  if (route === "/examples") return "briefcase";
-  if (route === "/ai-consultancy-cost") return "calculator";
-  if (route === "/ai-consultancy") return "ai";
-  return "forward";
 };
 
 export const Eyebrow = ({ children }) => (
@@ -159,35 +60,33 @@ export const Eyebrow = ({ children }) => (
   </p>
 );
 
+// A headline in two parts: the main line, then an accent line in the brand colour.
 export const HeadingLines = ({ children, accent }) => (
-  <span
-    className={accent ? "heading-lines heading-lines-paired" : "heading-lines"}
-    style={{
-      "--heading-measure": Math.max(String(children).length, accent?.length ?? 0),
-      "--heading-total": String(children).length + (accent?.length ?? 0) + 1,
-    }}
-  >
-    <span className="heading-line">{children}</span>{" "}
-    {accent && <span className="heading-line heading-line-accent">{accent}</span>}
+  <span className="heading-lines">
+    <span className="heading-line">{children}</span>
+    {accent && (
+      <>
+        {" "}
+        <span className="heading-line heading-line-accent">{accent}</span>
+      </>
+    )}
   </span>
 );
 
 export const SectionTitle = ({ label, title, accent, text }) => (
-  <div className="section-heading section-heading-stacked">
-    <div>
-      {label && <Eyebrow>{label}</Eyebrow>}
-      <h2 className="section-title">
-        <HeadingLines accent={accent}>{title}</HeadingLines>
-      </h2>
-    </div>
+  <div className="section-heading">
+    {label && <Eyebrow>{label}</Eyebrow>}
+    <h2 className="section-title">
+      <HeadingLines accent={accent}>{title}</HeadingLines>
+    </h2>
     {text && <p>{text}</p>}
   </div>
 );
 
 const pageScenes = {
   "/ai-consultancy": "services",
-  "/websites": "home",
   "/applications": "packages",
+  "/websites": "home",
   "/contact": "contact",
   "/examples": "examples",
   "/about": "about",
@@ -195,7 +94,7 @@ const pageScenes = {
   "/privacy": "privacy",
 };
 
-const otherHeroPages = {
+const otherHeroIcons = {
   "/contact": "mail",
   "/ai-consultancy-cost": "calculator",
   "/privacy": "shield",
@@ -204,50 +103,40 @@ const otherHeroPages = {
 export const HeroHeadingIntro = ({ icon, children }) => (
   <div className="hero-heading-intro">
     <div className="hero-heading-mark" aria-hidden="true">
-      <span className="hero-mark-ring" />
       <Icon name={icon} />
-      <span className="hero-mark-dot" />
     </div>
     {children}
   </div>
 );
 
-export const HeroOfficeScene = ({ scene, showOnMobile = false }) => (
-  <div
-    className={`hero-office-scene ${showOnMobile ? "hero-office-scene-top" : "d-none d-lg-block"}`}
-    aria-hidden="true"
-  >
+// Illustration beside the headline. Hidden on phones unless asked for.
+export const HeroScene = ({ scene, showOnPhone = false }) => (
+  <div className={showOnPhone ? "hero-scene" : "hero-scene hero-scene-wide"} aria-hidden="true">
     <img src={`/assets/img/heroes/${scene}.webp`} alt="" width="1200" height="900" />
   </div>
 );
 
-export const PageHero = ({ title, accent, text, children, className = "" }) => {
+export const PageHero = ({ title, accent, text }) => {
   const { path } = useRouter();
   const scopedPath = usePageScope();
   const pagePath = scopedPath ?? path.split("#")[0];
   const Heading = scopedPath ? "h2" : "h1";
   const scene = pageScenes[pagePath];
-  const pageIcon =
-    navigation.find(([url]) => url === pagePath)?.[2] ?? otherHeroPages[pagePath] ?? "compass";
+  const icon =
+    navigation.find(([url]) => url === pagePath)?.[2] ?? otherHeroIcons[pagePath] ?? "compass";
 
   return (
-    <section className={["page-hero", className].filter(Boolean).join(" ")}>
-      <div className={`container ${scene ? "page-hero-layout" : ""}`}>
+    <section className="page-hero">
+      <div className={scene ? "container page-hero-layout" : "container"}>
         <div className="page-hero-copy">
-          <HeroHeadingIntro icon={pageIcon}>
+          <HeroHeadingIntro icon={icon}>
             <Heading className="hero-title">
               <HeadingLines accent={accent}>{title}</HeadingLines>
             </Heading>
           </HeroHeadingIntro>
-          <p>{text}</p>
-          {children && <div className="page-intro-actions">{children}</div>}
+          {text && <p>{text}</p>}
         </div>
-        {scene && (
-          <HeroOfficeScene
-            scene={scene}
-            showOnMobile={scene === "packages" || scene === "contact"}
-          />
-        )}
+        {scene && <HeroScene scene={scene} />}
       </div>
     </section>
   );
@@ -260,9 +149,9 @@ export const CTA = ({
   to = "/contact#intro",
   icon = "videoCall",
 }) => (
-  <section className="section client-cta">
+  <section className="section cta-section">
     <div className="container">
-      <div className="client-cta-panel">
+      <div className="cta-panel">
         <div>
           <h2 className="section-title">{title}</h2>
           <p>{text}</p>

@@ -75,8 +75,9 @@ businesses, organisations and charities across the UK. Its focus includes
 tradespeople, sole traders, takeaways, cafés, restaurants and independent
 businesses. Clients work directly with developers.
 
-The developers have over 15 years of full-stack software engineering experience
-and a first-class honours degree in Computer Science. ClaireTech agrees scope
+ClaireTech is a Manchester software studio whose engineers have delivered
+production platforms for telecoms, utilities, assessment and insurance
+organisations. ClaireTech agrees scope
 and price before development, tests the build with the client, and hands over
 code and documentation.
 
@@ -95,6 +96,8 @@ Learn more: [About ClaireTech](https://clairetech.uk/about).
 | AI Readiness Review          | £295 fixed price            | A 90-minute session and written plan for a business.                                              |
 | Managed websites             | From £29 per month          | Website design, hosting and ongoing support, with different page limits and features.             |
 | Fixed-price websites         | From £149 one-off           | A five-page website or editable WordPress website, with self-hosted and hosted options.           |
+| Workflow automation          | Quoted after scoping        | Automating one defined process, with a person approving anything important.                       |
+| AI-built app review          | Quoted after scoping        | Checking AI-generated code for security, dependencies, accessibility and performance.             |
 | AI Pilot                     | Quoted after scoping        | Test an AI document-search assistant using up to 50 of the client's documents.                    |
 | Web or desktop application   | Quoted after scoping        | Customer portals, internal workflow tools, dashboards and desktop software.                       |
 | Automation and modernisation | Quoted after a short review | Connect existing tools, automate routine work or upgrade an existing application.                 |
@@ -321,7 +324,7 @@ briefing. The exact arrangements depend on the project.
 ClaireTech can connect existing tools to workflows that draft enquiry replies,
 summarise quote requests or file documents. Important actions remain subject to
 human approval. Work is quoted after a short review.
-[AI workflow automation](https://clairetech.uk/applications#automation)
+[AI workflow automation](https://clairetech.uk/applications)
 
 ### Can you help me build my own AI-driven website or web application?
 
@@ -418,7 +421,7 @@ absence of a stated charge or limit.
 
 ## Examples and demonstrations
 
-The [Examples page](https://clairetech.uk/examples) includes:
+The [Our Work page](https://clairetech.uk/examples) includes:
 
 - A [support request portal demo](https://calm-cliff-05a01740f.3.azurestaticapps.net/demo):
   try the client view to raise and track a request, and the engineer view to

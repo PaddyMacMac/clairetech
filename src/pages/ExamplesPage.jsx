@@ -1,9 +1,10 @@
-import { exampleProjects, exampleWebsites, swapiProject } from "../data/examples.jsx";
-import { Button, CTA, Icon, PageHero } from "../components/SiteComponents.jsx";
+import Disclosure from "../components/Disclosure.jsx";
+import { Icon } from "../components/Icon.jsx";
+import { Button, CTA, PageHero, SectionTitle } from "../components/SiteComponents.jsx";
+import { exampleWebsites, supportPortal, swapiProject } from "../data/examples.jsx";
 import { AppLink } from "../routing/Router.jsx";
-import ResponsiveDetails from "../components/ResponsiveDetails.jsx";
 
-const answers = [
+const assistantAnswers = [
   [
     "What do the monthly plans include?",
     "Each monthly plan includes hosting, SSL, backups, support and a contact form. Plans start at £29 per month.",
@@ -22,113 +23,121 @@ const answers = [
     "Can you build a customer portal?",
     "Yes. We build portals that give customers a place to submit requests and staff a shared queue. Try the support request portal on this page.",
     "/applications",
-    "Applications",
+    "Software",
     "webapp",
   ],
 ];
 
+const softwareDemos = [
+  { ...supportPortal, url: supportPortal.demo, action: "Open the portal demo" },
+  { ...swapiProject, url: swapiProject.demo, action: "Open SWAPI Explorer" },
+];
+
+const ExampleCard = ({ title, url, description, image, action }) => (
+  <Disclosure
+    className="card example-card"
+    summaryClassName="example-card-head"
+    summary={<h3>{title}</h3>}
+  >
+    <img
+      className="example-card-image"
+      src={image}
+      alt={`Screenshot of ${title}`}
+      width="1280"
+      height="720"
+      loading="lazy"
+      decoding="async"
+    />
+    <div className="example-card-body">
+      <p>{description}</p>
+      <div className="card-action">
+        <Button href={url}>{action ?? `Visit ${title}`}</Button>
+      </div>
+    </div>
+  </Disclosure>
+);
+
 const AssistantPreview = () => (
-  <ResponsiveDetails className="assistant-preview card card-disclosure">
-    <summary className="site-button">
-      <Icon name="ai" /> Try a website assistant
-    </summary>
+  <Disclosure
+    className="panel assistant-preview"
+    summaryClassName="panel-head"
+    summary={
+      <>
+        <span className="icon-box">
+          <Icon name="ai" />
+        </span>
+        <h3>Website assistant preview</h3>
+      </>
+    }
+  >
     <p>
       See how an assistant on your own website could answer visitor questions, with a link to the
-      page behind every answer.
+      page behind every answer. These are example answers written for this page.
     </p>
-    <div className="assistant-questions package-grid package-grid-3">
-      {answers.map(([question, answer, url, source, icon]) => (
-        <ResponsiveDetails
-          className="card package card-disclosure assistant-question-card"
+    <div className="assistant-questions">
+      {assistantAnswers.map(([question, answer, url, source, icon]) => (
+        <Disclosure
+          className="card assistant-card"
+          summaryClassName="assistant-card-head"
           key={question}
-        >
-          <summary className="package-header">
-            <h3 className="package-heading">
+          summary={
+            <h4>
               <span className="icon-box">
                 <Icon name={icon} />
               </span>
               {question}
-            </h3>
-          </summary>
+            </h4>
+          }
+        >
           <div className="assistant-answer">
-            <h4>Example answer</h4>
             <p>{answer}</p>
-            <p className="small mb-0">
+            <p className="small">
               <strong>Source</strong> · <AppLink to={url}>{source}</AppLink>
             </p>
           </div>
-        </ResponsiveDetails>
+        </Disclosure>
       ))}
     </div>
-  </ResponsiveDetails>
-);
-
-const [supportPortal] = exampleProjects;
-
-const appExamples = [
-  {
-    ...supportPortal,
-    url: supportPortal.demo,
-    description:
-      "Try the client view to raise a request and track its status, then switch to the engineer view to see the shared queue and reply deadlines.",
-    action: "Open the portal demo",
-  },
-  {
-    ...swapiProject,
-    url: swapiProject.demo,
-    action: "Open SWAPI Explorer",
-  },
-];
-
-const ExampleGroup = ({ title, icon, examples }) => (
-  <ResponsiveDetails className="client-details">
-    <summary className="site-button">
-      <Icon name={icon} /> {title}
-    </summary>
-    <div className="example-card-grid">
-      {examples.map(({ title, url, description, image, action }) => (
-        <ResponsiveDetails className="card project example-card card-disclosure" key={url}>
-          <summary className="example-card-heading">
-            <h3>{title}</h3>
-          </summary>
-          <img
-            className="example-card-image"
-            src={image}
-            alt={`Screenshot of ${title}`}
-            width="1280"
-            height="720"
-            loading="lazy"
-            decoding="async"
-          />
-          <div className="project-body">
-            <p>{description}</p>
-            <div className="example-card-action mt-auto pt-2">
-              <Button href={url}>{action ?? `Visit ${title}`}</Button>
-            </div>
-          </div>
-        </ResponsiveDetails>
-      ))}
-    </div>
-  </ResponsiveDetails>
+  </Disclosure>
 );
 
 const ExamplesPage = () => (
   <>
     <PageHero
-      title="Sample websites"
-      accent="and software demos"
-      text="See the kind of work we do. Try a customer support portal, explore an interactive data app or ask a sample website assistant a question."
+      title="Our work"
+      accent="and live demos"
+      text="See the kind of software and websites we build. Try a customer support portal, explore an interactive data app, or preview a website assistant."
     />
-    <section className="section" aria-labelledby="examples-list">
+
+    <section className="section" id="software-demos">
       <div className="container">
-        <h2 className="section-title" id="examples-list">
-          Apps and websites
-        </h2>
-        <ExampleGroup title="Apps and demos" icon="webapp" examples={appExamples} />
+        <SectionTitle
+          title="Software demos"
+          text="Working demonstrations built with sample data, so you can see how a portal or data tool feels before you commission one."
+        />
+        <div className="example-grid">
+          {softwareDemos.map((demo) => (
+            <ExampleCard key={demo.url} {...demo} />
+          ))}
+        </div>
         <AssistantPreview />
-        <ExampleGroup title="Websites" icon="web" examples={exampleWebsites} />
       </div>
     </section>
+
+    <section className="section band-alt" id="website-examples">
+      <div className="container">
+        <SectionTitle
+          title="Website examples"
+          text="Business websites with clear services, booking or enquiry routes and fast, mobile-friendly pages."
+        />
+        <div className="example-grid" data-columns="4">
+          {exampleWebsites.map((site) => (
+            <ExampleCard key={site.url} {...site} />
+          ))}
+        </div>
+      </div>
+    </section>
+
     <CTA
       title="Want something similar?"
       text="Tell us what you need. We’ll recommend a sensible first step and agree scope and price in writing."
