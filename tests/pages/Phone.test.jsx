@@ -5,6 +5,7 @@ import { mountPhone } from "../helpers.jsx";
 describe("Phone pages", () => {
   afterEach(() => {
     delete window.botpress;
+    vi.useRealTimers();
   });
 
   it("renders only the requested page with a single main heading", () => {
@@ -127,9 +128,12 @@ describe("Phone pages", () => {
   });
 
   it("offers a non-floating chat control and reports when chat is unavailable", () => {
+    vi.useFakeTimers();
     mountPhone();
     const chat = screen.getByRole("button", { name: "Open chat" });
     fireEvent.click(chat);
+    expect(screen.getByRole("status")).toHaveTextContent("Opening chat");
+    act(() => vi.advanceTimersByTime(8000));
     expect(screen.getByRole("alert")).toHaveTextContent("Chat is unavailable");
     const listeners = {};
     window.botpress = {
@@ -143,6 +147,33 @@ describe("Phone pages", () => {
     expect(screen.queryByRole("alert")).not.toBeInTheDocument();
   });
 
+  it("opens chat after the widget loads and initialises without requiring another tap", () => {
+    vi.useFakeTimers();
+    mountPhone();
+    fireEvent.click(screen.getByRole("button", { name: "Open chat" }));
+
+    const listeners = {};
+    const open = vi
+      .fn()
+      .mockImplementationOnce(() => {
+        throw new Error("Webchat is not initialized");
+      })
+      .mockImplementation(() => listeners["webchat:opened"]());
+    window.botpress = {
+      on: vi.fn((event, listener) => {
+        listeners[event] = listener;
+      }),
+      open,
+    };
+    act(() => vi.advanceTimersByTime(100));
+    expect(open).toHaveBeenCalledOnce();
+    act(() => listeners["webchat:initialized"]());
+    expect(open).toHaveBeenCalledTimes(2);
+    act(() => vi.advanceTimersByTime(8000));
+    expect(screen.queryByRole("status")).not.toBeInTheDocument();
+    expect(screen.queryByRole("alert")).not.toBeInTheDocument();
+  });
+
   it("reports when chat does not open after the request", () => {
     vi.useFakeTimers();
     window.botpress = { on: vi.fn(), open: vi.fn() };
@@ -150,6 +181,5 @@ describe("Phone pages", () => {
     fireEvent.click(screen.getByRole("button", { name: "Open chat" }));
     act(() => vi.advanceTimersByTime(8000));
     expect(screen.getByRole("alert")).toHaveTextContent("Chat is unavailable");
-    vi.useRealTimers();
   });
 });

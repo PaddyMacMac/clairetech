@@ -200,24 +200,23 @@
   font-size: 0.875rem;
 }
 
-.mobile-chat-toggle {
+.nav-pill.mobile-chat-toggle {
   display: none;
 }
 
-.chat-unavailable {
+.chat-notice {
   padding: 8px 18px;
   background: #fff;
   text-align: center;
 }
 
 @media (max-width: 767.98px) {
-  .mobile-chat-toggle {
+  .nav-pill.mobile-chat-toggle {
     display: inline-flex;
   }
 
   .bpFab,
-  .bpFabContainer,
-  #fab-root {
+  :is(.bpFabWrapper, .bpFabContainer, #fab-root):not(:has(.bpWebchat)) {
     display: none !important;
   }
 }

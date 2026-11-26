@@ -21,15 +21,20 @@ const Brand = () => (
 export const Header = () => {
   const [open, setOpen] = useState(false);
   const [chatError, setChatError] = useState(false);
+  const [chatLoading, setChatLoading] = useState(false);
   const menuButton = useRef(null);
   const servicesMenu = useRef(null);
   const chatTimer = useRef(null);
+  const chatRetryTimer = useRef(null);
   const chatListeners = useRef(null);
   const chatOpen = useRef(false);
+  const chatPending = useRef(false);
 
   useEffect(
     () => () => {
       window.clearTimeout(chatTimer.current);
+      window.clearTimeout(chatRetryTimer.current);
+      chatPending.current = false;
       chatListeners.current?.forEach((unsubscribe) => {
         if (typeof unsubscribe === "function") unsubscribe();
       });
@@ -38,38 +43,50 @@ export const Header = () => {
   );
 
   const openChat = () => {
-    const chat = window.botpress;
-    if (typeof chat?.open !== "function" || typeof chat?.on !== "function") {
-      setChatError(true);
-      return;
-    }
+    if (chatOpen.current || chatPending.current) return;
 
-    if (chatOpen.current) return;
-    if (!chatListeners.current) {
-      chatListeners.current = [
-        chat.on("webchat:opened", () => {
-          chatOpen.current = true;
-          window.clearTimeout(chatTimer.current);
-          setChatError(false);
-        }),
-        chat.on("webchat:closed", () => {
-          chatOpen.current = false;
-        }),
-      ];
-    }
-
-    setChatError(false);
-    window.clearTimeout(chatTimer.current);
-    chatTimer.current = window.setTimeout(() => setChatError(true), 8000);
-    try {
-      Promise.resolve(chat.open()).catch(() => {
-        window.clearTimeout(chatTimer.current);
-        setChatError(true);
-      });
-    } catch {
+    const finish = (failed) => {
+      chatPending.current = false;
       window.clearTimeout(chatTimer.current);
-      setChatError(true);
-    }
+      window.clearTimeout(chatRetryTimer.current);
+      setChatError(failed);
+      setChatLoading(false);
+    };
+
+    const tryOpen = () => {
+      if (!chatPending.current) return;
+      const chat = window.botpress;
+      if (typeof chat?.open !== "function" || typeof chat?.on !== "function") {
+        chatRetryTimer.current = window.setTimeout(tryOpen, 100);
+        return;
+      }
+
+      try {
+        if (!chatListeners.current) {
+          chatListeners.current = [
+            chat.on("webchat:initialized", tryOpen),
+            chat.on("webchat:opened", () => {
+              chatOpen.current = true;
+              finish(false);
+            }),
+            chat.on("webchat:closed", () => {
+              chatOpen.current = false;
+            }),
+          ];
+        }
+
+        // An early open can fail before initialization. Retry on its event.
+        Promise.resolve(chat.open()).catch(() => {});
+      } catch {
+        // The request stays pending until initialization or the timeout.
+      }
+    };
+
+    chatPending.current = true;
+    setChatError(false);
+    setChatLoading(true);
+    chatTimer.current = window.setTimeout(() => finish(true), 8000);
+    tryOpen();
   };
 
   const closeMenu = () => {
@@ -106,6 +123,7 @@ export const Header = () => {
             type="button"
             className="mobile-chat-toggle nav-pill"
             aria-label="Open chat"
+            aria-busy={chatLoading}
             onClick={openChat}
           >
             <Icon name="chat" />
@@ -123,8 +141,13 @@ export const Header = () => {
             {open ? "Close" : "Menu"}
           </button>
         </div>
+        {chatLoading && (
+          <p className="chat-notice" role="status">
+            Opening chat…
+          </p>
+        )}
         {chatError && (
-          <p className="chat-unavailable" role="alert">
+          <p className="chat-notice" role="alert">
             Chat is unavailable. <AppLink to="/contact">Contact us instead.</AppLink>
           </p>
         )}
