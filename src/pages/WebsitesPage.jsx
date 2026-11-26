@@ -11,12 +11,12 @@ import { AppLink } from "../routing/Router.jsx";
 const websiteStandards = [
   [
     "compass",
-    "Found in search and AI answers",
+    "Found in search & AI answers",
     "Clear structure, fast pages and the metadata that Google and AI assistants rely on.",
   ],
   [
     "shield",
-    "Accessible and secure",
+    "Accessible & secure",
     "Designed for everyone to use, with SSL, backups and security updates handled for you.",
   ],
   [
@@ -80,6 +80,7 @@ const WebsitesPage = () => (
     </Band>
 
     <CTA
+      id="website-plan-cta"
       title="Not sure which plan fits?"
       text="Tell us about your organisation. We’ll recommend the right option and confirm the price in writing."
       action="Discuss your project"

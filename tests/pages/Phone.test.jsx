@@ -77,6 +77,18 @@ describe("Phone one-page layout", () => {
     expect(within(card).getByRole("link", { name: "Choose Essentials" })).toBeVisible();
   });
 
+  it("shows application plan names and prices without category labels on phones", () => {
+    mountPhone("/applications");
+    const cards = document.querySelectorAll("#applications .plan-card");
+    expect(cards).toHaveLength(3);
+    cards.forEach((card) => {
+      const head = card.querySelector("summary");
+      expect(head.querySelector(".card-tag")).toBeNull();
+      expect(head.querySelector("h3")).toBeInTheDocument();
+      expect(head).toHaveTextContent("Quoted after scoping");
+    });
+  });
+
   it("preserves open cards when navigating between sections", () => {
     mountPhone();
     const workflow = within(document.getElementById("mobile-home"))

@@ -143,13 +143,14 @@ export const PageHero = ({ title, accent, text }) => {
 };
 
 export const CTA = ({
+  id,
   title = "Ready to see what is possible?",
   text = "In a free 30-minute call, we’ll listen to what is taking your time, explain your options in plain English and suggest a practical first step, with a price.",
   action = "Book a free 30-minute call",
   to = "/contact#intro",
   icon = "videoCall",
 }) => (
-  <section className="section cta-section">
+  <section id={id} className="section cta-section">
     <div className="container">
       <div className="cta-panel">
         <div>

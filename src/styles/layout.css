@@ -526,6 +526,29 @@
   }
 }
 
+@media (min-width: 992px) {
+  :is(#website-plan-cta, #application-project-cta) .cta-panel {
+    display: grid;
+    grid-template-columns: minmax(0, 1fr) auto;
+  }
+
+  :is(#website-plan-cta, #application-project-cta) .cta-panel > div {
+    display: contents;
+  }
+
+  :is(#website-plan-cta, #application-project-cta) .cta-panel p {
+    grid-column: 1 / -1;
+    grid-row: 2;
+    max-width: none;
+    margin-top: 0;
+  }
+
+  :is(#website-plan-cta, #application-project-cta) .cta-panel .button {
+    grid-column: 2;
+    grid-row: 1;
+  }
+}
+
 /* ---- Footer ---- */
 .site-footer {
   padding-block: 18px;

@@ -74,7 +74,7 @@ export const PlanCard = ({ plan, tone }) => (
             {plan.badge}
           </span>
         )}
-        <span className="card-tag">{plan.tag}</span>
+        {plan.tag && <span className="card-tag">{plan.tag}</span>}
         <h3>
           <span className="icon-box">
             <Icon name={plan.icon} />

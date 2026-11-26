@@ -251,6 +251,7 @@ describe("Software page", () => {
       expect(card.querySelector(".price-quote")).toHaveTextContent("Quoted after scoping");
       expect(card.querySelectorAll(".plan-steps li")).toHaveLength(3);
       expect(card.querySelector(".checklist")).toBeVisible();
+      expect(card.querySelector(".card-tag")).toBeNull();
     });
   });
 

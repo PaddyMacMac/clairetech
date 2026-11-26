@@ -122,7 +122,6 @@ export const applicationPackages = [
   {
     id: "automation",
     icon: "automation",
-    tag: "WORKFLOW AUTOMATION",
     title: "Workflow automation",
     audience:
       "Take one repetitive process off your team, such as enquiries, quotes, forms or reports, with a person approving anything important.",
@@ -147,7 +146,6 @@ export const applicationPackages = [
   {
     id: "pilot",
     icon: "ai",
-    tag: "AI ASSISTANT",
     title: "AI Pilot",
     audience:
       "See an AI assistant answering questions from your own documents before you commit to a full build.",
@@ -174,7 +172,6 @@ export const applicationPackages = [
   {
     id: "web-app",
     icon: "webapp",
-    tag: "WEB APPLICATION",
     title: "Web application",
     audience:
       "Customer and member portals, dashboards and workflow tools that replace spreadsheets and email chains, with optional AI features.",

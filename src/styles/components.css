@@ -315,6 +315,28 @@
   }
 }
 
+:is(#responsible-ai, #website-standards) .info-card {
+  display: grid;
+  grid-template-columns: auto minmax(0, 1fr);
+  grid-template-rows: auto 1fr;
+  align-content: start;
+  align-items: center;
+  gap: 10px 12px;
+}
+
+:is(#responsible-ai, #website-standards) .info-card > div:last-child {
+  display: contents;
+}
+
+:is(#responsible-ai, #website-standards) .info-card-title h3 {
+  margin-bottom: 0;
+}
+
+:is(#responsible-ai, #website-standards) .info-card p {
+  grid-column: 1 / -1;
+  align-self: start;
+}
+
 @media (min-width: 992px) {
   :where(main:has(> .home-hero)) .info-grid .info-card {
     display: grid;
@@ -565,6 +587,11 @@ details > summary {
   background: #eaf5f7;
   text-decoration: underline;
   text-underline-offset: 0.18em;
+}
+
+#applications details > summary.plan-card-head:is(:hover, :active, :focus-visible) {
+  background: linear-gradient(145deg, var(--tone-from), var(--tone-to));
+  text-decoration: none;
 }
 
 details > summary::-webkit-details-marker {
