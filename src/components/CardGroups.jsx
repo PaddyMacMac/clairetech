@@ -2,6 +2,7 @@ import { serviceAreas } from "../data/siteContent.jsx";
 import { Icon } from "./Icon.jsx";
 import { useRouter } from "../routing/Router.jsx";
 import { SectionTitle, toneAt } from "./SiteComponents.jsx";
+import { WorkflowConnector, useWorkflowAnimation } from "./WorkflowCircuit.jsx";
 
 // Short reassurance row shown directly under the hero copy.
 export const TrustPoints = ({ items }) => (
@@ -33,24 +34,43 @@ export const GroupDisclosure = ({ label, icon, children }) => {
 };
 
 // A grid of icon cards. Three or six cards sit in threes, other counts in fours.
-export const InfoGrid = ({ items, label, icon, numbered = false }) => (
-  <GroupDisclosure label={label} icon={icon}>
-    <ul className="info-grid" data-columns={items.length % 3 === 0 ? 3 : 4} aria-label={label}>
-      {items.map(([itemIcon, title, text], index) => (
-        <li className="info-card tone" data-tone={toneAt(index)} key={title}>
-          <span className="icon-box">
-            <Icon name={itemIcon} />
-          </span>
-          <div>
-            {numbered && <span className="info-step">0{index + 1}</span>}
-            <h3>{title}</h3>
-            <p>{text}</p>
-          </div>
-        </li>
-      ))}
-    </ul>
-  </GroupDisclosure>
-);
+export const InfoGrid = ({ items, label, icon, numbered = false }) => {
+  const stepsRef = useWorkflowAnimation();
+
+  return (
+    <GroupDisclosure label={label} icon={icon}>
+      <ul
+        className={numbered ? "info-grid process-circuit workflow-circuit-steps" : "info-grid"}
+        data-columns={items.length % 3 === 0 ? 3 : 4}
+        aria-label={label}
+        ref={numbered ? stepsRef : undefined}
+      >
+        {items.map(([itemIcon, title, text], index) => (
+          <li
+            className="info-card tone"
+            data-tone={toneAt(index)}
+            key={title}
+            style={numbered ? { "--workflow-step": index } : undefined}
+          >
+            {numbered && index > 0 && <WorkflowConnector paired />}
+            <span className="icon-box">
+              <Icon name={itemIcon} />
+            </span>
+            <div>
+              <div className="info-card-title">
+                <h3>
+                  {numbered && `0${index + 1} / `}
+                  {title}
+                </h3>
+              </div>
+              <p>{text}</p>
+            </div>
+          </li>
+        ))}
+      </ul>
+    </GroupDisclosure>
+  );
+};
 
 export const ServiceAreaBand = () => (
   <aside className="service-area" aria-label="Where we work">

@@ -1,3 +1,4 @@
+import { useCallback } from "react";
 import Disclosure from "./Disclosure.jsx";
 import { Icon } from "./Icon.jsx";
 import { toneAt } from "./SiteComponents.jsx";
@@ -13,26 +14,54 @@ const circuitWaveMask = `polygon(${[
   ...[...waveSamples].reverse().map(([x, y]) => `${x}% ${(y + 5).toFixed(2)}%`),
 ].join(", ")})`;
 
+export const useWorkflowAnimation = () =>
+  useCallback((list) => {
+    if (!list) return;
+
+    const start = () => {
+      list.dataset.workflowStarted = "";
+    };
+
+    if (typeof IntersectionObserver === "undefined") {
+      start();
+      return;
+    }
+
+    const observer = new IntersectionObserver(([entry]) => {
+      if (!entry.isIntersecting) return;
+      start();
+      observer.disconnect();
+    });
+    observer.observe(list);
+    return () => observer.disconnect();
+  }, []);
+
+export const WorkflowConnector = ({ paired = false }) => (
+  <div
+    className={paired ? "workflow-circuit-connector is-paired" : "workflow-circuit-connector"}
+    aria-hidden="true"
+    style={{ "--wave-mask": circuitWaveMask }}
+  >
+    {(paired ? [0, 1] : [0]).map((line) => (
+      <span className="ai-map-segment" key={line}>
+        <span className="ai-map-vector-pulse" />
+      </span>
+    ))}
+    <span className="ai-map-spark" />
+  </div>
+);
+
 // Numbered steps joined by connectors. A pulse and a spark travel down the
 // steps in turn, and each step flashes as the spark arrives.
-export default function WorkflowCircuit({ listLabel, steps }) {
+export default function WorkflowCircuit({ listLabel, steps, paired = false }) {
+  const stepsRef = useWorkflowAnimation();
+
   return (
-    <section
-      className="workflow-circuit"
-      aria-label={listLabel}
-      style={{ "--wave-mask": circuitWaveMask }}
-    >
-      <ol className="workflow-circuit-steps">
+    <section className="workflow-circuit" aria-label={listLabel}>
+      <ol className="workflow-circuit-steps" ref={stepsRef}>
         {steps.map(({ label, icon, text, extra }, index) => (
           <li key={label} style={{ "--workflow-step": index }}>
-            {index > 0 && (
-              <div className="workflow-circuit-connector" aria-hidden="true">
-                <span className="ai-map-segment">
-                  <span className="ai-map-vector-pulse" />
-                </span>
-                <span className="ai-map-spark" />
-              </div>
-            )}
+            {index > 0 && <WorkflowConnector paired={paired} />}
             <div className="workflow-circuit-node tone" data-tone={toneAt(index)}>
               <Icon name={icon} />
               <div className="workflow-circuit-copy">

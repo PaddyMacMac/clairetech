@@ -1,7 +1,7 @@
 /* Design tokens, reset and typography. */
 :root {
-  --font-body: "DM Sans", system-ui, -apple-system, "Segoe UI", Arial, sans-serif;
-  --font-display: "Space Grotesk", "DM Sans", system-ui, Arial, sans-serif;
+  --font-body: "DM Sans", system-ui, -apple-system, "Segoe UI", Arial;
+  --font-display: "Space Grotesk", "DM Sans", system-ui, Arial;
 
   --ink: #193d49;
   --ink-strong: #14333b;
@@ -44,7 +44,7 @@ html {
 
 body {
   margin: 0;
-  font-family: var(--font-body);
+  font-family: var(--font-body, system-ui), sans-serif;
   font-size: 1rem;
   line-height: 1.6;
   color: var(--ink);
@@ -102,7 +102,7 @@ h1,
 h2,
 h3,
 h4 {
-  font-family: var(--font-display);
+  font-family: var(--font-display, system-ui), sans-serif;
   font-weight: 600;
   line-height: 1.12;
   letter-spacing: -0.035em;
@@ -142,7 +142,6 @@ main:focus,
   line-height: 1.6;
 }
 
-.visually-hidden,
 .honeypot {
   position: absolute;
   width: 1px;

@@ -38,8 +38,8 @@ const HomePage = () => (
               </h1>
             </HeroHeadingIntro>
             <p className="hero-copy">
-              A Manchester studio helping small businesses, charities and associations across
-              Greater Manchester and the UK save time, connect their systems and use AI safely, with
+              A Manchester studio helping businesses, charities and associations across Greater
+              Manchester and the UK save time, connect their systems and use AI safely, with
               automation, custom software and websites.
             </p>
             <div className="hero-actions">

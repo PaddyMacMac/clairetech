@@ -237,7 +237,7 @@
 }
 
 .price-line strong {
-  font-family: var(--font-display);
+  font-family: var(--font-display, system-ui), sans-serif;
   font-weight: 600;
   letter-spacing: -0.04em;
   color: var(--tone-ink, var(--ink-strong));
@@ -253,19 +253,40 @@
   line-height: 1.3;
 }
 
-/* Cards lift slightly under a mouse pointer. */
-@media (hover: hover) {
-  :is(.feature-card, .info-card, .plan-card, .example-card, .assistant-card, .card) {
-    transition:
-      transform 180ms ease,
-      border-color 180ms ease,
-      box-shadow 180ms ease;
+@media (prefers-reduced-motion: no-preference) {
+  :is(
+    .feature-card,
+    .info-card,
+    .plan-card,
+    .card,
+    .panel:not(:has(.workflow-circuit-node:hover)),
+    .workflow-circuit-node
+  ) {
+    @media (any-hover: hover) {
+      &:hover {
+        animation: card-shake 220ms ease-out;
+      }
+    }
+
+    @media (hover: none) {
+      &:active {
+        animation: card-shake 220ms ease-out;
+      }
+    }
+  }
+}
+
+@keyframes card-shake {
+  25% {
+    translate: -2px;
   }
 
-  :is(.feature-card, .info-card, .plan-card, .example-card, .assistant-card, .card):hover {
-    transform: translateY(-2px);
-    border-color: #8fbac1;
-    box-shadow: 0 10px 26px #2b5b6318;
+  50% {
+    translate: 2px;
+  }
+
+  75% {
+    translate: -1px;
   }
 }
 
@@ -288,21 +309,45 @@
   font-size: 0.9375rem;
 }
 
-.info-step {
-  display: inline-block;
-  margin-bottom: 6px;
-  padding: 2px 9px;
-  border-radius: 999px;
-  background: rgb(255 255 255 / 75%);
-  font-size: 0.75rem;
-  font-weight: 700;
-  letter-spacing: 0.06em;
-  color: var(--tone-ink);
-}
-
 @media (min-width: 1200px) {
   .info-grid[data-columns="4"] .info-card {
     flex-direction: column;
+  }
+}
+
+@media (min-width: 992px) {
+  :where(main:has(> .home-hero)) .info-grid .info-card {
+    display: grid;
+    grid-template-columns: auto minmax(0, 1fr);
+    grid-template-rows: subgrid;
+    grid-row: span 2;
+    align-items: center;
+    row-gap: 10px;
+    column-gap: 12px;
+  }
+
+  :where(main:has(> .home-hero)) .info-card > div:last-child {
+    display: contents;
+  }
+
+  :where(main:has(> .home-hero)) .info-card-title h3 {
+    margin-bottom: 0;
+  }
+
+  :where(main:has(> .home-hero)) .info-card p {
+    grid-column: 1 / -1;
+    align-self: stretch;
+  }
+
+  :where(main:has(> .home-hero)) .feature-card {
+    display: grid;
+    grid-template-rows: subgrid;
+    grid-row: span 4;
+    row-gap: 14px;
+  }
+
+  :where(main:has(> .home-hero)) .feature-card > .price-line {
+    align-self: start;
   }
 }
 
@@ -499,6 +544,11 @@ details > summary {
   cursor: pointer;
 }
 
+details > summary:is(:hover, :active) {
+  text-decoration: underline;
+  text-underline-offset: 0.18em;
+}
+
 details > summary::-webkit-details-marker {
   display: none;
 }
@@ -539,7 +589,12 @@ details:not([open]) > summary.panel-head {
 .workflow-circuit-steps {
   --workflow-cycle: 3.2s;
   --workflow-beat: 0.72s;
+  --workflow-step: 0;
   position: relative;
+}
+
+.workflow-circuit-steps[data-workflow-started] {
+  --workflow-play-state: running;
 }
 
 .workflow-circuit-steps li {
@@ -579,30 +634,33 @@ details:not([open]) > summary.panel-head {
   font-size: 0.9375rem;
 }
 
-/* A bright band sweeps up each step as the spark reaches it. */
-.workflow-circuit-node::after {
+/* A bright band sweeps across each step as the spark reaches it. */
+.workflow-circuit-node::after,
+.process-circuit > .info-card::after {
   position: absolute;
   inset: 0;
   border-radius: inherit;
   background: linear-gradient(
-    180deg,
+    var(--workflow-flash-angle, 180deg),
     transparent 35%,
     #8ff2fb50 45%,
     #b9faff9e 50%,
     #4cc6dc65 55%,
     transparent 65%
   );
-  background-size: 100% 240%;
-  background-position: 50% 120%;
+  background-size: var(--workflow-flash-size, 100% 240%);
+  background-position: var(--workflow-flash-start, 50% 120%);
   opacity: 0;
   pointer-events: none;
   animation: workflow-panel-flash var(--workflow-cycle) ease-out var(--workflow-delay) infinite;
+  animation-play-state: var(--workflow-play-state, paused);
   content: "";
 }
 
 .workflow-circuit-connector {
   --connector-height: 27px;
   --connector-axis: 26px;
+  --wave-mask: inset(0);
   position: relative;
   height: var(--connector-height);
 }
@@ -636,6 +694,31 @@ details:not([open]) > summary.panel-head {
   box-shadow: 0 0 5px #65d1d97a;
 }
 
+.workflow-circuit-connector.is-paired::after {
+  content: none;
+}
+
+.workflow-circuit-connector.is-paired .ai-map-segment {
+  --connector-position: 20%;
+  left: var(--connector-position);
+}
+
+.workflow-circuit-connector.is-paired .ai-map-segment:nth-child(2) {
+  --connector-position: 80%;
+}
+
+.workflow-circuit-connector.is-paired .ai-map-segment::after {
+  position: absolute;
+  top: 50%;
+  left: 76%;
+  width: 5px;
+  height: 5px;
+  border-top: 1px solid #398b9d;
+  border-right: 1px solid #398b9d;
+  transform: translate(-50%, -50%) rotate(45deg);
+  content: "";
+}
+
 .ai-map-vector-pulse {
   position: absolute;
   top: 50%;
@@ -644,7 +727,8 @@ details:not([open]) > summary.panel-head {
   filter: drop-shadow(0 0 3px #35afbf) drop-shadow(0 0 6px #7ef2ee);
   opacity: 0;
   animation: workflow-connector-wave var(--workflow-cycle) linear
-    calc(var(--workflow-delay) - var(--workflow-beat)) infinite;
+    calc(var(--workflow-delay) - var(--workflow-travel, var(--workflow-beat))) infinite;
+  animation-play-state: var(--workflow-play-state, paused);
 }
 
 .ai-map-vector-pulse::before {
@@ -666,11 +750,16 @@ details:not([open]) > summary.panel-head {
   clip-path: polygon(50% 0, 60% 40%, 100% 50%, 60% 60%, 50% 100%, 40% 60%, 0 50%, 40% 40%);
   opacity: 0;
   animation: workflow-connector-impact var(--workflow-cycle) ease-out var(--workflow-delay) infinite;
+  animation-play-state: var(--workflow-play-state, paused);
+}
+
+.workflow-circuit-connector.is-paired .ai-map-spark {
+  left: 50%;
 }
 
 @keyframes workflow-panel-flash {
   0% {
-    background-position: 50% 120%;
+    background-position: var(--workflow-flash-start, 50% 120%);
     opacity: 0;
   }
 
@@ -680,7 +769,7 @@ details:not([open]) > summary.panel-head {
 
   18%,
   100% {
-    background-position: 50% -20%;
+    background-position: var(--workflow-flash-end, 50% -20%);
     opacity: 0;
   }
 }
@@ -724,6 +813,96 @@ details:not([open]) > summary.panel-head {
   100% {
     opacity: 0;
     transform: translate(-50%, -50%) scale(0.65);
+  }
+}
+
+.workflow-circuit-steps.process-circuit {
+  /* Three beats plus the final flash, with the connector arriving at 22.5%. */
+  --workflow-cycle: 2.64s;
+  --workflow-travel: calc(var(--workflow-cycle) * 0.225);
+}
+
+.process-circuit > .info-card {
+  position: relative;
+}
+
+.process-circuit .workflow-circuit-connector {
+  --connector-height: 20px;
+  position: absolute;
+  bottom: 100%;
+  left: 0;
+  width: 100%;
+}
+
+@media (min-width: 640px) {
+  .process-circuit .workflow-circuit-connector {
+    --connector-axis: var(--connector-height);
+    top: 0;
+    right: 100%;
+    bottom: auto;
+    left: auto;
+    width: var(--connector-axis);
+    height: 100%;
+  }
+
+  .process-circuit .workflow-circuit-connector .ai-map-segment {
+    --vector-turn: 0turn;
+    top: var(--connector-position);
+    left: 0;
+    width: 100%;
+  }
+
+  .process-circuit .workflow-circuit-connector .ai-map-spark {
+    top: 50%;
+    left: 100%;
+  }
+}
+
+@media (min-width: 992px) {
+  .info-grid.process-circuit[data-columns="4"] {
+    grid-template-columns: repeat(4, minmax(0, 1fr));
+  }
+
+  .process-circuit > .info-card {
+    --workflow-flash-angle: 90deg;
+    --workflow-flash-size: 240% 100%;
+    --workflow-flash-start: 120% 50%;
+    --workflow-flash-end: -20% 50%;
+  }
+}
+
+@media (640px <= width < 992px) {
+  .process-circuit > .info-card:nth-child(3) > .workflow-circuit-connector {
+    --connector-axis: calc(100% + 22px);
+    top: auto;
+    right: auto;
+    bottom: 100%;
+    left: 50%;
+    height: 20px;
+    transform: scaleX(-1);
+  }
+
+  .process-circuit > .info-card:nth-child(3) > .workflow-circuit-connector::before,
+  .process-circuit > .info-card:nth-child(3) > .workflow-circuit-connector::after {
+    position: absolute;
+    width: 2px;
+    height: 16px;
+    border: 0;
+    background: #398b9d;
+    transform: none;
+    content: "";
+  }
+
+  .process-circuit > .info-card:nth-child(3) > .workflow-circuit-connector::before {
+    top: 0;
+    left: 0;
+  }
+
+  .process-circuit > .info-card:nth-child(3) > .workflow-circuit-connector::after {
+    top: auto;
+    bottom: 0;
+    left: auto;
+    right: 0;
   }
 }
 
@@ -904,7 +1083,7 @@ details:not([open]) > summary.panel-head {
   border: 0;
   background: #fff;
   color: var(--ink-strong);
-  font-family: var(--font-display);
+  font-family: var(--font-display, system-ui), sans-serif;
   font-size: 1rem;
   font-weight: 600;
   line-height: 1.4;
@@ -1023,7 +1202,7 @@ details:not([open]) > summary.panel-head {
   gap: 10px;
   padding-inline: 24px;
   color: #eaf7f9;
-  font-family: var(--font-display);
+  font-family: var(--font-display, system-ui), sans-serif;
   font-size: 1.125rem;
   font-weight: 600;
   letter-spacing: -0.02em;
@@ -1050,7 +1229,7 @@ details:not([open]) > summary.panel-head {
 
 .ticker-row-skills li {
   color: #9fd0d8;
-  font-family: var(--font-body);
+  font-family: var(--font-body, system-ui), sans-serif;
   font-size: 0.8125rem;
   letter-spacing: 0.1em;
   text-transform: uppercase;

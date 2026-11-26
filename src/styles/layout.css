@@ -131,7 +131,7 @@
 }
 
 .brand-name {
-  font-family: var(--font-display);
+  font-family: var(--font-display, system-ui), sans-serif;
   font-size: 1.2rem;
   font-weight: 700;
   line-height: 1;
@@ -149,7 +149,6 @@
 }
 
 .brand-wordmark small {
-  display: none;
   font-size: 0.5625rem;
   font-weight: 700;
   letter-spacing: 0.08em;
@@ -189,6 +188,8 @@
 }
 
 .nav-link:hover,
+.nav-pill:hover,
+.nav-pill:active,
 .nav-link[aria-current="page"],
 .services-menu.is-current > summary {
   background: #eaf5f7;
@@ -238,11 +239,13 @@
   margin: 4px 0 4px 14px;
 }
 
-@media (min-width: 576px) {
-  .brand-wordmark small {
-    display: block;
+@media (width < 576px) {
+  .brand {
+    flex: 1;
   }
+}
 
+@media (min-width: 576px) {
   .brand-name {
     font-size: 1.5rem;
   }
@@ -507,7 +510,7 @@
 
 /* ---- Footer ---- */
 .site-footer {
-  padding-block: 28px;
+  padding-block: 18px;
   background:
     radial-gradient(at 0 0, #245764 0%, transparent 58%), linear-gradient(120deg, #163b48, #122e3a);
   color: #d3ebef;
@@ -529,12 +532,13 @@
 }
 
 .footer-brandmark img {
-  width: 29px;
-  height: 29px;
+  width: 44px;
+  height: 44px;
   border-radius: 7px;
 }
 
 .footer-copyright {
+  font-size: 1.25rem;
   font-weight: 650;
   color: #fff;
 }
@@ -559,6 +563,12 @@
 .footer-meta {
   display: flex;
   gap: 8px;
+}
+
+@media (width < 992px) {
+  .footer-brand {
+    margin-block-end: -6px;
+  }
 }
 
 @media (min-width: 992px) {

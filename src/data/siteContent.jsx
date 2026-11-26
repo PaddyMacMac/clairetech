@@ -130,7 +130,7 @@ export const pillars = [
   ],
   [
     "shield",
-    "Secure and responsible",
+    "Secure & responsible",
     "Designed around UK GDPR, with private AI options when information must stay in-house.",
   ],
   [
@@ -147,16 +147,16 @@ export const processSteps = [
     "Thirty minutes to understand your goals, constraints and budget.",
   ],
   [
-    "plan",
-    "Written plan and price",
+    "documents",
+    "Written price plan",
     "A clear scope, timescale and price, agreed before work begins.",
   ],
   [
-    "code",
-    "Build and test together",
+    "validate",
+    "Build, test & demo",
     "Regular demonstrations on your real content, with a person always in charge of AI.",
   ],
-  ["launch", "Launch and support", "Go-live, handover and ongoing support whenever you want it."],
+  ["launch", "Launch & support", "Go-live, handover and ongoing support whenever you want it."],
 ];
 
 export const serviceAreas = [
@@ -312,7 +312,7 @@ export const skills = [
   "OpenAI, Claude, Gemini and Ollama",
   "MCP integrations",
   "SQL and APIs",
-  "Document search",
+  "RAG & Document Search",
   "Azure",
   "AWS",
   "GitHub Actions CI/CD",

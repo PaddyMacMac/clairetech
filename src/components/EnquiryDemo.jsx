@@ -46,7 +46,7 @@ const steps = [
 
 const EnquiryDemo = () => (
   <figure className="enquiry-demo">
-    <WorkflowCircuit listLabel="From enquiry to approved reply" steps={steps} />
+    <WorkflowCircuit listLabel="From enquiry to approved reply" steps={steps} paired />
     <figcaption>
       Illustrative example with sample data. Nothing is sent until a person approves it.
     </figcaption>

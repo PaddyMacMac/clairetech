@@ -87,7 +87,7 @@ describe("Navigation and footer", () => {
       "AI & Automation, Custom Software, Websites & Hosting.",
     );
     expect(footer.querySelector(".footer-regions")).toHaveTextContent(
-      "Serving Greater Manchester, the North West, the North East and the whole of the UK.",
+      "Serving Greater Manchester, the North and the whole of the UK.",
     );
     expect(footer.querySelector(".footer-info")).toHaveTextContent("Manchester, UK");
   });

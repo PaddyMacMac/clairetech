@@ -61,9 +61,10 @@ JavaScript. The browser then loads the React app on top and takes over.
 components live in `src/pages/`. Shared components are in `src/components/`:
 `Icon.jsx` (Bootstrap Icons, bundled locally), `Cards.jsx` (feature and plan
 cards), `CardGroups.jsx` (icon-card grids and bands), `Disclosure.jsx`,
-`SiteComponents.jsx` (buttons, headings, heroes), and the ink video in
-`CloudField.jsx`. Example content is in `src/data/examples.jsx`; the three
-offerings, the hourly rate, the VAT note, the FAQs and the business phone number
+`SiteComponents.jsx` (buttons, headings, heroes), and `CloudField.jsx` (home
+hero video). Example content is in
+`src/data/examples.jsx`. The three offerings, the hourly rate, the VAT note,
+the FAQs and the business phone number
 are in `src/data/siteContent.jsx`; package contents and prices are in
 `src/data/packages.jsx`. Enquiries retain the PHP endpoint.
 

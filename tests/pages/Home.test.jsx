@@ -1,5 +1,5 @@
 import { fireEvent, screen, waitFor, within } from "@testing-library/react";
-import { describe, expect, it } from "vitest";
+import { describe, expect, it, vi } from "vitest";
 import { audiences, processSteps, serviceAreas } from "../../src/data/siteContent.jsx";
 import { mount } from "../helpers.jsx";
 
@@ -29,7 +29,7 @@ describe("Home page", () => {
   it("names Manchester and the areas served in the opening copy", () => {
     mount("/");
     expect(document.querySelector(".hero-copy")).toHaveTextContent(
-      "A Manchester studio helping small businesses, charities and associations across Greater Manchester and the UK",
+      "A Manchester studio helping businesses, charities and associations across Greater Manchester and the UK",
     );
   });
 
@@ -56,6 +56,36 @@ describe("Home page", () => {
     expect(within(who).getAllByRole("heading", { level: 3 })).toHaveLength(audiences.length);
     const how = document.getElementById("how-we-work");
     expect(within(how).getAllByRole("heading", { level: 3 })).toHaveLength(processSteps.length);
+  });
+
+  it("starts each workflow once it enters view", () => {
+    const observers = new Map();
+    vi.stubGlobal(
+      "IntersectionObserver",
+      class {
+        constructor(callback) {
+          this.callback = callback;
+        }
+
+        observe(target) {
+          observers.set(target, this);
+        }
+
+        disconnect = vi.fn();
+      },
+    );
+    mount("/");
+
+    const lists = document.querySelectorAll(".workflow-circuit-steps");
+    expect(lists).toHaveLength(2);
+    for (const list of lists) {
+      const observer = observers.get(list);
+      observer.callback([{ isIntersecting: false }]);
+      expect(list).not.toHaveAttribute("data-workflow-started");
+      observer.callback([{ isIntersecting: true }]);
+      expect(list).toHaveAttribute("data-workflow-started");
+      expect(observer.disconnect).toHaveBeenCalledOnce();
+    }
   });
 
   it("shows the enquiry demonstration as one animated circuit, not the support portal", () => {
@@ -109,6 +139,7 @@ describe("Services ticker", () => {
     expect(services.textContent).toContain("Custom Software");
     expect(services.textContent).toContain("Workflow automation");
     expect(skills.textContent).toContain("Spring Boot");
+    expect(skills.textContent).toContain("RAG & Document Search");
     expect(skills.textContent).toContain("UK GDPR-aware design");
     expect(ticker.textContent).not.toMatch(/£|Quoted|per month|per hour/);
     ticker.querySelectorAll(".ticker-row").forEach((row) => {

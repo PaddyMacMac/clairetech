@@ -121,7 +121,7 @@ export const Footer = () => (
       <div className="footer-row">
         <div className="footer-brand">
           <span className="footer-brandmark">
-            <img src="/assets/img/brandmark.svg?v=ct-monogram-1" alt="" width="29" height="29" />
+            <img src="/assets/img/brandmark.svg?v=ct-monogram-1" alt="" width="44" height="44" />
           </span>
           <span className="footer-copyright" suppressHydrationWarning>
             © {new Date().getFullYear()} ClaireTech.uk
@@ -132,7 +132,7 @@ export const Footer = () => (
             AI &amp; Automation, Custom Software, Websites &amp; Hosting.
           </p>
           <p className="footer-regions">
-            Serving Greater Manchester, the North West, the North East and the whole of the UK.
+            Serving Greater Manchester, the North and the whole of the UK.
           </p>
           <div className="footer-info">
             <span>Manchester, UK</span>
