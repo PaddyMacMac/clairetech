@@ -1,4 +1,4 @@
-import { existsSync } from "node:fs";
+import { existsSync, readFileSync } from "node:fs";
 import { resolve } from "node:path";
 import { describe, expect, it } from "vitest";
 import { faqItems, navigation } from "../../src/data/siteContent.jsx";
@@ -63,6 +63,23 @@ describe("SEO metadata", () => {
         '<meta property="og:image" content="https://clairetech.uk/assets/img/heroes/home.webp">',
       );
     }
+  });
+
+  it("references existing icons in the HTML template", () => {
+    const template = readFileSync(resolve("index.html"), "utf8");
+    const icons = template.match(/\/assets\/img\/[\w./-]+\.(?:png|svg)/g);
+
+    expect(icons).not.toBeNull();
+    for (const icon of icons) {
+      expect(existsSync(resolve("public", `.${icon}`)), icon).toBe(true);
+    }
+  });
+
+  it("uses an existing image on unknown pages", () => {
+    const markup = renderApp("/unknown-page");
+    const asset = "/assets/img/heroes/not-found.svg";
+    expect(markup).toContain(asset);
+    expect(existsSync(resolve("public", `.${asset}`))).toBe(true);
   });
 });
 

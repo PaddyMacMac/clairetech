@@ -21,7 +21,7 @@ describe("Home page", () => {
     );
     expect(hero.getAllByRole("listitem").map((item) => item.textContent.trim())).toEqual([
       "Fixed scope and price",
-      "You own your code",
+      "Your custom code is yours",
       "Free 30-min intro call",
     ]);
   });
@@ -29,7 +29,7 @@ describe("Home page", () => {
   it("names Manchester and the areas served in the opening copy", () => {
     mount("/");
     expect(document.querySelector(".hero-copy")).toHaveTextContent(
-      "A Manchester studio helping businesses, sole traders, associations and charities across Greater Manchester, the North and the whole of the UK",
+      "A Manchester studio helping businesses, sole traders, charities and associations across Greater Manchester, the North and the UK",
     );
   });
 
@@ -223,5 +223,8 @@ describe("About page", () => {
       "Security, privacy and accountability",
     ]);
     expect([...topics].map((topic) => topic.querySelectorAll("p").length)).toEqual([2, 1, 1, 1]);
+    const layout = document.querySelector(".about-layout");
+    expect(layout.children[0]).toHaveClass("about-story");
+    expect(layout.children[1]).toHaveClass("workflow-card");
   });
 });

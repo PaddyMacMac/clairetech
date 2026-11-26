@@ -57,13 +57,13 @@ const story = [
   [
     "Software that fits how you work",
     [
-      "We build and modernise custom software that connects your systems: websites, React applications, Java and Spring Boot services, APIs, data pipelines and desktop tools. Whether you need something new or want to replace an ageing system in stages, we plan for testing, deployment and long-term support from day one, and host on Azure, AWS or an environment agreed with you. You own the code.",
+      "We build and modernise custom software that connects your systems: websites, React applications, Java and Spring Boot services, APIs, data pipelines and desktop tools. Whether you need something new or want to replace an ageing system in stages, we plan for testing, deployment and long-term support from day one, and host on Azure, AWS or an environment agreed with you. You own the custom code we build for you; third-party software has its own licences.",
     ],
   ],
   [
     "AI that does a specific job",
     [
-      "We start with a task that costs you time, such as searching documents, drafting replies or routing enquiries, and use AI only where it helps. Answers link back to their sources, and a person approves anything important. Where information is sensitive, we can run language models on infrastructure you control, so it stays within your environment.",
+      "We start with a task that costs you time, such as searching documents, drafting replies or routing enquiries, and use AI only where it helps. Document assistants can show supporting sources, and a person approves anything important. Where information is sensitive, we can run language models on infrastructure you control, with data handling agreed for the whole solution.",
     ],
   ],
   [
@@ -81,7 +81,7 @@ const AboutPage = () => (
       accent="Less admin. More impact."
       text="We help small businesses, sole traders, charities, NGOs and associations across Greater Manchester, the North and the wider UK get more from AI, automation, websites and custom software, so you can spend less time on admin and more on what matters."
     />
-    <section className="section">
+    <section className="section about-introduction">
       <div className="container">
         <SectionTitle title="Who we are" accent="and how we work" />
         <div className="split about-layout">

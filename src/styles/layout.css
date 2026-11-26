@@ -10,6 +10,17 @@
   padding-block: clamp(28px, 3.5vw, 32px);
 }
 
+@media (max-width: 767.98px) {
+  :is(.home-hero, .page-hero) .hero-scene img {
+    max-height: 170px;
+    object-fit: cover;
+  }
+
+  .home-hero .trust-points {
+    gap: 6px 12px;
+  }
+}
+
 .band-alt {
   background: var(--surface-soft);
   border-block: 1px solid #e3eef1;
@@ -109,10 +120,6 @@
   :is(#software-demos, #who-we-help, #ai-use-cases, #monthly-plans) .section-heading {
     max-width: none;
   }
-
-  :is(#software-demos, #who-we-help, #ai-use-cases, #monthly-plans) .section-heading > p {
-    font-size: clamp(0.75rem, 1.3vw, 1rem);
-  }
 }
 
 /* ---- Header ---- */
@@ -146,6 +153,10 @@
   width: 40px;
   height: 40px;
   border-radius: 10px;
+}
+
+.brandmark {
+  flex-shrink: 0;
 }
 
 .brand-wordmark {
@@ -187,6 +198,28 @@
 
 .compact-nav-actions .nav-pill {
   font-size: 0.875rem;
+}
+
+.mobile-chat-toggle {
+  display: none;
+}
+
+.chat-unavailable {
+  padding: 8px 18px;
+  background: #fff;
+  text-align: center;
+}
+
+@media (max-width: 767.98px) {
+  .mobile-chat-toggle {
+    display: inline-flex;
+  }
+
+  .bpFab,
+  .bpFabContainer,
+  #fab-root {
+    display: none !important;
+  }
 }
 
 .nav-pill,
@@ -274,6 +307,26 @@
   }
 }
 
+@media (max-width: 420px) {
+  .brand {
+    gap: 8px;
+  }
+
+  .brand-name {
+    font-size: 1rem;
+  }
+
+  .brand-wordmark small {
+    display: none;
+  }
+}
+
+@media (max-width: 350px) {
+  .mobile-chat-toggle span:not(.icon) {
+    display: none;
+  }
+}
+
 @media (min-width: 576px) {
   .brand-name {
     font-size: 1.5rem;
@@ -285,7 +338,7 @@
   }
 }
 
-@media (min-width: 992px) {
+@media (min-width: 1100px) {
   .compact-nav-actions {
     display: none;
   }
@@ -378,10 +431,6 @@
   width: 100%;
   aspect-ratio: 16 / 9;
   object-fit: cover;
-}
-
-.hero-scene-wide {
-  display: none;
 }
 
 .page-hero-layout {
@@ -481,10 +530,6 @@
     gap: 28px;
   }
 
-  .hero-scene-wide {
-    display: block;
-  }
-
   .hero-content {
     align-items: stretch;
   }
@@ -518,6 +563,15 @@
 .cta-panel p {
   margin-top: 8px;
   max-width: 44rem;
+}
+
+#home-project-cta .cta-panel > div {
+  width: 100%;
+  min-width: 0;
+}
+
+#home-project-cta .cta-panel p {
+  max-width: none;
 }
 
 @media (min-width: 768px) {
@@ -606,6 +660,19 @@
     radial-gradient(at 0 0, #245764 0%, transparent 58%), linear-gradient(120deg, #163b48, #122e3a);
   color: #d3ebef;
   font-size: 0.875rem;
+}
+
+.back-to-top {
+  display: none;
+}
+
+@media (max-width: 767.98px) {
+  .back-to-top {
+    display: inline-block;
+    margin-bottom: 18px;
+    text-decoration: underline;
+    text-underline-offset: 3px;
+  }
 }
 
 .footer-row {

@@ -7,6 +7,16 @@ import { allPaths, mount } from "../helpers.jsx";
 const publicPages = allPaths.filter((path) => path !== "/privacy");
 
 describe("Every page", () => {
+  it("shows a decorative illustration on the 404 page", () => {
+    mount("/unknown-page");
+    expect(screen.getByRole("heading", { level: 1 })).toHaveTextContent("404. Page not found.");
+    expect(document.querySelector(".hero-heading-mark svg.bi-file-earmark-x")).toBeInTheDocument();
+    expect(screen.queryByRole("link", { name: "Back to home" })).not.toBeInTheDocument();
+    const image = document.querySelector(".page-hero .hero-scene img");
+    expect(image).toHaveAttribute("src", "/assets/img/heroes/not-found.svg");
+    expect(image).toHaveAttribute("alt", "");
+  });
+
   it.each([...allPaths, "/unknown-page"])("places the heading beside its icon on %s", (path) => {
     mount(path);
     const heading = screen.getByRole("heading", { level: 1 });
@@ -82,7 +92,7 @@ describe("Navigation and footer", () => {
       within(footer)
         .getAllByRole("link")
         .map((link) => link.getAttribute("href")),
-    ).toEqual(["/privacy", "mailto:info@clairetech.uk", "https://wa.me/447514227397"]);
+    ).toEqual(["#main", "/privacy", "mailto:info@clairetech.uk", "https://wa.me/447514227397"]);
     expect(footer.querySelector(".footer-caption")).toHaveTextContent(
       "AI & Automation, Custom Software, Websites & Hosting.",
     );
@@ -355,6 +365,14 @@ describe("FAQ page", () => {
 });
 
 describe("Contact page", () => {
+  it("includes the contact hero illustration", () => {
+    mount("/contact");
+    expect(document.querySelector(".page-hero .hero-scene img")).toHaveAttribute(
+      "src",
+      "/assets/img/heroes/contact.webp",
+    );
+  });
+
   it("shows email and phone in the contact column, then WhatsApp", () => {
     mount("/contact");
     const methods = within(document.querySelector(".contact-methods"));

@@ -20,8 +20,57 @@ const Brand = () => (
 
 export const Header = () => {
   const [open, setOpen] = useState(false);
+  const [chatError, setChatError] = useState(false);
   const menuButton = useRef(null);
   const servicesMenu = useRef(null);
+  const chatTimer = useRef(null);
+  const chatListeners = useRef(null);
+  const chatOpen = useRef(false);
+
+  useEffect(
+    () => () => {
+      window.clearTimeout(chatTimer.current);
+      chatListeners.current?.forEach((unsubscribe) => {
+        if (typeof unsubscribe === "function") unsubscribe();
+      });
+    },
+    [],
+  );
+
+  const openChat = () => {
+    const chat = window.botpress;
+    if (typeof chat?.open !== "function" || typeof chat?.on !== "function") {
+      setChatError(true);
+      return;
+    }
+
+    if (chatOpen.current) return;
+    if (!chatListeners.current) {
+      chatListeners.current = [
+        chat.on("webchat:opened", () => {
+          chatOpen.current = true;
+          window.clearTimeout(chatTimer.current);
+          setChatError(false);
+        }),
+        chat.on("webchat:closed", () => {
+          chatOpen.current = false;
+        }),
+      ];
+    }
+
+    setChatError(false);
+    window.clearTimeout(chatTimer.current);
+    chatTimer.current = window.setTimeout(() => setChatError(true), 8000);
+    try {
+      Promise.resolve(chat.open()).catch(() => {
+        window.clearTimeout(chatTimer.current);
+        setChatError(true);
+      });
+    } catch {
+      window.clearTimeout(chatTimer.current);
+      setChatError(true);
+    }
+  };
 
   const closeMenu = () => {
     if (servicesMenu.current) servicesMenu.current.open = false;
@@ -55,6 +104,15 @@ export const Header = () => {
         <div className="compact-nav-actions">
           <button
             type="button"
+            className="mobile-chat-toggle nav-pill"
+            aria-label="Open chat"
+            onClick={openChat}
+          >
+            <Icon name="chat" />
+            <span>Chat</span>
+          </button>
+          <button
+            type="button"
             className="menu-toggle nav-pill"
             aria-expanded={open}
             aria-controls="navigation"
@@ -65,6 +123,11 @@ export const Header = () => {
             {open ? "Close" : "Menu"}
           </button>
         </div>
+        {chatError && (
+          <p className="chat-unavailable" role="alert">
+            Chat is unavailable. <AppLink to="/contact">Contact us instead.</AppLink>
+          </p>
+        )}
         <nav
           id="navigation"
           className={open ? "navlinks is-open" : "navlinks"}
@@ -118,6 +181,9 @@ export const Header = () => {
 export const Footer = () => (
   <footer className="site-footer" aria-label="Site footer">
     <div className="container">
+      <a className="back-to-top" href="#main">
+        Back to top ↑
+      </a>
       <div className="footer-row">
         <div className="footer-brand">
           <span className="footer-brandmark">

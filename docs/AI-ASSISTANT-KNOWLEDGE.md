@@ -77,9 +77,8 @@ businesses. Clients work directly with developers.
 
 ClaireTech is a Manchester software studio whose engineers have delivered
 production platforms for telecoms, utilities, assessment and insurance
-organisations. ClaireTech agrees scope
-and price before development, tests the build with the client, and hands over
-code and documentation.
+organisations. ClaireTech agrees scope and price before development, tests the
+build with the client, and hands over custom code and documentation.
 
 The technologies described on the site include React, Vite, TypeScript,
 JavaScript, Java, Spring Boot and JavaFX; SQL databases and vector stores;
@@ -240,10 +239,11 @@ For a specific package, these links preselect it on the enquiry form:
 ### AI Pilot
 
 The AI Pilot is **quoted after scoping**. It tests a document-search assistant
-on up to 50 documents that the client is able to share. Each answer shows its
-source, a private locally hosted option is available, and delivery is usually
-about two weeks. The pilot fee is credited against a full build. Hosting costs
-for a full build are agreed before the client commits.
+on up to 50 documents that the client is able to share. Answers can include
+supporting sources, but both answers and sources need checking. A private,
+locally hosted option is available, and delivery is usually about two weeks.
+The pilot fee is credited against a full build. Hosting costs for a full build
+are agreed before the client commits.
 
 The usual starting point is a free call and, where useful, a Readiness Review.
 The assistant is tested using real questions. AI can make mistakes, so
@@ -259,9 +259,10 @@ Do not assume the website plan includes the pilot or private hosting.
 Custom browser-based portals, dashboards and workflow tools can include
 optional AI features. The published package mentions Java, Spring Boot and
 React; logins and role-based access; database and API integrations; Azure or
-AWS hosting; and automated testing and deployment. The client owns the code
-and data. A written price is agreed after a free call and depends on features,
-users and data.
+AWS hosting; and automated testing and deployment. The client owns their custom
+code and data; third-party software and services retain their own licences and
+subscription terms. A written price is agreed after a free call and depends on
+features, users and data.
 
 ### Desktop application
 
@@ -343,8 +344,8 @@ features differ; see [managed monthly plans](https://clairetech.uk/websites#mont
 
 The self-hosted five-page website is £149, the hosted five-page website is
 £199 including one year of hosting, and hosted WordPress is £249 including
-one year of hosting. Post-launch changes and business email are excluded from
-the hosted five-page package.
+one year of hosting. The hosted five-page package includes one email account;
+ongoing management, post-launch changes and additional email accounts are excluded.
 [Fixed-price website packages](https://clairetech.uk/websites#fixed-price)
 
 ### Do your prices include VAT?
@@ -364,13 +365,15 @@ takes about two weeks and its fee is credited against a full build.
 ClaireTech designs around UK GDPR, collects only what is needed and agrees
 access, providers and hosting before connecting project data. A private
 model hosted on infrastructure the client controls is an option for sensitive
-data. The arrangements depend on the project.
+data. Data flows, access, providers and hosting for the whole solution are
+agreed before connecting information.
 [Privacy information](https://clairetech.uk/privacy)
 
 ### Will the AI get things wrong?
 
-Sometimes. The AI Pilot shows the source document for each answer and is
-tested with real questions; important tasks stay in human hands.
+Sometimes. Document assistants can show supporting sources, but answers and
+sources still need checking. The pilot is tested with real questions, and
+important tasks stay in human hands.
 [AI Pilot](https://clairetech.uk/applications)
 
 ### Can you redesign our existing website or keep our domain and email?
@@ -394,9 +397,9 @@ The work is quoted after a review.
 
 ### Who owns the finished website or application?
 
-The client owns the finished code, content and data. ClaireTech hands over the
-code in a repository the client controls. Third-party services retain their
-own licences and subscription terms.
+The client owns their custom code, content and data. ClaireTech hands over the
+custom code to the client. Third-party software and services retain their own
+licences and subscription terms.
 
 ### Is support available after launch?
 

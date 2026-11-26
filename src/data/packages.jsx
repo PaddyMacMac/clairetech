@@ -8,6 +8,7 @@ export const websitePlans = [
       "A managed five-page website for sole traders, clubs, community groups and independent businesses.",
     price: "£29",
     period: "per month",
+    comparison: "Up to 5 pages · 1 email · email support",
     items: [
       "Up to 5 custom-designed pages",
       "Hosting, SSL and secure backups",
@@ -28,6 +29,7 @@ export const websitePlans = [
       "A managed website of up to 15 pages for SMEs, charities and associations that keep their content fresh.",
     price: "£59",
     period: "per month",
+    comparison: "Up to 15 pages · 3 emails · priority support",
     items: [
       "Everything in Essentials",
       "Up to 15 pages",
@@ -48,12 +50,12 @@ export const websitePlans = [
       "Our Business plan plus an AI assistant that answers visitors’ questions from your own content, around the clock.",
     price: "£99",
     period: "per month",
+    comparison: "Up to 15 pages · 3 emails · priority support · AI assistant",
     items: [
       "Everything in Business",
       "AI assistant that answers from your published pages",
       "Enquiries summarised and emailed to you",
       "Monthly report on what visitors ask",
-      "Every answer drawn from your own content",
     ],
     cta: "Choose AI Website",
   },
@@ -152,7 +154,7 @@ export const applicationPackages = [
     price: APPLICATION_QUOTE,
     items: [
       "Assistant built on up to 50 of your documents",
-      "Every answer shows its source",
+      "Answers can include supporting sources",
       "Private, locally hosted option",
       "Delivered in about two weeks",
       "Fee credited against a full build",
@@ -241,7 +243,7 @@ export const consultancyTopics = [
   [
     "documents",
     "Assistants on your documents",
-    "Plan and test AI search across your policies, guidance and knowledge base, with the source of every answer shown.",
+    "Plan and test AI search across your policies, guidance and knowledge base, with supporting sources where available.",
   ],
   [
     "ai",

@@ -38,9 +38,9 @@ const HomePage = () => (
               </h1>
             </HeroHeadingIntro>
             <p className="hero-copy">
-              A Manchester studio helping businesses, sole traders, associations and charities
-              across Greater Manchester, the North and the whole of the UK save time, connect their
-              systems and use AI safely, with automation, custom software and websites.
+              A Manchester studio helping businesses, sole traders, charities and associations
+              across Greater Manchester, the North and the UK save time with AI, automation, custom
+              software and websites.
             </p>
             <div className="hero-actions">
               <Button to="/contact#intro" icon="videoCall">
@@ -52,7 +52,7 @@ const HomePage = () => (
             </div>
             <TrustPoints items={trustPoints} />
           </div>
-          <HeroScene scene="solutions" showOnPhone />
+          <HeroScene scene="solutions" />
         </div>
       </CloudField>
     </section>
@@ -62,7 +62,7 @@ const HomePage = () => (
     <section className="section" id="services">
       <div className="container">
         <SectionTitle title="AI, software & websites" accent="that save you time" />
-        <FeatureGrid label="Services we offer" icon="services">
+        <FeatureGrid label="Services we offer" icon="services" initiallyOpen>
           {offerings.map(
             ({ id, icon, title, price, pricePrefix, period, text, to, cta }, index) => (
               <FeatureCard
@@ -152,7 +152,7 @@ const HomePage = () => (
     <Band id="how-we-work" alt title="From first call" accent="to go-live">
       <InfoGrid items={processSteps} label="How a ClaireTech project works" icon="flow" numbered />
     </Band>
-    <CTA />
+    <CTA id="home-project-cta" />
   </>
 );
 

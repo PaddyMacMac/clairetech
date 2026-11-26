@@ -107,7 +107,7 @@ const ExamplesPage = () => (
     <PageHero
       title="Our work"
       accent="and live demos"
-      text="See the kind of software and websites we build. Try a customer support portal, explore an interactive data app, or preview a website assistant."
+      text="Try our software demonstrations and explore website examples, including a customer support portal, an interactive data app and a website assistant preview."
     />
 
     <section className="section" id="software-demos">
@@ -131,7 +131,7 @@ const ExamplesPage = () => (
         <SectionTitle
           title="Website"
           accent="examples"
-          text="Business websites with clear services, booking or enquiry routes and fast, mobile-friendly pages."
+          text="Examples of business websites with clear services, booking or enquiry routes and mobile-friendly pages."
         />
         <div className="example-grid" data-columns="4">
           {exampleWebsites.map((site) => (

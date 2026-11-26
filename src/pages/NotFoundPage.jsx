@@ -1,14 +1,13 @@
-import { Button, PageHero } from "../components/SiteComponents.jsx";
+import { PageHero } from "../components/SiteComponents.jsx";
 
 const NotFoundPage = () => (
-  <>
-    <PageHero title="Page not found." accent="Try the homepage." />
-    <section className="section">
-      <div className="container">
-        <Button to="/">Back to home</Button>
-      </div>
-    </section>
-  </>
+  <PageHero
+    title="404. Page not found."
+    accent="Let’s get you back on track."
+    text="Use the menu to find what you’re looking for."
+    icon="missingPage"
+    image="/assets/img/heroes/not-found.svg"
+  />
 );
 
 export default NotFoundPage;

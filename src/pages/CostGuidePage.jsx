@@ -10,7 +10,7 @@ const CostGuidePage = () => (
     />
     <section className="section">
       <div className="container">
-        <div className="prose">
+        <div className="prose cost-guide">
           <h2>What affects the cost?</h2>
           <p>
             A single screen-sharing session is usually enough for a focused task like choosing a

@@ -22,8 +22,8 @@ const safeguards = [
   ],
   [
     "documents",
-    "Answers show their sources",
-    "Every answer links back to the document it came from, so staff can check it in seconds.",
+    "Check supporting sources",
+    "Document assistants can show supporting sources, so staff can check answers against the material.",
   ],
   [
     "key",

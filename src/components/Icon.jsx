@@ -14,6 +14,7 @@ import iconCompass from "bootstrap-icons/icons/compass.svg?raw";
 import iconData from "bootstrap-icons/icons/database.svg?raw";
 import iconDesktop from "bootstrap-icons/icons/pc-display.svg?raw";
 import iconDocuments from "bootstrap-icons/icons/file-earmark-text.svg?raw";
+import iconMissingPage from "bootstrap-icons/icons/file-earmark-x.svg?raw";
 import iconExternal from "bootstrap-icons/icons/box-arrow-up-right.svg?raw";
 import iconFlow from "bootstrap-icons/icons/diagram-3.svg?raw";
 import iconForward from "bootstrap-icons/icons/arrow-right.svg?raw";
@@ -70,6 +71,7 @@ const icons = {
   mail: iconMail,
   maintenance: iconMaintenance,
   menu: iconMenu,
+  missingPage: iconMissingPage,
   packages: iconPackages,
   people: iconPeople,
   phone: iconPhone,

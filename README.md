@@ -5,11 +5,10 @@ cPanel. ClaireTech is a Manchester studio offering AI and automation
 consultancy, custom software and websites to small businesses, charities and
 associations in Greater Manchester, the North and across the UK. The homepage
 provides an overview; the AI & Automation, Software, Websites, Our Work, About,
-FAQs, and Contact pages are also available directly (their addresses are
-`/ai-consultancy`, `/applications`, `/websites` and `/examples`). The old `/services`, `/packages`, `/work` and `/solutions` addresses redirect to the relevant pages.
-On phones (below 768px), the main navigation scrolls through those pages as
-sections of one document. Tablets and desktops retain the separate-page layout;
-direct links and contact enquiry selections work in both layouts.
+FAQs, and Contact pages are also available directly. The old `/services`,
+`/packages`, `/work` and `/solutions` addresses redirect to the relevant pages.
+The same separate-page navigation is used on phones, tablets and desktops;
+direct links and contact enquiry selections work at every size.
 
 ## Services and pricing
 
@@ -19,7 +18,7 @@ direct links and contact enquiry selections work in both layouts.
 - Fixed-price website packages are self-hosted five-page website (£149), hosted
   five-page website (£199), and hosted WordPress (£249). The hosted packages
   include one year of hosting. The hosted five-page package excludes post-launch
-  changes and business email.
+  changes and additional business email accounts.
 - Workflow automation, the AI Pilot and web applications are quoted after
   scoping, as are the specialist services (AI-built app review, modernisation,
   private AI and desktop applications).
@@ -44,10 +43,10 @@ JavaScript. The browser then loads the React app on top and takes over.
 
 - Page titles, descriptions and structured data live in `src/data/seo.jsx`.
   Edit them there; the sitemap is generated from the same list.
-- To add a page: add its route to `pageRoutes` in `src/App.jsx`, an entry in
-  `seoRoutes` in `src/data/seo.jsx`.
-- To include a page in the phone layout, add its route and section ID to
-  `src/routing/mobileSections.js`.
+- To add a page, add its route to `pageRoutes` in `src/App.jsx` and an entry in
+  `seoRoutes` in `src/data/seo.jsx`. All viewport sizes use the same routes.
+- The sitemap is generated during the production build; Vite's development
+  server does not serve a generated sitemap.
 - `dist/app-shell.html` is the empty shell that `index.php` serves, with a real
   404 status and `noindex`, for addresses that do not exist.
 - `.htaccess` serves the prerendered files, redirects `http` and `www` to
@@ -86,19 +85,25 @@ There is no CSS framework. Four files in `src/styles/` hold the design:
   the animated workflow infographic, FAQ.
 - `pages.css`: reading text, example cards, and the contact form.
 
-Styles are mobile-first with three breakpoints (768px, 992px and 1200px).
+Styles use responsive breakpoints for the layout and navigation, including
+768px for phone disclosures and 1100px for the full navigation.
 Card colours come from the `tone` class and a `data-tone` attribute; change a
 colour in one place and every card group follows. Fonts load from Google Fonts
 in `index.html`.
 
 ### Phones
 
-Below 768px the pages join into one scrolling document. Every card group sits
-behind a toggle (`GroupDisclosure` in `CardGroups.jsx`), and plan cards, example
-cards, workflow cards, the assistant preview and the contact steps collapse into
-disclosures. All of them always start closed. `Disclosure.jsx` renders a
+Below 768px card groups use toggles (`GroupDisclosure` in `CardGroups.jsx`),
+with the home service group initially open. Plan cards, example cards, workflow
+cards, the assistant preview and the contact steps start collapsed.
+`Disclosure.jsx` renders a
 `<details>` on phones and a plain block on larger screens, so desktop visitors
 never see toggles. Home sits in the menu, not beside the Menu button.
+The phone header's Chat button opens the existing Botpress AI assistant;
+the desktop widget retains its floating launcher. The assistant is loaded
+by the external scripts in `index.html`, so verify it on the deployed site
+after changes to the integration. Email and WhatsApp remain separate footer
+contact links.
 
 Use Node.js 24, then run:
 

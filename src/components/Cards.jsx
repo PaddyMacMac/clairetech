@@ -38,8 +38,8 @@ export const FeatureCard = ({ icon, title, tag, price, text, action, tone }) => 
   </article>
 );
 
-export const FeatureGrid = ({ children, columns = 3, label, icon }) => (
-  <GroupDisclosure label={label} icon={icon}>
+export const FeatureGrid = ({ children, columns = 3, label, icon, initiallyOpen = false }) => (
+  <GroupDisclosure label={label} icon={icon} initiallyOpen={initiallyOpen}>
     <div className="feature-grid" data-columns={columns}>
       {children}
     </div>
@@ -84,6 +84,7 @@ export const PlanCard = ({ plan, tone }) => (
         <span className="price-line">
           <Price amount={plan.price} period={plan.period} />
         </span>
+        <span className="plan-card-preview">{plan.audience}</span>
       </>
     }
   >

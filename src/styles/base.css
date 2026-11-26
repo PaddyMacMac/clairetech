@@ -138,8 +138,7 @@ p {
   border-radius: 6px;
 }
 
-main:focus,
-.mobile-page-section:focus {
+main:focus {
   outline: none;
 }
 

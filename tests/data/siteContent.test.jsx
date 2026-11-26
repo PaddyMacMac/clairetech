@@ -1,3 +1,4 @@
+import { readFileSync } from "node:fs";
 import { describe, expect, it } from "vitest";
 import { HOURLY_RATE, faqItems, navigation, offerings } from "../../src/data/siteContent.jsx";
 import {
@@ -46,6 +47,25 @@ describe("packages", () => {
       .concat(specialistServices.map(({ id }) => id));
     expect(new Set(ids).size).toBe(ids.length);
   });
+
+  it("does not repeat features within a package", () => {
+    for (const { id, items } of [
+      ...websitePlans,
+      ...fixedPriceWebsitePackages,
+      ...applicationPackages,
+    ]) {
+      expect(new Set(items).size, id).toBe(items.length);
+    }
+  });
+});
+
+describe("assistant knowledge base", () => {
+  it("qualifies document sources and third-party ownership", () => {
+    const knowledge = readFileSync("docs/AI-ASSISTANT-KNOWLEDGE.md", "utf8");
+    expect(knowledge).toContain("both answers and sources need checking");
+    expect(knowledge).toContain("third-party software and services retain their own licences");
+    expect(knowledge).not.toMatch(/each answer shows its\s+source/i);
+  });
 });
 
 describe("pricing copy", () => {
@@ -55,5 +75,16 @@ describe("pricing copy", () => {
 
   it("answers the AI-built app review question in the FAQs", () => {
     expect(faqItems.some(([question]) => /built an app with AI/.test(question))).toBe(true);
+  });
+
+  it("describes the included email and avoids promising search rankings", () => {
+    const packages = faqItems.find(
+      ([question]) => question === "What do the fixed-price website packages include?",
+    )[1];
+    expect(packages).toContain("one email account");
+    expect(packages).toContain("additional email accounts are excluded");
+    const migration = faqItems.find(([question]) => question.startsWith("Can you redesign"))[1];
+    expect(migration).toContain("protect your existing search visibility");
+    expect(migration).toContain("Rankings cannot be guaranteed");
   });
 });

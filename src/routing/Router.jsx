@@ -1,5 +1,4 @@
 import { createContext, useCallback, useContext, useEffect, useState } from "react";
-import { mobileSectionIds } from "./mobileSections.js";
 
 // The prerender step renders pages in Node, where there is no `window`.
 const hasBrowser = typeof window !== "undefined";
@@ -27,10 +26,6 @@ const RouterContext = createContext({
 
 export const useRouter = () => useContext(RouterContext);
 
-const PageScopeContext = createContext(null);
-export const PageScope = PageScopeContext.Provider;
-export const usePageScope = () => useContext(PageScopeContext);
-
 const scrollToPageTop = () => window.scrollTo(0, 0);
 
 const scrollToHashTarget = (hash) => {
@@ -42,23 +37,6 @@ const scrollToHashTarget = (hash) => {
 
   target.focus({ preventScroll: true });
   target.scrollIntoView();
-};
-
-const scrollToPhoneDestination = (path, hash) => {
-  const sectionId = mobileSectionIds[path.split("#")[0]];
-  if (!sectionId) return false;
-  const targetHash = path.split("#")[1] || hash;
-
-  if (targetHash && !targetHash.startsWith("/")) {
-    const target = document.getElementById(targetHash);
-    if (target && document.getElementById(sectionId)?.contains(target)) {
-      scrollToHashTarget(targetHash);
-      return true;
-    }
-    if (path.split("#")[0] === "/contact") return true;
-  }
-  scrollToHashTarget(sectionId);
-  return true;
 };
 
 export const RouterProvider = ({ children, initialPath }) => {
@@ -79,18 +57,6 @@ export const RouterProvider = ({ children, initialPath }) => {
   }, []);
 
   useEffect(() => {
-    if (!isPhone) return undefined;
-    const frame = window.requestAnimationFrame(() => scrollToPhoneDestination(path, hash));
-    return () => window.cancelAnimationFrame(frame);
-  }, [isPhone, path, hash]);
-
-  useEffect(() => {
-    if (
-      window.matchMedia?.("(max-width: 767.98px)").matches &&
-      mobileSectionIds[path.split("#")[0]]
-    ) {
-      return;
-    }
     if (navigationMode === "history" && hash && !hash.startsWith("/")) {
       window.requestAnimationFrame(() => scrollToHashTarget(hash));
     }
@@ -102,9 +68,6 @@ export const RouterProvider = ({ children, initialPath }) => {
       const currentHash = location.hash.slice(1);
       setHash(currentHash);
 
-      if (isPhone && mobileSectionIds[getCurrentPath().split("#")[0]]) {
-        return;
-      }
       if (currentHash && !currentHash.startsWith("/")) {
         window.requestAnimationFrame(() => scrollToHashTarget(currentHash));
       } else {
@@ -122,10 +85,7 @@ export const RouterProvider = ({ children, initialPath }) => {
       const nextPath = getCurrentPath();
       setPath(nextPath);
 
-      if (
-        location.hash.slice(1).startsWith("/") &&
-        !(isPhone && mobileSectionIds[nextPath.split("#")[0]])
-      ) {
+      if (location.hash.slice(1).startsWith("/")) {
         scrollToPageTop();
       }
     };
@@ -137,7 +97,7 @@ export const RouterProvider = ({ children, initialPath }) => {
       window.removeEventListener("popstate", handlePageHistoryChange);
       window.removeEventListener("hashchange", handleHashChange);
     };
-  }, [isPhone]);
+  }, []);
 
   const navigate = useCallback(
     (nextPath, { replace = false } = {}) => {
@@ -148,8 +108,8 @@ export const RouterProvider = ({ children, initialPath }) => {
       if (nextPath === currentUrl && (targetId || isPhone)) {
         setNavigationKey((key) => key + 1);
         window.requestAnimationFrame(() => {
-          if (isPhone && scrollToPhoneDestination(nextPath.split("#")[0], targetId)) return;
           if (targetId) scrollToHashTarget(targetId);
+          else scrollToPageTop();
         });
         return;
       }
@@ -169,10 +129,8 @@ export const RouterProvider = ({ children, initialPath }) => {
       }
 
       setPath(nextPath.split("#")[0]);
-      if (!isPhone || !mobileSectionIds[nextPath.split("#")[0]]) {
-        if (targetId) window.requestAnimationFrame(() => scrollToHashTarget(targetId));
-        else scrollToPageTop();
-      }
+      if (targetId) window.requestAnimationFrame(() => scrollToHashTarget(targetId));
+      else scrollToPageTop();
     },
     [isPhone],
   );

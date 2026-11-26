@@ -12,8 +12,7 @@ import ApplicationsPage from "./pages/ApplicationsPage.jsx";
 import ConsultancyPage from "./pages/ConsultancyPage.jsx";
 import WebsitesPage from "./pages/WebsitesPage.jsx";
 import CostGuidePage from "./pages/CostGuidePage.jsx";
-import { PageScope, useRouter } from "./routing/Router.jsx";
-import { mobileSectionIds } from "./routing/mobileSections.js";
+import { useRouter } from "./routing/Router.jsx";
 
 // Page titles and descriptions live in src/data/seo.jsx.
 const pageRoutes = {
@@ -38,7 +37,7 @@ const redirects = {
 };
 
 const App = () => {
-  const { path, navigate, isPhone } = useRouter();
+  const { path, navigate } = useRouter();
   const currentPath = path.split("#")[0];
   const redirectTo = redirects[currentPath];
 
@@ -58,22 +57,7 @@ const App = () => {
       </a>
       <Header />
       <main id="main" tabIndex="-1">
-        {isPhone && mobileSectionIds[currentPath] ? (
-          Object.entries(mobileSectionIds).map(([sectionPath, id]) => {
-            const SectionPage = pageRoutes[sectionPath];
-            return (
-              <div id={id} className="mobile-page-section" tabIndex="-1" key={sectionPath}>
-                <PageScope value={sectionPath}>
-                  <SectionPage />
-                </PageScope>
-              </div>
-            );
-          })
-        ) : Page ? (
-          <Page />
-        ) : (
-          <NotFoundPage />
-        )}
+        {Page ? <Page /> : <NotFoundPage />}
       </main>
       <Footer />
     </>

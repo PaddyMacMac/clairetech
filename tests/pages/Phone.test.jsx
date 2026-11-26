@@ -1,108 +1,68 @@
 import { act, fireEvent, screen, waitFor, within } from "@testing-library/react";
-import { describe, expect, it, vi } from "vitest";
-import { mobileSectionIds } from "../../src/routing/mobileSections.js";
+import { afterEach, describe, expect, it, vi } from "vitest";
 import { mountPhone } from "../helpers.jsx";
 
-describe("Phone one-page layout", () => {
-  it("renders every menu page once, in menu order", () => {
-    mountPhone();
-    const ids = Object.values(mobileSectionIds);
-    const sections = [...document.querySelectorAll(".mobile-page-section")].map((el) => el.id);
-    expect(sections).toEqual(ids);
-    const allIds = [...document.querySelectorAll("[id]")].map((element) => element.id);
-    expect(new Set(allIds).size).toBe(allIds.length);
-    expect(screen.getAllByRole("heading", { level: 1 })).toHaveLength(1);
+describe("Phone pages", () => {
+  afterEach(() => {
+    delete window.botpress;
   });
 
-  it("shows the home hero image but no other page images beside headlines", () => {
-    mountPhone();
-    expect(document.querySelector("#mobile-home .hero-scene img")).toHaveAttribute(
-      "src",
-      "/assets/img/heroes/solutions.webp",
-    );
-    expect(document.querySelectorAll(".hero-scene-wide")).not.toHaveLength(0);
-  });
-
-  it("starts every card group and dense card closed behind a toggle", () => {
-    mountPhone();
-    const disclosures = [...document.querySelectorAll("main details")];
-    expect(disclosures.length).toBeGreaterThan(20);
-    disclosures.forEach((disclosure) => expect(disclosure).not.toHaveAttribute("open"));
-    const toggles = [...document.querySelectorAll("#mobile-home .group-toggle")].map((toggle) =>
-      toggle.textContent.trim(),
-    );
-    expect(toggles).toEqual([
-      "Services we offer",
-      "Organisations we work with",
-      "Practical uses of AI",
-      "Why organisations choose ClaireTech",
-      "How a ClaireTech project works",
-    ]);
-    expect(screen.getByRole("button", { name: /Menu/ })).toHaveAttribute("aria-expanded", "false");
-    document
-      .querySelectorAll("#mobile-faqs .faq-question")
-      .forEach((question) => expect(question).toHaveAttribute("aria-expanded", "false"));
-  });
-
-  it("opens a card group from its toggle", () => {
-    mountPhone();
-    const group = screen.getByText("Organisations we work with").closest("details");
-    fireEvent.click(group.querySelector("summary"));
-    expect(group).toHaveAttribute("open");
-    expect(within(group).getAllByRole("listitem")).toHaveLength(6);
-  });
-
-  it("keeps Home in the menu rather than beside the Menu button", () => {
-    mountPhone();
-    const header = document.querySelector(".header");
-    expect(header.querySelector(".compact-nav-actions")).toHaveTextContent("Menu");
-    expect(header.querySelector(".compact-nav-actions")).not.toHaveTextContent("Home");
-    expect(
-      within(screen.getByRole("navigation", { name: "Main navigation" })).getByRole("link", {
-        name: "Home",
-      }),
-    ).toBeInTheDocument();
-  });
-
-  it("keeps price and name visible when a plan card is collapsed", () => {
+  it("renders only the requested page with a single main heading", () => {
     mountPhone("/websites");
+    expect(screen.getAllByRole("heading", { level: 1 })).toHaveLength(1);
+    expect(screen.getByRole("heading", { level: 1 })).toHaveTextContent("Business websites");
+    expect(screen.queryByText("Your questions.")).not.toBeInTheDocument();
+    const ids = [...document.querySelectorAll("[id]")].map((element) => element.id);
+    expect(new Set(ids).size).toBe(ids.length);
+  });
+
+  it.each([
+    ["/ai-consultancy", "services"],
+    ["/applications", "packages"],
+    ["/websites", "home"],
+    ["/examples", "examples"],
+    ["/about", "about"],
+    ["/faqs", "faqs"],
+    ["/contact", "contact"],
+    ["/privacy", "privacy"],
+  ])("includes the %s hero illustration on phones", (path, scene) => {
+    mountPhone(path);
+    expect(document.querySelector(".page-hero .hero-scene img")).toHaveAttribute(
+      "src",
+      `/assets/img/heroes/${scene}.webp`,
+    );
+  });
+
+  it("shows services initially and leaves supporting groups collapsed", () => {
+    mountPhone();
+    expect(screen.getByText("Services we offer").closest("details")).toHaveAttribute("open");
+    expect(screen.getByText("Organisations we work with").closest("details")).not.toHaveAttribute(
+      "open",
+    );
+    expect(screen.getByRole("link", { name: "Compare website plans" })).toBeVisible();
+  });
+
+  it("shows plan comparisons and key benefits while details remain collapsed", () => {
+    mountPhone("/websites");
+    const comparison = screen.getByLabelText("Monthly website plan comparison");
+    expect(comparison).toHaveTextContent("Up to 5 pages · 1 email · email support");
+    expect(comparison).toHaveTextContent("Up to 15 pages · 3 emails · priority support");
     const card = document.querySelector("#monthly-plans .plan-card");
-    expect(card.tagName).toBe("DETAILS");
     expect(card).not.toHaveAttribute("open");
-    const head = card.querySelector("summary");
-    expect(head).toHaveTextContent("Website Essentials");
-    expect(head).toHaveTextContent("£29");
-    fireEvent.click(head);
-    expect(card).toHaveAttribute("open");
+    expect(card.querySelector("summary")).toHaveTextContent("£29");
+    expect(card.querySelector("summary")).toHaveTextContent("A managed five-page website");
+    fireEvent.click(card.querySelector("summary"));
     expect(within(card).getByRole("link", { name: "Choose Essentials" })).toBeVisible();
   });
 
-  it("shows application plan names and prices without category labels on phones", () => {
+  it("shows application names and prices without category labels", () => {
     mountPhone("/applications");
     const cards = document.querySelectorAll("#applications .plan-card");
     expect(cards).toHaveLength(3);
     cards.forEach((card) => {
-      const head = card.querySelector("summary");
-      expect(head.querySelector(".card-tag")).toBeNull();
-      expect(head.querySelector("h3")).toBeInTheDocument();
-      expect(head).toHaveTextContent("Quoted after scoping");
+      expect(card.querySelector("summary .card-tag")).toBeNull();
+      expect(card.querySelector("summary")).toHaveTextContent("Quoted after scoping");
     });
-  });
-
-  it("preserves open cards when navigating between sections", () => {
-    mountPhone();
-    const workflow = within(document.getElementById("mobile-home"))
-      .getByText("From enquiry to approved reply")
-      .closest("details");
-    fireEvent.click(workflow.querySelector("summary"));
-    expect(workflow).toHaveAttribute("open");
-    fireEvent.click(screen.getByRole("button", { name: /Menu/ }));
-    fireEvent.click(
-      within(screen.getByRole("navigation", { name: "Main navigation" })).getByRole("link", {
-        name: "About",
-      }),
-    );
-    expect(workflow).toHaveAttribute("open");
   });
 
   it("opens one FAQ answer at a time", () => {
@@ -115,52 +75,44 @@ describe("Phone one-page layout", () => {
     expect(second).toHaveAttribute("aria-expanded", "true");
   });
 
-  it("scrolls to the selected section from the menu", async () => {
-    mountPhone();
-    const nav = screen.getByRole("navigation", { name: "Main navigation" });
-    fireEvent.click(screen.getByRole("button", { name: /Menu/ }));
-    fireEvent.click(within(nav).getByRole("link", { name: "Websites" }));
-    expect(location.pathname).toBe("/websites");
-    expect(screen.getByRole("button", { name: /Menu/ })).toHaveAttribute("aria-expanded", "false");
-    await waitFor(() =>
-      expect(document.getElementById("mobile-websites").scrollIntoView).toHaveBeenCalled(),
-    );
+  it("places the technology disclosure after the complete About story", () => {
+    mountPhone("/about");
+    const story = document.querySelector(".about-story");
+    const panel = document.querySelector(".about-layout > .workflow-card");
+    expect(story.nextElementSibling).toBe(panel);
+    expect(story.querySelectorAll(":scope > section")).toHaveLength(4);
+    const summary = panel.querySelector("summary.panel-head");
+    expect(summary.querySelector(".icon-box .icon")).toBeInTheDocument();
+    expect(
+      within(summary).getByRole("heading", { name: "Technologies we work with" }),
+    ).toBeVisible();
+    expect(panel).not.toHaveAttribute("open");
   });
 
-  it("scrolls to the enquiry field and keeps the contact selection", async () => {
+  it("navigates between separate pages from the menu", () => {
     mountPhone();
-    const home = document.getElementById("mobile-home");
-    fireEvent.click(within(home).getByRole("link", { name: "Book a free 30-minute call" }));
+    fireEvent.click(screen.getByRole("button", { name: /Menu/ }));
+    fireEvent.click(
+      within(screen.getByRole("navigation", { name: "Main navigation" })).getByRole("link", {
+        name: "Websites",
+      }),
+    );
+    expect(location.pathname).toBe("/websites");
+    expect(screen.getByRole("heading", { level: 1 })).toHaveTextContent("Business websites");
+    expect(screen.getByRole("button", { name: /Menu/ })).toHaveAttribute("aria-expanded", "false");
+    expect(screen.queryByText("Services we offer")).not.toBeInTheDocument();
+  });
+
+  it("opens the selected contact enquiry and focuses the form", async () => {
+    mountPhone();
+    fireEvent.click(screen.getByRole("link", { name: "Book a free intro call" }));
+    expect(location.pathname).toBe("/contact");
     expect(location.hash).toBe("#intro");
     expect(screen.getByLabelText("We’re interested in")).toHaveValue("Free 30-minute intro call");
     await waitFor(() => expect(screen.getByLabelText("Your name")).toHaveFocus());
   });
 
-  it("refocuses the form when the same enquiry link is selected again", async () => {
-    mountPhone();
-    const link = within(document.getElementById("mobile-home")).getByRole("link", {
-      name: "Book a free 30-minute call",
-    });
-    fireEvent.click(link);
-    const name = screen.getByLabelText("Your name");
-    await waitFor(() => expect(name).toHaveFocus());
-    name.blur();
-    fireEvent.click(link);
-    await waitFor(() => expect(name).toHaveFocus());
-  });
-
-  it("does not confuse a contact enquiry fragment with another page's section", async () => {
-    mountPhone("/contact#readiness");
-    await waitFor(() => expect(screen.getByLabelText("Your name")).toHaveFocus());
-    expect(vi.mocked(Element.prototype.scrollIntoView).mock.instances).not.toContain(
-      document.getElementById("readiness"),
-    );
-    expect(screen.getByLabelText("We’re interested in")).toHaveValue(
-      "AI and automation consultancy",
-    );
-  });
-
-  it("honours direct links, history, and switching back to the desktop layout", async () => {
+  it("honours direct section links and browser history", async () => {
     const { setPhone } = mountPhone("/websites#fixed-price");
     await waitFor(() =>
       expect(document.getElementById("fixed-price").scrollIntoView).toHaveBeenCalled(),
@@ -169,14 +121,35 @@ describe("Phone one-page layout", () => {
       history.pushState({}, "", "/about");
       window.dispatchEvent(new PopStateEvent("popstate"));
     });
-    await waitFor(() =>
-      expect(document.getElementById("mobile-about").scrollIntoView).toHaveBeenCalled(),
-    );
+    expect(screen.getByRole("heading", { level: 1 })).toHaveTextContent("Technology that works");
     setPhone(false);
-    expect(document.getElementById("mobile-home")).not.toBeInTheDocument();
-    expect(screen.getByRole("heading", { level: 1 })).toHaveTextContent(
-      "Technology that works. Less admin. More impact.",
-    );
-    expect(document.querySelector("main details")).toBeNull();
+    expect(screen.getByRole("heading", { level: 1 })).toHaveTextContent("Technology that works");
+  });
+
+  it("offers a non-floating chat control and reports when chat is unavailable", () => {
+    mountPhone();
+    const chat = screen.getByRole("button", { name: "Open chat" });
+    fireEvent.click(chat);
+    expect(screen.getByRole("alert")).toHaveTextContent("Chat is unavailable");
+    const listeners = {};
+    window.botpress = {
+      on: vi.fn((event, listener) => {
+        listeners[event] = listener;
+      }),
+      open: vi.fn(() => listeners["webchat:opened"]()),
+    };
+    fireEvent.click(chat);
+    expect(window.botpress.open).toHaveBeenCalledOnce();
+    expect(screen.queryByRole("alert")).not.toBeInTheDocument();
+  });
+
+  it("reports when chat does not open after the request", () => {
+    vi.useFakeTimers();
+    window.botpress = { on: vi.fn(), open: vi.fn() };
+    mountPhone();
+    fireEvent.click(screen.getByRole("button", { name: "Open chat" }));
+    act(() => vi.advanceTimersByTime(8000));
+    expect(screen.getByRole("alert")).toHaveTextContent("Chat is unavailable");
+    vi.useRealTimers();
   });
 });

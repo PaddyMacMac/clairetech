@@ -1,5 +1,5 @@
 import { navigation } from "../data/siteContent.jsx";
-import { AppLink, usePageScope, useRouter } from "../routing/Router.jsx";
+import { AppLink, useRouter } from "../routing/Router.jsx";
 import { Icon } from "./Icon.jsx";
 
 // Soft card colours, applied by position so every card group looks alike.
@@ -109,34 +109,35 @@ export const HeroHeadingIntro = ({ icon, children }) => (
   </div>
 );
 
-// Illustration beside the headline. Hidden on phones unless asked for.
-export const HeroScene = ({ scene, showOnPhone = false }) => (
-  <div className={showOnPhone ? "hero-scene" : "hero-scene hero-scene-wide"} aria-hidden="true">
-    <img src={`/assets/img/heroes/${scene}.webp`} alt="" width="1200" height="900" />
+// Decorative illustration beside or below the headline.
+export const HeroScene = ({ scene, image }) => (
+  <div className="hero-scene" aria-hidden="true">
+    <img src={image || `/assets/img/heroes/${scene}.webp`} alt="" width="1200" height="900" />
   </div>
 );
 
-export const PageHero = ({ title, accent, text }) => {
+export const PageHero = ({ title, accent, text, image, icon: heroIcon }) => {
   const { path } = useRouter();
-  const scopedPath = usePageScope();
-  const pagePath = scopedPath ?? path.split("#")[0];
-  const Heading = scopedPath ? "h2" : "h1";
+  const pagePath = path.split("#")[0];
   const scene = pageScenes[pagePath];
   const icon =
-    navigation.find(([url]) => url === pagePath)?.[2] ?? otherHeroIcons[pagePath] ?? "compass";
+    heroIcon ??
+    navigation.find(([url]) => url === pagePath)?.[2] ??
+    otherHeroIcons[pagePath] ??
+    "compass";
 
   return (
     <section className="page-hero">
-      <div className={scene ? "container page-hero-layout" : "container"}>
+      <div className={scene || image ? "container page-hero-layout" : "container"}>
         <div className="page-hero-copy">
           <HeroHeadingIntro icon={icon}>
-            <Heading className="hero-title">
+            <h1 className="hero-title">
               <HeadingLines accent={accent}>{title}</HeadingLines>
-            </Heading>
+            </h1>
           </HeroHeadingIntro>
           {text && <p>{text}</p>}
         </div>
-        {scene && <HeroScene scene={scene} />}
+        {(scene || image) && <HeroScene scene={scene} image={image} />}
       </div>
     </section>
   );

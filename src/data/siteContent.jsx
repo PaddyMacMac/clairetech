@@ -57,7 +57,7 @@ export const offerings = [
 // Hero reassurance points: each one is a commitment we can stand behind.
 export const trustPoints = [
   ["calculator", "Fixed scope and price"],
-  ["key", "You own your code"],
+  ["key", "Your custom code is yours"],
   ["videoCall", "Free 30-min intro call"],
 ];
 
@@ -108,7 +108,7 @@ export const aiUseCases = [
   [
     "documents",
     "Find answers in your documents",
-    "Staff and members ask questions of your policies and guidance and see the source of every answer.",
+    "Staff and members ask questions of your policies and guidance and can check supporting sources.",
   ],
   [
     "web",
@@ -136,7 +136,7 @@ export const pillars = [
   [
     "key",
     "Yours to keep",
-    "We hand over code, content and data in a repository you control. There is no lock-in.",
+    "We hand over your custom code in a repository you control; third-party licences and subscriptions have their own terms.",
   ],
 ];
 
@@ -216,13 +216,13 @@ export const faqItems = [
   ],
   [
     "Is my data kept private?",
-    "We design around UK GDPR from the start and collect only what is needed. Where data is sensitive, the assistant can run on a private model hosted on infrastructure you control, so nothing is sent to a third-party AI service. We agree access, providers and hosting with you before connecting any information.",
+    "We design around UK GDPR from the start and collect only what is needed. Where data is sensitive, a language model can run on infrastructure you control. We agree data flows, access, providers and hosting for the whole solution before connecting any information.",
     "ai",
     "key",
   ],
   [
     "Will the AI get things wrong?",
-    "Sometimes, which is why every answer shows the document it came from and important tasks stay in human hands. During the pilot we test with your real questions so you can judge the quality yourself.",
+    "Sometimes. Document assistants can show supporting sources, but answers and sources still need checking, and important tasks stay in human hands. During the pilot we test with your real questions so you can judge the quality yourself.",
     "ai",
     "validate",
   ],
@@ -234,13 +234,13 @@ export const faqItems = [
   ],
   [
     "What do the fixed-price website packages include?",
-    `The hosted five-page package (${hostedStatic.price}) includes five pages and one year of hosting. Post-launch changes and business email are excluded. Hosted WordPress (${hostedWordPress.price}) includes one year of hosting, a contact form and SEO, and lets you edit your own content. With the self-hosted five-page package (${selfHostedStatic.price}), we deliver the five-page site files and you arrange hosting.`,
+    `The hosted five-page package (${hostedStatic.price}) includes five pages, one email account and one year of hosting. Ongoing management, post-launch changes and additional email accounts are excluded. Hosted WordPress (${hostedWordPress.price}) includes one year of hosting, a contact form, three email accounts and SEO, and lets you edit your own content. With the self-hosted five-page package (${selfHostedStatic.price}), we deliver the five-page site files and you arrange hosting.`,
     "websites",
     "packages",
   ],
   [
     "Can you redesign our existing website or keep our domain and email?",
-    "Yes. We review your design and content, check your domain and email setup, and plan any migration and redirects before launch so you keep your search rankings.",
+    "Yes. We review your design and content, check your domain and email setup, and plan any migration and redirects before launch to help protect your existing search visibility. Rankings cannot be guaranteed.",
     "websites",
     "web",
   ],
@@ -276,7 +276,7 @@ export const faqItems = [
   ],
   [
     "Who owns the finished website or application?",
-    "You do. We hand over code in a repository you control, and your content and data stay yours. Third-party services keep their own licences and subscription terms.",
+    "You own the custom code we build for you, and your content and data stay yours. We hand over the custom code; third-party software and services retain their own licences and subscription terms.",
     "projects",
     "key",
   ],

@@ -31,8 +31,8 @@ const WebsitesPage = () => (
   <>
     <PageHero
       title="Business websites"
-      accent="with hosting included"
-      text={`Professional, accessible websites for small businesses, charities, associations and sole traders, with hosting, security and support included. From ${WEBSITE_PLAN_STARTING_PRICE} a month, or ${FIXED_PRICE_WEBSITE_STARTING_PRICE} fixed price.`}
+      accent="built around you"
+      text={`Professional, accessible websites for businesses, charities, associations and sole traders. Managed plans with hosting start at ${WEBSITE_PLAN_STARTING_PRICE} a month; self-hosted builds start at ${FIXED_PRICE_WEBSITE_STARTING_PRICE} one-off.`}
     />
 
     <section className="section" id="plans">
@@ -43,6 +43,19 @@ const WebsitesPage = () => (
             accent="website plans"
             text="Every plan includes hosting, SSL, backups, a contact form and SEO. Choose the pages, email and support that suit you."
           />
+          <div className="mobile-plan-comparison" aria-label="Monthly website plan comparison">
+            <h3>Compare monthly plans</h3>
+            <ul>
+              {websitePlans.map(({ id, title, price, comparison }) => (
+                <li key={id}>
+                  <strong>
+                    {title} · {price}/month
+                  </strong>
+                  <span>{comparison}</span>
+                </li>
+              ))}
+            </ul>
+          </div>
           <PlanGrid items={websitePlans} />
           <p className="section-note">
             We confirm any setup fee, minimum term, notice period and estimated build time in

@@ -16,13 +16,13 @@ export const TrustPoints = ({ items }) => (
 );
 
 // On phones a card group sits behind one toggle; larger screens show it in full.
-export const GroupDisclosure = ({ label, icon, children }) => {
+export const GroupDisclosure = ({ label, icon, children, initiallyOpen = false }) => {
   const { isPhone } = useRouter();
 
   if (!isPhone) return children;
 
   return (
-    <details className="group-disclosure">
+    <details className="group-disclosure" open={initiallyOpen}>
       <summary className="group-toggle">
         <Icon name={icon} />
         {label}

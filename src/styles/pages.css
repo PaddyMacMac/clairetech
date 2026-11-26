@@ -1,4 +1,8 @@
 /* Page-specific layouts: reading text, examples, contact. */
+.about-introduction .section-title .heading-line {
+  display: inline;
+}
+
 .prose {
   max-width: 44rem;
 }
@@ -8,11 +12,15 @@
   font-size: 1.5rem;
 }
 
+.cost-guide > h2:nth-of-type(even) {
+  color: var(--accent);
+}
+
 .about-layout {
   align-items: start;
 }
 
-.about-story h3 {
+.about-story > section > h3 {
   margin: 32px 0 10px;
   font-size: 1.5rem;
   text-wrap: balance;
@@ -26,6 +34,38 @@
 .prose > section:first-child > h2,
 .about-story > section:first-child > h3 {
   margin-top: 0;
+}
+
+.mobile-plan-comparison {
+  display: none;
+}
+
+@media (max-width: 767.98px) {
+  .mobile-plan-comparison {
+    display: block;
+    margin-bottom: 20px;
+    padding: 18px;
+    border: 1px solid var(--line-soft);
+    border-radius: var(--radius-control);
+    background: #fff;
+  }
+
+  .mobile-plan-comparison h3 {
+    font-size: 1.125rem;
+    margin-bottom: 10px;
+  }
+
+  .mobile-plan-comparison li + li {
+    border-top: 1px solid var(--line-soft);
+  }
+
+  .mobile-plan-comparison li {
+    display: flex;
+    flex-direction: column;
+    gap: 2px;
+    padding-block: 8px;
+    font-size: 0.9375rem;
+  }
 }
 
 .prose p {
