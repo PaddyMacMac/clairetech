@@ -206,7 +206,22 @@ describe("About page", () => {
     expect(main).not.toHaveTextContent(/15\+? years|first[- ]class|honours|Computer Science/i);
     expect(main).not.toHaveTextContent(/\bI\b(?!\.)/);
     expect(
-      screen.getByRole("heading", { name: "Engineering you can rely on" }),
+      screen.getByRole("heading", { name: "Engineers who explain things in plain English" }),
     ).toBeInTheDocument();
+  });
+
+  it("shows the about story with a section heading and its four topics", () => {
+    mount("/about");
+    expect(
+      screen.getByRole("heading", { name: "Who we are and how we work", level: 2 }),
+    ).toBeVisible();
+    const topics = document.querySelectorAll(".about-story > section");
+    expect([...topics].map((topic) => topic.querySelector("h3").textContent)).toEqual([
+      "Engineers who explain things in plain English",
+      "Software that fits how you work",
+      "AI that does a specific job",
+      "Security, privacy and accountability",
+    ]);
+    expect([...topics].map((topic) => topic.querySelectorAll("p").length)).toEqual([2, 1, 1, 1]);
   });
 });

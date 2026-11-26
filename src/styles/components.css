@@ -583,10 +583,9 @@ details > summary {
   cursor: pointer;
 }
 
-:is(details > summary:not(.nav-link), .faq-question):is(:hover, :active, :focus-visible) {
+details > summary:not(.nav-link):is(:hover, :active, :focus-visible) {
   background: #eaf5f7;
-  text-decoration: underline;
-  text-underline-offset: 0.18em;
+  text-decoration: none;
 }
 
 details > summary.plan-card-head:is(:hover, :active, :focus-visible) {
@@ -1089,6 +1088,28 @@ details:not([open]) > summary.panel-head {
   margin-bottom: 20px;
 }
 
+.faq-group-title .heading-line {
+  text-wrap: balance;
+}
+
+@media (min-width: 992px) {
+  .faq-group {
+    display: grid;
+    grid-template-columns: 360px minmax(0, 1fr);
+    align-items: start;
+  }
+
+  .faq-group-title {
+    align-items: flex-start;
+    margin-bottom: 0;
+    padding-right: 16px;
+  }
+
+  .faq-group-title .heading-line {
+    display: block;
+  }
+}
+
 .faq-list {
   display: flex;
   flex-direction: column;
@@ -1150,7 +1171,6 @@ details:not([open]) > summary.panel-head {
 
 .faq-answer {
   padding: 16px 18px 20px;
-  max-width: 52rem;
   border-top: 1px solid #e3eef1;
 }
 

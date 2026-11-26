@@ -8,17 +8,33 @@
   font-size: 1.5rem;
 }
 
-.about-story > section:nth-child(even) > h2 {
+.about-layout {
+  align-items: start;
+}
+
+.about-story h3 {
+  margin: 32px 0 10px;
+  font-size: 1.5rem;
+  text-wrap: balance;
+}
+
+.about-story > section:nth-child(even) > h3 {
   color: var(--accent);
 }
 
 .prose > :first-child,
-.prose > section:first-child > h2 {
+.prose > section:first-child > h2,
+.about-story > section:first-child > h3 {
   margin-top: 0;
 }
 
 .prose p {
   margin-bottom: 16px;
+}
+
+.prose > p:last-child,
+.prose > section:last-child > p:last-child {
+  margin-bottom: 0;
 }
 
 .prose .button-row {

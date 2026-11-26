@@ -1,5 +1,5 @@
 import { Band, InfoGrid } from "../components/CardGroups.jsx";
-import { CTA, PageHero } from "../components/SiteComponents.jsx";
+import { CTA, PageHero, SectionTitle } from "../components/SiteComponents.jsx";
 import { WorkflowCard } from "../components/WorkflowCircuit.jsx";
 
 const technologyStack = [
@@ -48,20 +48,29 @@ const principles = [
 
 const story = [
   [
-    "Engineering you can rely on",
-    "ClaireTech is a Manchester software studio. Our work has included production platforms for telecoms, utilities, assessment and insurance organisations, as well as practical software for small businesses. You deal with the engineers doing the work, from your first conversation through to delivery and support.",
+    "Engineers who explain things in plain English",
+    [
+      "ClaireTech is a Manchester software studio. We help businesses, charities and associations take repetitive work off their teams and get more from the systems they already have. Our experience includes production systems for telecoms, utilities, assessment and insurance organisations, and we bring the same discipline to projects of every size.",
+      "You deal directly with the people building your solution, from the first call through to launch and ongoing support. We start by understanding how your organisation really works, then agree scope, price and timescale in writing before any development begins.",
+    ],
   ],
   [
-    "Software built to last",
-    "We build websites, React applications, Java and Spring Boot services, APIs, data pipelines and desktop tools. We connect systems that need to share information and modernise legacy applications in careful stages. Everything is tested and deployed to Azure, AWS or hosting agreed with you, and built to be easy to run long after launch.",
+    "Software that fits how you work",
+    [
+      "We build and modernise custom software that connects your systems: websites, React applications, Java and Spring Boot services, APIs, data pipelines and desktop tools. Whether you need something new or want to replace an ageing system in stages, we plan for testing, deployment and long-term support from day one, and host on Azure, AWS or an environment agreed with you. You own the code.",
+    ],
   ],
   [
-    "AI that starts with a real task",
-    "We start with a real problem and a clear way to tell whether the result helps. That might be document search that links answers back to their sources, workflows that take care of the routine while your people keep the important decisions, or AI connected to the systems you already use. Where data needs to stay in-house, we can use locally hosted language models.",
+    "AI that does a specific job",
+    [
+      "We start with a task that costs you time, such as searching documents, drafting replies or routing enquiries, and use AI only where it helps. Answers link back to their sources, and a person approves anything important. Where information is sensitive, we can run language models on infrastructure you control, so it stays within your environment.",
+    ],
   ],
   [
-    "Privacy, security and accountability",
-    "We design around UK GDPR, agree data and access requirements before connecting anything, and explain risks and limits in plain English. AI is there to assist your team, and a person always stays accountable for the decisions that matter.",
+    "Security, privacy and accountability",
+    [
+      "We design with UK GDPR in mind, agree data and access requirements before connecting anything, and explain risks and limits in plain English so you can decide with confidence. AI assists your team, and people stay accountable for decisions that call for judgement, responsibility or care.",
+    ],
   ],
 ];
 
@@ -73,22 +82,27 @@ const AboutPage = () => (
       text="We help small businesses, sole traders, charities, NGOs and associations across Greater Manchester, the North and the wider UK get more from AI, automation, websites and custom software, so you can spend less time on admin and more on what matters."
     />
     <section className="section">
-      <div className="container split">
-        <div className="prose about-story">
-          {story.map(([heading, text]) => (
-            <section key={heading}>
-              <h2>{heading}</h2>
-              <p>{text}</p>
-            </section>
-          ))}
+      <div className="container">
+        <SectionTitle title="Who we are" accent="and how we work" />
+        <div className="split about-layout">
+          <div className="prose about-story">
+            {story.map(([heading, paragraphs]) => (
+              <section key={heading}>
+                <h3>{heading}</h3>
+                {paragraphs.map((paragraph) => (
+                  <p key={paragraph}>{paragraph}</p>
+                ))}
+              </section>
+            ))}
+          </div>
+          <WorkflowCard
+            icon="frontendDevices"
+            title="Technologies we work with"
+            listLabel="Technologies ClaireTech works with"
+            steps={technologyStack}
+            paired
+          />
         </div>
-        <WorkflowCard
-          icon="frontendDevices"
-          title="Technologies we work with"
-          listLabel="Technologies ClaireTech works with"
-          steps={technologyStack}
-          paired
-        />
       </div>
     </section>
     <Band id="our-principles" alt title="Principles we" accent="never compromise">

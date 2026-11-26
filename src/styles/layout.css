@@ -4,8 +4,10 @@
   margin-inline: auto;
 }
 
-.section {
-  padding-block: clamp(28px, 3.5vw, 44px);
+.section,
+.page-hero,
+.home-hero {
+  padding-block: clamp(28px, 3.5vw, 32px);
 }
 
 .band-alt {
@@ -382,10 +384,6 @@
   display: none;
 }
 
-.page-hero {
-  padding-block: 32px;
-}
-
 .page-hero-layout {
   display: grid;
   gap: 24px;
@@ -403,7 +401,6 @@
   position: relative;
   overflow: hidden;
   isolation: isolate;
-  padding-block: 32px;
   background:
     radial-gradient(45% 70% at 8% 12%, rgb(52 128 214 / 55%), transparent 70%),
     radial-gradient(40% 60% at 92% 8%, rgb(224 86 138 / 45%), transparent 70%),
