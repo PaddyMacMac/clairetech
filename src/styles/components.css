@@ -589,8 +589,13 @@ details > summary {
   text-underline-offset: 0.18em;
 }
 
-#applications details > summary.plan-card-head:is(:hover, :active, :focus-visible) {
+details > summary.plan-card-head:is(:hover, :active, :focus-visible) {
   background: linear-gradient(145deg, var(--tone-from), var(--tone-to));
+  text-decoration: none;
+}
+
+details > summary.assistant-card-head:is(:hover, :active, :focus-visible) {
+  background: transparent;
   text-decoration: none;
 }
 

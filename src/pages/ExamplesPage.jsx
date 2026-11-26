@@ -1,6 +1,6 @@
 import Disclosure from "../components/Disclosure.jsx";
 import { Icon } from "../components/Icon.jsx";
-import { Button, CTA, PageHero, SectionTitle } from "../components/SiteComponents.jsx";
+import { Button, CTA, PageHero, SectionTitle, toneAt } from "../components/SiteComponents.jsx";
 import { exampleWebsites, supportPortal, swapiProject } from "../data/examples.jsx";
 import { AppLink } from "../routing/Router.jsx";
 
@@ -71,13 +71,14 @@ const AssistantPreview = () => (
     }
   >
     <p>
-      See how an assistant on your own website could answer visitor questions, with a link to the
-      page behind every answer. These are example answers written for this page.
+      See how an assistant on your website could answer visitor questions, with a link to the page
+      behind every answer. These are example answers written for this page.
     </p>
     <div className="assistant-questions">
-      {assistantAnswers.map(([question, answer, url, source, icon]) => (
+      {assistantAnswers.map(([question, answer, url, source, icon], index) => (
         <Disclosure
-          className="card assistant-card"
+          className="feature-card tone assistant-card"
+          data-tone={toneAt(index)}
           summaryClassName="assistant-card-head"
           key={question}
           summary={
@@ -141,6 +142,7 @@ const ExamplesPage = () => (
     </section>
 
     <CTA
+      id="examples-project-cta"
       title="Want something similar?"
       text="Tell us what you need. We’ll recommend a sensible first step and agree scope and price in writing."
       action="Discuss your project"

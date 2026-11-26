@@ -95,6 +95,7 @@ const AboutPage = () => (
       <InfoGrid items={principles} label="Our working principles" icon="review" />
     </Band>
     <CTA
+      id="about-project-cta"
       title="Let’s talk about your project"
       text="Tell us what you want to improve. We’ll reply within one working day with a clear, practical next step."
       action="Discuss your project"

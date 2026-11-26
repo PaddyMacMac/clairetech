@@ -53,6 +53,15 @@
   color: var(--accent);
 }
 
+:is(#monthly-plans, #software-demos) .section-title .heading-lines {
+  white-space: nowrap;
+  font-size: min(1em, 6vw);
+}
+
+:is(#monthly-plans, #software-demos) .section-title .heading-line {
+  display: inline;
+}
+
 #readiness .section-title .heading-line-accent {
   display: block;
   font-size: min(1em, 8vw);
@@ -527,23 +536,67 @@
 }
 
 @media (min-width: 992px) {
-  :is(#website-plan-cta, #application-project-cta) .cta-panel {
+  :is(
+      #website-plan-cta,
+      #application-project-cta,
+      #consultancy-software-cta,
+      #examples-project-cta,
+      #about-project-cta
+    )
+    .cta-panel {
     display: grid;
     grid-template-columns: minmax(0, 1fr) auto;
+    row-gap: 8px;
   }
 
-  :is(#website-plan-cta, #application-project-cta) .cta-panel > div {
+  :is(
+      #website-plan-cta,
+      #application-project-cta,
+      #consultancy-software-cta,
+      #examples-project-cta,
+      #about-project-cta
+    )
+    .cta-panel
+    .section-title {
+    align-self: end;
+  }
+
+  :is(
+      #website-plan-cta,
+      #application-project-cta,
+      #consultancy-software-cta,
+      #examples-project-cta,
+      #about-project-cta
+    )
+    .cta-panel
+    > div {
     display: contents;
   }
 
-  :is(#website-plan-cta, #application-project-cta) .cta-panel p {
+  :is(
+      #website-plan-cta,
+      #application-project-cta,
+      #consultancy-software-cta,
+      #examples-project-cta,
+      #about-project-cta
+    )
+    .cta-panel
+    p {
     grid-column: 1 / -1;
     grid-row: 2;
     max-width: none;
     margin-top: 0;
   }
 
-  :is(#website-plan-cta, #application-project-cta) .cta-panel .button {
+  :is(
+      #website-plan-cta,
+      #application-project-cta,
+      #consultancy-software-cta,
+      #examples-project-cta,
+      #about-project-cta
+    )
+    .cta-panel
+    .button {
     grid-column: 2;
     grid-row: 1;
   }

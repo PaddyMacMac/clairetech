@@ -320,6 +320,7 @@ describe("Our Work page", () => {
     mount("/examples");
     const cards = document.querySelectorAll(".assistant-card");
     expect(cards).toHaveLength(3);
+    expect([...cards].map((card) => card.dataset.tone)).toEqual(["blue", "violet", "amber"]);
     expect(
       [...cards].map((card) => within(card).getAllByRole("link")[0].getAttribute("href")),
     ).toEqual(["/websites", "/ai-consultancy#readiness", "/applications"]);
