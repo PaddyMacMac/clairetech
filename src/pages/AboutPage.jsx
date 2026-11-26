@@ -1,4 +1,4 @@
-import { Band, InfoGrid, ServiceAreaBand } from "../components/CardGroups.jsx";
+import { Band, InfoGrid } from "../components/CardGroups.jsx";
 import { CTA, PageHero } from "../components/SiteComponents.jsx";
 import { WorkflowCard } from "../components/WorkflowCircuit.jsx";
 
@@ -73,11 +73,8 @@ const AboutPage = () => (
       text="We help small businesses, sole traders, charities, NGOs and associations across Greater Manchester, the North and the wider UK get more from AI, automation, websites and custom software, so you can spend less time on admin and more on what matters."
     />
     <section className="section">
-      <div className="container">
-        <ServiceAreaBand />
-      </div>
       <div className="container split">
-        <div className="prose">
+        <div className="prose about-story">
           {story.map(([heading, text]) => (
             <section key={heading}>
               <h2>{heading}</h2>
@@ -90,6 +87,7 @@ const AboutPage = () => (
           title="Technologies we work with"
           listLabel="Technologies ClaireTech works with"
           steps={technologyStack}
+          paired
         />
       </div>
     </section>

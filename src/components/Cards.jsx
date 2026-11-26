@@ -99,7 +99,10 @@ export const PlanCard = ({ plan, tone }) => (
         ))}
       </ul>
       {plan.terms?.map((term) => (
-        <p className="plan-card-terms" key={term}>
+        <p
+          className={plan.prominentTerms ? "plan-card-terms is-prominent" : "plan-card-terms"}
+          key={term}
+        >
           {term}
         </p>
       ))}

@@ -67,6 +67,12 @@ a {
   touch-action: manipulation;
 }
 
+a:is(:hover, :active, :focus-visible),
+p a:is(:hover, :active, :focus-visible),
+.section-note a:is(:hover, :active, :focus-visible) {
+  text-decoration: none;
+}
+
 p a,
 .section-note a {
   color: var(--action-deep);

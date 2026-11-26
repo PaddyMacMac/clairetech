@@ -62,10 +62,11 @@ const ConsultancyPage = () => (
           </Button>
         </div>
         <ul className="checklist panel">
-          {readinessDeliverables.map((item) => (
+          {readinessDeliverables.map(([icon, item]) => (
             <li key={item}>
               <Icon name="check" />
-              {item}
+              <Icon name={icon} />
+              <span>{item}</span>
             </li>
           ))}
         </ul>
@@ -95,6 +96,7 @@ const ConsultancyPage = () => (
           title="How a session works"
           listLabel="How an hourly session works"
           steps={sessionSteps}
+          paired
         />
       </div>
     </section>

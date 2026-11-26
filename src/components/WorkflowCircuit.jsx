@@ -18,13 +18,25 @@ export const useWorkflowAnimation = () =>
   useCallback((list) => {
     if (!list) return;
 
+    let frame;
     const start = () => {
       list.dataset.workflowStarted = "";
+      if (typeof list.getAnimations !== "function") return;
+      frame = requestAnimationFrame((time) => {
+        for (const animation of list.getAnimations({ subtree: true })) {
+          if (
+            animation.animationName === "workflow-connector-wave" &&
+            animation.playState === "running"
+          ) {
+            animation.startTime = time;
+          }
+        }
+      });
     };
 
     if (typeof IntersectionObserver === "undefined") {
       start();
-      return;
+      return () => cancelAnimationFrame(frame);
     }
 
     const observer = new IntersectionObserver(([entry]) => {
@@ -33,7 +45,10 @@ export const useWorkflowAnimation = () =>
       observer.disconnect();
     });
     observer.observe(list);
-    return () => observer.disconnect();
+    return () => {
+      observer.disconnect();
+      cancelAnimationFrame(frame);
+    };
   }, []);
 
 export const WorkflowConnector = ({ paired = false }) => (

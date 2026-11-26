@@ -1,6 +1,6 @@
 import { fireEvent, screen, waitFor, within } from "@testing-library/react";
 import { describe, expect, it, vi } from "vitest";
-import { audiences, processSteps, serviceAreas } from "../../src/data/siteContent.jsx";
+import { audiences, processSteps } from "../../src/data/siteContent.jsx";
 import { mount } from "../helpers.jsx";
 
 describe("Home page", () => {
@@ -29,7 +29,7 @@ describe("Home page", () => {
   it("names Manchester and the areas served in the opening copy", () => {
     mount("/");
     expect(document.querySelector(".hero-copy")).toHaveTextContent(
-      "A Manchester studio helping businesses, charities and associations across Greater Manchester and the UK",
+      "A Manchester studio helping businesses, sole traders, associations and charities across Greater Manchester, the North and the whole of the UK",
     );
   });
 
@@ -151,19 +151,53 @@ describe("Services ticker", () => {
 });
 
 describe("About page", () => {
-  it("shows the service areas below the hero", () => {
+  it("uses paired connectors between technology panels", () => {
     mount("/about");
-    const hero = screen.getByRole("heading", { level: 1 });
-    const banner = screen.getByRole("complementary", { name: "Where we work" });
-    expect(banner).toHaveTextContent("Based in Manchester. Working with clients across");
-    expect(banner.querySelector("svg #united-kingdom")).toBeInTheDocument();
-    expect(banner.querySelector("svg #ireland")).toBeInTheDocument();
-    expect(
-      within(banner)
-        .getAllByRole("listitem")
-        .map((item) => item.textContent),
-    ).toEqual(serviceAreas);
-    expect(hero.compareDocumentPosition(banner) & Node.DOCUMENT_POSITION_FOLLOWING).toBeTruthy();
+    const circuit = screen.getByRole("region", { name: "Technologies ClaireTech works with" });
+    const connectors = circuit.querySelectorAll(".workflow-circuit-connector");
+    expect(connectors).toHaveLength(5);
+    connectors.forEach((connector) => {
+      expect(connector).toHaveClass("is-paired");
+      expect(connector.querySelectorAll(".ai-map-segment")).toHaveLength(2);
+    });
+  });
+
+  it("synchronizes paired connector pulse animations when the workflow starts", () => {
+    let observerCallback;
+    let frameCallback;
+    vi.stubGlobal(
+      "IntersectionObserver",
+      class {
+        constructor(callback) {
+          observerCallback = callback;
+        }
+        observe() {}
+        disconnect() {}
+      },
+    );
+    vi.stubGlobal(
+      "requestAnimationFrame",
+      vi.fn((callback) => {
+        frameCallback = callback;
+        return 1;
+      }),
+    );
+    vi.stubGlobal("cancelAnimationFrame", vi.fn());
+    mount("/about");
+    const list = screen
+      .getByRole("region", { name: "Technologies ClaireTech works with" })
+      .querySelector(".workflow-circuit-steps");
+    const pulses = [
+      { animationName: "workflow-connector-wave", playState: "running", startTime: 10 },
+      { animationName: "workflow-connector-wave", playState: "running", startTime: 20 },
+    ];
+    const flash = { animationName: "workflow-panel-flash", playState: "running", startTime: 30 };
+    list.getAnimations = vi.fn(() => [...pulses, flash]);
+    observerCallback([{ isIntersecting: true }]);
+    frameCallback(100);
+    expect(list.getAnimations).toHaveBeenCalledWith({ subtree: true });
+    expect(pulses.map((pulse) => pulse.startTime)).toEqual([100, 100]);
+    expect(flash.startTime).toBe(30);
   });
 
   it("speaks as one studio, without personal experience claims", () => {

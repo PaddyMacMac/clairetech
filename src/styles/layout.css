@@ -53,6 +53,11 @@
   color: var(--accent);
 }
 
+#readiness .section-title .heading-line-accent {
+  display: block;
+  font-size: min(1em, 8vw);
+}
+
 .section-note {
   margin-top: 20px;
   padding: 14px 18px;
@@ -88,6 +93,14 @@
   .split {
     grid-template-columns: 1fr 1fr;
     gap: 48px;
+  }
+
+  :is(#software-demos, #who-we-help, #ai-use-cases, #monthly-plans) .section-heading {
+    max-width: none;
+  }
+
+  :is(#software-demos, #who-we-help, #ai-use-cases, #monthly-plans) .section-heading > p {
+    font-size: clamp(0.75rem, 1.3vw, 1rem);
   }
 }
 
@@ -194,6 +207,11 @@
 .services-menu.is-current > summary {
   background: #eaf5f7;
   border-color: #d2e7ec;
+}
+
+.menu-toggle:is(:hover, :active, :focus-visible) {
+  background: #dceff3;
+  border-color: #bcdce6;
 }
 
 .navlinks {

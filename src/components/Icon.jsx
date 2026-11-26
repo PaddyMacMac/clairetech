@@ -41,7 +41,6 @@ import iconWhatsApp from "bootstrap-icons/icons/whatsapp.svg?raw";
 import iconWordpress from "bootstrap-icons/icons/wordpress.svg?raw";
 import iconFrontendDevices from "../assets/icons/frontend-devices.svg?raw";
 import iconSpringBoot from "../assets/icons/spring-boot.svg?raw";
-import iconUkIreland from "../assets/icons/uk-ireland.svg?raw";
 
 const icons = {
   about: iconAbout,
@@ -81,7 +80,6 @@ const icons = {
   spark: iconSpark,
   springBoot: iconSpringBoot,
   support: iconSupport,
-  ukIreland: iconUkIreland,
   validate: iconValidate,
   videoCall: iconVideoCall,
   web: iconWeb,

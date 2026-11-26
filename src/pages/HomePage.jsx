@@ -38,9 +38,9 @@ const HomePage = () => (
               </h1>
             </HeroHeadingIntro>
             <p className="hero-copy">
-              A Manchester studio helping businesses, charities and associations across Greater
-              Manchester and the UK save time, connect their systems and use AI safely, with
-              automation, custom software and websites.
+              A Manchester studio helping businesses, sole traders, associations and charities
+              across Greater Manchester, the North and the whole of the UK save time, connect their
+              systems and use AI safely, with automation, custom software and websites.
             </p>
             <div className="hero-actions">
               <Button to="/contact#intro" icon="videoCall">
@@ -104,7 +104,7 @@ const HomePage = () => (
         <div className="demo-intro">
           <Eyebrow>AI IN PRACTICE</Eyebrow>
           <h2 className="section-title">
-            <HeadingLines>See it working</HeadingLines>
+            <HeadingLines accent="working">See it</HeadingLines>
           </h2>
           <p>
             Follow one customer enquiry from first message to approved reply. It is a small example

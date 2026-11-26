@@ -112,7 +112,8 @@ const ExamplesPage = () => (
     <section className="section" id="software-demos">
       <div className="container">
         <SectionTitle
-          title="Software demos"
+          title="Software"
+          accent="demos"
           text="Working demonstrations built with sample data, so you can see how a portal or data tool feels before you commission one."
         />
         <div className="example-grid">
@@ -127,7 +128,8 @@ const ExamplesPage = () => (
     <section className="section band-alt" id="website-examples">
       <div className="container">
         <SectionTitle
-          title="Website examples"
+          title="Website"
+          accent="examples"
           text="Business websites with clear services, booking or enquiry routes and fast, mobile-friendly pages."
         />
         <div className="example-grid" data-columns="4">

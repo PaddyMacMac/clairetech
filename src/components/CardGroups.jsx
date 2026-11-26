@@ -1,4 +1,3 @@
-import { serviceAreas } from "../data/siteContent.jsx";
 import { Icon } from "./Icon.jsx";
 import { useRouter } from "../routing/Router.jsx";
 import { SectionTitle, toneAt } from "./SiteComponents.jsx";
@@ -71,22 +70,6 @@ export const InfoGrid = ({ items, label, icon, numbered = false }) => {
     </GroupDisclosure>
   );
 };
-
-export const ServiceAreaBand = () => (
-  <aside className="service-area" aria-label="Where we work">
-    <div className="service-area-label">
-      <span className="icon-box">
-        <Icon name="ukIreland" />
-      </span>
-      <span>Based in Manchester. Working with clients across</span>
-    </div>
-    <ul aria-label="Areas we serve">
-      {serviceAreas.map((area) => (
-        <li key={area}>{area}</li>
-      ))}
-    </ul>
-  </aside>
-);
 
 // A titled page section holding one group of cards.
 export const Band = ({ id, alt = false, label, title, accent, text, children }) => (

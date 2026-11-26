@@ -155,6 +155,12 @@ describe("AI & Automation page", () => {
     const circuit = within(card).getByRole("region", { name: "How an hourly session works" });
     expect(within(circuit).getAllByRole("listitem")).toHaveLength(3);
     expect(card.querySelectorAll(".workflow-circuit-connector .ai-map-spark")).toHaveLength(2);
+    const connectors = card.querySelectorAll(".workflow-circuit-connector");
+    expect(connectors).toHaveLength(2);
+    connectors.forEach((connector) => {
+      expect(connector).toHaveClass("is-paired");
+      expect(connector.querySelectorAll(".ai-map-segment")).toHaveLength(2);
+    });
     expect(screen.queryByRole("heading", { name: /Example workflow/i })).toBeNull();
   });
 
@@ -181,6 +187,31 @@ describe("Websites page", () => {
     expect(document.querySelectorAll("#fixed-price .plan-card")).toHaveLength(3);
   });
 
+  it("shows ecommerce as a scoped paid add-on to hosted WordPress", () => {
+    mount("/websites");
+    const wordpressPlan = [...document.querySelectorAll("#fixed-price .plan-card")].find((plan) =>
+      within(plan).queryByRole("heading", { name: "Hosted WordPress website" }),
+    );
+    expect(wordpressPlan).toBeDefined();
+    expect(
+      within(wordpressPlan).getByText("Contact form and three email accounts"),
+    ).toBeInTheDocument();
+    expect(
+      within(wordpressPlan).getByText(
+        "Need an online store? WooCommerce setup or Shopify integration is available as a paid add-on, scoped to your needs.",
+      ),
+    ).toBeInTheDocument();
+    expect(
+      within(wordpressPlan).getByText(
+        "Need an online store? WooCommerce setup or Shopify integration is available as a paid add-on, scoped to your needs.",
+      ),
+    ).toHaveClass("is-prominent");
+    expect(within(wordpressPlan).queryByText("One year of hosting")).toBeNull();
+    expect(wordpressPlan.querySelector(".price-line")).toHaveTextContent(
+      "including one year of hosting",
+    );
+  });
+
   it("shows the plans in full on desktop, with no toggle controls", () => {
     mount("/websites");
     expect(document.querySelector("main details")).toBeNull();
@@ -193,9 +224,9 @@ describe("Websites page", () => {
     ["Choose Essentials", "#essentials", "Website Essentials"],
     ["Choose Business", "#business", "Website Business"],
     ["Choose AI Website", "#ai-website", "AI Website"],
-    ["Choose hosted", "#static-hosted", "Simple five-page website (hosted)"],
+    ["Choose hosted", "#static-hosted", "Simple five-page website"],
     ["Choose hosted WordPress", "#wordpress-hosted", "Hosted WordPress website"],
-    ["Choose self-hosted", "#static-self-hosted", "Simple five-page website (self-hosted)"],
+    ["Choose self-hosted", "#static-self-hosted", "Simple five-page website"],
   ])("preselects the website enquiry for %s", async (link, hash, option) => {
     mount("/websites");
     fireEvent.click(screen.getByRole("link", { name: link, exact: true }));
@@ -246,6 +277,24 @@ describe("Software page", () => {
     fireEvent.click(screen.getByRole("link", { name: link }));
     expect(location.hash).toBe(hash);
     expect(screen.getByText("Enquiring about " + option)).toBeInTheDocument();
+  });
+
+  it("includes one email account in the £199 hosted website package", () => {
+    mount("/websites");
+    const hostedPlan = [...document.querySelectorAll("#fixed-price .plan-card")].find(
+      (plan) => plan.querySelector(".price-amount")?.textContent === "£199",
+    );
+    expect(hostedPlan).toBeDefined();
+    expect(within(hostedPlan).getByText("Contact form and one email account")).toBeInTheDocument();
+    expect(
+      within(hostedPlan).getByText(
+        "Ongoing site management, post-launch changes and additional email accounts are excluded",
+      ),
+    ).toBeInTheDocument();
+    expect(within(hostedPlan).queryByText("One year of hosting")).toBeNull();
+    expect(hostedPlan.querySelector(".price-line")).toHaveTextContent(
+      "including one year of hosting",
+    );
   });
 });
 

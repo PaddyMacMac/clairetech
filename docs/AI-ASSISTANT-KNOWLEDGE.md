@@ -205,16 +205,17 @@ included, do not say it can never be provided; refer the visitor to ClaireTech.
 
 ### Fixed-price websites
 
-**Simple five-page website, self-hosted — £149 one-off:** Five pages and
+**Simple five-page website — £149 one-off (self-hosted):** Five pages and
 website files handed over to the client, who arranges their own hosting.
 
-**Simple five-page website, hosted — £199, including one year of hosting:**
-Five pages and one year of hosting. Post-launch changes and business email are
-excluded.
+**Simple five-page website — £199, including one year of hosting:**
+Five pages, a contact form and one email account.
+Ongoing site management, post-launch changes and additional email accounts are excluded.
 
 **Hosted WordPress website — £249, including one year of hosting:** WordPress
-setup, content the client can edit in WordPress, a contact form, SEO and one
-year of hosting.
+setup, content the client can edit in WordPress, a contact form, three email
+accounts and SEO. WooCommerce setup or Shopify integration is available as a
+paid add-on, scoped to the client's needs.
 
 The site does not specify renewal prices for the hosted fixed-price packages;
 ask ClaireTech to confirm them.

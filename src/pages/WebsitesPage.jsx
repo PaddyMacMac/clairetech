@@ -39,13 +39,14 @@ const WebsitesPage = () => (
       <div className="container">
         <div id="monthly-plans">
           <SectionTitle
-            title="Managed website plans"
+            title="Managed"
+            accent="website plans"
             text="Every plan includes hosting, SSL, backups, a contact form and SEO. Choose the pages, email and support that suit you."
           />
           <PlanGrid items={websitePlans} />
           <p className="section-note">
             We confirm any setup fee, minimum term, notice period and estimated build time in
-            writing before you commit. Fair-use limits apply to assistant conversations.
+            writing before you commit. Fair-use limits and charges may apply to AI assistant use.
           </p>
         </div>
       </div>
@@ -54,7 +55,8 @@ const WebsitesPage = () => (
     <section className="section band-alt" id="fixed-price">
       <div className="container">
         <SectionTitle
-          title="One-off website builds"
+          title="One-off"
+          accent="website builds"
           text="Prefer to pay once? Choose a self-hosted or hosted five-page site, or an editable WordPress website."
         />
         <PlanGrid items={fixedPriceWebsitePackages} />

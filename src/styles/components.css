@@ -432,6 +432,10 @@
   color: var(--muted);
 }
 
+.plan-card-terms.is-prominent {
+  font-size: 0.9375rem;
+}
+
 .plan-steps {
   display: grid;
   grid-template-columns: repeat(3, minmax(0, 1fr));
@@ -490,7 +494,8 @@
 }
 
 /* ---- Panels and phone disclosures ---- */
-.group-toggle {
+.group-toggle,
+:is(.demo-panel, .workflow-card) > summary.panel-head {
   display: flex;
   align-items: center;
   justify-content: center;
@@ -511,8 +516,20 @@
   margin-bottom: 16px;
 }
 
-.group-toggle::after {
+.group-toggle::after,
+:is(.demo-panel, .workflow-card) > summary.panel-head::after {
   margin-left: 0;
+}
+
+:is(.demo-panel, .workflow-card) > summary.panel-head > .icon-box {
+  display: contents;
+  color: inherit;
+}
+
+:is(.demo-panel, .workflow-card) > summary.panel-head > h3 {
+  font: inherit;
+  letter-spacing: inherit;
+  color: inherit;
 }
 
 .card {
@@ -544,7 +561,8 @@ details > summary {
   cursor: pointer;
 }
 
-details > summary:is(:hover, :active) {
+:is(details > summary:not(.nav-link), .faq-question):is(:hover, :active, :focus-visible) {
+  background: #eaf5f7;
   text-decoration: underline;
   text-underline-offset: 0.18em;
 }
@@ -569,7 +587,7 @@ details[open] > summary::after {
   transform: rotate(-135deg);
 }
 
-details > summary:not(.plan-card-head, .faq-question, .group-toggle) {
+details > summary:not(.plan-card-head, .faq-question, .group-toggle, .panel-head) {
   display: flex;
   align-items: center;
   gap: 12px;
@@ -917,6 +935,32 @@ details:not([open]) > summary.panel-head {
   margin-bottom: 12px;
 }
 
+#see-it-working .heading-lines {
+  white-space: nowrap;
+}
+
+#see-it-working .heading-line {
+  display: inline;
+}
+
+#consultancy-topics .heading-lines {
+  white-space: nowrap;
+  font-size: min(1em, 8vw);
+}
+
+#consultancy-topics .heading-line {
+  display: inline;
+}
+
+#how-we-work .heading-lines {
+  white-space: nowrap;
+  font-size: min(1em, 5.5vw);
+}
+
+#how-we-work .heading-line {
+  display: inline;
+}
+
 .demo-intro > p {
   margin-bottom: 16px;
   color: var(--muted);
@@ -999,53 +1043,6 @@ details:not([open]) > summary.panel-head {
   }
 }
 
-/* ---- Service area band ---- */
-.service-area {
-  display: flex;
-  flex-wrap: wrap;
-  align-items: center;
-  gap: 14px 24px;
-  margin-bottom: 40px;
-  padding: 18px 22px;
-  border: 1px solid var(--line-soft);
-  border-radius: var(--radius-card);
-  background: #fff;
-  box-shadow: var(--shadow-soft);
-}
-
-.service-area-label {
-  display: flex;
-  align-items: center;
-  gap: 14px;
-  font-weight: 600;
-}
-
-.service-area .icon-box {
-  width: 56px;
-  height: 56px;
-}
-
-.service-area .icon-box .icon {
-  width: 2.25rem;
-  height: 2.25rem;
-}
-
-.service-area ul {
-  display: flex;
-  flex-wrap: wrap;
-  gap: 8px;
-}
-
-.service-area li {
-  padding: 5px 14px;
-  border: 1px solid #d2e7ec;
-  border-radius: 999px;
-  background: #eaf5f7;
-  font-size: 0.875rem;
-  font-weight: 600;
-  color: var(--teal);
-}
-
 /* ---- FAQ ---- */
 .faq-groups {
   display: flex;
@@ -1109,6 +1106,10 @@ details:not([open]) > summary.panel-head {
 
 .faq-question[aria-expanded="true"] {
   background: #f1f6f9;
+}
+
+.faq-question:is(:hover, :active, :focus-visible) {
+  background: #eaf5f7;
 }
 
 .faq-question[aria-expanded="true"]::after {
