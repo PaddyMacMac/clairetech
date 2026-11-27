@@ -79,11 +79,11 @@ const AboutPage = () => (
     <PageHero
       title="Technology that works."
       accent="Less admin. More impact."
-      text="We help small businesses, sole traders, charities, NGOs and associations across Greater Manchester, the North and the wider UK get more from AI, automation, websites and custom software, so you can spend less time on admin and more on what matters."
+      text="We help businesses, sole traders, charities, NGOs and associations across Greater Manchester, the North and the wider UK get more from AI, automation, websites and custom software, so you can spend less time on admin and more on what matters."
     />
     <section className="section about-introduction">
       <div className="container">
-        <SectionTitle title="Who we are" accent="and how we work" />
+        <SectionTitle title="Who we are" accent="& how we work" />
         <div className="split about-layout">
           <div className="prose about-story">
             {story.map(([heading, paragraphs]) => (

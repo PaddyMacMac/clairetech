@@ -94,7 +94,7 @@ describe("Navigation and footer", () => {
         .map((link) => link.getAttribute("href")),
     ).toEqual(["#main", "/privacy", "mailto:info@clairetech.uk", "https://wa.me/447514227397"]);
     expect(footer.querySelector(".footer-caption")).toHaveTextContent(
-      "AI & Automation, Custom Software, Websites & Hosting.",
+      "AI & Automation, Custom Software & Websites.",
     );
     expect(footer.querySelector(".footer-regions")).toHaveTextContent(
       "Serving Greater Manchester, the North and the whole of the UK.",

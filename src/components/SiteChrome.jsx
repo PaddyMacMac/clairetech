@@ -14,7 +14,7 @@ const Brand = () => (
         Claire<span className="brand-tech">Tech</span>
         <span className="brand-dot">.uk</span>
       </span>
-      <small>AI · AUTOMATION · SOFTWARE · WEBSITES</small>
+      <small>AI · SOFTWARE · WEBSITES</small>
     </span>
   </AppLink>
 );
@@ -173,9 +173,7 @@ export const Footer = () => (
           </span>
         </div>
         <div className="footer-centre">
-          <p className="footer-caption">
-            AI &amp; Automation, Custom Software, Websites &amp; Hosting.
-          </p>
+          <p className="footer-caption">AI &amp; Automation, Custom Software &amp; Websites.</p>
           <p className="footer-regions">
             Serving Greater Manchester, the North and the whole of the UK.
           </p>
