@@ -95,7 +95,7 @@ const CloudField = ({ children, desktopOnly = false }) => {
               media="(max-width: 800px)"
               type="video/mp4"
             />
-            <source src="/assets/motion/ink-pour.mp4?v=faststart-1" type="video/mp4" />
+            <source src="/assets/motion/ink-pour.mp4?v=2" type="video/mp4" />
           </video>
         )}
         <div className="smoke-shade" />

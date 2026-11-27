@@ -129,6 +129,53 @@ describe("Home page", () => {
   });
 });
 
+describe("Enquiry demonstration", () => {
+  it("leads with the business benefit and three outcomes", () => {
+    mount("/");
+    const demo = document.getElementById("see-it-working");
+    expect(within(demo).getByRole("heading", { level: 2 })).toHaveTextContent(
+      "Answer enquiries faster without losing control",
+    );
+    expect(within(demo).getAllByRole("listitem").length).toBeGreaterThan(3);
+    for (const outcome of ["Faster replies", "Nothing slips through", "You stay in control"]) {
+      expect(within(demo).getByText(outcome)).toBeInTheDocument();
+    }
+    expect(within(demo).getByRole("link", { name: "Talk through your enquiries" })).toHaveAttribute(
+      "href",
+      "/contact#intro",
+    );
+  });
+
+  it("lets visitors choose the kind of organisation to follow", () => {
+    mount("/");
+    const tabs = screen.getAllByRole("tab");
+    expect(tabs.map((tab) => tab.textContent.trim())).toEqual([
+      "Trades & services",
+      "Charities & groups",
+      "Membership bodies",
+    ]);
+    expect(tabs[0]).toHaveAttribute("aria-selected", "true");
+    expect(screen.getByText(/our boiler stopped working/)).toBeInTheDocument();
+
+    fireEvent.click(tabs[1]);
+    expect(tabs[1]).toHaveAttribute("aria-selected", "true");
+    expect(screen.getByText(/volunteer on Saturdays/)).toBeInTheDocument();
+    expect(screen.queryByText(/our boiler stopped working/)).toBeNull();
+    expect(screen.getByRole("tabpanel")).toHaveAttribute("aria-labelledby", tabs[1].id);
+  });
+
+  it("moves between the choices with the arrow keys", () => {
+    mount("/");
+    const [first, second] = screen.getAllByRole("tab");
+    first.focus();
+    fireEvent.keyDown(first, { key: "ArrowRight" });
+    expect(second).toHaveAttribute("aria-selected", "true");
+    expect(second).toHaveFocus();
+    fireEvent.keyDown(second, { key: "ArrowLeft" });
+    expect(first).toHaveAttribute("aria-selected", "true");
+  });
+});
+
 describe("Services ticker", () => {
   it("scrolls our services and skills directly under the hero, without prices", () => {
     mount("/");

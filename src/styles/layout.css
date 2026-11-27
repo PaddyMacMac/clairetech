@@ -7,7 +7,7 @@
 .section,
 .page-hero,
 .home-hero {
-  padding-block: clamp(28px, 3.5vw, 32px);
+  padding-block: clamp(24px, 3vw, 28px);
 }
 
 @media (max-width: 767.98px) {
@@ -45,11 +45,11 @@
 }
 
 .section-heading {
-  max-width: 52rem;
-  margin-bottom: 20px;
+  margin-bottom: 16px;
 }
 
 .section-heading p {
+  max-width: 62rem;
   margin-top: 8px;
   color: var(--muted);
 }
@@ -58,26 +58,22 @@
   font-size: clamp(1.75rem, 1.45rem + 1.1vw, 2.125rem);
 }
 
-.heading-line {
-  display: block;
+/* A headline in two parts. The parts share one line when they fit and the
+   accent drops to a second line when they do not, so no heading needs its own
+   wrapping rules. */
+.heading-lines {
+  display: flex;
+  flex-wrap: wrap;
+  column-gap: 0.28em;
+}
+
+.heading-lines-stacked,
+.hero-title .heading-lines {
+  flex-direction: column;
 }
 
 .heading-line-accent {
   color: var(--accent);
-}
-
-:is(#monthly-plans, #software-demos) .section-title .heading-lines {
-  white-space: nowrap;
-  font-size: min(1em, 6vw);
-}
-
-:is(#monthly-plans, #software-demos) .section-title .heading-line {
-  display: inline;
-}
-
-#readiness .section-title .heading-line-accent {
-  display: block;
-  font-size: min(1em, 8vw);
 }
 
 .section-note {
@@ -105,20 +101,10 @@
   margin-top: 16px;
 }
 
-@media (min-width: 768px) {
-  .heading-line {
-    display: inline;
-  }
-}
-
 @media (min-width: 992px) {
   .split {
     grid-template-columns: 1fr 1fr;
     gap: 48px;
-  }
-
-  :is(#software-demos, #who-we-help, #ai-use-cases, #monthly-plans) .section-heading {
-    max-width: none;
   }
 }
 
@@ -414,10 +400,6 @@
   letter-spacing: -0.04em;
 }
 
-.hero-title .heading-line {
-  display: block;
-}
-
 .home-hero .heading-line-accent {
   background: linear-gradient(90deg, #137764, #16818c);
   -webkit-background-clip: text;
@@ -576,7 +558,7 @@
   flex-direction: column;
   align-items: flex-start;
   gap: 20px 32px;
-  padding: clamp(24px, 4vw, 44px);
+  padding: clamp(20px, 3vw, 32px);
   border: 1px solid var(--line-soft);
   border-radius: var(--radius-card);
   background: #e7f2f3;
@@ -591,15 +573,6 @@
   max-width: 44rem;
 }
 
-#home-project-cta .cta-panel > div {
-  width: 100%;
-  min-width: 0;
-}
-
-#home-project-cta .cta-panel p {
-  max-width: none;
-}
-
 @media (min-width: 768px) {
   .cta-panel {
     flex-direction: row;
@@ -612,68 +585,30 @@
   }
 }
 
+/* Wide screens: the button sits beside the title and the text runs full width. */
 @media (min-width: 992px) {
-  :is(
-      #website-plan-cta,
-      #application-project-cta,
-      #consultancy-software-cta,
-      #examples-project-cta,
-      #about-project-cta
-    )
-    .cta-panel {
+  .cta-panel {
     display: grid;
     grid-template-columns: minmax(0, 1fr) auto;
     row-gap: 8px;
   }
 
-  :is(
-      #website-plan-cta,
-      #application-project-cta,
-      #consultancy-software-cta,
-      #examples-project-cta,
-      #about-project-cta
-    )
-    .cta-panel
-    .section-title {
-    align-self: end;
-  }
-
-  :is(
-      #website-plan-cta,
-      #application-project-cta,
-      #consultancy-software-cta,
-      #examples-project-cta,
-      #about-project-cta
-    )
-    .cta-panel
-    > div {
+  .cta-panel > div {
     display: contents;
   }
 
-  :is(
-      #website-plan-cta,
-      #application-project-cta,
-      #consultancy-software-cta,
-      #examples-project-cta,
-      #about-project-cta
-    )
-    .cta-panel
-    p {
+  .cta-panel .section-title {
+    align-self: end;
+  }
+
+  .cta-panel p {
     grid-column: 1 / -1;
     grid-row: 2;
     max-width: none;
     margin-top: 0;
   }
 
-  :is(
-      #website-plan-cta,
-      #application-project-cta,
-      #consultancy-software-cta,
-      #examples-project-cta,
-      #about-project-cta
-    )
-    .cta-panel
-    .button {
+  .cta-panel .button {
     grid-column: 2;
     grid-row: 1;
   }

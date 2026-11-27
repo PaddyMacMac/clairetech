@@ -161,7 +161,6 @@ const ExamplesPage = () => (
     </section>
 
     <CTA
-      id="examples-project-cta"
       title="Want something similar?"
       text="Tell us what you need. We’ll recommend a sensible first step and agree scope and price in writing."
       action="Discuss your project"

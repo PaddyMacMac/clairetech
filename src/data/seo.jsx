@@ -15,9 +15,9 @@ import {
 
 // Social sharing image. Absolute because crawlers need a full address.
 export const SOCIAL_IMAGE = {
-  url: "https://clairetech.uk/assets/img/heroes/home.webp",
+  url: "https://clairetech.uk/assets/img/og-image.jpg",
   width: 1200,
-  height: 900,
+  height: 630,
   alt: "ClaireTech consultants reviewing dashboards and workflows with a client",
 };
 
@@ -26,6 +26,10 @@ export const SOCIAL_IMAGE = {
 // (static HTML per page), the sitemap and the JSON-LD structured data.
 
 const SITE_URL = "https://clairetech.uk";
+// The picture that sits beside the home page headline. The browser is told to
+// fetch it first, because it is usually the largest thing on screen.
+export const LCP_IMAGES = { "/": "/assets/img/heroes/solutions.webp" };
+
 export const SITE_NAME = "ClaireTech.uk";
 const SITE_EMAIL = "info@clairetech.uk";
 

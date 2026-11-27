@@ -1,0 +1,46 @@
+import { readFileSync, readdirSync } from "node:fs";
+import { resolve } from "node:path";
+import { describe, expect, it } from "vitest";
+
+const directory = resolve("src/styles");
+const sheets = readdirSync(directory)
+  .filter((name) => name.endsWith(".css"))
+  .map((name) => [name, readFileSync(resolve(directory, name), "utf8")]);
+
+// Selectors are everything before a "{", without comments, url() values and
+// the values inside declaration blocks.
+const selectorsIn = (css) =>
+  [
+    ...css
+      .replace(/\/\*[\s\S]*?\*\//g, "")
+      .replace(/url\([^)]*\)/g, "")
+      .matchAll(/([^{}]+)\{/g),
+  ]
+    .map(([, selector]) => selector.trim())
+    .filter((selector) => !selector.startsWith("@") && !/^[\d.]+%$|^(from|to)$/.test(selector));
+
+describe("Stylesheets", () => {
+  it.each(sheets)("%s styles reusable classes, not individual page sections", (_, css) => {
+    const idSelectors = selectorsIn(css).filter(
+      (selector) => /#[a-z]/i.test(selector) && !selector.includes("#fab-root"),
+    );
+    expect(idSelectors).toEqual([]);
+  });
+
+  it("limits !important to switching animation off and reaching the chat widget", () => {
+    const allowed = { "base.css": 2, "layout.css": 1, "components.css": 0, "pages.css": 0 };
+    for (const [name, css] of sheets) {
+      const uses = css.replace(/\/\*[\s\S]*?\*\//g, "").match(/!important/g) ?? [];
+      expect(uses.length, name).toBeLessThanOrEqual(allowed[name]);
+    }
+  });
+
+  it("loads the four stylesheets in order", () => {
+    expect(sheets.map(([name]) => name).sort()).toEqual([
+      "base.css",
+      "components.css",
+      "layout.css",
+      "pages.css",
+    ]);
+  });
+});

@@ -7,6 +7,7 @@ import {
   canonicalFor,
   getRouteSeo,
   GOOGLE_SITE_VERIFICATION,
+  LCP_IMAGES,
   SITE_NAME,
   SOCIAL_IMAGE,
   seoPaths,
@@ -77,6 +78,10 @@ export const buildHead = (path) => {
     `<meta name="twitter:description" content="${description}">`,
     `<meta name="twitter:image" content="${SOCIAL_IMAGE.url}">`,
   ];
+
+  if (LCP_IMAGES[path]) {
+    lines.push(`<link rel="preload" as="image" href="${LCP_IMAGES[path]}" fetchpriority="high">`);
+  }
 
   if (GOOGLE_SITE_VERIFICATION) {
     lines.push(

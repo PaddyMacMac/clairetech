@@ -91,7 +91,6 @@ const ApplicationsPage = () => (
     </section>
 
     <CTA
-      id="application-project-cta"
       title="Have a project in mind?"
       text="Describe it in a few lines. We’ll reply within one working day with a practical next step and a written quote."
       action="Discuss your project"

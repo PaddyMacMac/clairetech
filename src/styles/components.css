@@ -295,80 +295,50 @@
   padding-top: 6px;
 }
 
+/* Icon and title share a row; the text runs full width beneath. */
 .info-card {
-  gap: 14px;
+  display: grid;
+  grid-template-columns: auto minmax(0, 1fr);
+  align-content: start;
+  align-items: center;
+  gap: 10px 12px;
   padding: 20px 22px;
 }
 
+.info-card > div:last-child {
+  display: contents;
+}
+
 .info-card h3 {
-  margin-bottom: 6px;
+  margin: 0;
   font-size: 1.1875rem;
 }
 
 .info-card p {
+  grid-column: 1 / -1;
   font-size: 0.9375rem;
 }
 
-@media (min-width: 1200px) {
-  .info-grid[data-columns="4"] .info-card {
-    flex-direction: column;
-  }
-}
-
-:is(#responsible-ai, #website-standards) .info-card {
-  display: grid;
-  grid-template-columns: auto minmax(0, 1fr);
-  grid-template-rows: auto 1fr;
-  align-content: start;
-  align-items: center;
-  gap: 10px 12px;
-}
-
-:is(#responsible-ai, #website-standards) .info-card > div:last-child {
-  display: contents;
-}
-
-:is(#responsible-ai, #website-standards) .info-card-title h3 {
-  margin-bottom: 0;
-}
-
-:is(#responsible-ai, #website-standards) .info-card p {
-  grid-column: 1 / -1;
-  align-self: start;
-}
-
+/* Wide screens: cards in a row share row heights, so titles and text line up. */
 @media (min-width: 992px) {
-  :where(main:has(> .home-hero)) .info-grid .info-card {
-    display: grid;
-    grid-template-columns: auto minmax(0, 1fr);
+  .info-grid:not(.process-circuit) > .info-card {
     grid-template-rows: subgrid;
     grid-row: span 2;
-    align-items: center;
     row-gap: 10px;
-    column-gap: 12px;
   }
 
-  :where(main:has(> .home-hero)) .info-card > div:last-child {
-    display: contents;
+  .info-card p {
+    align-self: start;
   }
 
-  :where(main:has(> .home-hero)) .info-card-title h3 {
-    margin-bottom: 0;
-  }
-
-  :where(main:has(> .home-hero)) .info-card p {
-    grid-column: 1 / -1;
-    align-self: stretch;
-  }
-
-  :where(main:has(> .home-hero)) .feature-card {
+  .feature-grid:has(> .feature-card > .price-line) > .feature-card {
     display: grid;
     grid-template-rows: subgrid;
     grid-row: span 4;
     row-gap: 14px;
   }
 
-  :where(main:has(> .home-hero)) .feature-card > .price-line {
+  .feature-grid > .feature-card > .price-line {
     align-self: start;
   }
 }
@@ -979,39 +949,78 @@ details:not([open]) > summary.panel-head {
   margin-bottom: 12px;
 }
 
-#see-it-working .heading-lines {
-  white-space: nowrap;
-}
-
-#see-it-working .heading-line {
-  display: inline;
-}
-
-#consultancy-topics .heading-lines {
-  white-space: nowrap;
-  font-size: min(1em, 8vw);
-}
-
-#consultancy-topics .heading-line {
-  display: inline;
-}
-
-#how-we-work .heading-lines {
-  white-space: nowrap;
-  font-size: min(1em, 5.5vw);
-}
-
-#how-we-work .heading-line {
-  display: inline;
-}
-
 .demo-intro > p {
   margin-bottom: 16px;
   color: var(--muted);
 }
 
-.demo-intro .checklist {
-  margin-bottom: 22px;
+.benefit-list {
+  display: grid;
+  gap: 12px;
+  margin-bottom: 4px;
+}
+
+.benefit-list li {
+  display: flex;
+  align-items: flex-start;
+  gap: 12px;
+}
+
+.benefit-list .icon-box {
+  width: 40px;
+  height: 40px;
+}
+
+.benefit-list strong {
+  display: block;
+  font-family: var(--font-display);
+  font-size: 1.0625rem;
+  color: var(--ink-strong);
+}
+
+.benefit-list li > div > span {
+  font-size: 0.9375rem;
+  color: var(--muted);
+}
+
+.demo-tabs {
+  display: flex;
+  flex-wrap: wrap;
+  gap: 8px;
+  margin-bottom: 16px;
+}
+
+.demo-tab {
+  display: inline-flex;
+  align-items: center;
+  gap: 8px;
+  padding: 8px 14px;
+  border: 1px solid #bcdce6;
+  border-radius: 999px;
+  background: linear-gradient(145deg, #fff, #e4f3f8);
+  color: var(--action);
+  font-size: 0.875rem;
+  font-weight: 600;
+  line-height: 1.3;
+  text-align: left;
+  cursor: pointer;
+  transition: border-color 0.2s;
+}
+
+.demo-tab:hover {
+  border-color: #96c3d4;
+}
+
+.demo-tab[aria-selected="true"] {
+  border-color: var(--teal-mid);
+  background: linear-gradient(145deg, #dff3f7, #c6e5ee);
+  color: #125e74;
+  box-shadow: 0 0 0 1px var(--teal-mid);
+}
+
+.demo-tab .icon {
+  width: 1.125rem;
+  height: 1.125rem;
 }
 
 .demo-panel {

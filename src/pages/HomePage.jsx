@@ -4,6 +4,7 @@ import { FeatureCard, FeatureGrid } from "../components/Cards.jsx";
 import Disclosure from "../components/Disclosure.jsx";
 import EnquiryDemo from "../components/EnquiryDemo.jsx";
 import { Icon } from "../components/Icon.jsx";
+import { enquiryBenefits } from "../data/enquiryDemo.jsx";
 import ServiceTicker from "../components/ServiceTicker.jsx";
 import {
   Button,
@@ -104,29 +105,34 @@ const HomePage = () => (
         <div className="demo-intro">
           <Eyebrow>AI IN PRACTICE</Eyebrow>
           <h2 className="section-title">
-            <HeadingLines accent="working">See it</HeadingLines>
+            <HeadingLines accent="without losing control">Answer enquiries faster</HeadingLines>
           </h2>
           <p>
-            Follow one customer enquiry from first message to approved reply. It is a small example
-            of the routine work AI can take on while your team stays in control.
+            Choose the kind of organisation closest to yours and follow one enquiry from first
+            message to approved reply. Your team reviews a ready-made draft instead of writing every
+            answer from scratch.
           </p>
-          <ul className="checklist">
-            <li>
-              <Icon name="check" />
-              Your team approves every reply before it is sent
-            </li>
-            <li>
-              <Icon name="check" />
-              Works with the forms, email and tools you already use
-            </li>
-            <li>
-              <Icon name="check" />
-              Tested on your real examples before it goes live
-            </li>
+          <ul className="benefit-list">
+            {enquiryBenefits.map(([icon, title, text]) => (
+              <li key={title}>
+                <span className="icon-box">
+                  <Icon name={icon} />
+                </span>
+                <div>
+                  <strong>{title}</strong>
+                  <span>{text}</span>
+                </div>
+              </li>
+            ))}
           </ul>
-          <Button to="/examples" icon="briefcase">
-            Explore our live demos
-          </Button>
+          <div className="button-row">
+            <Button to="/contact#intro" icon="chat">
+              Talk through your enquiries
+            </Button>
+            <Button to="/examples" icon="briefcase">
+              Explore our live demos
+            </Button>
+          </div>
         </div>
         <Disclosure
           className="panel demo-panel"
@@ -152,7 +158,7 @@ const HomePage = () => (
     <Band id="how-we-work" alt title="From first call" accent="to go-live">
       <InfoGrid items={processSteps} label="How a ClaireTech project works" icon="flow" numbered />
     </Band>
-    <CTA id="home-project-cta" />
+    <CTA />
   </>
 );
 

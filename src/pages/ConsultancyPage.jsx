@@ -50,7 +50,9 @@ const ConsultancyPage = () => (
         <div>
           <Eyebrow>NOT SURE WHERE TO START?</Eyebrow>
           <h2 className="section-title">
-            <HeadingLines accent="Fixed price, written plan.">AI Readiness Review.</HeadingLines>
+            <HeadingLines stacked accent="Fixed price, written plan.">
+              AI Readiness Review.
+            </HeadingLines>
           </h2>
           <p>
             For owners, directors and trustees who want a clear, safe starting point. The{" "}
@@ -126,7 +128,6 @@ const ConsultancyPage = () => (
     </Band>
 
     <CTA
-      id="consultancy-software-cta"
       title="Want software, not just advice?"
       text="Compare managed websites, or ask for a written quote for custom software built and supported by us."
       action="See software options"

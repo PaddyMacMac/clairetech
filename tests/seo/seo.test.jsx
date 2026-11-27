@@ -49,6 +49,13 @@ describe("SEO metadata", () => {
     }
   });
 
+  it("preloads the picture beside the home page headline", () => {
+    expect(buildHead("/")).toContain(
+      '<link rel="preload" as="image" href="/assets/img/heroes/solutions.webp" fetchpriority="high">',
+    );
+    expect(buildHead("/websites")).not.toContain('rel="preload"');
+  });
+
   it("only references local image and media files that exist", () => {
     for (const path of seoPaths) {
       const markup = `${buildHead(path)}${renderApp(path)}${JSON.stringify(buildJsonLd(path))}`;
@@ -60,7 +67,7 @@ describe("SEO metadata", () => {
       }
       expect(buildHead(path)).toContain('<meta name="twitter:card" content="summary_large_image">');
       expect(buildHead(path)).toContain(
-        '<meta property="og:image" content="https://clairetech.uk/assets/img/heroes/home.webp">',
+        '<meta property="og:image" content="https://clairetech.uk/assets/img/og-image.jpg">',
       );
     }
   });

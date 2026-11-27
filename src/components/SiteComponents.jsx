@@ -61,8 +61,8 @@ export const Eyebrow = ({ children }) => (
 );
 
 // A headline in two parts: the main line, then an accent line in the brand colour.
-export const HeadingLines = ({ children, accent }) => (
-  <span className="heading-lines">
+export const HeadingLines = ({ children, accent, stacked = false }) => (
+  <span className={stacked ? "heading-lines heading-lines-stacked" : "heading-lines"}>
     <span className="heading-line">{children}</span>
     {accent && (
       <>
@@ -111,7 +111,14 @@ export const HeroHeadingIntro = ({ icon, children }) => (
 // Decorative illustration beside or below the headline.
 export const HeroScene = ({ scene, image }) => (
   <div className="hero-scene" aria-hidden="true">
-    <img src={image || `/assets/img/heroes/${scene}.webp`} alt="" width="1200" height="900" />
+    <img
+      src={image || `/assets/img/heroes/${scene}.webp`}
+      alt=""
+      width="1200"
+      height="900"
+      fetchPriority="high"
+      decoding="async"
+    />
   </div>
 );
 
@@ -143,14 +150,13 @@ export const PageHero = ({ title, accent, text, image, icon: heroIcon, className
 };
 
 export const CTA = ({
-  id,
   title = "Ready to see what is possible?",
   text = "In a free 30-minute call, we’ll listen to what is taking your time, explain your options in plain English and suggest a practical first step, with a price.",
   action = "Book a free 30-minute call",
   to = "/contact#intro",
   icon = "videoCall",
 }) => (
-  <section id={id} className="section">
+  <section className="section">
     <div className="container">
       <div className="cta-panel">
         <div>

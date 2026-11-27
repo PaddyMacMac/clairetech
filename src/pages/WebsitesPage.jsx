@@ -93,7 +93,6 @@ const WebsitesPage = () => (
     </Band>
 
     <CTA
-      id="website-plan-cta"
       title="Not sure which plan fits?"
       text="Tell us about your organisation. We’ll recommend the right option and confirm the price in writing."
       action="Discuss your project"

@@ -73,6 +73,7 @@ export const fixedPriceWebsitePackages = [
     items: [
       "Five custom-designed pages",
       "Mobile-friendly, accessible design",
+      "Essential on-page SEO",
       "Website files handed over to you",
       "You arrange your own hosting",
     ],
@@ -89,7 +90,7 @@ export const fixedPriceWebsitePackages = [
     items: [
       "Five custom-designed pages",
       "Contact form and one email account",
-      "SEO",
+      "Essential on-page SEO",
       "Ongoing site management, post-launch changes and additional email accounts are excluded",
     ],
     cta: "Choose hosted",
@@ -107,7 +108,7 @@ export const fixedPriceWebsitePackages = [
       "WordPress website setup",
       "Edit your own content in WordPress",
       "Contact form and three email accounts",
-      "SEO",
+      "Essential on-page SEO",
     ],
     prominentTerms: true,
     terms: [
