@@ -211,6 +211,19 @@
 }
 
 @media (max-width: 767.98px) {
+  .brand {
+    flex: 1;
+    min-width: 0;
+  }
+
+  .brand-wordmark {
+    min-width: 0;
+  }
+
+  .compact-nav-actions {
+    flex-shrink: 0;
+  }
+
   .nav-pill.mobile-chat-toggle {
     display: inline-flex;
   }
@@ -315,10 +328,6 @@
 
   .brand-name {
     font-size: 1rem;
-  }
-
-  .brand-wordmark small {
-    display: none;
   }
 }
 
