@@ -203,7 +203,7 @@
   justify-content: space-between;
   gap: 20px;
   padding: 26px clamp(20px, 3vw, 30px) 22px;
-  background: linear-gradient(135deg, #edf7fa, #f6f5fb 72%, #fffaf1);
+  background: var(--enquiry-header-background);
 }
 
 .enquiry-header h2 {

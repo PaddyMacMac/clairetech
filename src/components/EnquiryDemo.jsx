@@ -46,16 +46,19 @@ const stepsFor = ({ quote, source, tags, reply, intake }) => [
 const EnquiryDemo = () => {
   const [selected, setSelected] = useState(enquiryScenarios[0].id);
   const baseId = useId();
-  const scenario = enquiryScenarios.find(({ id }) => id === selected);
-
   const move = (event, index) => {
-    const offset = { ArrowRight: 1, ArrowDown: 1, ArrowLeft: -1, ArrowUp: -1 }[event.key];
-    if (!offset) return;
+    const last = enquiryScenarios.length - 1;
+    const nextIndex = {
+      ArrowRight: index === last ? 0 : index + 1,
+      ArrowLeft: index === 0 ? last : index - 1,
+      Home: 0,
+      End: last,
+    }[event.key];
+    if (nextIndex === undefined) return;
     event.preventDefault();
-    const next =
-      enquiryScenarios[(index + offset + enquiryScenarios.length) % enquiryScenarios.length];
+    const next = enquiryScenarios[nextIndex];
     setSelected(next.id);
-    document.getElementById(`${baseId}-${next.id}`)?.focus();
+    event.currentTarget.parentElement.children[nextIndex].focus();
   };
 
   return (
@@ -68,29 +71,36 @@ const EnquiryDemo = () => {
             role="tab"
             id={`${baseId}-${id}`}
             aria-selected={id === selected}
-            aria-controls={`${baseId}-panel`}
+            aria-controls={`${baseId}-${id}-panel`}
             tabIndex={id === selected ? 0 : -1}
             key={id}
             onClick={() => setSelected(id)}
             onKeyDown={(event) => move(event, index)}
           >
             <Icon name={icon} />
-            {tab}
+            <span>{tab}</span>
           </button>
         ))}
       </div>
-      <div
-        role="tabpanel"
-        id={`${baseId}-panel`}
-        aria-labelledby={`${baseId}-${selected}`}
-        key={selected}
-      >
-        <WorkflowCircuit
-          listLabel="From enquiry to approved reply"
-          steps={stepsFor(scenario)}
-          paired
-        />
-      </div>
+      {enquiryScenarios.map((scenario) => (
+        <div
+          className="demo-tab-panel"
+          role="tabpanel"
+          id={`${baseId}-${scenario.id}-panel`}
+          aria-labelledby={`${baseId}-${scenario.id}`}
+          hidden={scenario.id !== selected}
+          tabIndex={0}
+          key={scenario.id}
+        >
+          {scenario.id === selected && (
+            <WorkflowCircuit
+              listLabel="From enquiry to approved reply"
+              steps={stepsFor(scenario)}
+              paired
+            />
+          )}
+        </div>
+      ))}
       <figcaption>
         Illustrative example with sample data. Nothing is sent until a person approves it.
       </figcaption>

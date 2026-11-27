@@ -15,7 +15,10 @@
   --line-soft: #d5e5e8;
   --surface: #fff;
   --surface-soft: #f1f7f8;
+  --silver-background: linear-gradient(145deg, #fff, #e4f3f8);
+  --silver-active-background: linear-gradient(145deg, #f5fcff, #d5eaf3);
   --page-wash: linear-gradient(165deg, #fff 0%, #f8fbff 45%, #fbf9ff 75%, #fffdf9 100%);
+  --enquiry-header-background: linear-gradient(135deg, #edf7fa, #f6f5fb 72%, #fffaf1);
 
   --radius-control: 12px;
   --radius-card: 20px;

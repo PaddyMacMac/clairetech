@@ -156,23 +156,35 @@ describe("Enquiry demonstration", () => {
     ]);
     expect(tabs[0]).toHaveAttribute("aria-selected", "true");
     expect(screen.getByText(/our boiler stopped working/)).toBeInTheDocument();
+    const panels = screen.getAllByRole("tabpanel", { hidden: true });
+    expect(panels).toHaveLength(tabs.length);
+    tabs.forEach((tab, index) => {
+      expect(tab).toHaveAttribute("aria-controls", panels[index].id);
+      expect(panels[index]).toHaveAttribute("aria-labelledby", tab.id);
+    });
 
     fireEvent.click(tabs[1]);
     expect(tabs[1]).toHaveAttribute("aria-selected", "true");
     expect(screen.getByText(/volunteer on Saturdays/)).toBeInTheDocument();
     expect(screen.queryByText(/our boiler stopped working/)).toBeNull();
-    expect(screen.getByRole("tabpanel")).toHaveAttribute("aria-labelledby", tabs[1].id);
+    expect(screen.getByRole("tabpanel", { name: "Charities & groups" })).toBe(panels[1]);
+    expect(panels[0]).toHaveAttribute("hidden");
   });
 
   it("moves between the choices with the arrow keys", () => {
     mount("/");
-    const [first, second] = screen.getAllByRole("tab");
+    const [first, second, last] = screen.getAllByRole("tab");
     first.focus();
     fireEvent.keyDown(first, { key: "ArrowRight" });
     expect(second).toHaveAttribute("aria-selected", "true");
     expect(second).toHaveFocus();
     fireEvent.keyDown(second, { key: "ArrowLeft" });
     expect(first).toHaveAttribute("aria-selected", "true");
+    fireEvent.keyDown(first, { key: "End" });
+    expect(last).toHaveFocus();
+    expect(screen.getByRole("tabpanel", { name: "Membership bodies" })).toBeVisible();
+    fireEvent.keyDown(last, { key: "Home" });
+    expect(first).toHaveFocus();
   });
 });
 
