@@ -155,18 +155,28 @@ export const CTA = ({
   action = "Book a free 30-minute call",
   to = "/contact#intro",
   icon = "videoCall",
-}) => (
-  <section className="section">
-    <div className="container">
-      <div className="cta-panel">
-        <div>
-          <h2 className="section-title">{title}</h2>
-          <p>{text}</p>
+  wrapCopy = false,
+  compact = false,
+}) => {
+  const panelClass = compact ? "cta-panel-compact" : wrapCopy ? "cta-panel-wrap" : "";
+  const button = (
+    <Button to={to} icon={icon}>
+      {action}
+    </Button>
+  );
+
+  return (
+    <section className="section">
+      <div className="container">
+        <div className={panelClass ? `cta-panel ${panelClass}` : "cta-panel"}>
+          <div>
+            <h2 className="section-title">{title}</h2>
+            {wrapCopy && button}
+            <p>{text}</p>
+          </div>
+          {!wrapCopy && button}
         </div>
-        <Button to={to} icon={icon}>
-          {action}
-        </Button>
       </div>
-    </div>
-  </section>
-);
+    </section>
+  );
+};

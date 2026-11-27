@@ -114,6 +114,7 @@ const AboutPage = () => (
       action="Discuss your project"
       to="/contact#enquiry"
       icon="chat"
+      wrapCopy
     />
   </>
 );

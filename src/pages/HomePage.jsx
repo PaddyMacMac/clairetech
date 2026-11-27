@@ -158,7 +158,7 @@ const HomePage = () => (
     <Band id="how-we-work" alt title="From first call" accent="to go-live">
       <InfoGrid items={processSteps} label="How a ClaireTech project works" icon="flow" numbered />
     </Band>
-    <CTA />
+    <CTA wrapCopy />
   </>
 );
 

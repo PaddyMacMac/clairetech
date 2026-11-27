@@ -1026,6 +1026,12 @@ details:not([open]) > summary.panel-head {
   padding: clamp(16px, 3vw, 28px);
 }
 
+.enquiry-demo .workflow-circuit-node::after,
+.enquiry-demo .ai-map-vector-pulse,
+.enquiry-demo .ai-map-spark {
+  animation: none;
+}
+
 .enquiry-demo .workflow-circuit-node {
   align-items: flex-start;
 }

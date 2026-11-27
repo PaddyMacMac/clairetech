@@ -133,6 +133,7 @@ const ConsultancyPage = () => (
       action="See software options"
       to="/applications"
       icon="webapp"
+      compact
     />
   </>
 );
