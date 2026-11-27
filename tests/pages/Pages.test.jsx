@@ -29,7 +29,7 @@ describe("Every page", () => {
     mount(path);
     expect(screen.getAllByRole("heading", { level: 1 })).toHaveLength(1);
     expect(document.querySelector(".brand-wordmark small")).toHaveTextContent(
-      "AI · AUTOMATION · SOFTWARE · WEBSITES",
+      "AI · SOFTWARE · WEBSITES",
     );
     document.querySelectorAll("main .button, .nav-link").forEach((action) => {
       expect(action.querySelector(".icon svg")).not.toBeNull();
