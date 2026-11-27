@@ -44,8 +44,8 @@ export const seoRoutes = {
     name: "Home",
   },
   "/ai-consultancy": {
-    title: `AI Consultancy & Automation, ${HOURLY_RATE}/hr | ${SITE_NAME}`,
-    description: `Practical AI and automation for UK small businesses and charities. ${HOURLY_RATE} an hour, or a fixed-price ${READINESS_REVIEW_PRICE} AI Readiness Review. Manchester-based.`,
+    title: `AI Consultancy & Automation in Manchester | ${SITE_NAME}`,
+    description: `Manchester AI consultancy for UK businesses and charities. Book practical AI advice at ${HOURLY_RATE} an hour or a fixed-price ${READINESS_REVIEW_PRICE} AI Readiness Review.`,
     name: "AI & Automation",
   },
   "/applications": {
@@ -84,7 +84,7 @@ export const seoRoutes = {
   },
   "/ai-consultancy-cost": {
     title: `How Much Does AI Consultancy Cost in the UK? | ${SITE_NAME}`,
-    description: `Compare hourly AI consultancy at ${HOURLY_RATE}, a fixed-price readiness review and quoted development. See what affects cost and what to ask before hiring.`,
+    description: `Compare ${HOURLY_RATE}-an-hour AI consultancy, a ${READINESS_REVIEW_PRICE} AI Readiness Review and quoted AI development. See what’s included and what affects your budget.`,
     name: "AI consultancy cost",
   },
   "/privacy": {

@@ -16,6 +16,24 @@
   color: var(--accent);
 }
 
+@media (max-width: 767.98px) {
+  .cost-guide-hero.page-hero .hero-scene img {
+    max-height: clamp(170px, 53vw, 260px);
+  }
+}
+
+@media (min-width: 992px) {
+  .cost-guide-hero .hero-title {
+    flex: 1;
+    min-width: 0;
+    container-type: inline-size;
+  }
+
+  .cost-guide-hero .heading-line {
+    font-size: min(1em, 6.4cqi);
+  }
+}
+
 .about-layout {
   align-items: start;
 }
@@ -114,6 +132,13 @@
   gap: 14px;
   padding: 16px 20px 20px;
   font-size: 0.9375rem;
+}
+
+.example-walkthrough {
+  display: grid;
+  gap: 6px;
+  padding-inline-start: 1.5em;
+  list-style: decimal;
 }
 
 .assistant-preview {

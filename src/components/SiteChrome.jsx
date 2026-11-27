@@ -113,7 +113,7 @@ export const Header = () => {
           aria-label="Main navigation"
         >
           <div className="navlinks-list">
-            <AppLink className="nav-link menu-home" to="/" trackCurrent onClick={closeMenu}>
+            <AppLink className="nav-link" to="/" trackCurrent onClick={closeMenu}>
               <Icon name="home" />
               Home
             </AppLink>

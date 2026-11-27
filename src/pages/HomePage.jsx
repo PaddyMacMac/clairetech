@@ -26,7 +26,7 @@ import {
 
 const HomePage = () => (
   <>
-    <section className="hero home-hero">
+    <section className="home-hero">
       <CloudField desktopOnly>
         <div className="container hero-content">
           <div className="hero-copy-panel">

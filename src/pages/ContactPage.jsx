@@ -176,7 +176,7 @@ const ContactPage = () => {
                   Name, email and project details are required.
                 </span>
               </div>
-              <span className="icon-box enquiry-header-icon">
+              <span className="icon-box">
                 <Icon name="chat" />
               </span>
             </div>
@@ -261,7 +261,7 @@ const ContactPage = () => {
               </label>
             </div>
             <div className="enquiry-footer">
-              <p className="small enquiry-privacy">
+              <p className="small">
                 We use your details to respond about your project.{" "}
                 <AppLink to="/privacy">Enquiry privacy</AppLink>.
               </p>
@@ -292,9 +292,7 @@ const ContactPage = () => {
                   </span>
                   <span>Email</span>
                 </span>
-                <span className="contact-method-footer">
-                  <strong>info@clairetech.uk</strong>
-                </span>
+                <strong>info@clairetech.uk</strong>
               </a>
               <a
                 className="contact-method card"
@@ -307,9 +305,7 @@ const ContactPage = () => {
                   </span>
                   <span>Call us</span>
                 </span>
-                <span className="contact-method-footer">
-                  <strong>{displayPhone}</strong>
-                </span>
+                <strong>{displayPhone}</strong>
               </a>
               <details className="whatsapp-chat">
                 <summary className="button">

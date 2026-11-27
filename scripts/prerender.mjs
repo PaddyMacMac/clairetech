@@ -45,7 +45,7 @@ await build({
   },
 });
 
-const { buildHead, renderApp, seoPaths } = await import(
+const { buildHead, canonicalFor, renderApp, seoPaths } = await import(
   pathToFileURL(join(serverDirectory, "entry-server.mjs")).href
 );
 
@@ -66,12 +66,9 @@ for (const path of seoPaths) {
   console.log(`prerendered ${path.padEnd(18)} -> dist/${fileName}`);
 }
 
-const siteUrl = "https://clairetech.uk";
 const sitemap = `<?xml version="1.0" encoding="UTF-8"?>
 <urlset xmlns="http://www.sitemaps.org/schemas/sitemap/0.9">
-${seoPaths
-  .map((path) => `  <url><loc>${siteUrl}${path === "/" ? "/" : path}</loc></url>`)
-  .join("\n")}
+${seoPaths.map((path) => `  <url><loc>${canonicalFor(path)}</loc></url>`).join("\n")}
 </urlset>
 `;
 

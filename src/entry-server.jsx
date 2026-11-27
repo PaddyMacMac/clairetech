@@ -13,7 +13,7 @@ import {
 } from "./data/seo.jsx";
 
 // Runs in Node during `npm run build` (see scripts/prerender.mjs).
-export { seoPaths };
+export { canonicalFor, seoPaths };
 
 export const renderApp = (path) =>
   renderToString(
@@ -39,11 +39,11 @@ const fallbackSeo = {
 
 // Everything that goes in <head> for one page, as an HTML string.
 export const buildHead = (path) => {
-  const known = Boolean(getRouteSeo(path));
+  const seo = getRouteSeo(path);
 
   // The app shell is only served for addresses that do not exist (404). Keep
   // those out of search results and do not give them a canonical address.
-  if (!known) {
+  if (!seo) {
     return [
       `<title>${escapeAttribute(fallbackSeo.title)}</title>`,
       `<meta name="description" content="${escapeAttribute(fallbackSeo.description)}">`,
@@ -51,7 +51,6 @@ export const buildHead = (path) => {
     ].join("\n    ");
   }
 
-  const seo = getRouteSeo(path);
   const canonical = canonicalFor(path);
   const title = escapeAttribute(seo.title);
   const description = escapeAttribute(seo.description);

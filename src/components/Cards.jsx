@@ -61,7 +61,7 @@ const PlanSteps = ({ steps }) => (
 
 // A pricing card. The head (label, name, price) stays visible when a phone
 // collapses the rest.
-export const PlanCard = ({ plan, tone }) => (
+const PlanCard = ({ plan, tone }) => (
   <Disclosure
     className={plan.featured ? "plan-card tone is-featured" : "plan-card tone"}
     data-tone={tone}

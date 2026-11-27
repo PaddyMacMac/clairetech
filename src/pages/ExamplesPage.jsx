@@ -33,8 +33,20 @@ const softwareDemos = [
   { ...swapiProject, url: swapiProject.demo, action: "Open SWAPI Explorer" },
 ];
 
-const ExampleCard = ({ title, url, description, image, action }) => (
+const ExampleCard = ({
+  id,
+  title,
+  url,
+  description,
+  image,
+  imageAlt = `Screenshot of ${title}`,
+  imageWidth = 1280,
+  imageHeight = 720,
+  action,
+  steps,
+}) => (
   <Disclosure
+    id={id}
     className="card example-card"
     summaryClassName="example-card-head"
     summary={<h3>{title}</h3>}
@@ -42,14 +54,21 @@ const ExampleCard = ({ title, url, description, image, action }) => (
     <img
       className="example-card-image"
       src={image}
-      alt={`Screenshot of ${title}`}
-      width="1280"
-      height="720"
+      alt={imageAlt}
+      width={imageWidth}
+      height={imageHeight}
       loading="lazy"
       decoding="async"
     />
     <div className="example-card-body">
       <p>{description}</p>
+      {steps && (
+        <ol className="example-walkthrough" aria-label="What to try in the demo">
+          {steps.map((step) => (
+            <li key={step}>{step}</li>
+          ))}
+        </ol>
+      )}
       <div className="card-action">
         <Button href={url}>{action ?? `Visit ${title}`}</Button>
       </div>

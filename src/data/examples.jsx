@@ -1,9 +1,18 @@
 export const supportPortal = {
+  id: "support-request-portal",
   title: "Support request portal",
-  image: "/assets/img/project-tickets.png",
+  image: "/assets/img/project-tickets.webp",
+  imageAlt: "Support request portal showing a list of sample tickets and their statuses",
+  imageWidth: 1265,
+  imageHeight: 712,
   demo: "https://calm-cliff-05a01740f.3.azurestaticapps.net/demo",
   description:
-    "A sample client portal built with sample data. Raise a request and track its status, then switch to the engineer view to see the shared queue and reply deadlines.",
+    "Support requests can be hard to follow when they’re spread across inboxes. This demo uses sample data to show what a shared portal can do for customers and engineers.",
+  steps: [
+    "In the customer view, raise a request and track its status.",
+    "Switch to the engineer view to see incoming requests in a shared queue.",
+    "Check reply deadlines to see which requests need attention next.",
+  ],
 };
 
 export const swapiProject = {

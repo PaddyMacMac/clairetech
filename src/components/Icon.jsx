@@ -90,9 +90,9 @@ const icons = {
   wordpress: iconWordpress,
 };
 
-export const Icon = ({ name = "spark", className = "" }) => (
+export const Icon = ({ name = "spark" }) => (
   <span
-    className={className ? `icon ${className}` : "icon"}
+    className="icon"
     aria-hidden="true"
     dangerouslySetInnerHTML={{ __html: icons[name] || icons.spark }}
   />

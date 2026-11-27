@@ -153,6 +153,9 @@ describe("AI & Automation page", () => {
     );
     expect(document.getElementById("readiness")).toHaveTextContent("£295");
     expect(document.getElementById("rate")).toHaveTextContent("£65 an hour");
+    expect(
+      within(document.getElementById("rate")).getByRole("link", { name: /compare/i }),
+    ).toHaveAttribute("href", "/ai-consultancy-cost#our-prices");
     expect(document.querySelectorAll("#consultancy-topics .feature-card")).toHaveLength(6);
     expect(screen.queryByRole("link", { name: "Book a free 30-minute call" })).toBeNull();
   });
@@ -179,6 +182,33 @@ describe("AI & Automation page", () => {
     fireEvent.click(screen.getByRole("link", { name: "Book a Readiness Review" }));
     expect(location.hash).toBe("#readiness");
     expect(screen.getByText("Enquiring about AI Readiness Review")).toBeInTheDocument();
+  });
+});
+
+describe("AI consultancy pricing guide", () => {
+  it("compares the hourly session, review and quoted work with relevant enquiry links", () => {
+    mount("/ai-consultancy-cost");
+    expect(screen.getByRole("heading", { level: 1 })).toHaveTextContent(
+      "How much does AI consultancy cost in the UK?",
+    );
+    expect(document.querySelector(".cost-guide-hero .heading-line-accent")).toHaveTextContent(
+      "cost in the UK?",
+    );
+    expect(document.querySelector(".cost-guide-hero img")).toHaveAttribute(
+      "src",
+      "/assets/img/heroes/ai-consultancy-cost.webp",
+    );
+    expect(screen.getByRole("heading", { name: /£65 an hour/ })).toBeVisible();
+    expect(screen.getByRole("heading", { name: /£295 for an AI Readiness Review/ })).toBeVisible();
+    expect(screen.getByRole("heading", { name: /written quote for a pilot/ })).toBeVisible();
+    expect(screen.getByRole("link", { name: "enquire about a session" })).toHaveAttribute(
+      "href",
+      "/contact#consultancy",
+    );
+    expect(screen.getByRole("link", { name: "enquire about a Readiness Review" })).toHaveAttribute(
+      "href",
+      "/contact#readiness",
+    );
   });
 });
 
@@ -324,6 +354,11 @@ describe("Our Work page", () => {
   it("labels the demonstrations as sample data", () => {
     mount("/examples");
     expect(document.getElementById("software-demos")).toHaveTextContent("built with sample data");
+    const portal = within(document.getElementById("support-request-portal"));
+    expect(portal.getByRole("list", { name: "What to try in the demo" })).toHaveTextContent(
+      "reply deadlines",
+    );
+    expect(portal.getByRole("img")).toHaveAttribute("src", "/assets/img/project-tickets.webp");
   });
 
   it("shows three website assistant example answers with their sources", () => {

@@ -48,6 +48,10 @@ const ApplicationsPage = () => (
 
     <Band id="typical-projects" title="Software that removes" accent="the manual work">
       <InfoGrid items={typicalProjects} label="Typical software projects" icon="webapp" />
+      <p className="section-note">
+        See how customers and engineers can follow a request in the{" "}
+        <AppLink to="/examples#support-request-portal">support request portal demo</AppLink>.
+      </p>
     </Band>
 
     <section className="section band-alt" id="applications">

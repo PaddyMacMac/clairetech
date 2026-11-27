@@ -42,7 +42,7 @@ const ConsultancyPage = () => (
     <PageHero
       title="AI and automation"
       accent="for small organisations"
-      text={`Practical AI consultancy at ${HOURLY_RATE} an hour. We help small businesses, charities, NGOs and associations automate routine work, choose the right tools, use AI safely and put the results live.`}
+      text={`Manchester-based AI consultancy for businesses, sole traders, charities and associations across the UK. Book hands-on advice at ${HOURLY_RATE} an hour or get a written plan with a ${READINESS_REVIEW_PRICE} AI Readiness Review.`}
     />
 
     <section className="section" id="readiness">
@@ -57,9 +57,12 @@ const ConsultancyPage = () => (
             {READINESS_REVIEW_PRICE} review includes a 90-minute session and a written plan for your
             organisation. We credit the fee against an AI Pilot or build booked within 30 days.
           </p>
-          <Button to="/contact#readiness" icon="calendar">
-            Book a Readiness Review
-          </Button>
+          <div className="button-row">
+            <Button to="/contact#readiness" icon="calendar">
+              Book a Readiness Review
+            </Button>
+            <Button to="/ai-consultancy-cost#our-prices">Compare AI consultancy prices</Button>
+          </div>
         </div>
         <ul className="checklist panel">
           {readinessDeliverables.map(([icon, item]) => (
@@ -88,7 +91,7 @@ const ConsultancyPage = () => (
             <Button to="/contact#consultancy" icon="calendar">
               Book a session
             </Button>
-            <Button to="/ai-consultancy-cost">What does it cost?</Button>
+            <Button to="/ai-consultancy-cost#our-prices">Compare AI consultancy prices</Button>
           </div>
         </div>
         <WorkflowCard

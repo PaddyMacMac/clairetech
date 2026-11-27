@@ -72,10 +72,10 @@ export const InfoGrid = ({ items, label, icon, numbered = false }) => {
 };
 
 // A titled page section holding one group of cards.
-export const Band = ({ id, alt = false, label, title, accent, text, children }) => (
+export const Band = ({ id, alt = false, title, accent, text, children }) => (
   <section className={alt ? "section band band-alt" : "section band"} id={id}>
     <div className="container">
-      <SectionTitle label={label} title={title} accent={accent} text={text} />
+      <SectionTitle title={title} accent={accent} text={text} />
       {children}
     </div>
   </section>

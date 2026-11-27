@@ -73,9 +73,8 @@ export const HeadingLines = ({ children, accent }) => (
   </span>
 );
 
-export const SectionTitle = ({ label, title, accent, text }) => (
+export const SectionTitle = ({ title, accent, text }) => (
   <div className="section-heading">
-    {label && <Eyebrow>{label}</Eyebrow>}
     <h2 className="section-title">
       <HeadingLines accent={accent}>{title}</HeadingLines>
     </h2>
@@ -116,7 +115,7 @@ export const HeroScene = ({ scene, image }) => (
   </div>
 );
 
-export const PageHero = ({ title, accent, text, image, icon: heroIcon }) => {
+export const PageHero = ({ title, accent, text, image, icon: heroIcon, className }) => {
   const { path } = useRouter();
   const pagePath = path.split("#")[0];
   const scene = pageScenes[pagePath];
@@ -127,7 +126,7 @@ export const PageHero = ({ title, accent, text, image, icon: heroIcon }) => {
     "compass";
 
   return (
-    <section className="page-hero">
+    <section className={className ? `page-hero ${className}` : "page-hero"}>
       <div className={scene || image ? "container page-hero-layout" : "container"}>
         <div className="page-hero-copy">
           <HeroHeadingIntro icon={icon}>
@@ -151,7 +150,7 @@ export const CTA = ({
   to = "/contact#intro",
   icon = "videoCall",
 }) => (
-  <section id={id} className="section cta-section">
+  <section id={id} className="section">
     <div className="container">
       <div className="cta-panel">
         <div>

@@ -280,7 +280,7 @@ export const sessionSteps = [
     text: "We meet online, share screens and make real progress on your project.",
   },
   {
-    icon: "plan",
+    icon: "documents",
     label: "Leave with a plan",
     text: "You receive brief notes and clear next steps. Book more hours only if you need them.",
   },

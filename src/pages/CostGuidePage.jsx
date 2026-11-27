@@ -1,34 +1,46 @@
 import { Button, PageHero } from "../components/SiteComponents.jsx";
 import { HOURLY_RATE, READINESS_REVIEW_PRICE } from "../data/siteContent.jsx";
+import { AppLink } from "../routing/Router.jsx";
 
 const CostGuidePage = () => (
   <>
     <PageHero
-      title="AI consultancy"
-      accent="UK pricing guide"
-      text="Compare hourly advice, a fixed-price review and a custom build, and see what affects a project quote. Prices are for SMEs, charities, NGOs and associations."
+      className="cost-guide-hero"
+      title="How much does AI consultancy"
+      accent="cost in the UK?"
+      image="/assets/img/heroes/ai-consultancy-cost.webp"
+      text={`Compare hands-on AI advice at ${HOURLY_RATE} an hour, a fixed-price ${READINESS_REVIEW_PRICE} Readiness Review and a custom build quoted in writing.`}
     />
     <section className="section">
       <div className="container">
         <div className="prose cost-guide">
+          <h2 id="our-prices">Compare ClaireTech’s AI consultancy prices</h2>
+          <h3>{HOURLY_RATE} an hour for a focused task</h3>
+          <p>
+            In a screen-sharing session we can help you choose a tool, review a workflow or get a
+            build unstuck. Pay for the hours you use, with no contract. See{" "}
+            <AppLink to="/ai-consultancy#rate">how an hourly session works</AppLink> or{" "}
+            <AppLink to="/contact#consultancy">enquire about a session</AppLink>.
+          </p>
+          <h3>{READINESS_REVIEW_PRICE} for an AI Readiness Review</h3>
+          <p>
+            A 90-minute session for owners, directors and trustees who need a plan. You receive
+            three practical opportunities ranked by effort and payoff, the risks to manage, a
+            one-page staff policy and a written plan within three working days. See{" "}
+            <AppLink to="/ai-consultancy#readiness">everything the review includes</AppLink> or{" "}
+            <AppLink to="/contact#readiness">enquire about a Readiness Review</AppLink>.
+          </p>
+          <h3>A written quote for a pilot or custom build</h3>
+          <p>
+            If you want a working automation, portal or document assistant, we scope it with you on
+            a free call before quoting. We credit the Readiness Review fee against an AI Pilot or
+            build booked within 30 days. <AppLink to="/applications">See software options</AppLink>.
+          </p>
           <h2>What affects the cost?</h2>
           <p>
-            A single screen-sharing session is usually enough for a focused task like choosing a
-            tool or reviewing a deployment. A build needs a separate quote that accounts for
-            integrations, data preparation, hosting, testing and ongoing support.
-          </p>
-          <h2>Three ways to pay</h2>
-          <p>
-            <strong>By the hour</strong> suits advice and getting unstuck. You control spending, but
-            you need a clear goal for each session. <strong>A fixed price</strong> suits a defined
-            piece of work, because you know the cost before it starts.{" "}
-            <strong>A monthly retainer</strong> suits ongoing support and improvements.
-          </p>
-          <h2>Our prices</h2>
-          <p>
-            An AI Readiness Review is {READINESS_REVIEW_PRICE}, fixed. Hands-on consultancy is{" "}
-            {HOURLY_RATE} an hour with no contract. Applications are quoted in writing after a free
-            scoping call.
+            A build quote accounts for integrations, data preparation, hosting, testing and ongoing
+            support. If you need regular improvements after launch, ask what a monthly support
+            arrangement would cover and what it would cost.
           </p>
           <h2>What to check before hiring</h2>
           <p>
@@ -43,7 +55,7 @@ const CostGuidePage = () => (
             can break larger projects into stages that match your funding.
           </p>
           <div className="button-row">
-            <Button to="/ai-consultancy#readiness" icon="calendar">
+            <Button to="/contact#readiness" icon="calendar">
               Book a Readiness Review
             </Button>
             <Button to="/contact">Discuss your project</Button>

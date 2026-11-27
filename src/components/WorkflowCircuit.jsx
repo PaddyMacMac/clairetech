@@ -72,7 +72,7 @@ export default function WorkflowCircuit({ listLabel, steps, paired = false }) {
   const stepsRef = useWorkflowAnimation();
 
   return (
-    <section className="workflow-circuit" aria-label={listLabel}>
+    <section aria-label={listLabel}>
       <ol className="workflow-circuit-steps" ref={stepsRef}>
         {steps.map(({ label, icon, text, extra }, index) => (
           <li key={label} style={{ "--workflow-step": index }}>
