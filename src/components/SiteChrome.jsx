@@ -2,6 +2,7 @@ import { useEffect, useRef, useState } from "react";
 import { AppLink, useRouter } from "../routing/Router.jsx";
 import { navigation, WHATSAPP_URL } from "../data/siteContent.jsx";
 import { Icon } from "./Icon.jsx";
+import { hideMobileWebchatLauncher, openWebchat } from "./webchat.js";
 
 const Brand = () => (
   <AppLink to="/" className="brand" aria-label="ClaireTech.uk home">
@@ -24,69 +25,24 @@ export const Header = () => {
   const [chatLoading, setChatLoading] = useState(false);
   const menuButton = useRef(null);
   const servicesMenu = useRef(null);
-  const chatTimer = useRef(null);
-  const chatRetryTimer = useRef(null);
-  const chatListeners = useRef(null);
-  const chatOpen = useRef(false);
   const chatPending = useRef(false);
 
-  useEffect(
-    () => () => {
-      window.clearTimeout(chatTimer.current);
-      window.clearTimeout(chatRetryTimer.current);
-      chatPending.current = false;
-      chatListeners.current?.forEach((unsubscribe) => {
-        if (typeof unsubscribe === "function") unsubscribe();
-      });
-    },
-    [],
-  );
+  useEffect(hideMobileWebchatLauncher, []);
 
-  const openChat = () => {
-    if (chatOpen.current || chatPending.current) return;
-
-    const finish = (failed) => {
-      chatPending.current = false;
-      window.clearTimeout(chatTimer.current);
-      window.clearTimeout(chatRetryTimer.current);
-      setChatError(failed);
-      setChatLoading(false);
-    };
-
-    const tryOpen = () => {
-      if (!chatPending.current) return;
-      const chat = window.botpress;
-      if (typeof chat?.open !== "function" || typeof chat?.on !== "function") {
-        chatRetryTimer.current = window.setTimeout(tryOpen, 100);
-        return;
-      }
-
-      try {
-        if (!chatListeners.current) {
-          chatListeners.current = [
-            chat.on("webchat:initialized", tryOpen),
-            chat.on("webchat:opened", () => {
-              chatOpen.current = true;
-              finish(false);
-            }),
-            chat.on("webchat:closed", () => {
-              chatOpen.current = false;
-            }),
-          ];
-        }
-
-        // An early open can fail before initialization. Retry on its event.
-        Promise.resolve(chat.open()).catch(() => {});
-      } catch {
-        // The request stays pending until initialization or the timeout.
-      }
-    };
+  const openChat = async () => {
+    if (chatPending.current) return;
 
     chatPending.current = true;
     setChatError(false);
     setChatLoading(true);
-    chatTimer.current = window.setTimeout(() => finish(true), 8000);
-    tryOpen();
+    try {
+      await openWebchat();
+    } catch {
+      setChatError(true);
+    } finally {
+      chatPending.current = false;
+      setChatLoading(false);
+    }
   };
 
   const closeMenu = () => {

@@ -6,7 +6,7 @@ import { PageHero } from "../components/SiteComponents.jsx";
 import { applicationPackages, fixedPriceWebsitePackages, websitePlans } from "../data/packages.jsx";
 import { BUSINESS_PHONE, WHATSAPP_URL } from "../data/siteContent.jsx";
 
-const displayPhone = BUSINESS_PHONE.replace(/^(\+44)(\d{4})(\d{6})$/, "$1 $2 $3");
+const displayPhone = BUSINESS_PHONE.replace(/^\+44(\d{4})(\d{6})$/, "0$1 $2");
 
 const requiredFields = ["name", "email", "message"];
 const requiredFieldMessages = {
@@ -290,7 +290,7 @@ const ContactPage = () => {
                   <span className="icon-box">
                     <Icon name="mail" />
                   </span>
-                  <small>Email</small>
+                  <span>Email</span>
                 </span>
                 <span className="contact-method-footer">
                   <strong>info@clairetech.uk</strong>
@@ -305,7 +305,7 @@ const ContactPage = () => {
                   <span className="icon-box">
                     <Icon name="phone" />
                   </span>
-                  <small>Call us</small>
+                  <span>Call us</span>
                 </span>
                 <span className="contact-method-footer">
                   <strong>{displayPhone}</strong>

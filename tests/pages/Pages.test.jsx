@@ -380,6 +380,7 @@ describe("Contact page", () => {
       "mailto:info@clairetech.uk",
       "tel:+447514227397",
     ]);
+    expect(methods.getByRole("link", { name: "Call us 07514 227397" })).toBeVisible();
     fireEvent.click(methods.getByText("Chat on WhatsApp"));
     const chat = methods.getByRole("form", { name: "WhatsApp chat" });
     expect(chat).toHaveAttribute("action", "https://wa.me/447514227397");

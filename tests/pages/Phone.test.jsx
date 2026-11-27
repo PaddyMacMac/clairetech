@@ -3,10 +3,7 @@ import { afterEach, describe, expect, it, vi } from "vitest";
 import { mountPhone } from "../helpers.jsx";
 
 describe("Phone pages", () => {
-  afterEach(() => {
-    delete window.botpress;
-    vi.useRealTimers();
-  });
+  afterEach(() => vi.useRealTimers());
 
   it("renders only the requested page with a single main heading", () => {
     mountPhone("/websites");
@@ -127,59 +124,67 @@ describe("Phone pages", () => {
     expect(screen.getByRole("heading", { level: 1 })).toHaveTextContent("Technology that works");
   });
 
-  it("offers a non-floating chat control and reports when chat is unavailable", () => {
-    vi.useFakeTimers();
+  it("hides the floating launcher inside Botpress without hiding the shared chat panel", async () => {
     mountPhone();
-    const chat = screen.getByRole("button", { name: "Open chat" });
-    fireEvent.click(chat);
-    expect(screen.getByRole("status")).toHaveTextContent("Opening chat");
-    act(() => vi.advanceTimersByTime(8000));
-    expect(screen.getByRole("alert")).toHaveTextContent("Chat is unavailable");
-    const listeners = {};
-    window.botpress = {
-      on: vi.fn((event, listener) => {
-        listeners[event] = listener;
-      }),
-      open: vi.fn(() => listeners["webchat:opened"]()),
-    };
-    fireEvent.click(chat);
-    expect(window.botpress.open).toHaveBeenCalledOnce();
-    expect(screen.queryByRole("alert")).not.toBeInTheDocument();
+    const host = document.createElement("div");
+    host.id = "fab-root";
+
+    try {
+      await act(async () => document.body.append(host));
+      const shadow = host.attachShadow({ mode: "open" });
+      await waitFor(() => expect(shadow.querySelector("style")).not.toBeNull());
+      const style = shadow.querySelector("style");
+      expect(style.media).toBe("(max-width: 767.98px)");
+      expect(style.textContent).toContain(".bpFabWrapper");
+      expect(style.textContent).not.toContain(".bpWebchat");
+    } finally {
+      host.remove();
+    }
   });
 
-  it("opens chat after the widget loads and initialises without requiring another tap", () => {
+  it("waits for the desktop Botpress widget and opens it from the mobile header", async () => {
     vi.useFakeTimers();
     mountPhone();
-    fireEvent.click(screen.getByRole("button", { name: "Open chat" }));
+    const button = screen.getByRole("button", { name: "Open chat" });
+    fireEvent.click(button);
+    expect(screen.getByRole("status")).toHaveTextContent("Opening chat");
 
-    const listeners = {};
-    const open = vi
-      .fn()
-      .mockImplementationOnce(() => {
-        throw new Error("Webchat is not initialized");
-      })
-      .mockImplementation(() => listeners["webchat:opened"]());
-    window.botpress = {
-      on: vi.fn((event, listener) => {
-        listeners[event] = listener;
+    const widget = {
+      initialized: false,
+      state: "initial",
+      open: vi.fn(() => {
+        widget.state = "opened";
       }),
-      open,
     };
-    act(() => vi.advanceTimersByTime(100));
-    expect(open).toHaveBeenCalledOnce();
-    act(() => listeners["webchat:initialized"]());
-    expect(open).toHaveBeenCalledTimes(2);
-    act(() => vi.advanceTimersByTime(8000));
+    vi.stubGlobal("botpress", widget);
+    await act(() => vi.advanceTimersByTimeAsync(100));
+    expect(widget.open).not.toHaveBeenCalled();
+
+    widget.initialized = true;
+    await act(() => vi.advanceTimersByTimeAsync(100));
+    expect(widget.open).toHaveBeenCalledOnce();
     expect(screen.queryByRole("status")).not.toBeInTheDocument();
     expect(screen.queryByRole("alert")).not.toBeInTheDocument();
+
+    widget.state = "closed";
+    fireEvent.click(button);
+    await act(() => vi.advanceTimersByTimeAsync(0));
+    expect(widget.open).toHaveBeenCalledTimes(2);
   });
 
-  it("reports when chat does not open after the request", () => {
+  it("offers a contact link if the desktop Botpress widget never opens", async () => {
     vi.useFakeTimers();
-    window.botpress = { on: vi.fn(), open: vi.fn() };
+    const open = vi.fn();
+    vi.stubGlobal("botpress", { initialized: true, state: "closed", open });
     mountPhone();
     fireEvent.click(screen.getByRole("button", { name: "Open chat" }));
-    act(() => vi.advanceTimersByTime(8000));
-    expect(screen.getByRole("alert")).toHaveTextContent("Chat is unavailable");
+    await act(() => vi.advanceTimersByTimeAsync(10000));
+    expect(open).toHaveBeenCalledOnce();
+    const notice = screen.getByRole("alert");
+    expect(notice).toHaveTextContent("Chat is unavailable");
+    expect(within(notice).getByRole("link", { name: "Contact us instead." })).toHaveAttribute(
+      "href",
+      "/contact",
+    );
   });
 });

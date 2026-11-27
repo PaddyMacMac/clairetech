@@ -99,11 +99,10 @@ cards, the assistant preview and the contact steps start collapsed.
 `Disclosure.jsx` renders a
 `<details>` on phones and a plain block on larger screens, so desktop visitors
 never see toggles. Home sits in the menu, not beside the Menu button.
-The phone header's Chat button opens the existing Botpress AI assistant;
-the desktop widget retains its floating launcher. The assistant is loaded
-by the external scripts in `index.html`, so verify it on the deployed site
-after changes to the integration. Email and WhatsApp remain separate footer
-contact links.
+The phone header's Chat button opens the same Botpress assistant as the
+desktop floating launcher. The scripts in `index.html` load it, and
+`src/components/webchat.js` waits for it to initialise before opening it.
+Email and WhatsApp remain separate footer contact links.
 
 Use Node.js 24, then run:
 

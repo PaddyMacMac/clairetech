@@ -215,8 +215,10 @@
     display: inline-flex;
   }
 
-  .bpFab,
-  :is(.bpFabWrapper, .bpFabContainer, #fab-root):not(:has(.bpWebchat)) {
+  /* Botpress v5 renders the launcher and panel in the same root. */
+  .bpFabWrapper,
+  #fab-root [data-name="fab"],
+  .bpUnreadMessage {
     display: none !important;
   }
 }
@@ -523,14 +525,30 @@
 }
 
 @media (min-width: 992px) {
-  .page-hero-layout,
-  .hero-content {
+  .page-hero-layout {
     grid-template-columns: 1fr 1fr;
     gap: 28px;
   }
 
   .hero-content {
+    grid-template-columns: minmax(37.5rem, 1fr) minmax(0, 1fr);
+    gap: 28px;
     align-items: stretch;
+  }
+
+  .hero-copy-panel {
+    align-content: center;
+    padding-block: 44px 8px;
+  }
+
+  .home-hero .trust-points {
+    column-gap: 10px;
+    flex-wrap: nowrap;
+  }
+
+  .home-hero .trust-points li {
+    gap: 5px;
+    white-space: nowrap;
   }
 
   /* Home: the picture fills the height of the copy panel beside it. */
