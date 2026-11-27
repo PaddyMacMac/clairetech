@@ -68,7 +68,7 @@ export const WorkflowConnector = ({ paired = false }) => (
 
 // Numbered steps joined by connectors. A pulse and a spark travel down the
 // steps in turn, and each step flashes as the spark arrives.
-export default function WorkflowCircuit({ listLabel, steps, paired = false }) {
+export default function WorkflowCircuit({ listLabel, steps, tone, paired = false }) {
   const stepsRef = useWorkflowAnimation();
 
   return (
@@ -77,7 +77,7 @@ export default function WorkflowCircuit({ listLabel, steps, paired = false }) {
         {steps.map(({ label, icon, text, extra }, index) => (
           <li key={label} style={{ "--workflow-step": index }}>
             {index > 0 && <WorkflowConnector paired={paired} />}
-            <div className="workflow-circuit-node tone" data-tone={toneAt(index)}>
+            <div className="workflow-circuit-node tone" data-tone={tone ?? toneAt(index)}>
               <Icon name={icon} />
               <div className="workflow-circuit-copy">
                 <span className="workflow-circuit-label">

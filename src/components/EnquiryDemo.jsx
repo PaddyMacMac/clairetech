@@ -64,9 +64,10 @@ const EnquiryDemo = () => {
   return (
     <figure className="enquiry-demo">
       <div className="demo-tabs" role="tablist" aria-label="Choose the kind of organisation">
-        {enquiryScenarios.map(({ id, tab, icon }, index) => (
+        {enquiryScenarios.map(({ id, tab, icon, tone }, index) => (
           <button
-            className="demo-tab"
+            className="demo-tab tone"
+            data-tone={tone}
             type="button"
             role="tab"
             id={`${baseId}-${id}`}
@@ -96,6 +97,7 @@ const EnquiryDemo = () => {
             <WorkflowCircuit
               listLabel="From enquiry to approved reply"
               steps={stepsFor(scenario)}
+              tone={scenario.tone}
               paired
             />
           )}

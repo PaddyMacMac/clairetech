@@ -4,6 +4,7 @@
 export const enquiryScenarios = [
   {
     id: "trades",
+    tone: "blue",
     tab: "Trades & services",
     icon: "maintenance",
     quote:
@@ -16,6 +17,7 @@ export const enquiryScenarios = [
   },
   {
     id: "charity",
+    tone: "green",
     tab: "Charities & groups",
     icon: "people",
     quote:
@@ -28,6 +30,7 @@ export const enquiryScenarios = [
   },
   {
     id: "membership",
+    tone: "violet",
     tab: "Membership bodies",
     icon: "documents",
     quote: "Could you send me the guidance on renewing my membership? I think mine is due soon.",
