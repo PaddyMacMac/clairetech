@@ -259,8 +259,8 @@
     .info-card,
     .plan-card,
     .card,
-    .panel:not(:has(.workflow-circuit-node:hover)),
-    .workflow-circuit-node
+    .panel:not(.demo-panel, :has(.workflow-circuit-node:hover)),
+    .workflow-circuit-node:not(.demo-panel *)
   ) {
     @media (any-hover: hover) {
       &:hover {
@@ -566,7 +566,7 @@ details > summary {
   cursor: pointer;
 }
 
-details > summary:not(.nav-link):is(:hover, :active, :focus-visible) {
+details > summary:not(.nav-link):is(:focus-visible, :not(.demo-panel *):is(:hover, :active)) {
   background: #eaf5f7;
   text-decoration: none;
 }
@@ -997,37 +997,23 @@ details:not([open]) > summary.panel-head {
   gap: 4px 8px;
   min-height: 44px;
   padding: 8px clamp(4px, 1vw, 14px);
-  border: 1px solid var(--line);
+  border: 1px solid var(--tone-border);
   border-bottom: 0;
   border-radius: 10px 10px 0 0;
-  color: var(--muted);
+  color: var(--tone-ink);
   font-size: 0.875rem;
   font-weight: 600;
   line-height: 1.3;
   text-align: center;
   cursor: pointer;
-  transition: border-color 0.2s;
-}
-
-.demo-tab:hover {
-  border-color: #96c3d4;
-  color: var(--action-deep);
-}
-
-.demo-tab[aria-selected="false"] {
-  background: var(--silver-background);
 }
 
 .demo-tab[aria-selected="true"] {
-  border-color: var(--tone-border);
-  color: var(--tone-ink);
   box-shadow: inset 0 2px var(--tone-ink);
 }
 
 .demo-tab-panel {
-  border: 1px solid var(--line);
   border-radius: 0 0 10px 10px;
-  background: var(--silver-active-background);
   padding: clamp(8px, 2vw, 16px);
 }
 

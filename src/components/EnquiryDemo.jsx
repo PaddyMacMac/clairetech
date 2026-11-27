@@ -85,7 +85,8 @@ const EnquiryDemo = () => {
       </div>
       {enquiryScenarios.map((scenario) => (
         <div
-          className="demo-tab-panel"
+          className="demo-tab-panel tone"
+          data-tone={scenario.tone}
           role="tabpanel"
           id={`${baseId}-${scenario.id}-panel`}
           aria-labelledby={`${baseId}-${scenario.id}`}
