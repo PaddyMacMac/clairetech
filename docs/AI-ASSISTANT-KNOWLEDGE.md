@@ -430,6 +430,8 @@ The [Our Work page](https://clairetech.uk/examples) includes:
 - A [support request portal demo](https://calm-cliff-05a01740f.3.azurestaticapps.net/demo):
   try the client view to raise and track a request, and the engineer view to
   see the shared queue and reply deadlines.
+- [Manchester Air Pollution Tracker](https://clairetech.uk/mapt/), a sample
+  dashboard for air quality and traffic at Manchester and Salford sites.
 - [SWAPI Explorer](https://paddymacmac.github.io/swapi-explorer/), an
   interactive explorer with resource tabs, a jump-to selector and detailed
   views for Star Wars characters, films, planets and starships.

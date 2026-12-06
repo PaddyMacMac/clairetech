@@ -165,9 +165,10 @@ answers it before adjusting that page's title, description or copy.
 
 ## Examples and business proof
 
-The Our Work page uses screenshots of websites, the support portal demo and the
-SWAPI Explorer. The home page "See it working" panel is an illustrative example
-with sample data and says so. Do not describe it as a client result. Add
+The Our Work page uses screenshots of websites, the TSS support portal,
+Manchester Air Pollution Tracker dashboard and the SWAPI Explorer.
+The home page "See it working" panel is an illustrative example with sample
+data and says so. Do not describe it as a client result. Add
 client names, testimonials, developer details, registration numbers and measured
 outcomes only once the details are verified and approved for publication.
 

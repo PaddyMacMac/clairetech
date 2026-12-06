@@ -2,7 +2,7 @@ import { fireEvent, screen, waitFor, within } from "@testing-library/react";
 import { describe, expect, it, vi } from "vitest";
 import { seoRoutes } from "../../src/data/seo.jsx";
 import { faqItems } from "../../src/data/siteContent.jsx";
-import { allPaths, mount } from "../helpers.jsx";
+import { allPaths, mount, mountPhone } from "../helpers.jsx";
 
 const publicPages = allPaths.filter((path) => path !== "/privacy");
 
@@ -343,22 +343,59 @@ describe("Our Work page", () => {
   it("separates software demos from website examples", () => {
     mount("/examples");
     expect(screen.getByRole("heading", { level: 1 })).toHaveTextContent("Our work and live demos");
-    expect(document.querySelectorAll("#software-demos .example-card")).toHaveLength(2);
+    const demos = document.querySelectorAll("#software-demos .example-card");
+    expect([...demos].map((card) => card.querySelector("h3").textContent)).toEqual([
+      "Manchester Air Pollution Tracker",
+      "TSS Support request portal",
+      "SWAPI Explorer",
+    ]);
+    expect([...demos].map((card) => within(card).getAllByRole("listitem").length)).toEqual([
+      3, 3, 3,
+    ]);
+    expect(document.querySelector("#software-demos .example-grid")).toHaveAttribute(
+      "data-columns",
+      "3",
+    );
     expect(document.querySelectorAll("#website-examples .example-card")).toHaveLength(4);
     expect(screen.getByRole("link", { name: "Open the portal demo" })).toHaveAttribute(
       "target",
       "_blank",
     );
+    expect(screen.getByRole("link", { name: "Open the air pollution tracker" })).toHaveAttribute(
+      "href",
+      "https://clairetech.uk/mapt/",
+    );
+    expect(
+      screen.getByRole("img", {
+        name: "Manchester Air Pollution Tracker dashboard showing sample air quality readings",
+      }),
+    ).toHaveAttribute("src", "/assets/img/project-mapt.webp");
   });
 
   it("labels the demonstrations as sample data", () => {
     mount("/examples");
-    expect(document.getElementById("software-demos")).toHaveTextContent("built with sample data");
+    expect(document.getElementById("software-demos")).toHaveTextContent("with sample data");
     const portal = within(document.getElementById("support-request-portal"));
     expect(portal.getByRole("list", { name: "What to try in the demo" })).toHaveTextContent(
       "reply deadlines",
     );
     expect(portal.getByRole("img")).toHaveAttribute("src", "/assets/img/project-tickets.webp");
+  });
+
+  it("places the tracker first in the phone disclosures", () => {
+    mountPhone("/examples");
+    const demos = [...document.querySelectorAll("#software-demos .example-card")];
+    expect(demos.map((card) => card.querySelector("summary").textContent)).toEqual([
+      "Manchester Air Pollution Tracker",
+      "TSS Support request portal",
+      "SWAPI Explorer",
+    ]);
+    expect(demos.every((card) => card.tagName === "DETAILS" && !card.open)).toBe(true);
+    fireEvent.click(within(demos[0]).getByText("Manchester Air Pollution Tracker"));
+    expect(demos[0].open).toBe(true);
+    expect(
+      within(demos[0]).getByRole("link", { name: "Open the air pollution tracker" }),
+    ).toHaveAttribute("href", "https://clairetech.uk/mapt/");
   });
 
   it("shows three website assistant example answers with their sources", () => {

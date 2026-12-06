@@ -118,6 +118,14 @@
   font-size: 1.25rem;
 }
 
+@media (min-width: 768px) {
+  .example-grid[data-columns="3"] .example-card-head {
+    display: flex;
+    align-items: center;
+    min-height: 82px;
+  }
+}
+
 .example-card-image {
   width: 100%;
   aspect-ratio: 16 / 9;

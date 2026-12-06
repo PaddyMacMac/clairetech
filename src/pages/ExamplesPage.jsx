@@ -1,7 +1,12 @@
 import Disclosure from "../components/Disclosure.jsx";
 import { Icon } from "../components/Icon.jsx";
 import { Button, CTA, PageHero, SectionTitle, toneAt } from "../components/SiteComponents.jsx";
-import { exampleWebsites, supportPortal, swapiProject } from "../data/examples.jsx";
+import {
+  airPollutionTracker,
+  exampleWebsites,
+  supportPortal,
+  swapiProject,
+} from "../data/examples.jsx";
 import { AppLink } from "../routing/Router.jsx";
 
 const assistantAnswers = [
@@ -29,6 +34,11 @@ const assistantAnswers = [
 ];
 
 const softwareDemos = [
+  {
+    ...airPollutionTracker,
+    url: airPollutionTracker.demo,
+    action: "Open the air pollution tracker",
+  },
   { ...supportPortal, url: supportPortal.demo, action: "Open the portal demo" },
   { ...swapiProject, url: swapiProject.demo, action: "Open SWAPI Explorer" },
 ];
@@ -134,9 +144,9 @@ const ExamplesPage = () => (
         <SectionTitle
           title="Software"
           accent="demos"
-          text="Working demonstrations built with sample data, so you can see how a portal or data tool feels before you commission one."
+          text="Explore working demonstrations with sample data, so you can see how a portal or data tool feels before you commission one."
         />
-        <div className="example-grid">
+        <div className="example-grid" data-columns="3">
           {softwareDemos.map((demo) => (
             <ExampleCard key={demo.url} {...demo} />
           ))}

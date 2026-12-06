@@ -1,6 +1,6 @@
 export const supportPortal = {
   id: "support-request-portal",
-  title: "Support request portal",
+  title: "TSS Support request portal",
   image: "/assets/img/project-tickets.webp",
   imageAlt: "Support request portal showing a list of sample tickets and their statuses",
   imageWidth: 1265,
@@ -20,7 +20,28 @@ export const swapiProject = {
   image: "/assets/img/project-swapi.png",
   demo: "https://paddymacmac.github.io/swapi-explorer/",
   description:
-    "A technical demo showing how we turn a live data source into a fast, searchable tool, with tabs, a jump-to selector and detailed record views.",
+    "Explore a live data source through a fast, searchable tool. This demo shows how tabs, a jump-to selector and detailed views make records easier to browse.",
+  steps: [
+    "Choose a tab to browse characters, films, planets or starships.",
+    "Use the jump-to selector to find a record in the current tab.",
+    "Open a record to explore its details and related information.",
+  ],
+};
+
+export const airPollutionTracker = {
+  title: "Manchester Air Pollution Tracker",
+  image: "/assets/img/project-mapt.webp",
+  imageAlt: "Manchester Air Pollution Tracker dashboard showing sample air quality readings",
+  imageWidth: 1280,
+  imageHeight: 720,
+  demo: "https://clairetech.uk/mapt/",
+  description:
+    "Explore a sample dashboard for air quality and traffic at Manchester and Salford sites, with pollution levels compared against health guidelines.",
+  steps: [
+    "Sign in with the sample account shown on the demo page.",
+    "Explore air quality and traffic at the available monitoring sites.",
+    "Compare pollution levels with the displayed health guidelines.",
+  ],
 };
 
 export const exampleWebsites = [
