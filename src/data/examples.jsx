@@ -5,7 +5,7 @@ export const supportPortal = {
   imageAlt: "Support request portal showing a list of sample tickets and their statuses",
   imageWidth: 1265,
   imageHeight: 712,
-  demo: "https://calm-cliff-05a01740f.3.azurestaticapps.net/demo",
+  demo: "https://paddymacmac.github.io/techsavvy-tickets/demo",
   description:
     "Support requests can be hard to follow when they’re spread across inboxes. This demo uses sample data to show what a shared portal can do for customers and engineers.",
   steps: [

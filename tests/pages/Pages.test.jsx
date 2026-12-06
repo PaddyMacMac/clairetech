@@ -361,6 +361,10 @@ describe("Our Work page", () => {
       "target",
       "_blank",
     );
+    expect(screen.getByRole("link", { name: "Open the portal demo" })).toHaveAttribute(
+      "href",
+      "https://paddymacmac.github.io/techsavvy-tickets/demo",
+    );
     expect(screen.getByRole("link", { name: "Open the air pollution tracker" })).toHaveAttribute(
       "href",
       "https://clairetech.uk/mapt/",
