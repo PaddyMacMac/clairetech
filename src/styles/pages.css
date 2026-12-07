@@ -100,6 +100,23 @@
 }
 
 /* ---- Examples ---- */
+@media (min-width: 992px) {
+  .examples-hero .hero-title {
+    flex: 1;
+    min-width: 0;
+    container-type: inline-size;
+  }
+
+  .examples-hero .hero-title .heading-lines {
+    flex-flow: row nowrap;
+    white-space: nowrap;
+  }
+
+  .examples-hero .heading-line {
+    font-size: min(1em, 9.5cqi);
+  }
+}
+
 .example-card {
   display: flex;
   flex-direction: column;
