@@ -6,6 +6,7 @@ import {
   exampleWebsites,
   supportPortal,
   swapiProject,
+  youBet,
 } from "../data/examples.jsx";
 import { AppLink } from "../routing/Router.jsx";
 
@@ -39,6 +40,7 @@ const softwareDemos = [
     url: airPollutionTracker.demo,
     action: "Open the air pollution tracker",
   },
+  { ...youBet, url: youBet.demo, action: "Open YouBet" },
   { ...supportPortal, url: supportPortal.demo, action: "Open the portal demo" },
   { ...swapiProject, url: swapiProject.demo, action: "Open SWAPI Explorer" },
 ];
@@ -54,13 +56,8 @@ const ExampleCard = ({
   imageHeight = 720,
   action,
   steps,
-}) => (
-  <Disclosure
-    id={id}
-    className="card example-card"
-    summaryClassName="example-card-head"
-    summary={<h3>{title}</h3>}
-  >
+}) => {
+  const preview = (
     <img
       className="example-card-image"
       src={image}
@@ -70,21 +67,37 @@ const ExampleCard = ({
       loading="lazy"
       decoding="async"
     />
-    <div className="example-card-body">
-      <p>{description}</p>
-      {steps && (
-        <ol className="example-walkthrough" aria-label="What to try in the demo">
-          {steps.map((step) => (
-            <li key={step}>{step}</li>
-          ))}
-        </ol>
-      )}
-      <div className="card-action">
-        <Button href={url}>{action ?? `Visit ${title}`}</Button>
+  );
+
+  return (
+    <Disclosure
+      id={id}
+      className="card example-card"
+      summaryClassName="example-card-head"
+      summary={
+        <>
+          {steps && preview}
+          <h3>{title}</h3>
+        </>
+      }
+    >
+      {!steps && preview}
+      <div className="example-card-body">
+        <p>{description}</p>
+        {steps && (
+          <ol className="example-walkthrough" aria-label="What to try in the demo">
+            {steps.map((step) => (
+              <li key={step}>{step}</li>
+            ))}
+          </ol>
+        )}
+        <div className="card-action">
+          <Button href={url}>{action ?? `Visit ${title}`}</Button>
+        </div>
       </div>
-    </div>
-  </Disclosure>
-);
+    </Disclosure>
+  );
+};
 
 const AssistantPreview = () => (
   <Disclosure
@@ -146,7 +159,7 @@ const ExamplesPage = () => (
           accent="demos"
           text="Explore working demonstrations with sample data, so you can see how a portal or data tool feels before you commission one."
         />
-        <div className="example-grid" data-columns="3">
+        <div className="example-grid software-demo-grid" data-columns="4">
           {softwareDemos.map((demo) => (
             <ExampleCard key={demo.url} {...demo} />
           ))}
