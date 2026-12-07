@@ -136,6 +136,7 @@ const AssistantPreview = () => (
 const ExamplesPage = () => (
   <>
     <PageHero
+      className="examples-hero"
       title="Our work"
       accent="& live demos"
       text="Try our software demonstrations and explore website examples, including a customer support portal, an interactive data app and a website assistant preview."
