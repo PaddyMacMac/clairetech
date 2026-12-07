@@ -6,12 +6,11 @@ export const supportPortal = {
   imageWidth: 1265,
   imageHeight: 712,
   demo: "https://paddymacmac.github.io/techsavvy-tickets/demo",
-  description:
-    "Support requests can be hard to follow when they’re spread across inboxes. This demo uses sample data to show what a shared portal can do for customers and engineers.",
+  description: "A shared support portal for customers and engineers.",
   steps: [
-    "In the customer view, raise a request and track its status.",
-    "Switch to the engineer view to see incoming requests in a shared queue.",
-    "Check reply deadlines to see which requests need attention next.",
+    "Submit and track a request.",
+    "View the shared engineer queue.",
+    "Check reply deadlines.",
   ],
 };
 
@@ -19,12 +18,11 @@ export const swapiProject = {
   title: "SWAPI Explorer",
   image: "/assets/img/project-swapi.png",
   demo: "https://paddymacmac.github.io/swapi-explorer/",
-  description:
-    "Explore a live data source through a fast, searchable tool. This demo shows how tabs, a jump-to selector and detailed views make records easier to browse.",
+  description: "A searchable guide to the Star Wars universe.",
   steps: [
-    "Choose a tab to browse characters, films, planets or starships.",
-    "Use the jump-to selector to find a record in the current tab.",
-    "Open a record to explore its details and related information.",
+    "Browse characters, films and more.",
+    "Jump to a specific record.",
+    "Explore details and related entries.",
   ],
 };
 
@@ -35,12 +33,11 @@ export const airPollutionTracker = {
   imageWidth: 1280,
   imageHeight: 720,
   demo: "https://clairetech.uk/mapt/",
-  description:
-    "Explore a sample dashboard for air quality and traffic at Manchester and Salford sites, with pollution levels compared against health guidelines.",
+  description: "An air quality and traffic dashboard for Manchester and Salford.",
   steps: [
-    "Sign in with the sample account shown on the demo page.",
-    "Explore air quality and traffic at the available monitoring sites.",
-    "Compare pollution levels with the displayed health guidelines.",
+    "Sign in with the sample account.",
+    "Browse local monitoring sites.",
+    "Compare readings with health guidelines.",
   ],
 };
 
@@ -49,12 +46,11 @@ export const youBet = {
   image: "/assets/img/project-youbet.png",
   imageAlt: "YouBet home page showing its horse racing analysis tools",
   demo: "https://clairetech.uk/youbet/",
-  description:
-    "Explore how YouBet compares runner form and market odds for British and Irish horse races.",
+  description: "A form and odds analyser for British and Irish horse racing.",
   steps: [
-    "Choose a sample race to open its racecard.",
-    "Compare runners by recent form, going, distance and course record.",
-    "Read the analysis to see how it weighs each runner’s chances against the odds.",
+    "Open a sample racecard.",
+    "Compare runners’ form and conditions.",
+    "See how form compares with the odds.",
   ],
 };
 

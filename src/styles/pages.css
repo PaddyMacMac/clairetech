@@ -137,7 +137,8 @@
 .software-demo-grid div.example-card-head {
   display: flex;
   align-items: center;
-  min-height: 84px;
+  min-height: 72px;
+  padding-block: 12px;
 }
 
 .example-card-image {
@@ -160,7 +161,7 @@
   display: grid;
   gap: 6px;
   padding-inline-start: 1.5em;
-  list-style: decimal;
+  list-style: disc;
 }
 
 .assistant-preview {
