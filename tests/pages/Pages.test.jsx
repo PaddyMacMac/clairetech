@@ -342,7 +342,7 @@ describe("Software page", () => {
 describe("Our Work page", () => {
   it("separates software demos from website examples", () => {
     mount("/examples");
-    expect(screen.getByRole("heading", { level: 1 })).toHaveTextContent("Our work and live demos");
+    expect(screen.getByRole("heading", { level: 1 })).toHaveTextContent("Our work & live demos");
     const demos = document.querySelectorAll("#software-demos .example-card");
     expect([...demos].map((card) => card.querySelector("h3").textContent)).toEqual([
       "Manchester Air Pollution Tracker",
@@ -350,6 +350,10 @@ describe("Our Work page", () => {
       "TSS Support request portal",
       "SWAPI Explorer",
     ]);
+    for (const card of demos) {
+      expect(card.firstElementChild).toHaveClass("example-card-head");
+      expect(card.firstElementChild.nextElementSibling).toHaveClass("example-card-image");
+    }
     expect([...demos].map((card) => within(card).getAllByRole("listitem").length)).toEqual([
       3, 3, 3, 3,
     ]);
@@ -406,7 +410,7 @@ describe("Our Work page", () => {
     expect(
       within(demos[0]).getByRole("link", { name: "Open the air pollution tracker" }),
     ).toHaveAttribute("href", "https://clairetech.uk/mapt/");
-    expect(demos[1].querySelector("summary img")).toHaveAttribute(
+    expect(demos[1].querySelector("summary + img")).toHaveAttribute(
       "src",
       "/assets/img/project-youbet.png",
     );
