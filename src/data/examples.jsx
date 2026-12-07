@@ -27,7 +27,7 @@ export const swapiProject = {
 
 export const airPollutionTracker = {
   title: "Manchester Air Pollution Tracker",
-  image: "/assets/img/project-mapt.webp",
+  image: "/assets/img/project-mapt-hero.webp",
   imageAlt: "Manchester Air Pollution Tracker hero asking how clean Manchester’s roadside air is",
   demo: "https://clairetech.uk/mapt/",
   description: "An air quality and traffic dashboard for Manchester and Salford.",
