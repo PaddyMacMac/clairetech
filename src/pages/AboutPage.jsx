@@ -106,7 +106,7 @@ const AboutPage = () => (
       </div>
     </section>
     <Band id="our-principles" alt title="Principles we" accent="never compromise">
-      <InfoGrid items={principles} label="Our working principles" icon="review" />
+      <InfoGrid items={principles} label="Our working principles" />
     </Band>
     <CTA
       title="Let’s talk about your project"
@@ -114,7 +114,6 @@ const AboutPage = () => (
       action="Discuss your project"
       to="/contact#enquiry"
       icon="chat"
-      wrapCopy
     />
   </>
 );

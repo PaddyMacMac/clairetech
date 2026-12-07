@@ -12,6 +12,7 @@ import ApplicationsPage from "./pages/ApplicationsPage.jsx";
 import ConsultancyPage from "./pages/ConsultancyPage.jsx";
 import WebsitesPage from "./pages/WebsitesPage.jsx";
 import CostGuidePage from "./pages/CostGuidePage.jsx";
+import AreasPage from "./pages/AreasPage.jsx";
 import { useRouter } from "./routing/Router.jsx";
 
 // Page titles and descriptions live in src/data/seo.jsx.
@@ -26,9 +27,11 @@ const pageRoutes = {
   "/contact": ContactPage,
   "/privacy": PrivacyPage,
   "/ai-consultancy-cost": CostGuidePage,
+  "/manchester": AreasPage,
 };
 
-// Old addresses that now point to the new pages.
+// Old addresses that now point to the new pages. public/index.php sends the
+// same permanent redirects on the live server.
 const redirects = {
   "/services": "/#services",
   "/packages": "/websites",

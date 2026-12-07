@@ -23,7 +23,10 @@ const getButtonIcon = (destination) => {
   return routeIcons[destination.split("#")[0]] ?? "forward";
 };
 
-export const Button = ({ to = "/contact", href, children = "Let’s talk", icon }) => {
+// A link styled as a button. "primary" is the glossy green style for the one
+// main action in a section; the default silver style is for everything else.
+export const Button = ({ to = "/contact", href, children = "Let’s talk", icon, variant }) => {
+  const className = variant === "primary" ? "button button-primary" : "button";
   const destination = href || to;
   const content = (
     <>
@@ -38,7 +41,7 @@ export const Button = ({ to = "/contact", href, children = "Let’s talk", icon 
     return (
       <a
         href={href}
-        className="button"
+        className={className}
         {...(external ? { target: "_blank", rel: "noopener noreferrer" } : {})}
       >
         {content}
@@ -47,7 +50,7 @@ export const Button = ({ to = "/contact", href, children = "Let’s talk", icon 
   }
 
   return (
-    <AppLink to={to === "/contact" ? "/contact#enquiry" : to} className="button">
+    <AppLink to={to === "/contact" ? "/contact#enquiry" : to} className={className}>
       {content}
     </AppLink>
   );
@@ -94,6 +97,7 @@ const pageScenes = {
 };
 
 const otherHeroIcons = {
+  "/manchester": "location",
   "/contact": "mail",
   "/ai-consultancy-cost": "calculator",
   "/privacy": "shield",
@@ -122,7 +126,9 @@ export const HeroScene = ({ scene, image }) => (
   </div>
 );
 
-export const PageHero = ({ title, accent, text, image, icon: heroIcon, className }) => {
+// The page heading, with a picture beside it, or `aside` for a page that shows
+// something more useful than a picture there.
+export const PageHero = ({ title, accent, text, image, aside, icon: heroIcon, className }) => {
   const { path } = useRouter();
   const pagePath = path.split("#")[0];
   const scene = pageScenes[pagePath];
@@ -134,7 +140,7 @@ export const PageHero = ({ title, accent, text, image, icon: heroIcon, className
 
   return (
     <section className={className ? `page-hero ${className}` : "page-hero"}>
-      <div className={scene || image ? "container page-hero-layout" : "container"}>
+      <div className={scene || image || aside ? "container page-hero-layout" : "container"}>
         <div className="page-hero-copy">
           <HeroHeadingIntro icon={icon}>
             <h1 className="hero-title">
@@ -143,40 +149,31 @@ export const PageHero = ({ title, accent, text, image, icon: heroIcon, className
           </HeroHeadingIntro>
           {text && <p>{text}</p>}
         </div>
-        {(scene || image) && <HeroScene scene={scene} image={image} />}
+        {aside ?? ((scene || image) && <HeroScene scene={scene} image={image} />)}
       </div>
     </section>
   );
 };
 
+// The closing call to action on every page: one question, one sentence and one main action.
 export const CTA = ({
   title = "Ready to see what is possible?",
   text = "In a free 30-minute call, we’ll listen to what is taking your time, explain your options in plain English and suggest a practical first step, with a price.",
   action = "Book a free 30-minute call",
   to = "/contact#intro",
   icon = "videoCall",
-  wrapCopy = false,
-  compact = false,
-}) => {
-  const panelClass = compact ? "cta-panel-compact" : wrapCopy ? "cta-panel-wrap" : "";
-  const button = (
-    <Button to={to} icon={icon}>
-      {action}
-    </Button>
-  );
-
-  return (
-    <section className="section">
-      <div className="container">
-        <div className={panelClass ? `cta-panel ${panelClass}` : "cta-panel"}>
-          <div>
-            <h2 className="section-title">{title}</h2>
-            {wrapCopy && button}
-            <p>{text}</p>
-          </div>
-          {!wrapCopy && button}
+}) => (
+  <section className="section">
+    <div className="container">
+      <div className="cta-panel">
+        <div>
+          <h2 className="section-title">{title}</h2>
+          <p>{text}</p>
         </div>
+        <Button to={to} icon={icon}>
+          {action}
+        </Button>
       </div>
-    </section>
-  );
-};
+    </div>
+  </section>
+);

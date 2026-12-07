@@ -4,6 +4,7 @@ import { RouterProvider } from "./routing/Router.jsx";
 import {
   BING_SITE_VERIFICATION,
   buildJsonLd,
+  buildLlmsTxt,
   canonicalFor,
   getRouteSeo,
   GOOGLE_SITE_VERIFICATION,
@@ -14,7 +15,7 @@ import {
 } from "./data/seo.jsx";
 
 // Runs in Node during `npm run build` (see scripts/prerender.mjs).
-export { canonicalFor, seoPaths };
+export { buildLlmsTxt, canonicalFor, seoPaths };
 
 export const renderApp = (path) =>
   renderToString(
@@ -38,8 +39,16 @@ const fallbackSeo = {
   description: "AI automation, custom software and websites from ClaireTech, Manchester.",
 };
 
+// The two fonts the first screen needs, fetched early so the text does not
+// change font as it loads. The build passes in their hashed file names.
+const fontPreloads = (fonts) =>
+  fonts.map(
+    (href) =>
+      `<link rel="preload" as="font" type="font/woff2" href="${escapeAttribute(href)}" crossorigin>`,
+  );
+
 // Everything that goes in <head> for one page, as an HTML string.
-export const buildHead = (path) => {
+export const buildHead = (path, { fonts = [] } = {}) => {
   const seo = getRouteSeo(path);
 
   // The app shell is only served for addresses that do not exist (404). Keep
@@ -49,6 +58,7 @@ export const buildHead = (path) => {
       `<title>${escapeAttribute(fallbackSeo.title)}</title>`,
       `<meta name="description" content="${escapeAttribute(fallbackSeo.description)}">`,
       `<meta name="robots" content="noindex, follow">`,
+      ...fontPreloads(fonts),
     ].join("\n    ");
   }
 
@@ -82,6 +92,8 @@ export const buildHead = (path) => {
   if (LCP_IMAGES[path]) {
     lines.push(`<link rel="preload" as="image" href="${LCP_IMAGES[path]}" fetchpriority="high">`);
   }
+
+  lines.push(...fontPreloads(fonts));
 
   if (GOOGLE_SITE_VERIFICATION) {
     lines.push(

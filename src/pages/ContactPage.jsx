@@ -4,9 +4,12 @@ import Disclosure from "../components/Disclosure.jsx";
 import { Icon } from "../components/Icon.jsx";
 import { PageHero } from "../components/SiteComponents.jsx";
 import { applicationPackages, fixedPriceWebsitePackages, websitePlans } from "../data/packages.jsx";
-import { BUSINESS_PHONE, WHATSAPP_URL } from "../data/siteContent.jsx";
-
-const displayPhone = BUSINESS_PHONE.replace(/^\+44(\d{4})(\d{6})$/, "0$1 $2");
+import {
+  BUSINESS_EMAIL,
+  BUSINESS_PHONE,
+  DISPLAY_PHONE,
+  WHATSAPP_URL,
+} from "../data/siteContent.jsx";
 
 const requiredFields = ["name", "email", "message"];
 const requiredFieldMessages = {
@@ -262,10 +265,10 @@ const ContactPage = () => {
             </div>
             <div className="enquiry-footer">
               <p className="small">
-                We use your details to respond about your project.{" "}
-                <AppLink to="/privacy">Enquiry privacy</AppLink>.
+                We use your details only to reply about your project. See our{" "}
+                <AppLink to="/privacy">privacy notice</AppLink>.
               </p>
-              <button className="button" disabled={busy} type="submit">
+              <button className="button button-primary" disabled={busy} type="submit">
                 {busy ? "Sending your enquiry…" : "Send your enquiry"}
                 <Icon name="send" />
               </button>
@@ -283,8 +286,8 @@ const ContactPage = () => {
             <div className="contact-methods">
               <a
                 className="contact-method card"
-                href="mailto:info@clairetech.uk"
-                aria-label="Email info@clairetech.uk"
+                href={`mailto:${BUSINESS_EMAIL}`}
+                aria-label={`Email ${BUSINESS_EMAIL}`}
               >
                 <span className="contact-method-header">
                   <span className="icon-box">
@@ -292,12 +295,12 @@ const ContactPage = () => {
                   </span>
                   <span>Email</span>
                 </span>
-                <strong>info@clairetech.uk</strong>
+                <strong>{BUSINESS_EMAIL}</strong>
               </a>
               <a
                 className="contact-method card"
                 href={`tel:${BUSINESS_PHONE}`}
-                aria-label={`Call us ${displayPhone}`}
+                aria-label={`Call us ${DISPLAY_PHONE}`}
               >
                 <span className="contact-method-header">
                   <span className="icon-box">
@@ -305,7 +308,7 @@ const ContactPage = () => {
                   </span>
                   <span>Call us</span>
                 </span>
-                <strong>{displayPhone}</strong>
+                <strong>{DISPLAY_PHONE}</strong>
               </a>
               <details className="whatsapp-chat">
                 <summary className="button">

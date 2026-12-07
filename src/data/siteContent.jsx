@@ -9,7 +9,33 @@ export const WEBSITE_PLAN_STARTING_PRICE = websitePlans[0].price;
 export const FIXED_PRICE_WEBSITE_STARTING_PRICE = selfHostedStatic.price;
 
 export const BUSINESS_PHONE = "+447514227397";
+// "+447514227397" -> "07514 227397"
+export const DISPLAY_PHONE = BUSINESS_PHONE.replace(/^\+44(\d{4})(\d{6})$/, "0$1 $2");
+export const BUSINESS_EMAIL = "info@clairetech.uk";
 export const WHATSAPP_URL = `https://wa.me/${BUSINESS_PHONE.slice(1)}`;
+// Shown at the end of the privacy notice. Change it whenever the notice changes.
+export const PRIVACY_UPDATED = "7 December 2026";
+
+// Where ClaireTech works: the areas page, the footer link and the structured data
+// all read these lists. In person means by arrangement; everything else is online.
+export const greaterManchesterBoroughs = [
+  "Manchester",
+  "Salford",
+  "Trafford",
+  "Stockport",
+  "Tameside",
+  "Oldham",
+  "Rochdale",
+  "Bury",
+  "Bolton",
+  "Wigan",
+];
+
+export const northernRegions = [
+  ["North West England", "Lancashire, Cheshire, Merseyside and Cumbria"],
+  ["Yorkshire and the Humber", "Leeds, Sheffield, Bradford, York and Hull"],
+  ["North East England", "Newcastle, Sunderland, Durham and Teesside"],
+];
 
 // Path, label and icon. The first three entries form the Services menu.
 export const navigation = [
@@ -64,7 +90,7 @@ export const trustPoints = [
 export const audiences = [
   [
     "briefcase",
-    "Small and medium businesses",
+    "Businesses of all sizes",
     "Win more enquiries, answer customers faster and remove repetitive admin.",
   ],
   [
@@ -80,7 +106,7 @@ export const audiences = [
   [
     "documents",
     "Associations and membership bodies",
-    "Member portals and searchable guidance that take the load off small teams.",
+    "Member portals and searchable guidance that take the load off your team.",
   ],
   [
     "support",
@@ -162,7 +188,7 @@ export const processSteps = [
 export const faqItems = [
   [
     "Who do you work with?",
-    "We work with small and medium-sized businesses, sole traders, charities, NGOs, associations, community groups and social enterprises. Our clients are based in Greater Manchester, the North West, the North East and across the UK. We work online by default and can meet in person in Greater Manchester and the North East by arrangement.",
+    "We work with businesses of all sizes, sole traders, charities, NGOs, associations, community groups and social enterprises. We are based in Manchester and work with organisations across Greater Manchester, the North West, Yorkshire and the Humber, the North East and the rest of the UK. We work online by default and can meet in person in Greater Manchester and the North East by arrangement.",
     "projects",
     "people",
   ],

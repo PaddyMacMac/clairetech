@@ -1,6 +1,10 @@
 import { createRoot, hydrateRoot } from "react-dom/client";
 import App from "./App.jsx";
 import { RouterProvider } from "./routing/Router.jsx";
+// The fonts are bundled with the site rather than loaded from Google Fonts, so
+// visitors' browsers make no third-party requests to show the text.
+import "@fontsource-variable/dm-sans";
+import "@fontsource-variable/space-grotesk";
 import "./styles/base.css";
 import "./styles/layout.css";
 import "./styles/components.css";

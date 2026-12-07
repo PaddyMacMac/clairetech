@@ -1,4 +1,3 @@
-import { GroupDisclosure } from "./CardGroups.jsx";
 import Disclosure from "./Disclosure.jsx";
 import { Icon } from "./Icon.jsx";
 import { Button, toneAt } from "./SiteComponents.jsx";
@@ -38,12 +37,10 @@ export const FeatureCard = ({ icon, title, tag, price, text, action, tone }) => 
   </article>
 );
 
-export const FeatureGrid = ({ children, columns = 3, label, icon, initiallyOpen = false }) => (
-  <GroupDisclosure label={label} icon={icon} initiallyOpen={initiallyOpen}>
-    <div className="feature-grid" data-columns={columns}>
-      {children}
-    </div>
-  </GroupDisclosure>
+export const FeatureGrid = ({ children, columns = 3 }) => (
+  <div className="feature-grid" data-columns={columns}>
+    {children}
+  </div>
 );
 
 const PlanSteps = ({ steps }) => (
@@ -108,7 +105,9 @@ const PlanCard = ({ plan, tone }) => (
         </p>
       ))}
       <div className="card-action">
-        <Button to={`/contact#${plan.id}`}>{plan.cta}</Button>
+        <Button to={`/contact#${plan.id}`} variant={plan.featured ? "primary" : undefined}>
+          {plan.cta}
+        </Button>
       </div>
     </div>
   </Disclosure>

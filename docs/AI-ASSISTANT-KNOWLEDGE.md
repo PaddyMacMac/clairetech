@@ -108,10 +108,13 @@ writing before work begins.
 
 ### Who does ClaireTech work with, and where?
 
-ClaireTech works with small and medium-sized businesses, sole traders, charities,
-NGOs, associations, community groups, social enterprises and professional
-services. It is based in Manchester and works with clients across Greater
-Manchester, the North West, the North East and the UK. Work is online by
+ClaireTech works with businesses of all sizes, sole traders, charities, NGOs,
+associations, community groups, social enterprises and professional services.
+It is based in Manchester and works with organisations in all ten Greater
+Manchester boroughs (Manchester, Salford, Trafford, Stockport, Tameside, Oldham,
+Rochdale, Bury, Bolton and Wigan), across the North West, Yorkshire and the
+Humber and the North East, and online across the rest of the UK. The Areas we
+serve page is https://clairetech.uk/manchester. Work is online by
 default, with in-person meetings in Greater Manchester and the North East by
 arrangement. Charity and association projects can be staged and costed in
 writing to support trustee and funder reporting. Do not promise discounts or
@@ -427,18 +430,23 @@ absence of a stated charge or limit.
 
 The [Our Work page](https://clairetech.uk/examples) includes:
 
-- A [support request portal demo](https://calm-cliff-05a01740f.3.azurestaticapps.net/demo):
-  try the client view to raise and track a request, and the engineer view to
-  see the shared queue and reply deadlines.
 - [Manchester Air Pollution Tracker](https://clairetech.uk/sites/mapt/), a sample
   dashboard for air quality and traffic at Manchester and Salford sites.
+- [ClaireBet Horse Racing](https://clairetech.uk/sites/clairebet), a form and
+  odds analyser for British and Irish horse racing, running on sample races.
+- A [support request portal demo](https://paddymacmac.github.io/techsavvy-tickets/demo):
+  try the client view to raise and track a request, and the engineer view to
+  see the shared queue and reply deadlines.
 - [SWAPI Explorer](https://paddymacmac.github.io/swapi-explorer/), an
   interactive explorer with resource tabs, a jump-to selector and detailed
   views for Star Wars characters, films, planets and starships.
-- Website examples for iDrive Chauffeurs, Bounce n Beyond, Prudent Financial
-  and Renatus Capital Partners, linked from the Examples page.
 - A website assistant demonstration with prepared answers and links to the
   relevant ClaireTech pages.
+- Website examples for iDrive Chauffeurs, Bounce n Beyond, Prudent Financial
+  and Renatus Capital Partners, linked from the Examples page.
+
+The software projects are demonstrations on sample data. Do not describe them
+as client results.
 
 ## Contact and privacy
 
@@ -447,14 +455,19 @@ The [Our Work page](https://clairetech.uk/examples) includes:
 - **Telephone:** [+44 7514 227397](tel:+447514227397)
 - **WhatsApp:** [Message ClaireTech](https://wa.me/447514227397)
 - **Location and coverage:** Manchester; working with clients across the UK.
-- **Privacy:** [Enquiry privacy](https://clairetech.uk/privacy)
+- **Privacy:** [Privacy notice](https://clairetech.uk/privacy)
 
-ClaireTech uses the name, email and project description provided in an enquiry
-to respond and discuss requested services. Enquiries may be processed by the
-hosting and email providers used to receive and reply to messages. Additional
-data-processing arrangements are agreed before project data is accessed.
-Visitors can email ClaireTech with privacy questions or requests to correct or
-delete information.
+ClaireTech uses the details people share through the enquiry form, email,
+phone, WhatsApp or this chat only to reply and discuss the work they asked
+about. It shares them only with the providers that run the website and help it
+reply: the website and email hosting provider, Botpress for this chat
+assistant, and WhatsApp for WhatsApp messages. The website uses no analytics or
+advertising cookies. Enquiries are kept for no more than 24 months after the
+last contact unless the person becomes a client. Additional data-processing
+arrangements are agreed before project data is accessed. People can ask for a
+copy of their information, or ask ClaireTech to correct or delete it, by
+emailing info@clairetech.uk, and can complain to the Information
+Commissioner's Office (ICO).
 
 ## Maintenance sources
 

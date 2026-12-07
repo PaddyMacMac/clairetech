@@ -26,7 +26,7 @@ export const websitePlans = [
     badge: "Most popular",
     title: "Website Business",
     audience:
-      "A managed website of up to 15 pages for SMEs, charities and associations that keep their content fresh.",
+      "A managed website of up to 15 pages for businesses, charities and associations that keep their content fresh.",
     price: "£59",
     period: "per month",
     comparison: "Up to 15 pages · 3 emails · priority support",

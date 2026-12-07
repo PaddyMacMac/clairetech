@@ -5,9 +5,9 @@ import { faqItems } from "../data/siteContent.jsx";
 import { useRouter } from "../routing/Router.jsx";
 
 const faqGroups = [
-  { id: "ai", title: "AI, automation", accent: "and consultancy", icon: "ai" },
-  { id: "websites", title: "Websites", accent: "and hosting", icon: "web" },
-  { id: "projects", title: "Projects, pricing", accent: "and support", icon: "briefcase" },
+  { id: "ai", title: "AI, automation", accent: "& consultancy", icon: "ai" },
+  { id: "websites", title: "Websites", accent: "& hosting", icon: "web" },
+  { id: "projects", title: "Projects, pricing", accent: "& support", icon: "briefcase" },
 ];
 
 const FaqPage = () => {

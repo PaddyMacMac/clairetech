@@ -48,4 +48,5 @@ export const allPaths = [
   "/contact",
   "/privacy",
   "/ai-consultancy-cost",
+  "/manchester",
 ];

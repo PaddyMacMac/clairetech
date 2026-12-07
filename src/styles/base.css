@@ -1,7 +1,8 @@
 /* Design tokens, reset and typography. */
 :root {
-  --font-body: "DM Sans", system-ui, -apple-system, "Segoe UI", Arial;
-  --font-display: "Space Grotesk", "DM Sans", system-ui, Arial;
+  /* Bundled with the site (see src/main.jsx); no font is fetched from Google. */
+  --font-body: "DM Sans Variable", system-ui, -apple-system, "Segoe UI", Arial;
+  --font-display: "Space Grotesk Variable", "DM Sans Variable", system-ui, Arial;
 
   --ink: #193d49;
   --ink-strong: #14333b;
@@ -17,6 +18,22 @@
   --surface-soft: #f1f7f8;
   --silver-background: linear-gradient(145deg, #fff, #e4f3f8);
   --silver-active-background: linear-gradient(145deg, #f5fcff, #d5eaf3);
+  /* The one main action in a section: a lighter, glossy, slightly see-through
+     green. Over white, the middle band behind the text still gives white text
+     4.5:1 contrast or more; the gloss and glow only light the top and bottom. */
+  --primary-background: linear-gradient(135deg, rgb(4 122 100 / 92%), rgb(2 118 133 / 92%));
+  --primary-active-background: linear-gradient(135deg, rgb(0 108 89 / 94%), rgb(0 105 120 / 94%));
+  --primary-gloss:
+    linear-gradient(180deg, rgb(255 255 255 / 50%), rgb(255 255 255 / 16%) 38%, transparent 44%),
+    radial-gradient(130% 80% at 50% 130%, rgb(150 245 222 / 75%), transparent 70%);
+  --primary-edge: rgb(16 120 100 / 30%);
+  --primary-shadow:
+    inset 0 1px 0 rgb(255 255 255 / 70%), inset 0 0 0 1px rgb(255 255 255 / 22%),
+    0 8px 22px rgb(21 135 112 / 22%);
+  --night-background:
+    radial-gradient(60% 120% at 0% 0%, rgb(38 128 140 / 45%), transparent 60%),
+    radial-gradient(50% 120% at 100% 100%, rgb(19 119 100 / 35%), transparent 60%),
+    linear-gradient(120deg, #0d2a33, #123845 55%, #0e2c36);
   --page-wash: linear-gradient(165deg, #fff 0%, #f8fbff 45%, #fbf9ff 75%, #fffdf9 100%);
   --enquiry-header-background: linear-gradient(135deg, #edf7fa, #f6f5fb 72%, #fffaf1);
 
@@ -25,6 +42,7 @@
   --shadow-card: 0 12px 32px rgb(36 75 104 / 7%);
   --shadow-soft: 0 8px 24px rgb(36 92 116 / 7%);
   --gutter: clamp(36px, 7vw, 112px);
+  --section-space: clamp(44px, 6vw, 80px);
   --header-height: 80px;
 }
 
@@ -116,6 +134,7 @@ h4 {
   line-height: 1.12;
   letter-spacing: -0.035em;
   color: var(--ink-strong);
+  text-wrap: balance;
 }
 
 h1 {
@@ -133,6 +152,7 @@ h3 {
 
 p {
   line-height: 1.7;
+  text-wrap: pretty;
 }
 
 :focus-visible {

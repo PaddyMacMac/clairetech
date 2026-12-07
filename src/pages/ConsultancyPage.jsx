@@ -41,8 +41,8 @@ const ConsultancyPage = () => (
   <>
     <PageHero
       title="AI and automation"
-      accent="for small organisations"
-      text={`Manchester-based AI consultancy for businesses, sole traders, charities and associations across the UK. Book hands-on advice at ${HOURLY_RATE} an hour or get a written plan with a ${READINESS_REVIEW_PRICE} AI Readiness Review.`}
+      accent="for your organisation"
+      text={`Manchester-based AI consultancy for businesses, sole traders, charities and associations across Greater Manchester, the North and the UK. Book hands-on advice at ${HOURLY_RATE} an hour or get a written plan with a ${READINESS_REVIEW_PRICE} AI Readiness Review.`}
     />
 
     <section className="section" id="readiness">
@@ -60,7 +60,7 @@ const ConsultancyPage = () => (
             organisation. We credit the fee against an AI Pilot or build booked within 30 days.
           </p>
           <div className="button-row">
-            <Button to="/contact#readiness" icon="calendar">
+            <Button to="/contact#readiness" icon="calendar" variant="primary">
               Book a Readiness Review
             </Button>
             <Button to="/ai-consultancy-cost#our-prices">Compare AI consultancy prices</Button>
@@ -90,7 +90,7 @@ const ConsultancyPage = () => (
             building, reviewing or getting unstuck. Pay for the hours you use, with no contract.
           </p>
           <div className="button-row">
-            <Button to="/contact#consultancy" icon="calendar">
+            <Button to="/contact#consultancy" icon="calendar" variant="primary">
               Book a session
             </Button>
             <Button to="/ai-consultancy-cost#our-prices">Compare AI consultancy prices</Button>
@@ -109,7 +109,7 @@ const ConsultancyPage = () => (
     <section className="section" id="consultancy-topics">
       <div className="container">
         <SectionTitle title="What we can" accent="help with" />
-        <FeatureGrid label="What we can help with" icon="ai">
+        <FeatureGrid>
           {consultancyTopics.map(([icon, title, text], index) => (
             <FeatureCard key={title} icon={icon} title={title} text={text} tone={toneAt(index)} />
           ))}
@@ -124,7 +124,7 @@ const ConsultancyPage = () => (
       accent="stand behind"
       text="Every engagement is built around the same four safeguards."
     >
-      <InfoGrid items={safeguards} label="Our AI safeguards" icon="shield" />
+      <InfoGrid items={safeguards} label="Our AI safeguards" />
     </Band>
 
     <CTA
@@ -133,7 +133,6 @@ const ConsultancyPage = () => (
       action="See software options"
       to="/applications"
       icon="webapp"
-      compact
     />
   </>
 );

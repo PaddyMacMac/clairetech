@@ -43,11 +43,11 @@ const ApplicationsPage = () => (
     <PageHero
       title="Custom software"
       accent="and workflow automation"
-      text="We design, build and support portals, dashboards, integrations and AI assistants that replace manual work, with desktop software where it fits. You receive a written quote before development starts."
+      text="From Manchester, we design, build and support portals, dashboards, integrations and AI assistants that replace manual work for organisations across Greater Manchester and the North, with desktop software where it fits. You receive a written quote before development starts."
     />
 
     <Band id="typical-projects" title="Software that removes" accent="the manual work">
-      <InfoGrid items={typicalProjects} label="Typical software projects" icon="webapp" />
+      <InfoGrid items={typicalProjects} label="Typical software projects" />
       <p className="section-note">
         See how customers and engineers can follow a request in the{" "}
         <AppLink to="/examples#support-request-portal">support request portal demo</AppLink>.
@@ -74,7 +74,7 @@ const ApplicationsPage = () => (
     <section className="section" id="specialist-services">
       <div className="container">
         <SectionTitle title="Specialist services" accent="when you need them" />
-        <FeatureGrid columns={4} label="Specialist services" icon="support">
+        <FeatureGrid columns={4}>
           {specialistServices.map(({ id, icon, tag, title, text, action }, index) => (
             <FeatureCard
               key={id}
