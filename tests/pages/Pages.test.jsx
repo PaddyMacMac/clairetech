@@ -373,7 +373,7 @@ describe("Our Work page", () => {
     );
     expect(
       screen.getByRole("img", {
-        name: "Manchester Air Pollution Tracker dashboard showing sample air quality readings",
+        name: "Illustrated Manchester skyline with a tram and roadside air quality sensors",
       }),
     ).toHaveAttribute("src", "/assets/img/project-mapt.webp");
     expect(within(demos[1]).getByRole("link", { name: "Open YouBet" })).toHaveAttribute(
