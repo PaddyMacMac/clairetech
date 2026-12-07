@@ -375,7 +375,7 @@ describe("Our Work page", () => {
       screen.getByRole("img", {
         name: "Manchester Air Pollution Tracker hero asking how clean Manchester’s roadside air is",
       }),
-    ).toHaveAttribute("src", "/assets/img/project-mapt.webp");
+    ).toHaveAttribute("src", "/assets/img/project-mapt-hero.webp");
     expect(within(demos[1]).getByRole("link", { name: "Open YouBet" })).toHaveAttribute(
       "href",
       "https://clairetech.uk/youbet/",
