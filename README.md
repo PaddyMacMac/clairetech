@@ -10,6 +10,12 @@ FAQs, and Contact pages are also available directly. The old `/services`,
 The same separate-page navigation is used on phones, tablets and desktops;
 direct links and contact enquiry selections work at every size.
 
+## Preview
+
+![ClaireTech homepage preview](docs/website-preview.png)
+
+**Live demo:** [clairetech.uk](https://clairetech.uk/)
+
 ## Services and pricing
 
 - AI consultancy costs £65 per hour, and the AI Readiness Review is £295.
