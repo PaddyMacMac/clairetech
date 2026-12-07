@@ -362,15 +362,12 @@ describe("Our Work page", () => {
       "4",
     );
     expect(document.querySelectorAll("#website-examples .example-card")).toHaveLength(4);
-    expect(screen.getByRole("link", { name: "Open the portal demo" })).toHaveAttribute(
-      "target",
-      "_blank",
-    );
-    expect(screen.getByRole("link", { name: "Open the portal demo" })).toHaveAttribute(
+    expect(screen.getByRole("link", { name: "Open portal" })).toHaveAttribute("target", "_blank");
+    expect(screen.getByRole("link", { name: "Open portal" })).toHaveAttribute(
       "href",
       "https://paddymacmac.github.io/techsavvy-tickets/demo",
     );
-    expect(screen.getByRole("link", { name: "Open the air pollution tracker" })).toHaveAttribute(
+    expect(screen.getByRole("link", { name: "Open tracker" })).toHaveAttribute(
       "href",
       "https://clairetech.uk/mapt/",
     );
@@ -407,9 +404,10 @@ describe("Our Work page", () => {
     expect(demos.every((card) => card.tagName === "DETAILS" && !card.open)).toBe(true);
     fireEvent.click(within(demos[0]).getByText("Manchester Air Pollution Tracker"));
     expect(demos[0].open).toBe(true);
-    expect(
-      within(demos[0]).getByRole("link", { name: "Open the air pollution tracker" }),
-    ).toHaveAttribute("href", "https://clairetech.uk/mapt/");
+    expect(within(demos[0]).getByRole("link", { name: "Open tracker" })).toHaveAttribute(
+      "href",
+      "https://clairetech.uk/mapt/",
+    );
     expect(demos[1].querySelector("summary + img")).toHaveAttribute(
       "src",
       "/assets/img/project-youbet.png",

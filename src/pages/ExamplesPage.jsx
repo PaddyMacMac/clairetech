@@ -38,11 +38,11 @@ const softwareDemos = [
   {
     ...airPollutionTracker,
     url: airPollutionTracker.demo,
-    action: "Open the air pollution tracker",
+    action: "Open tracker",
   },
   { ...youBet, url: youBet.demo, action: "Open YouBet" },
-  { ...supportPortal, url: supportPortal.demo, action: "Open the portal demo" },
-  { ...swapiProject, url: swapiProject.demo, action: "Open SWAPI Explorer" },
+  { ...supportPortal, url: supportPortal.demo, action: "Open portal" },
+  { ...swapiProject, url: swapiProject.demo, action: "Open SWAPI" },
 ];
 
 const ExampleCard = ({
@@ -75,11 +75,11 @@ const ExampleCard = ({
     <div className="example-card-body">
       <p>{description}</p>
       {steps && (
-        <ol className="example-walkthrough" aria-label="What to try in the demo">
+        <ul className="example-walkthrough" aria-label="What to try in the demo">
           {steps.map((step) => (
             <li key={step}>{step}</li>
           ))}
-        </ol>
+        </ul>
       )}
       <div className="card-action">
         <Button href={url}>{action ?? `Visit ${title}`}</Button>
