@@ -129,10 +129,22 @@
 
 .example-card-head {
   padding: 16px 20px;
+  text-align: center;
 }
 
 .example-card-head h3 {
   font-size: 1.25rem;
+}
+
+.example-card > summary.example-card-head {
+  position: relative;
+  justify-content: center;
+  padding-inline: 36px;
+}
+
+.example-card > summary.example-card-head::after {
+  position: absolute;
+  right: 19px;
 }
 
 .example-grid.software-demo-grid {
@@ -154,7 +166,6 @@
 .software-demo-grid .example-card > .example-card-head {
   justify-content: center;
   background: var(--silver-background);
-  text-align: center;
 }
 
 .software-demo-grid .example-card:is(:hover, :focus-within) {
@@ -166,16 +177,6 @@
   align-items: center;
   min-height: 72px;
   padding: 12px 16px;
-}
-
-.software-demo-grid summary.example-card-head {
-  position: relative;
-  padding-inline: 36px;
-}
-
-.software-demo-grid summary.example-card-head::after {
-  position: absolute;
-  right: 19px;
 }
 
 .software-demo-grid summary.example-card-head:is(:hover, :focus-visible) {
