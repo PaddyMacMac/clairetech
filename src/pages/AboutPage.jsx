@@ -83,7 +83,7 @@ const AboutPage = () => (
     />
     <section className="section about-introduction">
       <div className="container">
-        <SectionTitle title="Who we are and how we work" />
+        <SectionTitle title="Who we are &" accent="how we work" />
         <div className="split about-layout">
           <div className="prose about-story">
             {story.map(([heading, paragraphs]) => (

@@ -271,9 +271,9 @@ describe("About page", () => {
 
   it("shows the about story with a section heading and its four topics", () => {
     mount("/about");
-    expect(
-      screen.getByRole("heading", { name: "Who we are and how we work", level: 2 }),
-    ).toBeVisible();
+    const heading = screen.getByRole("heading", { name: "Who we are & how we work", level: 2 });
+    expect(heading).toBeVisible();
+    expect(heading.querySelector(".heading-line-accent")).toHaveTextContent("how we work");
     const topics = document.querySelectorAll(".about-story > section");
     expect([...topics].map((topic) => topic.querySelector("h3").textContent)).toEqual([
       "Engineers who explain things in plain English",
