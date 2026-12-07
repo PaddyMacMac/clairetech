@@ -346,7 +346,7 @@ describe("Our Work page", () => {
     const demos = document.querySelectorAll("#software-demos .example-card");
     expect([...demos].map((card) => card.querySelector("h3").textContent)).toEqual([
       "Manchester Air Pollution Tracker",
-      "ClaireBet",
+      "ClaireBet Horse Racing",
       "TSS Support request portal",
       "SWAPI Explorer",
     ]);
@@ -397,7 +397,7 @@ describe("Our Work page", () => {
     const demos = [...document.querySelectorAll("#software-demos .example-card")];
     expect(demos.map((card) => card.querySelector("summary").textContent)).toEqual([
       "Manchester Air Pollution Tracker",
-      "ClaireBet",
+      "ClaireBet Horse Racing",
       "TSS Support request portal",
       "SWAPI Explorer",
     ]);
@@ -412,7 +412,7 @@ describe("Our Work page", () => {
       "src",
       "/assets/img/project-youbet.webp",
     );
-    fireEvent.click(within(demos[1]).getByText("ClaireBet"));
+    fireEvent.click(within(demos[1]).getByText("ClaireBet Horse Racing"));
     expect(demos[1].open).toBe(true);
     expect(within(demos[1]).getByRole("link", { name: "Open ClaireBet" })).toHaveAttribute(
       "href",

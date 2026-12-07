@@ -39,7 +39,7 @@ export const airPollutionTracker = {
 };
 
 export const claireBet = {
-  title: "ClaireBet",
+  title: "ClaireBet Horse Racing",
   image: "/assets/img/project-youbet.webp",
   imageAlt: "YouBet home page showing its horse racing analysis tools",
   demo: "https://clairetech.uk/sites/clairebet",
