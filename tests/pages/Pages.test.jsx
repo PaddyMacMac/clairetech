@@ -346,7 +346,7 @@ describe("Our Work page", () => {
     const demos = document.querySelectorAll("#software-demos .example-card");
     expect([...demos].map((card) => card.querySelector("h3").textContent)).toEqual([
       "Manchester Air Pollution Tracker",
-      "YouBet Horse Racing",
+      "ClaireBet",
       "TSS Support request portal",
       "SWAPI Explorer",
     ]);
@@ -369,16 +369,16 @@ describe("Our Work page", () => {
     );
     expect(screen.getByRole("link", { name: "Open tracker" })).toHaveAttribute(
       "href",
-      "https://clairetech.uk/mapt/",
+      "https://clairetech.uk/sites/mapt/",
     );
     expect(
       screen.getByRole("img", {
         name: "Manchester Air Pollution Tracker hero asking how clean Manchester’s roadside air is",
       }),
     ).toHaveAttribute("src", "/assets/img/project-mapt-hero.webp");
-    expect(within(demos[1]).getByRole("link", { name: "Open YouBet" })).toHaveAttribute(
+    expect(within(demos[1]).getByRole("link", { name: "Open ClaireBet" })).toHaveAttribute(
       "href",
-      "https://clairetech.uk/youbet/",
+      "https://clairetech.uk/sites/clairebet",
     );
   });
 
@@ -397,7 +397,7 @@ describe("Our Work page", () => {
     const demos = [...document.querySelectorAll("#software-demos .example-card")];
     expect(demos.map((card) => card.querySelector("summary").textContent)).toEqual([
       "Manchester Air Pollution Tracker",
-      "YouBet Horse Racing",
+      "ClaireBet",
       "TSS Support request portal",
       "SWAPI Explorer",
     ]);
@@ -406,15 +406,18 @@ describe("Our Work page", () => {
     expect(demos[0].open).toBe(true);
     expect(within(demos[0]).getByRole("link", { name: "Open tracker" })).toHaveAttribute(
       "href",
-      "https://clairetech.uk/mapt/",
+      "https://clairetech.uk/sites/mapt/",
     );
     expect(demos[1].querySelector("summary + img")).toHaveAttribute(
       "src",
       "/assets/img/project-youbet.webp",
     );
-    fireEvent.click(within(demos[1]).getByText("YouBet Horse Racing"));
+    fireEvent.click(within(demos[1]).getByText("ClaireBet"));
     expect(demos[1].open).toBe(true);
-    expect(within(demos[1]).getByRole("link", { name: "Open YouBet" })).toBeVisible();
+    expect(within(demos[1]).getByRole("link", { name: "Open ClaireBet" })).toHaveAttribute(
+      "href",
+      "https://clairetech.uk/sites/clairebet",
+    );
   });
 
   it("shows three website assistant example answers with their sources", () => {

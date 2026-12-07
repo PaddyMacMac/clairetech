@@ -3,10 +3,10 @@ import { Icon } from "../components/Icon.jsx";
 import { Button, CTA, PageHero, SectionTitle, toneAt } from "../components/SiteComponents.jsx";
 import {
   airPollutionTracker,
+  claireBet,
   exampleWebsites,
   supportPortal,
   swapiProject,
-  youBet,
 } from "../data/examples.jsx";
 import { AppLink } from "../routing/Router.jsx";
 
@@ -40,7 +40,7 @@ const softwareDemos = [
     url: airPollutionTracker.demo,
     action: "Open tracker",
   },
-  { ...youBet, url: youBet.demo, action: "Open YouBet" },
+  { ...claireBet, url: claireBet.demo, action: "Open ClaireBet" },
   { ...supportPortal, url: supportPortal.demo, action: "Open portal" },
   { ...swapiProject, url: swapiProject.demo, action: "Open SWAPI" },
 ];

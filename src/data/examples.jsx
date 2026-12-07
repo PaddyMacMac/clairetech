@@ -29,7 +29,7 @@ export const airPollutionTracker = {
   title: "Manchester Air Pollution Tracker",
   image: "/assets/img/project-mapt-hero.webp",
   imageAlt: "Manchester Air Pollution Tracker hero asking how clean Manchester’s roadside air is",
-  demo: "https://clairetech.uk/mapt/",
+  demo: "https://clairetech.uk/sites/mapt/",
   description: "An air quality and traffic dashboard for Manchester and Salford.",
   steps: [
     "Sign in with the sample account.",
@@ -38,11 +38,11 @@ export const airPollutionTracker = {
   ],
 };
 
-export const youBet = {
-  title: "YouBet Horse Racing",
+export const claireBet = {
+  title: "ClaireBet",
   image: "/assets/img/project-youbet.webp",
   imageAlt: "YouBet home page showing its horse racing analysis tools",
-  demo: "https://clairetech.uk/youbet/",
+  demo: "https://clairetech.uk/sites/clairebet",
   description: "A form and odds analyser for British and Irish horse racing.",
   steps: [
     "Open a sample racecard.",
