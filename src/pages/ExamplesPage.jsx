@@ -56,8 +56,13 @@ const ExampleCard = ({
   imageHeight = 720,
   action,
   steps,
-}) => {
-  const preview = (
+}) => (
+  <Disclosure
+    id={id}
+    className="card example-card"
+    summaryClassName="example-card-head"
+    summary={<h3>{title}</h3>}
+  >
     <img
       className="example-card-image"
       src={image}
@@ -67,37 +72,21 @@ const ExampleCard = ({
       loading="lazy"
       decoding="async"
     />
-  );
-
-  return (
-    <Disclosure
-      id={id}
-      className="card example-card"
-      summaryClassName="example-card-head"
-      summary={
-        <>
-          {steps && preview}
-          <h3>{title}</h3>
-        </>
-      }
-    >
-      {!steps && preview}
-      <div className="example-card-body">
-        <p>{description}</p>
-        {steps && (
-          <ol className="example-walkthrough" aria-label="What to try in the demo">
-            {steps.map((step) => (
-              <li key={step}>{step}</li>
-            ))}
-          </ol>
-        )}
-        <div className="card-action">
-          <Button href={url}>{action ?? `Visit ${title}`}</Button>
-        </div>
+    <div className="example-card-body">
+      <p>{description}</p>
+      {steps && (
+        <ol className="example-walkthrough" aria-label="What to try in the demo">
+          {steps.map((step) => (
+            <li key={step}>{step}</li>
+          ))}
+        </ol>
+      )}
+      <div className="card-action">
+        <Button href={url}>{action ?? `Visit ${title}`}</Button>
       </div>
-    </Disclosure>
-  );
-};
+    </div>
+  </Disclosure>
+);
 
 const AssistantPreview = () => (
   <Disclosure
@@ -148,7 +137,7 @@ const ExamplesPage = () => (
   <>
     <PageHero
       title="Our work"
-      accent="and live demos"
+      accent="& live demos"
       text="Try our software demonstrations and explore website examples, including a customer support portal, an interactive data app and a website assistant preview."
     />
 

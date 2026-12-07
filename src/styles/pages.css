@@ -134,46 +134,10 @@
   }
 }
 
-.software-demo-grid .example-card > .example-card-head {
-  display: grid;
-  grid-template-columns: minmax(0, 1fr) auto;
-  align-items: center;
-  gap: 0;
-  padding: 0;
-}
-
-.software-demo-grid .example-card-image {
-  grid-column: 1 / -1;
-  height: auto;
-  border-top: 0;
-}
-
-.software-demo-grid .example-card-head h3 {
+.software-demo-grid div.example-card-head {
   display: flex;
   align-items: center;
-  padding: 14px 16px;
-  font-size: 1.125rem;
-  line-height: 1.25;
-}
-
-.software-demo-grid .example-card-head::after {
-  margin-inline: 0 18px;
-}
-
-@media (min-width: 768px) {
-  .software-demo-grid .example-card-head h3 {
-    min-height: 74px;
-  }
-}
-
-.software-demo-grid .example-card-body {
-  padding: 0 16px 16px;
-}
-
-.software-demo-grid .card-action > a {
-  width: 100%;
-  justify-content: center;
-  text-align: center;
+  min-height: 84px;
 }
 
 .example-card-image {
