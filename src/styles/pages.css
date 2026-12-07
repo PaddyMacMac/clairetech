@@ -134,11 +134,26 @@
   }
 }
 
+.software-demo-grid .example-card > .example-card-head {
+  justify-content: center;
+  text-align: center;
+}
+
 .software-demo-grid div.example-card-head {
   display: flex;
   align-items: center;
   min-height: 72px;
   padding-block: 12px;
+}
+
+.software-demo-grid summary.example-card-head {
+  position: relative;
+  padding-inline: 36px;
+}
+
+.software-demo-grid summary.example-card-head::after {
+  position: absolute;
+  right: 19px;
 }
 
 .example-card-image {
