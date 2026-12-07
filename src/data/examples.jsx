@@ -3,8 +3,6 @@ export const supportPortal = {
   title: "TSS Support request portal",
   image: "/assets/img/project-tickets.webp",
   imageAlt: "Support request portal showing a list of sample tickets and their statuses",
-  imageWidth: 1265,
-  imageHeight: 712,
   demo: "https://paddymacmac.github.io/techsavvy-tickets/demo",
   description: "A shared support portal for customers and engineers.",
   steps: [
@@ -16,7 +14,8 @@ export const supportPortal = {
 
 export const swapiProject = {
   title: "SWAPI Explorer",
-  image: "/assets/img/project-swapi.png",
+  image: "/assets/img/project-swapi.webp",
+  imageAlt: "SWAPI Explorer hero above the character browser",
   demo: "https://paddymacmac.github.io/swapi-explorer/",
   description: "A searchable guide to the Star Wars universe.",
   steps: [
@@ -29,9 +28,7 @@ export const swapiProject = {
 export const airPollutionTracker = {
   title: "Manchester Air Pollution Tracker",
   image: "/assets/img/project-mapt.webp",
-  imageAlt: "Illustrated Manchester skyline with a tram and roadside air quality sensors",
-  imageWidth: 1920,
-  imageHeight: 816,
+  imageAlt: "Manchester Air Pollution Tracker hero asking how clean Manchester’s roadside air is",
   demo: "https://clairetech.uk/mapt/",
   description: "An air quality and traffic dashboard for Manchester and Salford.",
   steps: [
@@ -43,7 +40,7 @@ export const airPollutionTracker = {
 
 export const youBet = {
   title: "YouBet Horse Racing",
-  image: "/assets/img/project-youbet.png",
+  image: "/assets/img/project-youbet.webp",
   imageAlt: "YouBet home page showing its horse racing analysis tools",
   demo: "https://clairetech.uk/youbet/",
   description: "A form and odds analyser for British and Irish horse racing.",

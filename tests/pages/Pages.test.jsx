@@ -373,7 +373,7 @@ describe("Our Work page", () => {
     );
     expect(
       screen.getByRole("img", {
-        name: "Illustrated Manchester skyline with a tram and roadside air quality sensors",
+        name: "Manchester Air Pollution Tracker hero asking how clean Manchester’s roadside air is",
       }),
     ).toHaveAttribute("src", "/assets/img/project-mapt.webp");
     expect(within(demos[1]).getByRole("link", { name: "Open YouBet" })).toHaveAttribute(
@@ -410,7 +410,7 @@ describe("Our Work page", () => {
     );
     expect(demos[1].querySelector("summary + img")).toHaveAttribute(
       "src",
-      "/assets/img/project-youbet.png",
+      "/assets/img/project-youbet.webp",
     );
     fireEvent.click(within(demos[1]).getByText("YouBet Horse Racing"));
     expect(demos[1].open).toBe(true);
