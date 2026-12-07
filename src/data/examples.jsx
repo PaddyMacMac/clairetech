@@ -44,6 +44,20 @@ export const airPollutionTracker = {
   ],
 };
 
+export const youBet = {
+  title: "YouBet Horse Racing",
+  image: "/assets/img/project-youbet.png",
+  imageAlt: "YouBet home page showing its horse racing analysis tools",
+  demo: "https://clairetech.uk/youbet/",
+  description:
+    "Explore how YouBet compares runner form and market odds for British and Irish horse races.",
+  steps: [
+    "Choose a sample race to open its racecard.",
+    "Compare runners by recent form, going, distance and course record.",
+    "Read the analysis to see how it weighs each runner’s chances against the odds.",
+  ],
+};
+
 export const exampleWebsites = [
   {
     title: "iDrive Chauffeurs",

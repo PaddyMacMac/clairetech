@@ -346,15 +346,16 @@ describe("Our Work page", () => {
     const demos = document.querySelectorAll("#software-demos .example-card");
     expect([...demos].map((card) => card.querySelector("h3").textContent)).toEqual([
       "Manchester Air Pollution Tracker",
+      "YouBet Horse Racing",
       "TSS Support request portal",
       "SWAPI Explorer",
     ]);
     expect([...demos].map((card) => within(card).getAllByRole("listitem").length)).toEqual([
-      3, 3, 3,
+      3, 3, 3, 3,
     ]);
     expect(document.querySelector("#software-demos .example-grid")).toHaveAttribute(
       "data-columns",
-      "3",
+      "4",
     );
     expect(document.querySelectorAll("#website-examples .example-card")).toHaveLength(4);
     expect(screen.getByRole("link", { name: "Open the portal demo" })).toHaveAttribute(
@@ -374,6 +375,10 @@ describe("Our Work page", () => {
         name: "Manchester Air Pollution Tracker dashboard showing sample air quality readings",
       }),
     ).toHaveAttribute("src", "/assets/img/project-mapt.webp");
+    expect(within(demos[1]).getByRole("link", { name: "Open YouBet" })).toHaveAttribute(
+      "href",
+      "https://clairetech.uk/youbet/",
+    );
   });
 
   it("labels the demonstrations as sample data", () => {
@@ -391,6 +396,7 @@ describe("Our Work page", () => {
     const demos = [...document.querySelectorAll("#software-demos .example-card")];
     expect(demos.map((card) => card.querySelector("summary").textContent)).toEqual([
       "Manchester Air Pollution Tracker",
+      "YouBet Horse Racing",
       "TSS Support request portal",
       "SWAPI Explorer",
     ]);
@@ -400,6 +406,13 @@ describe("Our Work page", () => {
     expect(
       within(demos[0]).getByRole("link", { name: "Open the air pollution tracker" }),
     ).toHaveAttribute("href", "https://clairetech.uk/mapt/");
+    expect(demos[1].querySelector("summary img")).toHaveAttribute(
+      "src",
+      "/assets/img/project-youbet.png",
+    );
+    fireEvent.click(within(demos[1]).getByText("YouBet Horse Racing"));
+    expect(demos[1].open).toBe(true);
+    expect(within(demos[1]).getByRole("link", { name: "Open YouBet" })).toBeVisible();
   });
 
   it("shows three website assistant example answers with their sources", () => {
