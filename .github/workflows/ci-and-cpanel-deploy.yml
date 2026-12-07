@@ -35,8 +35,29 @@ jobs:
       - name: Build cPanel site
         run: npm run build
 
-      - name: Deploy dist to cPanel over SSH
+      - name: Upload deployment files
         if: github.event_name == 'push' && github.ref == 'refs/heads/main'
+        uses: actions/upload-artifact@v4
+        with:
+          name: cpanel-site
+          path: dist/
+          include-hidden-files: true
+          retention-days: 1
+
+  deploy:
+    if: github.event_name == 'push' && github.ref == 'refs/heads/main'
+    needs: test-build-deploy
+    runs-on: ubuntu-latest
+    environment: production
+
+    steps:
+      - name: Download deployment files
+        uses: actions/download-artifact@v4
+        with:
+          name: cpanel-site
+          path: dist/
+
+      - name: Deploy dist to cPanel over SSH
         env:
           CPANEL_SSH_HOST: ${{ secrets.CPANEL_SSH_HOST }}
           CPANEL_SSH_PORT: ${{ secrets.CPANEL_SSH_PORT }}
