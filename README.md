@@ -185,10 +185,11 @@ The enquiry endpoint requires PHP and is not available from Vite's dev server.
 ## Deployment
 
 The GitHub Actions workflow runs tests and builds on pull requests and pushes
-to `main`. A push to `main` also uploads `dist/` to cPanel over SSH if the
-deployment secrets are set. Upload the **contents** of `dist/` to the domain's
-document root; Apache must support PHP and the rewrite rules in `.htaccess`.
-Node.js is not needed on cPanel to serve the built site.
+to `main`. After a push to `main`, the production environment requires approval
+before the workflow uploads `dist/` to cPanel over SSH, if the deployment
+secrets are set. Upload the **contents** of `dist/` to the domain's document
+root; Apache must support PHP and the rewrite rules in `.htaccess`. Node.js is
+not needed on cPanel to serve the built site.
 
 Configure these repository Actions secrets:
 
