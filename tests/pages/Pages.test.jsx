@@ -547,7 +547,7 @@ describe("Areas we serve", () => {
   it("names the area in the heading and lists all ten Greater Manchester boroughs", () => {
     mount("/manchester");
     expect(screen.getByRole("heading", { level: 1 })).toHaveTextContent(
-      "AI, software & websites for Greater Manchester & the North",
+      "AI, software & websites for Manchester and the North",
     );
     const boroughs = screen.getByRole("list", { name: "Greater Manchester boroughs we serve" });
     expect(
@@ -576,48 +576,75 @@ describe("Areas we serve", () => {
         .getAllByRole("link")
         .map((link) => link.getAttribute("href")),
     ).toEqual(["/ai-consultancy", "/applications", "/websites"]);
+    fireEvent.click(screen.getByRole("button", { name: "The North" }));
     const regions = within(screen.getByRole("list", { name: "Regions we serve" }));
     expect(regions.getAllByRole("button").map((button) => button.textContent)).toEqual([
       "North West England",
       "Yorkshire and the Humber",
       "North East England",
-      "The rest of the UK",
     ]);
     expect(document.querySelector("main")).toHaveTextContent(
       "in person in Greater Manchester and the North East, by arrangement",
     );
   });
 
-  it("shows the hero picture used by the other pages and does not repeat the home cards", () => {
+  it("shows the coverage illustration in the shared page hero", () => {
     mount("/manchester");
     expect(document.querySelector(".page-hero .hero-scene img")).toHaveAttribute(
       "src",
-      "/assets/img/heroes/areas.webp",
+      "/assets/img/heroes/areas-coverage.webp",
     );
     expect(document.querySelector("main .feature-card")).toBeNull();
   });
 
-  it("zooms the map and updates the panel when a place or view is chosen", () => {
+  it("updates the map selection and service details when a place or region is chosen", () => {
     mount("/manchester");
-    const map = document.querySelector(".areamap");
-    const panel = map.querySelector(".areamap-panel");
-    expect(map).toHaveAttribute("data-view", "gm");
-    expect(panel).toHaveTextContent("Our home base");
+    const views = within(screen.getByRole("group", { name: "Choose an area to explore" }));
+    const coverage = document.getElementById(
+      views.getByRole("button", { name: "Greater Manchester" }).getAttribute("aria-controls"),
+    );
+    expect(coverage).toHaveAttribute("data-tone", "blue");
+    expect(views.getByRole("button", { name: "Greater Manchester" })).toHaveAttribute(
+      "aria-pressed",
+      "true",
+    );
+    expect(screen.getByText(/Our home base/)).toBeVisible();
 
     const nodes = within(
       screen.getByRole("list", { name: "Greater Manchester boroughs we serve" }),
     );
     fireEvent.click(nodes.getByRole("button", { name: "Bolton" }));
     expect(nodes.getByRole("button", { name: "Bolton" })).toHaveAttribute("aria-pressed", "true");
-    expect(panel.querySelector("h3")).toHaveTextContent("Bolton");
+    expect(screen.getByRole("heading", { name: "Bolton" })).toBeVisible();
 
-    fireEvent.click(within(map).getByRole("button", { name: "The North" }));
-    expect(map).toHaveAttribute("data-view", "north");
-    expect(panel.querySelector("h3")).toHaveTextContent("North West England");
+    fireEvent.click(views.getByRole("button", { name: "The North" }));
+    expect(views.getByRole("button", { name: "The North" })).toHaveAttribute(
+      "aria-pressed",
+      "true",
+    );
+    expect(screen.getByRole("heading", { name: "North West England" })).toBeVisible();
+    expect(coverage).toHaveAttribute("data-tone", "violet");
+    fireEvent.click(
+      within(screen.getByRole("list", { name: "Regions we serve" })).getByRole("button", {
+        name: "North East England",
+      }),
+    );
+    expect(screen.getByText(/in-person workshops by arrangement/)).toBeVisible();
 
-    fireEvent.click(within(map).getByRole("button", { name: "UK online" }));
-    expect(map).toHaveAttribute("data-view", "uk");
-    expect(panel).toHaveTextContent("same prices and a written scope");
+    fireEvent.click(views.getByRole("button", { name: "UK online" }));
+    expect(views.getByRole("button", { name: "UK online" })).toHaveAttribute(
+      "aria-pressed",
+      "true",
+    );
+    expect(screen.getByRole("heading", { name: "The rest of the UK" })).toBeVisible();
+    expect(coverage).toHaveAttribute("data-tone", "amber");
+    expect(
+      screen.getByRole("img", {
+        name: "UK online coverage across England, Scotland, Wales and Northern Ireland",
+      }),
+    ).toBeVisible();
+    expect(screen.getByText("Online, with the same prices and a written scope.")).toBeVisible();
+    expect(screen.getByText("Online only")).toBeVisible();
   });
 
   it("is linked from the home page and the footer", () => {
