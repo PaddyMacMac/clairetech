@@ -9,7 +9,7 @@ const CostGuidePage = () => (
       className="cost-guide-hero"
       title="How much does AI consultancy"
       accent="cost in the UK?"
-      image="/assets/img/heroes/ai-consultancy-cost.svg"
+      image="/assets/img/heroes/packages.webp"
       text={`Compare hands-on AI advice at ${HOURLY_RATE} an hour, a fixed-price ${READINESS_REVIEW_PRICE} Readiness Review and a custom build quoted in writing.`}
     />
     <section className="section">

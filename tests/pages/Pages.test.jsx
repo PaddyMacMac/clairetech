@@ -251,7 +251,7 @@ describe("AI consultancy pricing guide", () => {
     );
     expect(document.querySelector(".cost-guide-hero img")).toHaveAttribute(
       "src",
-      "/assets/img/heroes/ai-consultancy-cost.svg",
+      "/assets/img/heroes/packages.webp",
     );
     expect(document.querySelectorAll(".cost-option")).toHaveLength(3);
     expect(document.querySelectorAll(".cost-guide-details article")).toHaveLength(3);

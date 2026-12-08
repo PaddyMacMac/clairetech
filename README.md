@@ -205,8 +205,8 @@ Production asset filenames include content hashes to prevent stale JS/CSS caches
 -c:v libx264 -crf 33 -movflags +faststart`) and bump the `?v=` number in
   `CloudField.jsx` so browsers fetch the new file.
 - The home page preloads its hero picture (`LCP_IMAGES` in `src/data/seo.jsx`).
-- AI & Automation and Our Prices use lightweight local SVG hero illustrations
-  under `public/assets/img/heroes/`.
+- AI & Automation and Our Prices use local hero images that match the site’s
+  existing visual style.
 - Every page preloads the two font files the first screen needs. The prerender
   finds them by name in `dist/assets` and stops the build if it cannot find
   exactly two, so update the pattern in `scripts/prerender.mjs` if the fonts

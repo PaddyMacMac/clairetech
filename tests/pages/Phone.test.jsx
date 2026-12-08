@@ -15,8 +15,8 @@ describe("Phone pages", () => {
   });
 
   it.each([
-    ["/ai-consultancy", "/assets/img/heroes/ai-consultancy.svg"],
-    ["/ai-consultancy-cost", "/assets/img/heroes/ai-consultancy-cost.svg"],
+    ["/ai-consultancy", "/assets/img/heroes/about.webp"],
+    ["/ai-consultancy-cost", "/assets/img/heroes/packages.webp"],
     ["/applications", "/assets/img/heroes/packages.webp"],
     ["/websites", "/assets/img/heroes/home.webp"],
     ["/examples", "/assets/img/heroes/examples.webp"],
