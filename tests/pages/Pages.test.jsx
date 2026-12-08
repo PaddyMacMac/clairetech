@@ -251,8 +251,13 @@ describe("AI consultancy pricing guide", () => {
     );
     expect(document.querySelector(".cost-guide-hero img")).toHaveAttribute(
       "src",
-      "/assets/img/heroes/ai-consultancy-cost.webp",
+      "/assets/img/heroes/ai-consultancy-cost.svg",
     );
+    expect(document.querySelectorAll(".cost-option")).toHaveLength(3);
+    expect(document.querySelectorAll(".cost-guide-details article")).toHaveLength(3);
+    for (const heading of document.querySelectorAll(".cost-option-heading, .cost-detail-heading")) {
+      expect(heading.querySelector(".icon-box .icon svg")).toBeInTheDocument();
+    }
     expect(screen.getByRole("heading", { name: /£65 an hour/ })).toBeVisible();
     expect(screen.getByRole("heading", { name: /£295 for an AI Readiness Review/ })).toBeVisible();
     expect(screen.getByRole("heading", { name: /written quote for a pilot/ })).toBeVisible();
@@ -547,7 +552,7 @@ describe("Areas we serve", () => {
   it("names the area in the heading and lists all ten Greater Manchester boroughs", () => {
     mount("/manchester");
     expect(screen.getByRole("heading", { level: 1 })).toHaveTextContent(
-      "AI, software & websites for Manchester and the North",
+      "AI, software & websites for Manchester, the North & the whole UK",
     );
     const boroughs = screen.getByRole("list", { name: "Greater Manchester boroughs we serve" });
     expect(
@@ -667,7 +672,7 @@ describe("Privacy notice", () => {
     mount("/privacy");
     expect(screen.getByRole("heading", { level: 1 })).toHaveTextContent("Privacy notice");
     const uses = document.querySelector(".privacy-uses");
-    expect([...uses.querySelectorAll("dt")].map((term) => term.textContent)).toEqual([
+    expect([...uses.querySelectorAll("dt")].map((term) => term.textContent.trim())).toEqual([
       "Enquiry form",
       "Email, phone and WhatsApp",
       "Website chat assistant",

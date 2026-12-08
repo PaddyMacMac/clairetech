@@ -86,7 +86,6 @@ export const SectionTitle = ({ title, accent, text }) => (
 );
 
 const pageScenes = {
-  "/ai-consultancy": "services",
   "/applications": "packages",
   "/websites": "home",
   "/contact": "contact",

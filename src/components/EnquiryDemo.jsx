@@ -41,8 +41,7 @@ const stepsFor = ({ quote, source, tags, reply, intake }) => [
 
 // An illustrative walk-through of AI-assisted enquiry handling. Visitors pick
 // the kind of organisation closest to their own; the same animated circuit
-// then follows that enquiry. The content is sample data, and the caption says
-// so.
+// then follows that enquiry.
 const EnquiryDemo = () => {
   const [selected, setSelected] = useState(enquiryScenarios[0].id);
   const baseId = useId();
@@ -104,9 +103,6 @@ const EnquiryDemo = () => {
           )}
         </div>
       ))}
-      <figcaption>
-        Illustrative example with sample data. Nothing is sent until a person approves it.
-      </figcaption>
     </figure>
   );
 };

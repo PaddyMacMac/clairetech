@@ -6,26 +6,35 @@ import {
   PRIVACY_UPDATED,
 } from "../data/siteContent.jsx";
 import { AppLink } from "../routing/Router.jsx";
+import { Icon } from "../components/Icon.jsx";
 
 // What the website and our contact routes actually collect. Keep this in step
 // with the enquiry form (public/api), the chat assistant and the contact links.
 const uses = [
   [
+    "send",
+    "blue",
     "Enquiry form",
     "Your name, email address, the service you are interested in and your message.",
     "To reply to you and discuss the work you asked about. Our lawful basis is taking steps at your request before a contract, or our legitimate interest in answering enquiries.",
   ],
   [
+    "mail",
+    "violet",
     "Email, phone and WhatsApp",
     "Whatever you choose to send us, with your email address or phone number.",
     "To reply and discuss your project, on the same lawful basis as the enquiry form.",
   ],
   [
+    "ai",
+    "amber",
     "Website chat assistant",
     "The questions you type into the chat and the assistant’s answers.",
     "To answer questions about our services. Please do not share sensitive or personal details in the chat. Our lawful basis is our legitimate interest in helping visitors.",
   ],
   [
+    "web",
+    "green",
     "Running the website",
     "Standard server records such as your IP address, browser and the pages requested.",
     "To deliver the website, keep it secure and stop misuse of the enquiry form. Our lawful basis is our legitimate interest in a working, secure website.",
@@ -35,6 +44,7 @@ const uses = [
 const PrivacyPage = () => (
   <>
     <PageHero
+      className="privacy-hero"
       title="Privacy"
       accent="notice"
       text="What we collect when you contact us or use this website, why we use it, who helps us process it, and the choices and rights you have."
@@ -57,9 +67,14 @@ const PrivacyPage = () => (
 
           <h2>What we collect and why</h2>
           <dl className="privacy-uses">
-            {uses.map(([source, collected, purpose]) => (
-              <div key={source}>
-                <dt>{source}</dt>
+            {uses.map(([icon, tone, source, collected, purpose]) => (
+              <div className="tone" data-tone={tone} key={source}>
+                <dt>
+                  <span className="icon-box">
+                    <Icon name={icon} />
+                  </span>
+                  {source}
+                </dt>
                 <dd>
                   <p>{collected}</p>
                   <p>{purpose}</p>
