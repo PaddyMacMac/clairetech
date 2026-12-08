@@ -43,11 +43,22 @@ const softwareDemos = [
   { ...claireBet, url: claireBet.demo, action: "Open ClaireBet" },
   { ...supportPortal, url: supportPortal.demo, action: "Open portal" },
   { ...swapiProject, url: swapiProject.demo, action: "Open SWAPI" },
-];
+].map((demo) => ({ ...demo, badge: "Interactive demo" }));
 
+// The address shown in a card's browser bar: the link without its scheme or
+// trailing slash.
+const addressOf = (url) => url.replace(/^https?:\/\//, "").replace(/\/$/, "");
+
+// One project: its screenshot in a browser window on a coloured stage, what it
+// is and a link to try it. The window's bar is decoration, so it is hidden from
+// screen readers; the screenshot keeps its description. The badge says whether
+// the card is a working demo or a website we built.
 const ExampleCard = ({
   id,
   title,
+  kind,
+  badge,
+  tone = "blue",
   url,
   description,
   image,
@@ -57,35 +68,56 @@ const ExampleCard = ({
   action,
   steps,
 }) => (
-  <Disclosure
-    id={id}
-    className="card example-card"
-    summaryClassName="example-card-head"
-    summary={<h3>{title}</h3>}
-  >
-    <img
-      className="example-card-image"
-      src={image}
-      alt={imageAlt}
-      width={imageWidth}
-      height={imageHeight}
-      loading="lazy"
-      decoding="async"
-    />
+  <article id={id} className="card example-card" data-tone={tone}>
+    <div className="example-stage">
+      {badge && <span className="example-badge">{badge}</span>}
+      <div className="browser-window">
+        <div className="browser-bar" aria-hidden="true">
+          <span className="browser-dots">
+            <span />
+            <span />
+            <span />
+          </span>
+          <span className="browser-address">
+            <Icon name="lock" />
+            <span>{addressOf(url)}</span>
+          </span>
+        </div>
+        <img
+          className="example-card-image"
+          src={image}
+          alt={imageAlt}
+          width={imageWidth}
+          height={imageHeight}
+          loading="lazy"
+          decoding="async"
+        />
+      </div>
+    </div>
     <div className="example-card-body">
-      <p>{description}</p>
+      <p className="example-kind">{kind}</p>
+      <h3>{title}</h3>
+      <p className="example-description">{description}</p>
       {steps && (
-        <ul className="example-walkthrough" aria-label="What to try in the demo">
-          {steps.map((step) => (
-            <li key={step}>{step}</li>
-          ))}
-        </ul>
+        <div className="example-walkthrough-panel">
+          <p className="example-walkthrough-label" aria-hidden="true">
+            What to try
+          </p>
+          <ul className="example-walkthrough" aria-label="What to try in the demo">
+            {steps.map((step) => (
+              <li key={step}>
+                <Icon name="checkCircle" />
+                {step}
+              </li>
+            ))}
+          </ul>
+        </div>
       )}
       <div className="card-action">
         <Button href={url}>{action ?? `Visit ${title}`}</Button>
       </div>
     </div>
-  </Disclosure>
+  </article>
 );
 
 const AssistantPreview = () => (
@@ -149,7 +181,7 @@ const ExamplesPage = () => (
           accent="demos"
           text="Explore working demonstrations with sample data, so you can see how a portal or data tool feels before you commission one."
         />
-        <div className="example-grid software-demo-grid" data-columns="4">
+        <div className="example-grid">
           {softwareDemos.map((demo) => (
             <ExampleCard key={demo.url} {...demo} />
           ))}
@@ -165,9 +197,9 @@ const ExamplesPage = () => (
           accent="examples"
           text="Examples of business websites with clear services, booking or enquiry routes and mobile-friendly pages."
         />
-        <div className="example-grid" data-columns="4">
+        <div className="example-grid">
           {exampleWebsites.map((site) => (
-            <ExampleCard key={site.url} {...site} />
+            <ExampleCard key={site.url} badge="Website" {...site} />
           ))}
         </div>
       </div>

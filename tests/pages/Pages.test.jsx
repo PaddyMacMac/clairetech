@@ -48,6 +48,28 @@ describe("Every page", () => {
     );
   });
 
+  it.each([...allPaths, "/missing"])("has at most one main action per section on %s", (path) => {
+    mount(path);
+    for (const button of document.querySelectorAll(".button")) {
+      expect(["button", "button button-primary"], button.textContent).toContain(button.className);
+    }
+    for (const section of document.querySelectorAll("section")) {
+      const primary = [...section.querySelectorAll(".button-primary")].filter(
+        (button) => button.closest("section") === section,
+      );
+      expect(primary.length, section.id || section.className).toBeLessThanOrEqual(1);
+    }
+  });
+
+  it.each([...allPaths, "/missing"])(
+    "never limits the audience to small organisations on %s",
+    (path) => {
+      mount(path);
+      // Any size of organisation is welcome, so the copy never says "small" or "SMEs".
+      expect(document.body.textContent).not.toMatch(/\bsmall\b|\bSMEs?\b/i);
+    },
+  );
+
   it("uses plural wording and no first-person singular in page copy", () => {
     // FAQ questions are written in the visitor's voice, so they are not checked.
     for (const path of publicPages.filter((page) => page !== "/faqs")) {
@@ -64,7 +86,7 @@ describe("Navigation and footer", () => {
   it("lists the services menu, then the other pages, then Contact", () => {
     mount();
     const nav = screen.getByRole("navigation", { name: "Main navigation" });
-    expect(nav.querySelectorAll("a")).toHaveLength(8);
+    expect(nav.querySelectorAll("a")).toHaveLength(9);
     expect(
       within(nav)
         .getAllByRole("link")
@@ -77,6 +99,7 @@ describe("Navigation and footer", () => {
       "Our Work",
       "About",
       "FAQs",
+      "Areas",
       "Contact",
     ]);
     expect(within(nav).getByRole("link", { name: "Our Work" })).toHaveAttribute(
@@ -85,14 +108,40 @@ describe("Navigation and footer", () => {
     );
   });
 
-  it("shows location, privacy, email and WhatsApp in the footer", () => {
+  it("lists every page, the contact routes, location and privacy in the footer", () => {
     mount();
     const footer = screen.getByLabelText("Site footer");
-    expect(
-      within(footer)
+    const hrefs = (name) =>
+      within(within(footer).getByRole("navigation", { name }))
         .getAllByRole("link")
-        .map((link) => link.getAttribute("href")),
-    ).toEqual(["#main", "/privacy", "mailto:info@clairetech.uk", "https://wa.me/447514227397"]);
+        .map((link) => link.getAttribute("href"));
+    expect(hrefs("Services")).toEqual([
+      "/ai-consultancy",
+      "/applications",
+      "/websites",
+      "/ai-consultancy-cost",
+    ]);
+    expect(hrefs("Company")).toEqual(["/examples", "/about", "/faqs", "/manchester", "/contact"]);
+    expect(within(footer).getByRole("link", { name: /info@clairetech\.uk/ })).toHaveAttribute(
+      "href",
+      "mailto:info@clairetech.uk",
+    );
+    expect(within(footer).getByRole("link", { name: /07514 227397/ })).toHaveAttribute(
+      "href",
+      "tel:+447514227397",
+    );
+    expect(within(footer).getByRole("link", { name: /Chat on WhatsApp/ })).toHaveAttribute(
+      "href",
+      "https://wa.me/447514227397",
+    );
+    expect(within(footer).getByRole("link", { name: "Privacy notice" })).toHaveAttribute(
+      "href",
+      "/privacy",
+    );
+    expect(within(footer).getByRole("link", { name: /Back to top/ })).toHaveAttribute(
+      "href",
+      "#main",
+    );
     expect(footer.querySelector(".footer-caption")).toHaveTextContent(
       "AI & Automation, Custom Software & Websites.",
     );
@@ -100,6 +149,12 @@ describe("Navigation and footer", () => {
       "Serving Greater Manchester, the North and the whole of the UK.",
     );
     expect(footer.querySelector(".footer-info")).toHaveTextContent("Manchester, UK");
+  });
+
+  it("makes Contact the main action in the header", () => {
+    mount();
+    const nav = screen.getByRole("navigation", { name: "Main navigation" });
+    expect(within(nav).getByRole("link", { name: "Contact" })).toHaveClass("nav-link-cta");
   });
 
   it("opens and closes the menu, including with Escape", () => {
@@ -149,7 +204,7 @@ describe("AI & Automation page", () => {
   it("shows the readiness review, hourly rate and six topics", () => {
     mount("/ai-consultancy");
     expect(screen.getByRole("heading", { level: 1 })).toHaveTextContent(
-      "AI and automation for small organisations",
+      "AI and automation for your organisation",
     );
     expect(document.getElementById("readiness")).toHaveTextContent("£295");
     expect(document.getElementById("rate")).toHaveTextContent("£65 an hour");
@@ -225,6 +280,12 @@ describe("Websites page", () => {
     ]);
     expect(within(plans[1]).getByText("Most popular")).toBeInTheDocument();
     expect(document.querySelectorAll("#fixed-price .plan-card")).toHaveLength(3);
+  });
+
+  it("makes only the highlighted plan's button the main action", () => {
+    mount("/websites");
+    const primary = [...document.querySelectorAll("#monthly-plans .button-primary")];
+    expect(primary.map((button) => button.textContent.trim())).toEqual(["Choose Business"]);
   });
 
   it("shows ecommerce as a scoped paid add-on to hosted WordPress", () => {
@@ -351,17 +412,28 @@ describe("Our Work page", () => {
       "SWAPI Explorer",
     ]);
     for (const card of demos) {
-      expect(card.firstElementChild).toHaveClass("example-card-head");
-      expect(card.firstElementChild.nextElementSibling).toHaveClass("example-card-image");
+      expect(card.tagName).toBe("ARTICLE");
+      expect(card.firstElementChild).toHaveClass("example-stage");
+      expect(card.querySelector(".browser-window img")).toHaveClass("example-card-image");
     }
+    expect([...demos].map((card) => card.querySelector(".example-kind").textContent)).toEqual([
+      "Air quality dashboard",
+      "Racing form analyser",
+      "Customer support portal",
+      "API data explorer",
+    ]);
     expect([...demos].map((card) => within(card).getAllByRole("listitem").length)).toEqual([
       3, 3, 3, 3,
     ]);
-    expect(document.querySelector("#software-demos .example-grid")).toHaveAttribute(
-      "data-columns",
-      "4",
-    );
-    expect(document.querySelectorAll("#website-examples .example-card")).toHaveLength(4);
+    const websites = [...document.querySelectorAll("#website-examples .example-card")];
+    expect(
+      websites.map((card) => card.querySelector(".browser-address").textContent.trim()),
+    ).toEqual([
+      "idrivegroup.ie",
+      "bouncenbeyond.ie",
+      "prudentfinancial.ie/environmental-investing/about",
+      "renatus.ie",
+    ]);
     expect(screen.getByRole("link", { name: "Open portal" })).toHaveAttribute("target", "_blank");
     expect(screen.getByRole("link", { name: "Open portal" })).toHaveAttribute(
       "href",
@@ -375,11 +447,27 @@ describe("Our Work page", () => {
       screen.getByRole("img", {
         name: "Manchester Air Pollution Tracker hero asking how clean Manchester’s roadside air is",
       }),
-    ).toHaveAttribute("src", "/assets/img/project-mapt-hero.webp");
+    ).toHaveAttribute("src", "/assets/img/work-mapt.webp");
     expect(within(demos[1]).getByRole("link", { name: "Open ClaireBet" })).toHaveAttribute(
       "href",
       "https://clairetech.uk/sites/clairebet",
     );
+  });
+
+  it("frames each screenshot in a browser window that shows the real address", () => {
+    mount("/examples");
+    for (const card of document.querySelectorAll(".example-card")) {
+      const link = card.querySelector(".card-action a");
+      const address = link
+        .getAttribute("href")
+        .replace(/^https:\/\//, "")
+        .replace(/\/$/, "");
+      expect(card.querySelector(".browser-bar")).toHaveAttribute("aria-hidden", "true");
+      expect(card.querySelector(".browser-address")).toHaveTextContent(address);
+      expect(card.querySelector(".example-card-image").getAttribute("alt")).not.toBe("");
+      expect(["blue", "violet", "amber", "green", "orange"]).toContain(card.dataset.tone);
+    }
+    expect(screen.queryByText(/Live demo|Live website/)).toBeNull();
   });
 
   it("labels the demonstrations as sample data", () => {
@@ -389,31 +477,28 @@ describe("Our Work page", () => {
     expect(portal.getByRole("list", { name: "What to try in the demo" })).toHaveTextContent(
       "reply deadlines",
     );
-    expect(portal.getByRole("img")).toHaveAttribute("src", "/assets/img/project-tickets.webp");
+    expect(portal.getByRole("img")).toHaveAttribute("src", "/assets/img/work-tickets.webp");
   });
 
-  it("places the tracker first in the phone disclosures", () => {
+  it("shows every project in full on phones, tracker first", () => {
     mountPhone("/examples");
     const demos = [...document.querySelectorAll("#software-demos .example-card")];
-    expect(demos.map((card) => card.querySelector("summary").textContent)).toEqual([
+    expect(demos.map((card) => card.querySelector("h3").textContent)).toEqual([
       "Manchester Air Pollution Tracker",
       "ClaireBet Horse Racing",
       "TSS Support request portal",
       "SWAPI Explorer",
     ]);
-    expect(demos.every((card) => card.tagName === "DETAILS" && !card.open)).toBe(true);
-    fireEvent.click(within(demos[0]).getByText("Manchester Air Pollution Tracker"));
-    expect(demos[0].open).toBe(true);
+    expect(document.querySelector("main .example-card summary")).toBeNull();
     expect(within(demos[0]).getByRole("link", { name: "Open tracker" })).toHaveAttribute(
       "href",
       "https://clairetech.uk/sites/mapt/",
     );
-    expect(demos[1].querySelector("summary + img")).toHaveAttribute(
-      "src",
-      "/assets/img/project-youbet.webp",
-    );
-    fireEvent.click(within(demos[1]).getByText("ClaireBet Horse Racing"));
-    expect(demos[1].open).toBe(true);
+    expect(
+      within(demos[1]).getByRole("img", {
+        name: "ClaireBet home page with its racing headline and a sample top tip",
+      }),
+    ).toHaveAttribute("src", "/assets/img/work-clairebet.webp");
     expect(within(demos[1]).getByRole("link", { name: "Open ClaireBet" })).toHaveAttribute(
       "href",
       "https://clairetech.uk/sites/clairebet",
@@ -455,6 +540,143 @@ describe("FAQ page", () => {
     expect(panel).toBeVisible();
     fireEvent.click(control);
     expect(panel).not.toBeVisible();
+  });
+});
+
+describe("Areas we serve", () => {
+  it("names the area in the heading and lists all ten Greater Manchester boroughs", () => {
+    mount("/manchester");
+    expect(screen.getByRole("heading", { level: 1 })).toHaveTextContent(
+      "AI, software & websites for Greater Manchester & the North",
+    );
+    const boroughs = screen.getByRole("list", { name: "Greater Manchester boroughs we serve" });
+    expect(
+      within(boroughs)
+        .getAllByRole("listitem")
+        .map((item) => item.textContent),
+    ).toEqual([
+      "Manchester",
+      "Salford",
+      "Trafford",
+      "Stockport",
+      "Tameside",
+      "Oldham",
+      "Rochdale",
+      "Bury",
+      "Bolton",
+      "Wigan",
+    ]);
+  });
+
+  it("links each service and covers the North of England", () => {
+    mount("/manchester");
+    const services = document.getElementById("local-services");
+    expect(
+      within(services)
+        .getAllByRole("link")
+        .map((link) => link.getAttribute("href")),
+    ).toEqual(["/ai-consultancy", "/applications", "/websites"]);
+    const regions = within(screen.getByRole("list", { name: "Regions we serve" }));
+    expect(regions.getAllByRole("button").map((button) => button.textContent)).toEqual([
+      "North West England",
+      "Yorkshire and the Humber",
+      "North East England",
+      "The rest of the UK",
+    ]);
+    expect(document.querySelector("main")).toHaveTextContent(
+      "in person in Greater Manchester and the North East, by arrangement",
+    );
+  });
+
+  it("shows the hero picture used by the other pages and does not repeat the home cards", () => {
+    mount("/manchester");
+    expect(document.querySelector(".page-hero .hero-scene img")).toHaveAttribute(
+      "src",
+      "/assets/img/heroes/areas.webp",
+    );
+    expect(document.querySelector("main .feature-card")).toBeNull();
+  });
+
+  it("zooms the map and updates the panel when a place or view is chosen", () => {
+    mount("/manchester");
+    const map = document.querySelector(".areamap");
+    const panel = map.querySelector(".areamap-panel");
+    expect(map).toHaveAttribute("data-view", "gm");
+    expect(panel).toHaveTextContent("Our home base");
+
+    const nodes = within(
+      screen.getByRole("list", { name: "Greater Manchester boroughs we serve" }),
+    );
+    fireEvent.click(nodes.getByRole("button", { name: "Bolton" }));
+    expect(nodes.getByRole("button", { name: "Bolton" })).toHaveAttribute("aria-pressed", "true");
+    expect(panel.querySelector("h3")).toHaveTextContent("Bolton");
+
+    fireEvent.click(within(map).getByRole("button", { name: "The North" }));
+    expect(map).toHaveAttribute("data-view", "north");
+    expect(panel.querySelector("h3")).toHaveTextContent("North West England");
+
+    fireEvent.click(within(map).getByRole("button", { name: "UK online" }));
+    expect(map).toHaveAttribute("data-view", "uk");
+    expect(panel).toHaveTextContent("same prices and a written scope");
+  });
+
+  it("is linked from the home page and the footer", () => {
+    mount("/");
+    const home = document.getElementById("who-we-help");
+    expect(within(home).getByRole("link", { name: "See the areas we serve" })).toHaveAttribute(
+      "href",
+      "/manchester",
+    );
+    const footer = screen.getByLabelText("Site footer");
+    expect(within(footer).getByRole("link", { name: "Areas we serve" })).toHaveAttribute(
+      "href",
+      "/manchester",
+    );
+  });
+});
+
+describe("Privacy notice", () => {
+  it("explains each source of information, its purpose and lawful basis", () => {
+    mount("/privacy");
+    expect(screen.getByRole("heading", { level: 1 })).toHaveTextContent("Privacy notice");
+    const uses = document.querySelector(".privacy-uses");
+    expect([...uses.querySelectorAll("dt")].map((term) => term.textContent)).toEqual([
+      "Enquiry form",
+      "Email, phone and WhatsApp",
+      "Website chat assistant",
+      "Running the website",
+    ]);
+    for (const answer of uses.querySelectorAll("dd")) {
+      expect(answer).toHaveTextContent(/lawful basis/i);
+    }
+  });
+
+  it("names the providers, cookies, retention, rights and the ICO", () => {
+    mount("/privacy");
+    const main = document.querySelector("main");
+    expect(main).toHaveTextContent("Botpress");
+    expect(main).toHaveTextContent("strictly necessary session cookie");
+    expect(main).toHaveTextContent("no more than 24 months");
+    expect(main).toHaveTextContent("last updated on 7 December 2026");
+    for (const heading of [
+      "Who we are",
+      "Cookies and storage",
+      "Who we share it with",
+      "How long we keep it",
+      "Your rights",
+    ]) {
+      expect(screen.getByRole("heading", { level: 2, name: heading })).toBeInTheDocument();
+    }
+    expect(
+      screen.getByRole("link", { name: "Information Commissioner’s Office (ICO)" }),
+    ).toHaveAttribute("href", "https://ico.org.uk/");
+  });
+
+  it("is linked from the enquiry form", () => {
+    mount("/contact");
+    expect(
+      within(document.querySelector(".enquiry")).getByRole("link", { name: "privacy notice" }),
+    ).toHaveAttribute("href", "/privacy");
   });
 });
 

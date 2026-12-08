@@ -5,6 +5,7 @@ import Disclosure from "../components/Disclosure.jsx";
 import EnquiryDemo from "../components/EnquiryDemo.jsx";
 import { Icon } from "../components/Icon.jsx";
 import { enquiryBenefits } from "../data/enquiryDemo.jsx";
+import { AppLink } from "../routing/Router.jsx";
 import ServiceTicker from "../components/ServiceTicker.jsx";
 import {
   Button,
@@ -44,7 +45,7 @@ const HomePage = () => (
               software and websites.
             </p>
             <div className="hero-actions">
-              <Button to="/contact#intro" icon="videoCall">
+              <Button to="/contact#intro" icon="videoCall" variant="primary">
                 Book a free intro call
               </Button>
               <Button to="/#services" icon="forward">
@@ -63,7 +64,7 @@ const HomePage = () => (
     <section className="section" id="services">
       <div className="container">
         <SectionTitle title="AI, software & websites" accent="that save you time" />
-        <FeatureGrid label="Services we offer" icon="services" initiallyOpen>
+        <FeatureGrid>
           {offerings.map(
             ({ id, icon, title, price, pricePrefix, period, text, to, cta }, index) => (
               <FeatureCard
@@ -86,9 +87,14 @@ const HomePage = () => (
       alt
       title="Made for organisations"
       accent="like yours"
-      text="Whether you are a sole trader, a growing business or a charity with a small team, we match the solution to your budget, skills and obligations."
+      text="Whether you are a sole trader, a growing business, an established company or a charity, we match the solution to your budget, skills and obligations."
     >
-      <InfoGrid items={audiences} label="Organisations we work with" icon="people" />
+      <InfoGrid items={audiences} label="Organisations we work with" />
+      <p className="section-note">
+        Based in Manchester, we work with organisations across Greater Manchester and the North of
+        England, and online across the UK.{" "}
+        <AppLink to="/manchester">See the areas we serve</AppLink>.
+      </p>
     </Band>
 
     <Band
@@ -97,7 +103,7 @@ const HomePage = () => (
       accent="for your organisation"
       text="Start with a problem worth solving. We help you choose the right use of AI, test it on real work and keep a person in charge."
     >
-      <InfoGrid items={aiUseCases} label="Practical uses of AI" icon="ai" />
+      <InfoGrid items={aiUseCases} label="Practical uses of AI" />
     </Band>
 
     <section className="section band-alt" id="see-it-working">
@@ -152,13 +158,13 @@ const HomePage = () => (
     </section>
 
     <Band id="why-clairetech" title="Experienced engineers." accent="Straightforward terms.">
-      <InfoGrid items={pillars} label="Why organisations choose ClaireTech" icon="shield" />
+      <InfoGrid items={pillars} label="Why organisations choose ClaireTech" />
     </Band>
 
     <Band id="how-we-work" alt title="From first call" accent="to go-live">
-      <InfoGrid items={processSteps} label="How a ClaireTech project works" icon="flow" numbered />
+      <InfoGrid items={processSteps} label="How a ClaireTech project works" numbered />
     </Band>
-    <CTA wrapCopy />
+    <CTA />
   </>
 );
 

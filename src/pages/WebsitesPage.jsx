@@ -32,7 +32,7 @@ const WebsitesPage = () => (
     <PageHero
       title="Business websites"
       accent="built around you"
-      text={`Professional, accessible websites for businesses, charities, associations and sole traders. Managed plans with hosting start at ${WEBSITE_PLAN_STARTING_PRICE} a month; self-hosted builds start at ${FIXED_PRICE_WEBSITE_STARTING_PRICE} one-off.`}
+      text={`Professional, accessible websites for businesses, charities, associations and sole traders in Greater Manchester and across the North. Managed plans with hosting start at ${WEBSITE_PLAN_STARTING_PRICE} a month; self-hosted builds start at ${FIXED_PRICE_WEBSITE_STARTING_PRICE} one-off.`}
     />
 
     <section className="section" id="plans">
@@ -89,7 +89,7 @@ const WebsitesPage = () => (
       accent="and tomorrow’s AI"
       text="Visitors now arrive from search engines and AI assistants. Every plan is built to be understood by both."
     >
-      <InfoGrid items={websiteStandards} label="Standards for every website" icon="web" />
+      <InfoGrid items={websiteStandards} label="Standards for every website" />
     </Band>
 
     <CTA

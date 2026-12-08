@@ -2,7 +2,13 @@ import { existsSync, readFileSync } from "node:fs";
 import { resolve } from "node:path";
 import { describe, expect, it } from "vitest";
 import { faqItems, navigation } from "../../src/data/siteContent.jsx";
-import { buildJsonLd, canonicalFor, seoPaths, seoRoutes } from "../../src/data/seo.jsx";
+import {
+  buildJsonLd,
+  buildLlmsTxt,
+  canonicalFor,
+  seoPaths,
+  seoRoutes,
+} from "../../src/data/seo.jsx";
 import { buildHead, renderApp } from "../../src/entry-server.jsx";
 
 describe("SEO metadata", () => {
@@ -10,6 +16,14 @@ describe("SEO metadata", () => {
     for (const [path] of navigation) {
       expect(seoRoutes[path], `${path} has no SEO entry`).toBeDefined();
     }
+  });
+
+  it("never describes the audience as small in search text or structured data", () => {
+    const text = [
+      buildLlmsTxt(),
+      ...seoPaths.map((path) => JSON.stringify([seoRoutes[path], buildJsonLd(path)])),
+    ].join("\n");
+    expect(text).not.toMatch(/\bsmall\b|\bSMEs?\b/i);
   });
 
   it("keeps titles and descriptions a length Google will show", () => {
@@ -33,6 +47,26 @@ describe("SEO metadata", () => {
   it("builds canonical addresses without a trailing slash, except home", () => {
     expect(canonicalFor("/")).toBe("https://clairetech.uk/");
     expect(canonicalFor("/websites")).toBe("https://clairetech.uk/websites");
+  });
+
+  it("targets Manchester in the home and service page titles", () => {
+    for (const path of ["/", "/ai-consultancy", "/applications", "/websites"]) {
+      expect(seoRoutes[path].title, path).toMatch(/Manchester/);
+    }
+    expect(seoRoutes["/manchester"].title).toMatch(/Greater Manchester & the North/);
+  });
+
+  it("preloads the two fonts the first screen needs", () => {
+    const fonts = ["/assets/dm-sans-latin.woff2", "/assets/space-grotesk-latin.woff2"];
+    for (const path of ["/", "/websites", "/missing"]) {
+      const head = buildHead(path, { fonts });
+      for (const font of fonts) {
+        expect(head, path).toContain(
+          `<link rel="preload" as="font" type="font/woff2" href="${font}" crossorigin>`,
+        );
+      }
+    }
+    expect(buildHead("/")).not.toContain('as="font"');
   });
 
   it("keeps Manchester and the services in the home page title and description", () => {
@@ -70,6 +104,15 @@ describe("SEO metadata", () => {
         '<meta property="og:image" content="https://clairetech.uk/assets/img/og-image.jpg">',
       );
     }
+  });
+
+  it("loads no fonts from Google or other third parties", () => {
+    const template = readFileSync(resolve("index.html"), "utf8");
+    const entry = readFileSync(resolve("src/main.jsx"), "utf8");
+
+    expect(template).not.toMatch(/fonts\.(googleapis|gstatic)\.com/);
+    expect(entry).toContain('import "@fontsource-variable/dm-sans";');
+    expect(entry).toContain('import "@fontsource-variable/space-grotesk";');
   });
 
   it("references existing icons in the HTML template", () => {
@@ -121,6 +164,45 @@ describe("structured data", () => {
     });
   });
 
+  it("lists every Greater Manchester borough and northern region served", () => {
+    const business = buildJsonLd("/manchester")["@graph"].find(
+      (node) => node["@type"] === "ProfessionalService",
+    );
+    const areas = business.areaServed.map(({ name }) => name);
+
+    expect(areas).toEqual(
+      expect.arrayContaining([
+        "Salford",
+        "Trafford",
+        "Stockport",
+        "Tameside",
+        "Oldham",
+        "Rochdale",
+        "Bury",
+        "Bolton",
+        "Wigan",
+        "Yorkshire and the Humber",
+        "North East England",
+        "United Kingdom",
+      ]),
+    );
+    expect(new Set(areas).size).toBe(areas.length);
+    expect(business).not.toHaveProperty("sameAs");
+  });
+
+  it("offers each service in Greater Manchester, the North and the UK", () => {
+    for (const path of ["/ai-consultancy", "/applications", "/websites"]) {
+      const service = buildJsonLd(path)["@graph"].find((node) => node["@type"] === "Service");
+      expect(service.areaServed.map(({ name }) => name)).toEqual([
+        "Greater Manchester",
+        "North West England",
+        "Yorkshire and the Humber",
+        "North East England",
+        "United Kingdom",
+      ]);
+    }
+  });
+
   it("lists the Manchester and North West areas served", () => {
     const business = buildJsonLd("/")["@graph"].find(
       (node) => node["@type"] === "ProfessionalService",
@@ -134,5 +216,24 @@ describe("structured data", () => {
 
   it("returns nothing for unknown pages", () => {
     expect(buildJsonLd("/nope")).toBeNull();
+  });
+});
+
+describe("llms.txt", () => {
+  const text = buildLlmsTxt();
+
+  it("introduces the business, where it works and how to reach it", () => {
+    expect(text.startsWith("# ClaireTech.uk\n\n> ClaireTech is a Manchester studio")).toBe(true);
+    expect(text).toContain("Greater Manchester: Manchester, Salford, Trafford");
+    expect(text).toContain("- Yorkshire and the Humber: ");
+    expect(text).toContain("info@clairetech.uk");
+  });
+
+  it("states the published prices and links every page", () => {
+    expect(text).toContain("AI consultancy: £65 an hour. AI Readiness Review: £295, fixed price");
+    expect(text).toContain("Website Essentials £29 a month");
+    for (const path of seoPaths) {
+      expect(text).toContain(`](${canonicalFor(path)}): ${seoRoutes[path].description}`);
+    }
   });
 });

@@ -1,16 +1,20 @@
 import {
+  APPLICATION_QUOTE,
   applicationPackages,
   fixedPriceWebsitePackages,
   specialistServices,
   websitePlans,
 } from "./packages.jsx";
 import {
+  BUSINESS_EMAIL,
   BUSINESS_PHONE,
   FIXED_PRICE_WEBSITE_STARTING_PRICE,
   HOURLY_RATE,
   READINESS_REVIEW_PRICE,
   WEBSITE_PLAN_STARTING_PRICE,
   faqItems,
+  greaterManchesterBoroughs,
+  northernRegions,
 } from "./siteContent.jsx";
 
 // Social sharing image. Absolute because crawlers need a full address.
@@ -31,7 +35,6 @@ const SITE_URL = "https://clairetech.uk";
 export const LCP_IMAGES = { "/": "/assets/img/heroes/solutions.webp" };
 
 export const SITE_NAME = "ClaireTech.uk";
-const SITE_EMAIL = "info@clairetech.uk";
 
 // Paste the token Google Search Console gives you ("HTML tag" method) here
 // if you verify with a meta tag instead of DNS. Leave empty otherwise.
@@ -39,29 +42,40 @@ export const GOOGLE_SITE_VERIFICATION = "";
 // Same for Bing Webmaster Tools.
 export const BING_SITE_VERIFICATION = "";
 
+// Profiles that belong to the business, such as its Google Business Profile,
+// LinkedIn page or GitHub. Add the full addresses once they exist; search
+// engines use them to connect the website with those listings.
+export const SAME_AS = [];
+
 // Keep titles under about 60 characters and descriptions under about 155,
 // or Google will cut them off in results.
 export const seoRoutes = {
   "/": {
-    title: `AI Automation, Software & Websites | ${SITE_NAME}`,
-    description: `Manchester studio for AI automation, custom software and websites, serving small businesses, charities and associations across Greater Manchester and the UK.`,
+    title: `AI, Software & Websites in Manchester | ${SITE_NAME}`,
+    description: `Manchester studio for AI consultancy, custom software, web design and hosting, for businesses, charities and associations in Greater Manchester and the North.`,
     name: "Home",
   },
   "/ai-consultancy": {
     title: `AI Consultancy & Automation in Manchester | ${SITE_NAME}`,
-    description: `Manchester AI consultancy for UK businesses and charities. Book practical AI advice at ${HOURLY_RATE} an hour or a fixed-price ${READINESS_REVIEW_PRICE} AI Readiness Review.`,
+    description: `AI consultancy in Manchester for businesses and charities across the North. Practical AI advice at ${HOURLY_RATE} an hour or a fixed-price ${READINESS_REVIEW_PRICE} AI Readiness Review.`,
     name: "AI & Automation",
   },
   "/applications": {
-    title: `Custom Software & Automation Development | ${SITE_NAME}`,
+    title: `Custom Software Development in Manchester | ${SITE_NAME}`,
     description:
-      "Custom portals, dashboards, workflow automation and AI document assistants for UK organisations. Built in Java, Spring Boot and React by a Manchester studio.",
+      "Custom software developers in Manchester: portals, dashboards, workflow automation and AI assistants in Java, Spring Boot and React, for the North and the UK.",
     name: "Software",
   },
   "/websites": {
-    title: `Business Website Design & Hosting | ${SITE_NAME}`,
-    description: `Accessible, search-ready websites for UK small businesses, charities and associations. Managed hosting from ${WEBSITE_PLAN_STARTING_PRICE} a month, or fixed-price builds from ${FIXED_PRICE_WEBSITE_STARTING_PRICE}.`,
+    title: `Website Design & Hosting in Manchester | ${SITE_NAME}`,
+    description: `Website design and managed hosting in Manchester for businesses, charities and associations. Plans from ${WEBSITE_PLAN_STARTING_PRICE} a month, or fixed-price builds from ${FIXED_PRICE_WEBSITE_STARTING_PRICE}.`,
     name: "Websites",
+  },
+  "/manchester": {
+    title: `Greater Manchester & the North of England | ${SITE_NAME}`,
+    description:
+      "AI consultancy, custom software, web design and hosting for organisations in all ten Greater Manchester boroughs, the North West, Yorkshire and the North East.",
+    name: "Areas we serve",
   },
   "/examples": {
     title: `Our Work: Websites, Demos & Software | ${SITE_NAME}`,
@@ -72,7 +86,7 @@ export const seoRoutes = {
   "/about": {
     title: `About ClaireTech | Manchester Software Studio`,
     description:
-      "A Manchester software studio building AI automation, custom software and websites for small businesses, charities and associations across the North and the UK.",
+      "A Manchester software studio building AI automation, custom software and websites for businesses, charities and associations across the North and the UK.",
     name: "About",
   },
   "/faqs": {
@@ -92,9 +106,9 @@ export const seoRoutes = {
     name: "AI consultancy cost",
   },
   "/privacy": {
-    title: `Enquiry Privacy | ${SITE_NAME}`,
+    title: `Privacy Notice | ${SITE_NAME}`,
     description:
-      "How ClaireTech collects, uses and protects the information you send through the enquiry form.",
+      "How ClaireTech uses what you share through enquiries, email, phone, WhatsApp and website chat, who processes it, and your privacy rights.",
     name: "Privacy",
   },
 };
@@ -122,10 +136,10 @@ const organization = {
     width: 256,
     height: 256,
   },
-  email: SITE_EMAIL,
+  email: BUSINESS_EMAIL,
   telephone: BUSINESS_PHONE,
   description:
-    "Manchester software studio offering AI consultancy and automation, custom software, website design and managed hosting to small businesses, charities, NGOs and associations across the UK.",
+    "Manchester software studio offering AI consultancy and automation, custom software, website design and managed hosting to businesses, charities, NGOs and associations in Greater Manchester, the North of England and across the UK.",
   address: {
     "@type": "PostalAddress",
     addressLocality: "Manchester",
@@ -135,8 +149,10 @@ const organization = {
   areaServed: [
     { "@type": "City", name: "Manchester" },
     { "@type": "AdministrativeArea", name: "Greater Manchester" },
-    { "@type": "AdministrativeArea", name: "North West England" },
-    { "@type": "AdministrativeArea", name: "North East England" },
+    ...greaterManchesterBoroughs
+      .filter((borough) => borough !== "Manchester")
+      .map((borough) => ({ "@type": "AdministrativeArea", name: borough })),
+    ...northernRegions.map(([region]) => ({ "@type": "AdministrativeArea", name: region })),
     { "@type": "Country", name: "United Kingdom" },
   ],
   currenciesAccepted: "GBP",
@@ -155,7 +171,15 @@ const organization = {
     "Azure",
     "AWS",
   ],
+  ...(SAME_AS.length > 0 ? { sameAs: SAME_AS } : {}),
 };
+
+// Where each service is offered: Greater Manchester first, then the North, then the UK.
+const serviceAreas = [
+  { "@type": "AdministrativeArea", name: "Greater Manchester" },
+  ...northernRegions.map(([region]) => ({ "@type": "AdministrativeArea", name: region })),
+  { "@type": "Country", name: "United Kingdom" },
+];
 
 const website = {
   "@type": "WebSite",
@@ -195,7 +219,7 @@ const consultancyService = {
   description:
     "One-to-one sessions to plan AI and automation, review AI-built software, and host and fix your own web application, plus fixed-price AI readiness reviews.",
   provider: { "@id": organizationId },
-  areaServed: { "@type": "Country", name: "United Kingdom" },
+  areaServed: serviceAreas,
   url: canonicalFor("/ai-consultancy"),
   offers: [readinessOffer, hourlyOffer],
 };
@@ -228,7 +252,7 @@ const websiteService = {
   name: "Website design, hosting and management",
   serviceType: "Website design and managed hosting",
   provider: { "@id": organizationId },
-  areaServed: { "@type": "Country", name: "United Kingdom" },
+  areaServed: serviceAreas,
   url: canonicalFor("/websites"),
   hasOfferCatalog: {
     "@type": "OfferCatalog",
@@ -246,7 +270,7 @@ const applicationsService = {
   name: "Custom software, workflow automation and AI assistants",
   serviceType: "Custom software development",
   provider: { "@id": organizationId },
-  areaServed: { "@type": "Country", name: "United Kingdom" },
+  areaServed: serviceAreas,
   url: canonicalFor("/applications"),
   hasOfferCatalog: {
     "@type": "OfferCatalog",
@@ -329,3 +353,38 @@ export const buildJsonLd = (path) => {
 
   return { "@context": "https://schema.org", "@graph": graph };
 };
+
+// /llms.txt (see llmstxt.org): a plain summary of the business for AI assistants.
+// The build writes it from the same data as the pages, so it never drifts from them.
+export const buildLlmsTxt = () =>
+  [
+    `# ${SITE_NAME}`,
+    "",
+    "> ClaireTech is a Manchester studio offering AI consultancy and automation, custom software, website design and managed hosting to businesses, sole traders, charities and associations in Greater Manchester, the North of England and across the UK.",
+    "",
+    `Work is online by default, with meetings in person in Greater Manchester and the North East by arrangement. Email ${BUSINESS_EMAIL} or call ${BUSINESS_PHONE}.`,
+    "",
+    "## Areas served",
+    "",
+    `- Greater Manchester: ${greaterManchesterBoroughs.join(", ")}`,
+    ...northernRegions.map(([region, places]) => `- ${region}: ${places}`),
+    "- The rest of the UK, online",
+    "",
+    "## Prices",
+    "",
+    `- AI consultancy: ${HOURLY_RATE} an hour. AI Readiness Review: ${READINESS_REVIEW_PRICE}, fixed price`,
+    `- Managed website plans: ${websitePlans.map(({ title, price }) => `${title} ${price} a month`).join(", ")}`,
+    `- One-off websites: ${fixedPriceWebsitePackages
+      .map(({ title, price, period }) => `${title}, ${price} ${period}`)
+      .join("; ")}`,
+    `- ${applicationPackages.map(({ title }) => title).join(", ")}: ${APPLICATION_QUOTE.toLowerCase()}`,
+    "- The price shown is the price paid: no VAT is added on top",
+    "",
+    "## Pages",
+    "",
+    ...seoPaths.map(
+      (path) =>
+        `- [${seoRoutes[path].name}](${canonicalFor(path)}): ${seoRoutes[path].description}`,
+    ),
+    "",
+  ].join("\n");

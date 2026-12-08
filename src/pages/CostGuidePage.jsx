@@ -55,7 +55,7 @@ const CostGuidePage = () => (
             can break larger projects into stages that match your funding.
           </p>
           <div className="button-row">
-            <Button to="/contact#readiness" icon="calendar">
+            <Button to="/contact#readiness" icon="calendar" variant="primary">
               Book a Readiness Review
             </Button>
             <Button to="/contact">Discuss your project</Button>

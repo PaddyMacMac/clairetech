@@ -11,11 +11,13 @@ declare(strict_types=1);
 $requestedPath = parse_url($_SERVER["REQUEST_URI"] ?? "/", PHP_URL_PATH);
 $route = rtrim(is_string($requestedPath) ? $requestedPath : "/", "/") ?: "/";
 
+// Keep in step with the redirects in src/App.jsx.
 $redirects = [
-    "/services" => "/",
+    "/services" => "/#services",
     "/packages" => "/websites",
     "/work" => "/examples",
-    "/solutions" => "/applications#automation",
+    "/solutions" => "/applications",
+    "/areas" => "/manchester",
     "/index.html" => "/",
 ];
 

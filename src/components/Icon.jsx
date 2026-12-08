@@ -7,6 +7,7 @@ import iconCalculator from "bootstrap-icons/icons/calculator.svg?raw";
 import iconCalendar from "bootstrap-icons/icons/calendar3.svg?raw";
 import iconChat from "bootstrap-icons/icons/chat-dots.svg?raw";
 import iconCheck from "bootstrap-icons/icons/check2.svg?raw";
+import iconCheckCircle from "bootstrap-icons/icons/check2-circle.svg?raw";
 import iconClose from "bootstrap-icons/icons/x-lg.svg?raw";
 import iconCloud from "bootstrap-icons/icons/cloud-check.svg?raw";
 import iconCode from "bootstrap-icons/icons/code-slash.svg?raw";
@@ -22,6 +23,8 @@ import iconHelp from "bootstrap-icons/icons/question-circle.svg?raw";
 import iconHome from "bootstrap-icons/icons/house-door.svg?raw";
 import iconKey from "bootstrap-icons/icons/key.svg?raw";
 import iconLaunch from "bootstrap-icons/icons/rocket-takeoff.svg?raw";
+import iconLocation from "bootstrap-icons/icons/geo-alt.svg?raw";
+import iconLock from "bootstrap-icons/icons/lock-fill.svg?raw";
 import iconMail from "bootstrap-icons/icons/envelope.svg?raw";
 import iconMaintenance from "bootstrap-icons/icons/tools.svg?raw";
 import iconMenu from "bootstrap-icons/icons/list.svg?raw";
@@ -53,6 +56,7 @@ const icons = {
   calendar: iconCalendar,
   chat: iconChat,
   check: iconCheck,
+  checkCircle: iconCheckCircle,
   close: iconClose,
   cloud: iconCloud,
   code: iconCode,
@@ -68,6 +72,8 @@ const icons = {
   home: iconHome,
   key: iconKey,
   launch: iconLaunch,
+  location: iconLocation,
+  lock: iconLock,
   mail: iconMail,
   maintenance: iconMaintenance,
   menu: iconMenu,

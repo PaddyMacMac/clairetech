@@ -1,31 +1,117 @@
 import { PageHero } from "../components/SiteComponents.jsx";
+import {
+  BUSINESS_EMAIL,
+  BUSINESS_PHONE,
+  DISPLAY_PHONE,
+  PRIVACY_UPDATED,
+} from "../data/siteContent.jsx";
+import { AppLink } from "../routing/Router.jsx";
+
+// What the website and our contact routes actually collect. Keep this in step
+// with the enquiry form (public/api), the chat assistant and the contact links.
+const uses = [
+  [
+    "Enquiry form",
+    "Your name, email address, the service you are interested in and your message.",
+    "To reply to you and discuss the work you asked about. Our lawful basis is taking steps at your request before a contract, or our legitimate interest in answering enquiries.",
+  ],
+  [
+    "Email, phone and WhatsApp",
+    "Whatever you choose to send us, with your email address or phone number.",
+    "To reply and discuss your project, on the same lawful basis as the enquiry form.",
+  ],
+  [
+    "Website chat assistant",
+    "The questions you type into the chat and the assistant’s answers.",
+    "To answer questions about our services. Please do not share sensitive or personal details in the chat. Our lawful basis is our legitimate interest in helping visitors.",
+  ],
+  [
+    "Running the website",
+    "Standard server records such as your IP address, browser and the pages requested.",
+    "To deliver the website, keep it secure and stop misuse of the enquiry form. Our lawful basis is our legitimate interest in a working, secure website.",
+  ],
+];
 
 const PrivacyPage = () => (
   <>
     <PageHero
-      title="How we use"
-      accent="your information"
-      text="How ClaireTech uses the information you provide in project enquiries."
+      title="Privacy"
+      accent="notice"
+      text="What we collect when you contact us or use this website, why we use it, who helps us process it, and the choices and rights you have."
     />
     <section className="section">
       <div className="container">
-        <div className="prose">
-          <h2>Project enquiries</h2>
-          <p>
-            ClaireTech uses the name, email address and project description you provide to respond
-            to your enquiry and discuss requested services. Contact info@clairetech.uk with
-            questions about your information or to request its correction or deletion.
+        <div className="prose privacy">
+          <p className="privacy-summary">
+            <strong>The short version:</strong> we use your details only to reply to you and discuss
+            your project. We do not sell them, and we do not use advertising or analytics cookies.
           </p>
-          <h2>Information and providers</h2>
+
+          <h2>Who we are</h2>
           <p>
-            Enquiries may be processed through the website hosting and email providers used to
-            receive and reply to messages. Please share only what is needed to discuss your project.
-            Additional data-processing arrangements are agreed before project data is accessed.
+            ClaireTech.uk is a software studio in Manchester, UK, and is responsible for the
+            information described here. For anything about your information, email{" "}
+            <a href={`mailto:${BUSINESS_EMAIL}`}>{BUSINESS_EMAIL}</a> or call{" "}
+            <a href={`tel:${BUSINESS_PHONE}`}>{DISPLAY_PHONE}</a>.
           </p>
-          <h2>Website operation</h2>
+
+          <h2>What we collect and why</h2>
+          <dl className="privacy-uses">
+            {uses.map(([source, collected, purpose]) => (
+              <div key={source}>
+                <dt>{source}</dt>
+                <dd>
+                  <p>{collected}</p>
+                  <p>{purpose}</p>
+                </dd>
+              </div>
+            ))}
+          </dl>
+
+          <h2>Cookies and storage</h2>
           <p>
-            The enquiry form submits to the website’s contact service so we can respond to your
-            request.
+            We do not use analytics or advertising cookies. When you send an enquiry, the form sets
+            one strictly necessary session cookie, used only to limit repeated submissions. The chat
+            assistant may store an identifier in your browser so a conversation can continue from
+            page to page. The website’s fonts are served from our own site, so showing the text
+            sends nothing to Google or other font services.
+          </p>
+
+          <h2>Who we share it with</h2>
+          <p>
+            We share information only with the providers that help us run this website and reply to
+            you: our website and email hosting provider, Botpress (the chat assistant) and, if you
+            choose to contact us that way, WhatsApp. They may only use it to provide their service.
+            Where a provider handles information outside the UK, it must be protected by the
+            safeguards UK data protection law requires. If you become a client, we agree in writing
+            how any project data will be handled before we access it.
+          </p>
+
+          <h2>How long we keep it</h2>
+          <p>
+            We keep enquiries and our replies while we deal with them and any follow-up, and for no
+            more than 24 months after our last contact unless you become a client. Client records
+            are kept for as long as the work and our accounting and legal obligations require.
+            Server records are kept by our hosting provider for a short period.
+          </p>
+
+          <h2>Your rights</h2>
+          <p>
+            You can ask for a copy of your information, and ask us to correct it, delete it, limit
+            how we use it or stop using it. Email{" "}
+            <a href={`mailto:${BUSINESS_EMAIL}`}>{BUSINESS_EMAIL}</a> and we will reply within one
+            month. If you are unhappy with how we have handled your information, please tell us
+            first; you can also complain to the{" "}
+            <a href="https://ico.org.uk/" target="_blank" rel="noopener noreferrer">
+              Information Commissioner’s Office (ICO)
+            </a>
+            .
+          </p>
+
+          <h2>Changes to this notice</h2>
+          <p>
+            We update this notice when the way we handle information changes. It was last updated on{" "}
+            {PRIVACY_UPDATED}. Questions? <AppLink to="/contact">Contact us</AppLink>.
           </p>
         </div>
       </div>

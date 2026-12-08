@@ -115,13 +115,25 @@ describe("Home page", () => {
     expect(screen.getAllByRole("link", { name: "Book a free 30-minute call" })).toHaveLength(1);
   });
 
+  it("makes the free intro call the hero's main action", () => {
+    mount("/");
+    const hero = within(screen.getByRole("heading", { level: 1 }).closest("section"));
+    expect(hero.getByRole("link", { name: "Book a free intro call" })).toHaveClass(
+      "button-primary",
+    );
+    expect(hero.getByRole("link", { name: "Explore our services" })).not.toHaveClass(
+      "button-primary",
+    );
+  });
+
   it("opens the free-call enquiry at the name field", async () => {
     mount("/");
     fireEvent.click(screen.getByRole("link", { name: "Book a free 30-minute call" }));
     expect(location.pathname).toBe("/contact");
     expect(location.hash).toBe("#intro");
+    const nav = screen.getByRole("navigation", { name: "Main navigation" });
     expect([...document.querySelectorAll('[aria-current="page"]')]).toEqual([
-      screen.getByRole("link", { name: "Contact", exact: true }),
+      within(nav).getByRole("link", { name: "Contact", exact: true }),
     ]);
     const nameField = screen.getByRole("textbox", { name: "Your name" });
     await waitFor(() => expect(nameField).toHaveFocus());

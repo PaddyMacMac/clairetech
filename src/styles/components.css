@@ -98,10 +98,25 @@
   cursor: wait;
 }
 
-.button-icon {
-  width: 44px;
-  min-height: 44px;
-  padding: 0;
+/* The main action: glossy green glass (tokens in base.css). */
+.button-primary {
+  border-color: var(--primary-edge);
+  background: var(--primary-gloss), var(--primary-background);
+  box-shadow: var(--primary-shadow);
+  color: #fff;
+  text-shadow: 0 1px 1px rgb(4 60 50 / 40%);
+  backdrop-filter: blur(6px) saturate(140%);
+}
+
+.button-primary:hover:not(:disabled),
+.button-primary:active:not(:disabled) {
+  border-color: var(--primary-edge);
+  background: var(--primary-gloss), var(--primary-active-background);
+  box-shadow:
+    inset 0 1px 0 rgb(255 255 255 / 75%),
+    inset 0 0 0 1px rgb(255 255 255 / 26%),
+    0 12px 28px rgb(21 135 112 / 30%);
+  color: #fff;
 }
 
 /* ---- Card colours ---- */
@@ -156,8 +171,7 @@
 /* ---- Card grids ---- */
 .feature-grid,
 .info-grid,
-.plan-grid,
-.example-grid {
+.plan-grid {
   display: grid;
   gap: 20px;
   align-items: stretch;
@@ -165,28 +179,24 @@
 
 @media (min-width: 640px) {
   .feature-grid,
-  .info-grid,
-  .example-grid {
+  .info-grid {
     grid-template-columns: repeat(2, minmax(0, 1fr));
   }
 }
 
-@media (max-width: 767.98px) {
-  .example-grid[data-columns="3"] {
-    grid-template-columns: minmax(0, 1fr);
+/* Tablets: a lone last card in a two-column grid spans the row instead of
+   leaving half of it empty. */
+@media (640px <= width < 992px) {
+  :is(.feature-grid, .info-grid:not(.process-circuit)) > :last-child:nth-child(odd) {
+    grid-column: 1 / -1;
   }
 }
 
 @media (min-width: 992px) {
   .feature-grid[data-columns="3"],
   .info-grid[data-columns="3"],
-  .plan-grid[data-columns="3"],
-  .example-grid {
+  .plan-grid[data-columns="3"] {
     grid-template-columns: repeat(3, minmax(0, 1fr));
-  }
-
-  .example-grid:not([data-columns="3"]):not([data-columns="4"]) {
-    grid-template-columns: repeat(2, minmax(0, 1fr));
   }
 
   .plan-grid[data-columns="3"] {
@@ -196,8 +206,7 @@
 
 @media (min-width: 1200px) {
   .feature-grid[data-columns="4"],
-  .info-grid[data-columns="4"],
-  .example-grid[data-columns="4"] {
+  .info-grid[data-columns="4"] {
     grid-template-columns: repeat(4, minmax(0, 1fr));
   }
 }
@@ -320,6 +329,50 @@
   font-size: 1.1875rem;
 }
 
+.step-number {
+  display: inline-block;
+  margin-right: 4px;
+  padding: 1px 8px;
+  border: 1px solid var(--tone-border);
+  border-radius: 999px;
+  background: rgb(255 255 255 / 75%);
+  font-size: 0.8em;
+  font-variant-numeric: tabular-nums;
+  vertical-align: 0.08em;
+}
+
+/* Phones: every card stays visible, in a tighter, single-column form. */
+@media (max-width: 639.98px) {
+  .feature-grid,
+  .info-grid,
+  .plan-grid {
+    gap: 12px;
+  }
+
+  .info-card p,
+  .feature-card-text {
+    line-height: 1.55;
+  }
+
+  .info-card {
+    gap: 8px 12px;
+    padding: 16px 18px;
+  }
+
+  .info-card .icon-box {
+    width: 38px;
+    height: 38px;
+  }
+
+  .info-card h3 {
+    font-size: 1.0625rem;
+  }
+
+  .feature-card {
+    padding: 20px;
+  }
+}
+
 .info-card p {
   grid-column: 1 / -1;
   font-size: 0.9375rem;
@@ -431,6 +484,18 @@
   padding: 22px 24px 24px;
 }
 
+@media (768px <= width < 992px) {
+  .plan-card:not(details) {
+    display: grid;
+    grid-template-columns: minmax(0, 0.85fr) minmax(0, 1.15fr);
+  }
+
+  .plan-card:not(details) > .plan-card-head {
+    justify-content: center;
+    padding-block: 28px;
+  }
+}
+
 .plan-card-audience {
   font-size: 0.9375rem;
 }
@@ -505,7 +570,6 @@
 }
 
 /* ---- Panels and phone disclosures ---- */
-.group-toggle,
 :is(.demo-panel, .workflow-card) > summary.panel-head {
   display: flex;
   align-items: center;
@@ -523,11 +587,6 @@
   font-weight: 600;
 }
 
-.group-disclosure[open] > .group-toggle {
-  margin-bottom: 16px;
-}
-
-.group-toggle::after,
 :is(.demo-panel, .workflow-card) > summary.panel-head::after {
   margin-left: 0;
 }
@@ -607,7 +666,7 @@ details[open] > summary::after {
   transform: rotate(-135deg);
 }
 
-details > summary:not(.plan-card-head, .faq-question, .group-toggle, .panel-head) {
+details > summary:not(.plan-card-head, .faq-question, .panel-head) {
   display: flex;
   align-items: center;
   gap: 12px;
@@ -1128,7 +1187,9 @@ details:not([open]) > summary.panel-head {
 @media (min-width: 992px) {
   .faq-group {
     display: grid;
-    grid-template-columns: 360px minmax(0, 1fr);
+    /* Wide enough for the longest first line ("Projects, pricing") at the
+       largest heading size, so each title sits on two even lines. */
+    grid-template-columns: 380px minmax(0, 1fr);
     align-items: start;
   }
 

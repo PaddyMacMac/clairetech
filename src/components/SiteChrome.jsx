@@ -1,6 +1,12 @@
 import { useEffect, useRef, useState } from "react";
 import { AppLink, useRouter } from "../routing/Router.jsx";
-import { navigation, WHATSAPP_URL } from "../data/siteContent.jsx";
+import {
+  BUSINESS_EMAIL,
+  BUSINESS_PHONE,
+  DISPLAY_PHONE,
+  navigation,
+  WHATSAPP_URL,
+} from "../data/siteContent.jsx";
 import { Icon } from "./Icon.jsx";
 import { hideMobileWebchatLauncher, openWebchat } from "./webchat.js";
 
@@ -146,7 +152,12 @@ export const Header = () => {
                 <span>{label}</span>
               </AppLink>
             ))}
-            <AppLink className="nav-link" to="/contact" trackCurrent onClick={() => setOpen(false)}>
+            <AppLink
+              className="nav-link nav-link-cta"
+              to="/contact"
+              trackCurrent
+              onClick={() => setOpen(false)}
+            >
               <Icon name="mail" />
               Contact
             </AppLink>
@@ -157,50 +168,109 @@ export const Header = () => {
   );
 };
 
+// The services, then the rest of the site, in footer columns.
+const footerColumns = [
+  ["Services", [...navigation.slice(0, 3), ["/ai-consultancy-cost", "AI consultancy cost"]]],
+  [
+    "Company",
+    [
+      // The footer spells out what the Areas page is.
+      ...navigation
+        .slice(3)
+        .map(([to, label]) => [to, to === "/manchester" ? "Areas we serve" : label]),
+      ["/contact", "Contact"],
+    ],
+  ],
+];
+
+// What a customer can rely on, each point taken from the offers on the site.
+const footerAssurances = [
+  ["validate", "Fixed-price options"],
+  ["documents", "Scope and price agreed in writing"],
+  ["cloud", "Hosting, backups and support plans"],
+];
+
 export const Footer = () => (
   <footer className="site-footer" aria-label="Site footer">
     <div className="container">
-      <a className="back-to-top" href="#main">
-        Back to top ↑
-      </a>
-      <div className="footer-row">
+      <ul className="footer-assurances" aria-label="How we work">
+        {footerAssurances.map(([icon, label]) => (
+          <li key={label}>
+            <span className="footer-assurance-icon">
+              <Icon name={icon} />
+            </span>
+            {label}
+          </li>
+        ))}
+      </ul>
+      <div className="footer-grid">
         <div className="footer-brand">
-          <span className="footer-brandmark">
+          <span className="footer-logo">
             <img src="/assets/img/brandmark.svg?v=ct-monogram-1" alt="" width="44" height="44" />
+            <span>ClaireTech.uk</span>
           </span>
-          <span className="footer-copyright" suppressHydrationWarning>
-            © {new Date().getFullYear()} ClaireTech.uk
-          </span>
-        </div>
-        <div className="footer-centre">
           <p className="footer-caption">AI &amp; Automation, Custom Software &amp; Websites.</p>
           <p className="footer-regions">
+            <Icon name="location" />
             Serving Greater Manchester, the North and the whole of the UK.
           </p>
-          <div className="footer-info">
-            <span>Manchester, UK</span>
-            <span aria-hidden="true">·</span>
-            <AppLink to="/privacy">Privacy</AppLink>
-          </div>
         </div>
-        <div className="footer-meta">
-          <a
-            className="button button-icon"
-            href="mailto:info@clairetech.uk"
-            aria-label="Email ClaireTech"
-          >
-            <Icon name="mail" />
-          </a>
-          <a
-            className="button button-icon"
-            href={WHATSAPP_URL}
-            target="_blank"
-            rel="noopener noreferrer"
-            aria-label="Chat on WhatsApp"
-          >
-            <Icon name="whatsapp" />
-          </a>
+        {footerColumns.map(([heading, links]) => (
+          <nav className="footer-links" aria-label={heading} key={heading}>
+            <h2>{heading}</h2>
+            <ul>
+              {links.map(([to, label]) => (
+                <li key={to}>
+                  <AppLink to={to}>{label}</AppLink>
+                </li>
+              ))}
+            </ul>
+          </nav>
+        ))}
+        <div className="footer-links footer-contact">
+          <h2>Get in touch</h2>
+          <ul>
+            <li>
+              <a href={`mailto:${BUSINESS_EMAIL}`}>
+                <span className="footer-contact-icon">
+                  <Icon name="mail" />
+                </span>
+                {BUSINESS_EMAIL}
+              </a>
+            </li>
+            <li>
+              <a href={`tel:${BUSINESS_PHONE}`}>
+                <span className="footer-contact-icon">
+                  <Icon name="phone" />
+                </span>
+                {DISPLAY_PHONE}
+              </a>
+            </li>
+            <li>
+              <a href={WHATSAPP_URL} target="_blank" rel="noopener noreferrer">
+                <span className="footer-contact-icon">
+                  <Icon name="whatsapp" />
+                </span>
+                Chat on WhatsApp
+              </a>
+            </li>
+          </ul>
         </div>
+      </div>
+      <div className="footer-info">
+        <span className="footer-copyright" suppressHydrationWarning>
+          © {new Date().getFullYear()} ClaireTech.uk
+        </span>
+        <span className="footer-place">
+          <Icon name="location" />
+          Manchester, UK
+        </span>
+        <AppLink className="footer-legal" to="/privacy">
+          Privacy notice
+        </AppLink>
+        <a className="back-to-top" href="#main">
+          Back to top ↑
+        </a>
       </div>
     </div>
   </footer>

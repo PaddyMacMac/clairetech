@@ -1,8 +1,10 @@
 export const supportPortal = {
   id: "support-request-portal",
   title: "TSS Support request portal",
-  image: "/assets/img/project-tickets.webp",
-  imageAlt: "Support request portal showing a list of sample tickets and their statuses",
+  kind: "Customer support portal",
+  tone: "violet",
+  image: "/assets/img/work-tickets.webp",
+  imageAlt: "Support request portal showing the team queue summary and request filters",
   demo: "https://paddymacmac.github.io/techsavvy-tickets/demo",
   description: "A shared support portal for customers and engineers.",
   steps: [
@@ -14,8 +16,12 @@ export const supportPortal = {
 
 export const swapiProject = {
   title: "SWAPI Explorer",
-  image: "/assets/img/project-swapi.webp",
-  imageAlt: "SWAPI Explorer hero above the character browser",
+  kind: "API data explorer",
+  tone: "green",
+  image: "/assets/img/work-swapi.webp",
+  imageWidth: 888,
+  imageHeight: 500,
+  imageAlt: "SWAPI Explorer home screen with tabs for characters, films, planets and starships",
   demo: "https://paddymacmac.github.io/swapi-explorer/",
   description: "A searchable guide to the Star Wars universe.",
   steps: [
@@ -27,7 +33,9 @@ export const swapiProject = {
 
 export const airPollutionTracker = {
   title: "Manchester Air Pollution Tracker",
-  image: "/assets/img/project-mapt-hero.webp",
+  kind: "Air quality dashboard",
+  tone: "blue",
+  image: "/assets/img/work-mapt.webp",
   imageAlt: "Manchester Air Pollution Tracker hero asking how clean Manchester’s roadside air is",
   demo: "https://clairetech.uk/sites/mapt/",
   description: "An air quality and traffic dashboard for Manchester and Salford.",
@@ -40,8 +48,10 @@ export const airPollutionTracker = {
 
 export const claireBet = {
   title: "ClaireBet Horse Racing",
-  image: "/assets/img/project-youbet.webp",
-  imageAlt: "YouBet home page showing its horse racing analysis tools",
+  kind: "Racing form analyser",
+  tone: "amber",
+  image: "/assets/img/work-clairebet.webp",
+  imageAlt: "ClaireBet home page with its racing headline and a sample top tip",
   demo: "https://clairetech.uk/sites/clairebet",
   description: "A form and odds analyser for British and Irish horse racing.",
   steps: [
@@ -54,12 +64,16 @@ export const claireBet = {
 export const exampleWebsites = [
   {
     title: "iDrive Chauffeurs",
+    kind: "Chauffeur service",
+    tone: "orange",
     image: "/assets/img/examples/idrive-chauffeurs-website.jpg",
     url: "https://idrivegroup.ie/",
     description: "Chauffeur services in Ireland, with fleet information and online booking.",
   },
   {
     title: "Bounce n Beyond",
+    kind: "Leisure and activity park",
+    tone: "violet",
     image: "/assets/img/examples/bounce-n-beyond-website.jpg",
     url: "https://bouncenbeyond.ie/",
     description:
@@ -67,12 +81,16 @@ export const exampleWebsites = [
   },
   {
     title: "Prudent Financial",
+    kind: "Financial services",
+    tone: "green",
     image: "/assets/img/examples/prudent-financial-environmental-investing.jpg",
     url: "https://prudentfinancial.ie/environmental-investing/about/",
     description: "An introduction to environmental investing from Prudent Financial.",
   },
   {
     title: "Renatus Capital Partners",
+    kind: "Private equity",
+    tone: "blue",
     image: "/assets/img/examples/renatus-capital-partners-website.jpg",
     url: "https://renatus.ie/",
     description:
