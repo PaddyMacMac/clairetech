@@ -1,6 +1,13 @@
 import { readFileSync } from "node:fs";
 import { describe, expect, it } from "vitest";
-import { HOURLY_RATE, faqItems, navigation, offerings } from "../../src/data/siteContent.jsx";
+import {
+  HOURLY_RATE,
+  faqItems,
+  navigation,
+  offerings,
+  otherNavigation,
+  serviceNavigation,
+} from "../../src/data/siteContent.jsx";
 import {
   applicationPackages,
   fixedPriceWebsitePackages,
@@ -19,11 +26,12 @@ describe("offerings", () => {
   });
 
   it("orders the services menu to match the offerings", () => {
-    expect(navigation.slice(0, 3).map(([path]) => path)).toEqual([
+    expect(serviceNavigation.map(([path]) => path)).toEqual([
       "/ai-consultancy",
       "/applications",
       "/websites",
     ]);
+    expect([...serviceNavigation, ...otherNavigation]).toEqual(navigation);
   });
 });
 

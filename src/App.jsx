@@ -13,7 +13,7 @@ import ConsultancyPage from "./pages/ConsultancyPage.jsx";
 import WebsitesPage from "./pages/WebsitesPage.jsx";
 import CostGuidePage from "./pages/CostGuidePage.jsx";
 import AreasPage from "./pages/AreasPage.jsx";
-import { useRouter } from "./routing/Router.jsx";
+import { pathWithoutHash, useRouter } from "./routing/Router.jsx";
 
 // Page titles and descriptions live in src/data/seo.jsx.
 const pageRoutes = {
@@ -42,7 +42,7 @@ const redirects = {
 
 const App = () => {
   const { path, navigate } = useRouter();
-  const currentPath = path.split("#")[0];
+  const currentPath = pathWithoutHash(path);
   const redirectTo = redirects[currentPath];
 
   useEffect(() => {

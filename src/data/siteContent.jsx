@@ -48,6 +48,9 @@ export const navigation = [
   ["/manchester", "Areas", "location"],
 ];
 
+export const serviceNavigation = navigation.slice(0, 3);
+export const otherNavigation = navigation.slice(3);
+
 export const offerings = [
   {
     id: "consultancy",

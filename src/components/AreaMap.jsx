@@ -1,11 +1,14 @@
 import { useState } from "react";
 import boundariesByView from "../data/areaBoundaries.json";
-import { greaterManchesterBoroughs, navigation, northernRegions } from "../data/siteContent.jsx";
+import {
+  greaterManchesterBoroughs,
+  northernRegions,
+  serviceNavigation,
+} from "../data/siteContent.jsx";
 import { AppLink } from "../routing/Router.jsx";
 import { Icon } from "./Icon.jsx";
 import { toneAt } from "./SiteComponents.jsx";
 
-const services = navigation.slice(0, 3);
 const onlineCopy = "Online, with the same prices and a written scope.";
 const views = [
   {
@@ -207,7 +210,7 @@ export const AreaMap = () => {
           </div>
           <h4>Help available here</h4>
           <ul className="areamap-services" id="local-services">
-            {services.map(([to, label, icon]) => (
+            {serviceNavigation.map(([to, label, icon]) => (
               <li key={to}>
                 <AppLink to={to}>
                   <Icon name={icon} />

@@ -74,4 +74,16 @@ describe("RouterProvider and AppLink", () => {
     expect(screen.getByLabelText("Current path")).toHaveTextContent("/");
     expect(window.location.hash).toBe("#services");
   });
+
+  it("tracks the current page when its link points to a different section", () => {
+    render(
+      <RouterProvider initialPath="/services#overview">
+        <AppLink to="/services#pricing" trackCurrent>
+          Services
+        </AppLink>
+      </RouterProvider>,
+    );
+
+    expect(screen.getByRole("link", { name: "Services" })).toHaveAttribute("aria-current", "page");
+  });
 });
