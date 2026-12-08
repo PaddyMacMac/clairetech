@@ -190,25 +190,29 @@ const footerAssurances = [
   ["cloud", "Hosting, backups and support plans"],
 ];
 
+const footerContacts = [
+  ["mail", `mailto:${BUSINESS_EMAIL}`, BUSINESS_EMAIL],
+  ["phone", `tel:${BUSINESS_PHONE}`, DISPLAY_PHONE],
+  ["whatsapp", WHATSAPP_URL, "Chat on WhatsApp"],
+];
+
 export const Footer = () => (
   <footer className="site-footer" aria-label="Site footer">
     <div className="container">
       <ul className="footer-assurances" aria-label="How we work">
         {footerAssurances.map(([icon, label]) => (
           <li key={label}>
-            <span className="footer-assurance-icon">
-              <Icon name={icon} />
-            </span>
+            <Icon name={icon} />
             {label}
           </li>
         ))}
       </ul>
       <div className="footer-grid">
         <div className="footer-brand">
-          <span className="footer-logo">
+          <AppLink to="/" className="footer-logo" aria-label="ClaireTech.uk home">
             <img src="/assets/img/brandmark.svg?v=ct-monogram-1" alt="" width="44" height="44" />
             <span>ClaireTech.uk</span>
-          </span>
+          </AppLink>
           <p className="footer-caption">AI &amp; Automation, Custom Software &amp; Websites.</p>
           <p className="footer-regions">
             <Icon name="location" />
@@ -230,47 +234,33 @@ export const Footer = () => (
         <div className="footer-links footer-contact">
           <h2>Get in touch</h2>
           <ul>
-            <li>
-              <a href={`mailto:${BUSINESS_EMAIL}`}>
-                <span className="footer-contact-icon">
-                  <Icon name="mail" />
-                </span>
-                {BUSINESS_EMAIL}
-              </a>
-            </li>
-            <li>
-              <a href={`tel:${BUSINESS_PHONE}`}>
-                <span className="footer-contact-icon">
-                  <Icon name="phone" />
-                </span>
-                {DISPLAY_PHONE}
-              </a>
-            </li>
-            <li>
-              <a href={WHATSAPP_URL} target="_blank" rel="noopener noreferrer">
-                <span className="footer-contact-icon">
-                  <Icon name="whatsapp" />
-                </span>
-                Chat on WhatsApp
-              </a>
-            </li>
+            {footerContacts.map(([icon, href, label]) => (
+              <li key={href}>
+                <a
+                  href={href}
+                  {...(href === WHATSAPP_URL && { target: "_blank", rel: "noopener noreferrer" })}
+                >
+                  <Icon name={icon} />
+                  <span>{label}</span>
+                </a>
+              </li>
+            ))}
           </ul>
         </div>
       </div>
       <div className="footer-info">
-        <span className="footer-copyright" suppressHydrationWarning>
-          © {new Date().getFullYear()} ClaireTech.uk
-        </span>
-        <span className="footer-place">
-          <Icon name="location" />
-          Manchester, UK
-        </span>
-        <AppLink className="footer-legal" to="/privacy">
-          Privacy notice
-        </AppLink>
-        <a className="back-to-top" href="#main">
-          Back to top ↑
-        </a>
+        <div className="footer-meta">
+          <span className="footer-copyright" suppressHydrationWarning>
+            © {new Date().getFullYear()} ClaireTech.uk
+          </span>
+          <span>Manchester, UK</span>
+        </div>
+        <div className="footer-utilities">
+          <AppLink to="/privacy">Privacy notice</AppLink>
+          <a className="back-to-top" href="#main">
+            Back to top <span aria-hidden="true">↑</span>
+          </a>
+        </div>
       </div>
     </div>
   </footer>

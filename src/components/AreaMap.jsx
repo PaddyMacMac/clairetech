@@ -1,211 +1,211 @@
 import { useState } from "react";
+import boundariesByView from "../data/areaBoundaries.json";
 import { greaterManchesterBoroughs, navigation, northernRegions } from "../data/siteContent.jsx";
 import { AppLink } from "../routing/Router.jsx";
 import { Icon } from "./Icon.jsx";
-
-// Where each place sits on the square map, as a percentage across and down.
-// Manchester is the hub at the centre; the boroughs ring it roughly as they
-// sit on the ground, then the regions and the rest of the UK.
-const boroughSpots = {
-  Manchester: [50, 50],
-  Salford: [43, 45],
-  Trafford: [42, 57],
-  Stockport: [52, 64],
-  Tameside: [62, 56],
-  Oldham: [61, 44],
-  Rochdale: [62, 35],
-  Bury: [52, 33],
-  Bolton: [43, 34],
-  Wigan: [35, 41],
-};
-
-const regionSpots = [
-  [21, 32],
-  [79, 38],
-  [64, 14],
-];
-
-const ukSpot = [50, 89];
-const HUB = [50, 50];
-
-const ONLINE = "Online, with the same prices and a written scope.";
-
-const boroughs = greaterManchesterBoroughs.map((name) => ({
-  id: name,
-  name,
-  group: "gm",
-  spot: boroughSpots[name],
-  kind: "Greater Manchester",
-  text:
-    name === "Manchester"
-      ? "Our home base. We meet in person by arrangement, or online if you prefer."
-      : `We work with organisations in ${name}, in person by arrangement or online if you prefer.`,
-}));
-
-const regions = northernRegions.map(([name, places], index) => ({
-  id: name,
-  name,
-  group: "north",
-  spot: regionSpots[index],
-  kind: "The North of England",
-  text: `${places}. ${
-    name === "North East England"
-      ? "Online, with in-person workshops by arrangement."
-      : "Online, with the same prices and a written scope."
-  }`,
-}));
-
-const restOfUk = {
-  id: "uk",
-  name: "The rest of the UK",
-  group: "uk",
-  spot: ukSpot,
-  kind: "Online",
-  text: ONLINE,
-};
-
-const allPlaces = [...boroughs, ...regions, restOfUk];
-
-// How we meet people in each place, taken from the "how we work" copy.
-const inPerson = (place) =>
-  place.group === "gm" || place.id === "North East England" ? "By arrangement" : "Online only";
-
-// The three views of the map: how far it zooms and which place it starts on.
-const views = [
-  { id: "gm", label: "Greater Manchester", start: "Manchester", icon: "location" },
-  { id: "north", label: "The North", start: regions[0].id, icon: "compass" },
-  { id: "uk", label: "UK online", start: "uk", icon: "web" },
-];
+import { toneAt } from "./SiteComponents.jsx";
 
 const services = navigation.slice(0, 3);
+const onlineCopy = "Online, with the same prices and a written scope.";
+const views = [
+  {
+    id: "gm",
+    label: "Greater Manchester",
+    icon: "location",
+    listLabel: "Greater Manchester boroughs we serve",
+    places: greaterManchesterBoroughs.map((name) => ({
+      name,
+      kind: "Greater Manchester",
+      inPerson: true,
+      text:
+        name === "Manchester"
+          ? "Our home base. We can meet in person by arrangement, or online if you prefer."
+          : `We work with organisations in ${name}, online or in person by arrangement.`,
+    })),
+  },
+  {
+    id: "north",
+    label: "The North",
+    icon: "compass",
+    listLabel: "Regions we serve",
+    places: northernRegions.map(([name, locations]) => {
+      const inPerson = name === "North East England";
+      return {
+        name,
+        kind: "North of England",
+        inPerson,
+        text: `${locations}. ${inPerson ? "Online, with in-person workshops by arrangement." : onlineCopy}`,
+      };
+    }),
+  },
+  {
+    id: "uk",
+    label: "UK online",
+    icon: "web",
+    places: [{ name: "The rest of the UK", kind: "UK-wide", text: onlineCopy }],
+  },
+];
 
-const lineTo = ([x, y]) => `M${HUB[0]} ${HUB[1]} L${x} ${y}`;
-// Regions curve away from the hub, like routes across the network.
-const curveTo = ([x, y]) => {
-  const midX = (HUB[0] + x) / 2;
-  const midY = (HUB[1] + y) / 2;
-  return `M${HUB[0]} ${HUB[1]} Q${midX + (y - HUB[1]) * 0.18} ${midY - (x - HUB[0]) * 0.18} ${x} ${y}`;
+const mapWidth = 640;
+const mapHeight = 400;
+const labelsBelow = ["Manchester", "Trafford", "Yorkshire and the Humber"];
+
+// Simplified ONS district and region boundaries and Natural Earth country outlines
+// are projected to a shared canvas size. The positions use the same projection.
+const MapDrawing = ({ selected, boundaries, pins, labels }) => {
+  const [hubX, hubY] = pins.Manchester;
+  return (
+    <svg
+      className="areamap-drawing"
+      viewBox={`0 0 ${mapWidth} ${mapHeight}`}
+      aria-hidden={!labels || undefined}
+      role={labels ? "img" : undefined}
+      aria-label={
+        labels
+          ? "UK online coverage across England, Scotland, Wales and Northern Ireland"
+          : undefined
+      }
+    >
+      {!labels && (
+        <metadata>
+          Source: Office for National Statistics licensed under the Open Government Licence v3.0
+          (https://www.nationalarchives.gov.uk/doc/open-government-licence/version/3/). Contains OS
+          data © Crown copyright and database right 2024.
+        </metadata>
+      )}
+      {Object.entries(boundaries).map(([name, shape]) => (
+        <path
+          key={name}
+          className="areamap-boundary"
+          data-highlight={name === selected || (labels && name !== "Ireland")}
+          d={shape}
+        />
+      ))}
+      <g className="areamap-connections">
+        {Object.entries(pins).map(([name, [x, y]]) =>
+          name === "Manchester" ? null : (
+            <path key={name} d={`M${hubX} ${hubY} Q${hubX} ${y} ${x} ${y}`} />
+          ),
+        )}
+      </g>
+      {Object.entries(pins).map(([name, [x, y]]) => (
+        <circle
+          key={name}
+          className="areamap-point"
+          data-highlight={name === selected || name === "Manchester"}
+          cx={x}
+          cy={y}
+          r={4}
+        />
+      ))}
+      {labels && (
+        <g className="areamap-country-labels">
+          {Object.entries(labels).map(([name, [x, y, labelX, labelY]]) => {
+            const right = labelX > x;
+            return (
+              <g key={name}>
+                <path d={`M${x} ${y} L${labelX + (right ? -6 : 6)} ${labelY}`} />
+                <text x={labelX} y={labelY + 4} textAnchor={right ? "start" : "end"}>
+                  {name}
+                </text>
+              </g>
+            );
+          })}
+          <text className="areamap-hub-label" x={hubX + 12} y={hubY + 4}>
+            Manchester
+          </text>
+        </g>
+      )}
+      <g className="areamap-compass" transform={`translate(${mapWidth - 32} 32)`}>
+        <text y="-6" textAnchor="middle">
+          N
+        </text>
+        <path d="M0 0 4 10 0 8 -4 10Z" />
+      </g>
+    </svg>
+  );
 };
 
-const Node = ({ place, selected, onSelect }) => (
-  <li
-    className="areamap-node"
-    data-group={place.group}
-    data-hub={place.id === "Manchester" ? "" : undefined}
-    style={{ "--x": place.spot[0], "--y": place.spot[1] }}
-  >
-    <button
-      type="button"
-      className="areamap-button"
-      aria-pressed={selected === place.id}
-      data-side={place.group === "gm" ? (place.spot[0] < 50 ? "left" : "right") : "top"}
-      onClick={() => onSelect(place.id)}
-    >
-      <span className="areamap-dot" aria-hidden="true" />
-      <span className="areamap-label">{place.name}</span>
-    </button>
-  </li>
-);
-
-// A glowing network map of where ClaireTech works. Pick a view or a place and
-// the map zooms in, while the panel beside it says what that area means.
 export const AreaMap = () => {
-  const [selected, setSelected] = useState("Manchester");
-  const place = allPlaces.find(({ id }) => id === selected);
-  const view = place.group;
-  const nearby = allPlaces.filter((other) => other.group === view && other.id !== selected);
+  const [selection, setSelection] = useState({ view: 0, place: 0 });
+  const { id, places, listLabel } = views[selection.view];
+  const place = places[selection.place];
+  const { boundaries, pins, labels } = boundariesByView[id];
 
   return (
-    <div className="areamap" data-view={view}>
+    <div className="areamap">
       <div className="areamap-toolbar" role="group" aria-label="Choose an area to explore">
-        {views.map(({ id, label, start, icon }) => (
+        {views.map(({ id: viewId, label, icon }, index) => (
           <button
+            key={viewId}
             type="button"
-            key={id}
-            className="areamap-tab"
-            aria-pressed={view === id}
-            onClick={() => setSelected(start)}
+            className="tone"
+            data-tone={toneAt(index)}
+            aria-controls="area-coverage"
+            aria-pressed={selection.view === index}
+            onClick={() => setSelection({ view: index, place: 0 })}
           >
             <Icon name={icon} />
-            <span>{label}</span>
+            {label}
           </button>
         ))}
       </div>
 
-      <div className="areamap-layout">
+      <div className="areamap-layout tone" id="area-coverage" data-tone={toneAt(selection.view)}>
         <div className="areamap-frame">
-          <p className="areamap-hud">
-            <span className="areamap-hud-dot" aria-hidden="true" />
-            Coverage map
-          </p>
           <div className="areamap-stage">
-            <div className="areamap-radar" aria-hidden="true" />
-            <span className="areamap-ring areamap-ring-gm" aria-hidden="true" />
-            <span className="areamap-ring areamap-ring-north" aria-hidden="true" />
-            <span className="areamap-ring areamap-ring-uk" aria-hidden="true" />
-            <svg className="areamap-lines" viewBox="0 0 100 100" aria-hidden="true">
-              <g className="areamap-lines-gm">
-                {boroughs.slice(1).map(({ id, spot }) => (
-                  <path key={id} d={lineTo(spot)} />
-                ))}
-              </g>
-              <g className="areamap-lines-north">
-                {regions.map(({ id, spot }) => (
-                  <path key={id} d={curveTo(spot)} />
-                ))}
-                <path d={curveTo(ukSpot)} />
-              </g>
-            </svg>
-            <ul className="areamap-nodes" aria-label="Greater Manchester boroughs we serve">
-              {boroughs.map((borough) => (
-                <Node key={borough.id} place={borough} selected={selected} onSelect={setSelected} />
-              ))}
-            </ul>
-            <ul className="areamap-nodes" aria-label="Regions we serve">
-              {[...regions, restOfUk].map((region) => (
-                <Node key={region.id} place={region} selected={selected} onSelect={setSelected} />
-              ))}
-            </ul>
+            <MapDrawing selected={place.name} boundaries={boundaries} pins={pins} labels={labels} />
+            {listLabel && (
+              <ul className="areamap-places" aria-label={listLabel}>
+                {places.map(({ name }, index) => {
+                  const [x, y] = pins[name];
+                  return (
+                    <li
+                      key={name}
+                      style={{
+                        "--map-x": `${(x / mapWidth) * 100}%`,
+                        "--map-y": `${(y / mapHeight) * 100}%`,
+                      }}
+                    >
+                      <button
+                        type="button"
+                        data-label-below={labelsBelow.includes(name) || undefined}
+                        aria-pressed={selection.place === index}
+                        onClick={() => setSelection({ view: selection.view, place: index })}
+                      >
+                        <span>{name}</span>
+                      </button>
+                    </li>
+                  );
+                })}
+              </ul>
+            )}
           </div>
         </div>
 
-        <div className="areamap-panel" aria-live="polite">
-          <p className="areamap-kind">{place.kind}</p>
-          <h3>{place.name}</h3>
-          <p className="areamap-text">{place.text}</p>
-          <dl className="areamap-meet">
-            <div>
-              <dt>
-                <Icon name="videoCall" />
-                Online
-              </dt>
-              <dd>Available</dd>
-            </div>
-            <div>
-              <dt>
-                <Icon name="people" />
-                In person
-              </dt>
-              <dd>{inPerson(place)}</dd>
-            </div>
-          </dl>
-          {nearby.length > 0 && (
-            <>
-              <p className="areamap-services-label">
-                {view === "gm" ? "Other boroughs" : "Other regions"}
-              </p>
-              <ul className="areamap-nearby" aria-label="Other places in this area">
-                {nearby.map(({ id, name }) => (
-                  <li key={id}>
-                    <button type="button" onClick={() => setSelected(id)}>
-                      {name}
-                    </button>
-                  </li>
-                ))}
-              </ul>
-            </>
-          )}
-          <p className="areamap-services-label areamap-services-heading">Help available here</p>
+        <div className="areamap-panel">
+          <div aria-live="polite">
+            <p className="areamap-kind">{place.kind}</p>
+            <h3>{place.name}</h3>
+            <p className="areamap-text">{place.text}</p>
+            <dl className="areamap-meet">
+              <div>
+                <dt>
+                  <Icon name="videoCall" />
+                  Online
+                </dt>
+                <dd>Available</dd>
+              </div>
+              <div>
+                <dt>
+                  <Icon name="people" />
+                  In person
+                </dt>
+                <dd>{place.inPerson ? "By arrangement" : "Online only"}</dd>
+              </div>
+            </dl>
+          </div>
+          <h4>Help available here</h4>
           <ul className="areamap-services" id="local-services">
             {services.map(([to, label, icon]) => (
               <li key={to}>
