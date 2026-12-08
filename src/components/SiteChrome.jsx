@@ -1,10 +1,11 @@
 import { useEffect, useRef, useState } from "react";
-import { AppLink, useRouter } from "../routing/Router.jsx";
+import { AppLink, pathWithoutHash, useRouter } from "../routing/Router.jsx";
 import {
   BUSINESS_EMAIL,
   BUSINESS_PHONE,
   DISPLAY_PHONE,
-  navigation,
+  otherNavigation,
+  serviceNavigation,
   WHATSAPP_URL,
 } from "../data/siteContent.jsx";
 import { Icon } from "./Icon.jsx";
@@ -74,7 +75,7 @@ export const Header = () => {
     return () => window.removeEventListener("keydown", closeOnEscape);
   }, [open]);
 
-  const servicesActive = navigation.slice(0, 3).some(([to]) => to === path.split("#")[0]);
+  const servicesActive = serviceNavigation.some(([to]) => to === pathWithoutHash(path));
 
   return (
     <header className="header">
@@ -132,7 +133,7 @@ export const Header = () => {
                 <Icon name="services" /> Services
               </summary>
               <div className="services-menu-links">
-                {navigation.slice(0, 3).map(([to, label, icon]) => (
+                {serviceNavigation.map(([to, label, icon]) => (
                   <AppLink className="nav-link" key={to} to={to} trackCurrent onClick={closeMenu}>
                     <Icon name={icon} />
                     {label}
@@ -140,7 +141,7 @@ export const Header = () => {
                 ))}
               </div>
             </details>
-            {navigation.slice(3).map(([to, label, icon]) => (
+            {otherNavigation.map(([to, label, icon]) => (
               <AppLink
                 className="nav-link"
                 key={to}
@@ -170,14 +171,15 @@ export const Header = () => {
 
 // The services, then the rest of the site, in footer columns.
 const footerColumns = [
-  ["Services", [...navigation.slice(0, 3), ["/ai-consultancy-cost", "AI consultancy cost"]]],
+  ["Services", [...serviceNavigation, ["/ai-consultancy-cost", "AI consultancy cost"]]],
   [
     "Company",
     [
       // The footer spells out what the Areas page is.
-      ...navigation
-        .slice(3)
-        .map(([to, label]) => [to, to === "/manchester" ? "Areas we serve" : label]),
+      ...otherNavigation.map(([to, label]) => [
+        to,
+        to === "/manchester" ? "Areas we serve" : label,
+      ]),
       ["/contact", "Contact"],
     ],
   ],

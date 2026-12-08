@@ -26,6 +26,8 @@ const RouterContext = createContext({
 
 export const useRouter = () => useContext(RouterContext);
 
+export const pathWithoutHash = (path) => path.split("#")[0];
+
 const scrollToPageTop = () => window.scrollTo(0, 0);
 
 const scrollToHashTarget = (hash) => {
@@ -128,7 +130,7 @@ export const RouterProvider = ({ children, initialPath }) => {
         setHash(location.hash.slice(1));
       }
 
-      setPath(nextPath.split("#")[0]);
+      setPath(pathWithoutHash(nextPath));
       if (targetId) window.requestAnimationFrame(() => scrollToHashTarget(targetId));
       else scrollToPageTop();
     },
@@ -169,7 +171,9 @@ export const AppLink = ({
     <a
       href={navigationMode === "history" ? to : `#${to}`}
       className={className}
-      aria-current={trackCurrent && path.split("#")[0] === to.split("#")[0] ? "page" : undefined}
+      aria-current={
+        trackCurrent && pathWithoutHash(path) === pathWithoutHash(to) ? "page" : undefined
+      }
       onClick={handleClick}
       {...linkProps}
     >

@@ -1,5 +1,5 @@
 import { navigation } from "../data/siteContent.jsx";
-import { AppLink, useRouter } from "../routing/Router.jsx";
+import { AppLink, pathWithoutHash, useRouter } from "../routing/Router.jsx";
 import { Icon } from "./Icon.jsx";
 
 // Soft card colours, applied by position so every card group looks alike.
@@ -20,7 +20,7 @@ const getButtonIcon = (destination) => {
   if (destination.startsWith("mailto:")) return "mail";
   if (destination.startsWith("tel:")) return "phone";
   if (/^https?:/.test(destination)) return "external";
-  return routeIcons[destination.split("#")[0]] ?? "forward";
+  return routeIcons[pathWithoutHash(destination)] ?? "forward";
 };
 
 // A link styled as a button. "primary" is the glossy green style for the one
@@ -130,7 +130,7 @@ export const HeroScene = ({ scene, image }) => (
 // something more useful than a picture there.
 export const PageHero = ({ title, accent, text, image, aside, icon: heroIcon, className }) => {
   const { path } = useRouter();
-  const pagePath = path.split("#")[0];
+  const pagePath = pathWithoutHash(path);
   const scene = pageScenes[pagePath];
   const icon =
     heroIcon ??

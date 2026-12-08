@@ -63,7 +63,8 @@ const enquiryServices = {
 const ContactPage = () => {
   const { path, hash, isPhone, navigationKey } = useRouter();
   const nameField = useRef(null);
-  const enquiryTarget = path.split("#")[0] === "/contact" ? (path.split("#")[1] ?? hash) : "";
+  const [pagePath, pathHash] = path.split("#");
+  const enquiryTarget = pagePath === "/contact" ? (pathHash ?? hash) : "";
   const selectedEnquiry = Object.hasOwn(enquiryServices, enquiryTarget)
     ? enquiryServices[enquiryTarget]
     : null;
