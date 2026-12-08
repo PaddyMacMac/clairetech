@@ -15,20 +15,18 @@ describe("Phone pages", () => {
   });
 
   it.each([
-    ["/ai-consultancy", "services"],
-    ["/applications", "packages"],
-    ["/websites", "home"],
-    ["/examples", "examples"],
-    ["/about", "about"],
-    ["/faqs", "faqs"],
-    ["/contact", "contact"],
-    ["/privacy", "privacy"],
-  ])("includes the %s hero illustration on phones", (path, scene) => {
+    ["/ai-consultancy", "/assets/img/heroes/about.webp"],
+    ["/ai-consultancy-cost", "/assets/img/heroes/packages.webp"],
+    ["/applications", "/assets/img/heroes/packages.webp"],
+    ["/websites", "/assets/img/heroes/home.webp"],
+    ["/examples", "/assets/img/heroes/examples.webp"],
+    ["/about", "/assets/img/heroes/about.webp"],
+    ["/faqs", "/assets/img/heroes/faqs.webp"],
+    ["/contact", "/assets/img/heroes/contact.webp"],
+    ["/privacy", "/assets/img/heroes/privacy.webp"],
+  ])("includes the %s hero illustration on phones", (path, image) => {
     mountPhone(path);
-    expect(document.querySelector(".page-hero .hero-scene img")).toHaveAttribute(
-      "src",
-      `/assets/img/heroes/${scene}.webp`,
-    );
+    expect(document.querySelector(".page-hero .hero-scene img")).toHaveAttribute("src", image);
   });
 
   it("shows every card group in full, without toggles", () => {

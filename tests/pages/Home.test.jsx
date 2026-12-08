@@ -99,7 +99,7 @@ describe("Home page", () => {
       within(demo).getByRole("list", { name: "Details pulled from the enquiry" }),
     ).toBeInTheDocument();
     expect(within(demo).getByText("Waiting for your team to approve")).toBeInTheDocument();
-    expect(within(demo).getByText(/Illustrative example with sample data/)).toBeInTheDocument();
+    expect(within(demo).queryByText(/Illustrative example with sample data/)).toBeNull();
     expect(demo.querySelector("img")).not.toBeInTheDocument();
     expect(screen.queryByText("Support portal demo")).not.toBeInTheDocument();
     expect(screen.queryByRole("heading", { name: "Example workflow" })).toBeNull();

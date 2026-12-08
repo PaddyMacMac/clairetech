@@ -1153,12 +1153,6 @@ details:not([open]) > summary.panel-head {
   font-weight: 600;
 }
 
-.enquiry-demo figcaption {
-  margin-top: 14px;
-  font-size: 0.8125rem;
-  color: var(--muted);
-}
-
 @media (min-width: 992px) {
   .demo-layout {
     grid-template-columns: 1fr 1.15fr;

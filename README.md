@@ -128,8 +128,8 @@ wrapped list when the visitor prefers reduced motion.
 kind of organisation closest to theirs (trades, charity, membership body) and
 follows one sample enquiry through the animated circuit. The scenarios and the
 three benefit lines are in `src/data/enquiryDemo.jsx`; add a scenario there and
-a new tab appears. It is sample data and the caption says so. Do not present it
-as a client result.
+a new tab appears. The scenario content is illustrative sample data, not a
+client result.
 
 ### Styles
 
@@ -205,6 +205,8 @@ Production asset filenames include content hashes to prevent stale JS/CSS caches
 -c:v libx264 -crf 33 -movflags +faststart`) and bump the `?v=` number in
   `CloudField.jsx` so browsers fetch the new file.
 - The home page preloads its hero picture (`LCP_IMAGES` in `src/data/seo.jsx`).
+- AI & Automation and Our Prices use local hero images that match the site’s
+  existing visual style.
 - Every page preloads the two font files the first screen needs. The prerender
   finds them by name in `dist/assets` and stops the build if it cannot find
   exactly two, so update the pattern in `scripts/prerender.mjs` if the fonts
@@ -238,7 +240,7 @@ To add or replace a screenshot, take it at 1280 pixels wide, prepare it with
 save it under a new name in `public/assets/img/`. Leave out photos of people.
 
 The home page "See it working" panel is an illustrative example with sample
-data and says so. Do not describe it as a client result. Add
+data. Do not describe it as a client result. Add
 client names, testimonials, developer details, registration numbers and measured
 outcomes only once the details are verified and approved for publication.
 
