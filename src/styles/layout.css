@@ -401,6 +401,22 @@
   }
 }
 
+/* Nine links need a little less room each on the narrowest desktop screens. */
+@media (min-width: 1100px) and (max-width: 1199.98px) {
+  .navlinks-list {
+    gap: 2px;
+  }
+
+  .nav-link {
+    padding-inline: 9px;
+  }
+
+  .nav-link.nav-link-cta {
+    margin-left: 2px;
+    padding-inline: 12px;
+  }
+}
+
 /* ---- Heroes ---- */
 .hero-heading-intro {
   display: flex;
@@ -618,10 +634,59 @@
 
 /* ---- Footer ---- */
 .site-footer {
-  padding-block: clamp(40px, 5vw, 60px) 24px;
+  position: relative;
+  padding-block: clamp(36px, 5vw, 56px) 24px;
   background: var(--night-background);
   color: #cfe6ea;
   font-size: 0.9375rem;
+}
+
+/* A thin teal-to-green line along the top edge. */
+.site-footer::before {
+  content: "";
+  position: absolute;
+  inset: 0 0 auto;
+  height: 3px;
+  background: linear-gradient(90deg, #16818c, #4fd1b0 50%, #16818c);
+}
+
+/* Three promises in a row, above the links. */
+.footer-assurances {
+  display: grid;
+  gap: 10px;
+  margin-bottom: clamp(32px, 4vw, 44px);
+  padding-bottom: clamp(28px, 3.5vw, 36px);
+  border-bottom: 1px solid rgb(255 255 255 / 10%);
+}
+
+.footer-assurances li {
+  display: flex;
+  align-items: center;
+  gap: 12px;
+  padding: 12px 16px;
+  border: 1px solid rgb(255 255 255 / 10%);
+  border-radius: 14px;
+  background: rgb(255 255 255 / 4%);
+  color: #eaf8fa;
+  font-weight: 600;
+}
+
+.footer-assurance-icon,
+.footer-contact-icon {
+  display: inline-grid;
+  flex: none;
+  place-items: center;
+  width: 36px;
+  height: 36px;
+  border-radius: 10px;
+  background: rgb(143 211 220 / 14%);
+  color: #8fd3dc;
+}
+
+.footer-contact-icon {
+  width: 32px;
+  height: 32px;
+  border-radius: 9px;
 }
 
 /* Phones: the two link lists sit side by side between the brand and the contact details. */
@@ -654,17 +719,30 @@
 }
 
 .footer-caption {
-  margin-top: 14px;
+  margin-top: 16px;
+  max-width: 36ch;
   color: #eaf8fa;
+  font-size: 1rem;
+  font-weight: 500;
 }
 
 .footer-regions {
-  margin-top: 4px;
+  display: flex;
+  align-items: flex-start;
+  gap: 8px;
+  max-width: 34ch;
+  margin-top: 10px;
   color: #b4d3d9;
 }
 
+.footer-regions .icon {
+  flex: none;
+  margin-top: 0.2em;
+  color: #8fd3dc;
+}
+
 .footer-links h2 {
-  margin-bottom: 12px;
+  margin-bottom: 18px;
   font-family: var(--font-body, system-ui), sans-serif;
   font-size: 0.75rem;
   font-weight: 700;
@@ -673,23 +751,41 @@
   color: #8fd3dc;
 }
 
+/* A short bar under each heading. */
+.footer-links h2::after {
+  content: "";
+  display: block;
+  width: 24px;
+  height: 2px;
+  margin-top: 10px;
+  border-radius: 2px;
+  background: #4fd1b0;
+}
+
 .footer-links ul {
   display: grid;
-  gap: 8px;
+  gap: 10px;
 }
 
 .footer-links a {
   display: inline-flex;
   align-items: center;
   gap: 10px;
-  color: #eaf8fa;
+  color: #d9eef1;
   overflow-wrap: anywhere;
+  transition: color 0.2s;
 }
 
 .footer-links a:is(:hover, :focus-visible) {
   color: #fff;
   text-decoration: underline;
-  text-underline-offset: 3px;
+  text-underline-offset: 4px;
+  text-decoration-color: #4fd1b0;
+}
+
+.footer-links a:is(:hover, :focus-visible) .footer-contact-icon {
+  background: rgb(79 209 176 / 22%);
+  color: #fff;
 }
 
 .footer-links .icon {
@@ -700,16 +796,20 @@
   display: flex;
   flex-wrap: wrap;
   align-items: center;
-  gap: 8px 20px;
-  margin-top: 36px;
-  padding-top: 18px;
-  border-top: 1px solid rgb(255 255 255 / 12%);
+  gap: 8px 24px;
+  margin-top: clamp(32px, 4vw, 44px);
+  padding-top: 20px;
+  border-top: 1px solid rgb(255 255 255 / 10%);
   font-size: 0.875rem;
   color: #b4d3d9;
 }
 
 .footer-info a {
   color: #eaf8fa;
+}
+
+.footer-info a:is(:hover, :focus-visible) {
+  color: #fff;
   text-decoration: underline;
   text-underline-offset: 3px;
 }
@@ -719,11 +819,37 @@
   color: #fff;
 }
 
+.footer-place {
+  display: inline-flex;
+  align-items: center;
+  gap: 7px;
+}
+
+.footer-place .icon {
+  color: #8fd3dc;
+}
+
 .back-to-top {
   margin-left: auto;
+  padding: 6px 14px;
+  border: 1px solid rgb(255 255 255 / 18%);
+  border-radius: 999px;
+  transition:
+    background-color 0.2s,
+    border-color 0.2s;
+}
+
+.footer-info a.back-to-top:is(:hover, :focus-visible) {
+  border-color: rgb(255 255 255 / 40%);
+  background: rgb(255 255 255 / 8%);
+  text-decoration: none;
 }
 
 @media (min-width: 640px) {
+  .footer-assurances {
+    grid-template-columns: repeat(3, minmax(0, 1fr));
+  }
+
   .footer-grid {
     grid-template-columns: repeat(3, minmax(0, 1fr));
   }

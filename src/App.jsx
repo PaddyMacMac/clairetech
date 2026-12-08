@@ -37,6 +37,7 @@ const redirects = {
   "/packages": "/websites",
   "/work": "/examples",
   "/solutions": "/applications",
+  "/areas": "/manchester",
 };
 
 const App = () => {

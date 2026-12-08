@@ -171,12 +171,38 @@ export const Header = () => {
 // The services, then the rest of the site, in footer columns.
 const footerColumns = [
   ["Services", [...navigation.slice(0, 3), ["/ai-consultancy-cost", "AI consultancy cost"]]],
-  ["Company", [...navigation.slice(3), ["/manchester", "Areas we serve"], ["/contact", "Contact"]]],
+  [
+    "Company",
+    [
+      // The footer spells out what the Areas page is.
+      ...navigation
+        .slice(3)
+        .map(([to, label]) => [to, to === "/manchester" ? "Areas we serve" : label]),
+      ["/contact", "Contact"],
+    ],
+  ],
+];
+
+// What a customer can rely on, each point taken from the offers on the site.
+const footerAssurances = [
+  ["validate", "Fixed-price options"],
+  ["documents", "Scope and price agreed in writing"],
+  ["cloud", "Hosting, backups and support plans"],
 ];
 
 export const Footer = () => (
   <footer className="site-footer" aria-label="Site footer">
     <div className="container">
+      <ul className="footer-assurances" aria-label="How we work">
+        {footerAssurances.map(([icon, label]) => (
+          <li key={label}>
+            <span className="footer-assurance-icon">
+              <Icon name={icon} />
+            </span>
+            {label}
+          </li>
+        ))}
+      </ul>
       <div className="footer-grid">
         <div className="footer-brand">
           <span className="footer-logo">
@@ -185,6 +211,7 @@ export const Footer = () => (
           </span>
           <p className="footer-caption">AI &amp; Automation, Custom Software &amp; Websites.</p>
           <p className="footer-regions">
+            <Icon name="location" />
             Serving Greater Manchester, the North and the whole of the UK.
           </p>
         </div>
@@ -205,19 +232,25 @@ export const Footer = () => (
           <ul>
             <li>
               <a href={`mailto:${BUSINESS_EMAIL}`}>
-                <Icon name="mail" />
+                <span className="footer-contact-icon">
+                  <Icon name="mail" />
+                </span>
                 {BUSINESS_EMAIL}
               </a>
             </li>
             <li>
               <a href={`tel:${BUSINESS_PHONE}`}>
-                <Icon name="phone" />
+                <span className="footer-contact-icon">
+                  <Icon name="phone" />
+                </span>
                 {DISPLAY_PHONE}
               </a>
             </li>
             <li>
               <a href={WHATSAPP_URL} target="_blank" rel="noopener noreferrer">
-                <Icon name="whatsapp" />
+                <span className="footer-contact-icon">
+                  <Icon name="whatsapp" />
+                </span>
                 Chat on WhatsApp
               </a>
             </li>
@@ -228,8 +261,13 @@ export const Footer = () => (
         <span className="footer-copyright" suppressHydrationWarning>
           © {new Date().getFullYear()} ClaireTech.uk
         </span>
-        <span>Manchester, UK</span>
-        <AppLink to="/privacy">Privacy notice</AppLink>
+        <span className="footer-place">
+          <Icon name="location" />
+          Manchester, UK
+        </span>
+        <AppLink className="footer-legal" to="/privacy">
+          Privacy notice
+        </AppLink>
         <a className="back-to-top" href="#main">
           Back to top ↑
         </a>

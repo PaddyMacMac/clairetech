@@ -17,6 +17,7 @@ $redirects = [
     "/packages" => "/websites",
     "/work" => "/examples",
     "/solutions" => "/applications",
+    "/areas" => "/manchester",
     "/index.html" => "/",
 ];
 

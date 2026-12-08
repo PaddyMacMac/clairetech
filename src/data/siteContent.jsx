@@ -45,6 +45,7 @@ export const navigation = [
   ["/examples", "Our Work", "briefcase"],
   ["/about", "About", "about"],
   ["/faqs", "FAQs", "help"],
+  ["/manchester", "Areas", "location"],
 ];
 
 export const offerings = [

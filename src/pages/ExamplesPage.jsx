@@ -43,7 +43,7 @@ const softwareDemos = [
   { ...claireBet, url: claireBet.demo, action: "Open ClaireBet" },
   { ...supportPortal, url: supportPortal.demo, action: "Open portal" },
   { ...swapiProject, url: swapiProject.demo, action: "Open SWAPI" },
-];
+].map((demo) => ({ ...demo, badge: "Interactive demo" }));
 
 // The address shown in a card's browser bar: the link without its scheme or
 // trailing slash.
@@ -51,11 +51,13 @@ const addressOf = (url) => url.replace(/^https?:\/\//, "").replace(/\/$/, "");
 
 // One project: its screenshot in a browser window on a coloured stage, what it
 // is and a link to try it. The window's bar is decoration, so it is hidden from
-// screen readers; the screenshot keeps its description.
+// screen readers; the screenshot keeps its description. The badge says whether
+// the card is a working demo or a website we built.
 const ExampleCard = ({
   id,
   title,
   kind,
+  badge,
   tone = "blue",
   url,
   description,
@@ -68,6 +70,7 @@ const ExampleCard = ({
 }) => (
   <article id={id} className="card example-card" data-tone={tone}>
     <div className="example-stage">
+      {badge && <span className="example-badge">{badge}</span>}
       <div className="browser-window">
         <div className="browser-bar" aria-hidden="true">
           <span className="browser-dots">
@@ -96,14 +99,19 @@ const ExampleCard = ({
       <h3>{title}</h3>
       <p className="example-description">{description}</p>
       {steps && (
-        <ul className="example-walkthrough" aria-label="What to try in the demo">
-          {steps.map((step) => (
-            <li key={step}>
-              <Icon name="checkCircle" />
-              {step}
-            </li>
-          ))}
-        </ul>
+        <div className="example-walkthrough-panel">
+          <p className="example-walkthrough-label" aria-hidden="true">
+            What to try
+          </p>
+          <ul className="example-walkthrough" aria-label="What to try in the demo">
+            {steps.map((step) => (
+              <li key={step}>
+                <Icon name="checkCircle" />
+                {step}
+              </li>
+            ))}
+          </ul>
+        </div>
       )}
       <div className="card-action">
         <Button href={url}>{action ?? `Visit ${title}`}</Button>
@@ -191,7 +199,7 @@ const ExamplesPage = () => (
         />
         <div className="example-grid">
           {exampleWebsites.map((site) => (
-            <ExampleCard key={site.url} {...site} />
+            <ExampleCard key={site.url} badge="Website" {...site} />
           ))}
         </div>
       </div>

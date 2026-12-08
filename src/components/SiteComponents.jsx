@@ -94,6 +94,7 @@ const pageScenes = {
   "/about": "about",
   "/faqs": "faqs",
   "/privacy": "privacy",
+  "/manchester": "areas",
 };
 
 const otherHeroIcons = {

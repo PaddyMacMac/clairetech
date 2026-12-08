@@ -1,13 +1,6 @@
+import { AreaMap } from "../components/AreaMap.jsx";
 import { Band, InfoGrid } from "../components/CardGroups.jsx";
-import { FeatureCard, FeatureGrid } from "../components/Cards.jsx";
-import { Icon } from "../components/Icon.jsx";
-import { CTA, PageHero, SectionTitle, toneAt } from "../components/SiteComponents.jsx";
-import { greaterManchesterBoroughs, northernRegions, offerings } from "../data/siteContent.jsx";
-
-const regions = [
-  ...northernRegions.map(([region, places]) => ["location", region, places]),
-  ["web", "The rest of the UK", "Online, with the same prices and a written scope."],
-];
+import { CTA, PageHero, SectionTitle } from "../components/SiteComponents.jsx";
 
 const ways = [
   [
@@ -28,70 +21,27 @@ const ways = [
   ["key", "Yours to keep", "You own your custom code, content and data, wherever you are based."],
 ];
 
-// Where ClaireTech is based and the boroughs it serves, beside the heading.
-const AreasCard = () => (
-  <div className="areas-card">
-    <p className="areas-card-title">
-      <Icon name="location" />
-      Based in Manchester
-    </p>
-    <ul className="area-chips" aria-label="Greater Manchester boroughs we serve">
-      {greaterManchesterBoroughs.map((borough) => (
-        <li key={borough}>{borough}</li>
-      ))}
-    </ul>
-    <p className="areas-card-note">
-      And online across the North of England and the rest of the UK.
-    </p>
-  </div>
-);
-
-// The local landing page: who we help where, and how we work with them.
+// The local landing page: where we work, then how we work with people there.
 const AreasPage = () => (
   <>
     <PageHero
       title="AI, software & websites"
       accent="for Greater Manchester & the North"
       text="ClaireTech is a Manchester studio. We help businesses, sole traders, charities and associations across Greater Manchester and the North of England save time with AI and automation, custom software, website design and hosting."
-      aside={<AreasCard />}
     />
 
-    <section className="section" id="local-services">
+    <section className="section" id="areas-we-serve">
       <div className="container">
         <SectionTitle
-          title="Services across"
-          accent="Greater Manchester"
-          text="AI consultancy, custom software, website design and managed hosting for organisations in Manchester, Salford, Trafford, Stockport and every other Greater Manchester borough."
+          title="Explore"
+          accent="where we work"
+          text="Choose an area, or select a place on the map, to see how we work there and which services you can start with."
         />
-        <FeatureGrid>
-          {offerings.map(
-            ({ id, icon, title, price, pricePrefix, period, text, to, cta }, index) => (
-              <FeatureCard
-                key={id}
-                icon={icon}
-                title={title}
-                price={{ amount: price, prefix: pricePrefix, period }}
-                text={text}
-                action={{ to, label: cta }}
-                tone={toneAt(index)}
-              />
-            ),
-          )}
-        </FeatureGrid>
+        <AreaMap />
       </div>
     </section>
 
-    <Band
-      id="north-of-england"
-      alt
-      title="Across the North"
-      accent="of England"
-      text="We work with organisations in the North West, Yorkshire and the Humber and the North East, and online across the rest of the UK."
-    >
-      <InfoGrid items={regions} label="Regions we serve" />
-    </Band>
-
-    <Band id="working-together" title="How we work" accent="wherever you are">
+    <Band id="working-together" alt title="How we work" accent="wherever you are">
       <InfoGrid items={ways} label="How we work with local organisations" />
     </Band>
 

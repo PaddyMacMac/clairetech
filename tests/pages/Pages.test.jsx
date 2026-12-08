@@ -86,7 +86,7 @@ describe("Navigation and footer", () => {
   it("lists the services menu, then the other pages, then Contact", () => {
     mount();
     const nav = screen.getByRole("navigation", { name: "Main navigation" });
-    expect(nav.querySelectorAll("a")).toHaveLength(8);
+    expect(nav.querySelectorAll("a")).toHaveLength(9);
     expect(
       within(nav)
         .getAllByRole("link")
@@ -99,6 +99,7 @@ describe("Navigation and footer", () => {
       "Our Work",
       "About",
       "FAQs",
+      "Areas",
       "Contact",
     ]);
     expect(within(nav).getByRole("link", { name: "Our Work" })).toHaveAttribute(
@@ -576,17 +577,47 @@ describe("Areas we serve", () => {
         .map((link) => link.getAttribute("href")),
     ).toEqual(["/ai-consultancy", "/applications", "/websites"]);
     const regions = within(screen.getByRole("list", { name: "Regions we serve" }));
-    for (const region of [
+    expect(regions.getAllByRole("button").map((button) => button.textContent)).toEqual([
       "North West England",
       "Yorkshire and the Humber",
       "North East England",
       "The rest of the UK",
-    ]) {
-      expect(regions.getByRole("heading", { name: region })).toBeInTheDocument();
-    }
+    ]);
     expect(document.querySelector("main")).toHaveTextContent(
       "in person in Greater Manchester and the North East, by arrangement",
     );
+  });
+
+  it("shows the hero picture used by the other pages and does not repeat the home cards", () => {
+    mount("/manchester");
+    expect(document.querySelector(".page-hero .hero-scene img")).toHaveAttribute(
+      "src",
+      "/assets/img/heroes/areas.webp",
+    );
+    expect(document.querySelector("main .feature-card")).toBeNull();
+  });
+
+  it("zooms the map and updates the panel when a place or view is chosen", () => {
+    mount("/manchester");
+    const map = document.querySelector(".areamap");
+    const panel = map.querySelector(".areamap-panel");
+    expect(map).toHaveAttribute("data-view", "gm");
+    expect(panel).toHaveTextContent("Our home base");
+
+    const nodes = within(
+      screen.getByRole("list", { name: "Greater Manchester boroughs we serve" }),
+    );
+    fireEvent.click(nodes.getByRole("button", { name: "Bolton" }));
+    expect(nodes.getByRole("button", { name: "Bolton" })).toHaveAttribute("aria-pressed", "true");
+    expect(panel.querySelector("h3")).toHaveTextContent("Bolton");
+
+    fireEvent.click(within(map).getByRole("button", { name: "The North" }));
+    expect(map).toHaveAttribute("data-view", "north");
+    expect(panel.querySelector("h3")).toHaveTextContent("North West England");
+
+    fireEvent.click(within(map).getByRole("button", { name: "UK online" }));
+    expect(map).toHaveAttribute("data-view", "uk");
+    expect(panel).toHaveTextContent("same prices and a written scope");
   });
 
   it("is linked from the home page and the footer", () => {
