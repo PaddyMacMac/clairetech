@@ -554,7 +554,7 @@
 
 @media (min-width: 900px) {
   .areamap-layout {
-    grid-template-columns: minmax(0, 1.8fr) minmax(0, 1fr);
+    grid-template-columns: minmax(0, 1.8fr) minmax(380px, 1fr);
   }
 
   .areamap-frame {
@@ -569,6 +569,14 @@
   .areamap-panel {
     border-top: 0;
     border-inline-start: 1px solid var(--tone-border);
+  }
+
+  .areamap-services {
+    flex-wrap: nowrap;
+  }
+
+  .areamap-services a {
+    height: 100%;
   }
 }
 /* ---- Privacy notice ---- */
