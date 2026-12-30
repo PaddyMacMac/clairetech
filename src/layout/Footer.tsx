@@ -19,7 +19,6 @@ const footerColumns = [
         to,
         to === "/manchester" ? "Areas we serve" : label,
       ]),
-      ["/contact", "Contact"],
     ],
   ],
 ] as const;
@@ -75,6 +74,9 @@ export const Footer = () => (
         <div className="footer-links footer-contact">
           <h2>Get in touch</h2>
           <ul>
+            <li>
+              <AppLink to="/contact">Contact</AppLink>
+            </li>
             {footerContacts.map(([icon, href, label]) => (
               <li key={href}>
                 <a
