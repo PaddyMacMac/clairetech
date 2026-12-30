@@ -66,6 +66,13 @@ describe("Stylesheets", () => {
     expect(css).toContain(".managed-plan-heading {\n  text-align: center;\n}");
     expect(css).toContain(".managed-plan-heading .heading-lines {\n  justify-content: center;\n}");
   });
+
+  it("keeps the managed website plan description on one line on wide screens", () => {
+    const css = readFileSync(resolve(directory, "pages.css"), "utf8");
+    expect(css).toMatch(
+      /@media \(min-width: 1200px\)\s*\{\s*\.managed-plan-heading \.section-heading p\s*\{\s*max-width: none;\s*white-space: nowrap;/,
+    );
+  });
 });
 
 it("shares information and approval pill colours in both themes", () => {

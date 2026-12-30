@@ -7,6 +7,13 @@
   justify-content: center;
 }
 
+@media (min-width: 1200px) {
+  .managed-plan-heading .section-heading p {
+    max-width: none;
+    white-space: nowrap;
+  }
+}
+
 .about-introduction .section-title .heading-line {
   display: inline;
 }
