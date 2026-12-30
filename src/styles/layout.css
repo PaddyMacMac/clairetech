@@ -266,6 +266,20 @@
   border-color: transparent;
 }
 
+.nav-link.nav-link-cta {
+  border-color: var(--primary-edge);
+  background: var(--primary-gloss), var(--neon);
+  box-shadow: var(--primary-shadow);
+  color: #fff;
+  text-shadow: 0 1px 1px rgb(4 60 50 / 40%);
+}
+
+.nav-link.nav-link-cta:is(:hover, :active, [aria-current="page"]) {
+  border-color: var(--primary-edge);
+  background: var(--primary-gloss), var(--primary-active-background);
+  color: #fff;
+}
+
 .navlinks {
   display: none;
   flex-basis: 100%;
@@ -359,17 +373,6 @@
   .nav-link.nav-link-cta {
     margin-left: 6px;
     padding-inline: 16px;
-    border-color: var(--primary-edge);
-    background: var(--primary-gloss), var(--neon);
-    box-shadow: var(--primary-shadow);
-    color: #fff;
-    text-shadow: 0 1px 1px rgb(4 60 50 / 40%);
-  }
-
-  .nav-link.nav-link-cta:is(:hover, :active, [aria-current="page"]) {
-    border-color: var(--primary-edge);
-    background: var(--primary-gloss), var(--primary-active-background);
-    color: #fff;
   }
 
   .services-menu-links {
