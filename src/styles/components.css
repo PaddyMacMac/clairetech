@@ -235,6 +235,11 @@
   color: var(--tone-ink, var(--ink-strong));
 }
 
+.price-accent .price-amount,
+.price-accent .price-highlight {
+  color: var(--accent);
+}
+
 .price-amount {
   font-size: 2.25rem;
   line-height: 1.1;

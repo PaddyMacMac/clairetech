@@ -30,26 +30,37 @@ const websiteStandards = [
 const WebsitesPage = () => (
   <>
     <PageHero
+      className="price-accent"
       title="Business websites"
       accent="built around you"
-      text={`Professional, accessible websites for businesses, charities, associations and sole traders in Greater Manchester and across the North. Managed plans with hosting start at ${WEBSITE_PLAN_STARTING_PRICE} a month; self-hosted builds start at ${FIXED_PRICE_WEBSITE_STARTING_PRICE} one-off.`}
+      text={
+        <>
+          Professional, accessible websites for businesses, charities, associations and sole traders
+          in Greater Manchester and across the North. Managed plans with hosting start at{" "}
+          <span className="price-highlight">{WEBSITE_PLAN_STARTING_PRICE}</span> a month;
+          self-hosted builds start at{" "}
+          <span className="price-highlight">{FIXED_PRICE_WEBSITE_STARTING_PRICE}</span> one-off.
+        </>
+      }
     />
 
-    <section className="section" id="plans">
+    <section className="section price-accent" id="plans">
       <div className="container">
         <div id="monthly-plans">
-          <SectionTitle
-            title="Managed"
-            accent="website plans"
-            text="Every plan includes hosting, SSL, backups, a contact form and SEO. Choose the pages, email and support that suit you."
-          />
+          <div className="managed-plan-heading">
+            <SectionTitle
+              title="Managed"
+              accent="website plans"
+              text="Every plan includes hosting, SSL, backups, a contact form and SEO. Choose the pages, email and support that suit you."
+            />
+          </div>
           <div className="mobile-plan-comparison" aria-label="Monthly website plan comparison">
             <h3>Compare monthly plans</h3>
             <ul>
               {websitePlans.map(({ id, title, price, comparison }) => (
                 <li key={id}>
                   <strong>
-                    {title} · {price}/month
+                    {title} · <span className="price-highlight">{price}</span>/month
                   </strong>
                   <span>{comparison}</span>
                 </li>
@@ -65,7 +76,7 @@ const WebsitesPage = () => (
       </div>
     </section>
 
-    <section className="section band-alt" id="fixed-price">
+    <section className="section band-alt price-accent" id="fixed-price">
       <div className="container">
         <SectionTitle
           title="One-off"

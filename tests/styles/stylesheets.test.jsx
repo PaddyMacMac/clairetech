@@ -52,6 +52,20 @@ describe("Stylesheets", () => {
     expect(mobileRules).toContain("background: var(--primary-gloss), var(--neon)");
     expect(desktopRules).not.toContain("background: var(--primary-gloss), var(--neon)");
   });
+
+  it("uses the purple accent for price amounts only within marked pricing sections", () => {
+    const css = readFileSync(resolve(directory, "components.css"), "utf8");
+    const rule = css.match(
+      /\.price-accent \.price-amount,\s*\.price-accent \.price-highlight\s*\{([^}]+)\}/,
+    )?.[1];
+    expect(rule).toContain("color: var(--accent)");
+  });
+
+  it("centers the managed website plan heading and description", () => {
+    const css = readFileSync(resolve(directory, "pages.css"), "utf8");
+    expect(css).toContain(".managed-plan-heading {\n  text-align: center;\n}");
+    expect(css).toContain(".managed-plan-heading .heading-lines {\n  justify-content: center;\n}");
+  });
 });
 
 it("shares information and approval pill colours in both themes", () => {
