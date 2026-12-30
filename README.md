@@ -227,13 +227,13 @@ answers it before adjusting that page's title, description or copy.
 
 ## Examples and business proof
 
-The Our Work page shows the Manchester Air Pollution Tracker, ClaireBet Horse
-Racing, the TSS support portal, the SWAPI Explorer and four websites as project
-cards. Each screenshot sits in a browser window, drawn in CSS, on a coloured
-stage; the window's address bar shows the real address from the card's link.
-Each card also has a short label for the kind of project (`kind`) and a stage
-colour (`tone`), both set in `src/data/examples.jsx`. The section introduction
-says that the demonstrations use sample data.
+The Our Work page shows the VectorBase demo, Manchester Air Pollution Tracker,
+ClaireBet Horse Racing, the TSS support portal, the SWAPI Explorer and four
+websites as project cards. Each screenshot sits in a browser window, drawn in
+CSS, on a coloured stage; the window's address bar shows the real address from
+the card's link. Each card also has a short label for the kind of project
+(`kind`) and a stage colour (`tone`), both set in `src/data/examples.jsx`. The
+section introduction says that the demonstrations use sample data.
 
 To add or replace a screenshot, take it at 1280 pixels wide, prepare it with
 `scripts/prepare-screenshot.py` (instructions at the top of the script) and
