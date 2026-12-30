@@ -4,18 +4,20 @@ React, strict TypeScript and Vite frontend with a PHP enquiry endpoint, deployed
 cPanel. ClaireTech is a Manchester studio offering AI and automation
 consultancy, custom software and websites to businesses, charities and
 associations in Greater Manchester, the North and across the UK. The homepage
-provides an overview; the AI & Automation, Software, Websites, Our Work, About,
-FAQs, Areas we serve (`/manchester`) and Contact pages are also available
-directly. The old `/services`,
-`/packages`, `/work` and `/solutions` addresses redirect to the relevant pages.
-The same separate-page navigation is used on phones, tablets and desktops;
-direct links and contact enquiry selections work at every size.
+and the AI & Automation (`/ai-consultancy`), AI consultancy costs
+(`/ai-consultancy-cost`), Software (`/applications`), Websites (`/websites`),
+Our Work (`/examples`), About (`/about`), FAQs (`/faqs`), Areas we serve
+(`/manchester`), Contact (`/contact`) and Privacy (`/privacy`) pages are
+available directly. The old `/services`, `/packages`, `/work`, `/solutions`
+and `/areas` addresses redirect to the relevant pages. The same separate-page
+navigation is used on phones, tablets and desktops; direct links and contact
+enquiry selections work at every size.
 
-## Preview
+## Live demo
 
-Open `preview.html` in a browser for an offline copy of the supplied release. This revision retains the previous compiled JavaScript and updates its inline CSS to match the source; a fresh build is required to verify the complete application. Live chat and enquiry delivery need the hosted site. Use `npm run dev` to see source changes.
+[![ClaireTech homepage preview](docs/website-preview.png)](https://clairetech.uk/)
 
-**Live demo:** [clairetech.uk](https://clairetech.uk/)
+[Open the live site](https://clairetech.uk/) · [Explore the project demos](https://clairetech.uk/examples)
 
 ## Services and pricing
 
@@ -164,7 +166,7 @@ desktop floating launcher. The scripts in `index.html` load it, and
 `src/layout/webchat.ts` waits for it to initialise before opening it.
 Email and WhatsApp remain separate footer contact links.
 
-On Windows, install Node.js 24 (24.15.0 or later within the 24.x series) and double-click `ClaireTech.cmd`. It checks the Node version, installs locked dependencies on first launch or after the lockfile changes, and opens the Vite site. For manual setup or after a lockfile change, use the following commands.
+On Windows, install Node.js 24 (24.15.0 or later within the 24.x series) and double-click `ClaireTech.cmd` to start local development. The launcher checks Node.js and npm, runs `npm ci` if dependencies are missing or the lockfile changed, then starts Vite and opens the site in your browser. It does not publish or deploy the live site. For manual setup or after a lockfile change, use the following commands.
 
 ```sh
 npm ci
@@ -197,8 +199,8 @@ Production asset filenames include content hashes to prevent stale JS/CSS caches
 -c:v libx264 -crf 33 -movflags +faststart`) and bump the `?v=` number in
   `InkAnimation.tsx` so browsers fetch the new file.
 - The home page preloads its hero picture (`LCP_IMAGES` in `src/seo/seo.ts`).
-- AI & Automation and Our Prices use local hero images that match the site’s
-  existing visual style.
+- AI & Automation and AI consultancy costs use local hero images that match the
+  site's visual style.
 - Every page preloads the two font files the first screen needs. The prerender
   finds them by name in `dist/assets` and stops the build if it cannot find
   exactly two, so update the pattern in `scripts/prerender.mjs` if the fonts
@@ -291,4 +293,4 @@ SPF/DKIM configuration if enquiries do not arrive.
 
 ## Responsive release checks
 
-Before deploying, verify all 11 routes in light and dark mode at 320, 390, 768, 1024 and 1440 CSS pixels. Check for horizontal scrolling, clipped headings, readable pills, usable navigation, keyboard focus and contact form validation. Reload with the operating system set to dark and confirm the site starts in light mode. Check that only the homepage loads the ink video, and that reduced motion suppresses it. Repeat against the offline preview. Do not deploy until the build and tests pass.
+Before deploying, verify all 11 routes in light and dark mode at 320, 390, 768, 1024 and 1440 CSS pixels. Check for horizontal scrolling, clipped headings, readable pills, usable navigation, keyboard focus and contact form validation. Reload with the operating system set to dark and confirm the site starts in light mode. Check that only the homepage loads the ink video, and that reduced motion suppresses it. Run `npm run preview` after building to review the production bundle, then check the live site after deployment. Do not deploy until the build and tests pass.
