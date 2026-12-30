@@ -121,7 +121,10 @@ describe("Navigation and footer", () => {
       "/websites",
       "/ai-consultancy-cost",
     ]);
-    expect(hrefs("Company")).toEqual(["/examples", "/about", "/faqs", "/manchester", "/contact"]);
+    expect(hrefs("Company")).toEqual(["/examples", "/about", "/faqs", "/manchester"]);
+    expect(
+      within(footer.querySelector(".footer-contact")).getByRole("link", { name: "Contact" }),
+    ).toHaveAttribute("href", "/contact");
     expect(within(footer).getByRole("link", { name: /info@clairetech\.uk/ })).toHaveAttribute(
       "href",
       "mailto:info@clairetech.uk",
