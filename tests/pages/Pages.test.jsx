@@ -411,6 +411,7 @@ describe("Our Work page", () => {
     expect(screen.getByRole("heading", { level: 1 })).toHaveTextContent("Our work & live demos");
     const demos = document.querySelectorAll("#software-demos .example-card");
     expect([...demos].map((card) => card.querySelector("h3").textContent)).toEqual([
+      "VectorBase",
       "Manchester Air Pollution Tracker",
       "ClaireBet Horse Racing",
       "TSS Support request portal",
@@ -422,13 +423,14 @@ describe("Our Work page", () => {
       expect(card.querySelector(".browser-window img")).toHaveClass("example-card-image");
     }
     expect([...demos].map((card) => card.querySelector(".example-kind").textContent)).toEqual([
+      "Semantic search demo",
       "Air quality dashboard",
       "Racing form analyser",
       "Customer support portal",
       "API data explorer",
     ]);
     expect([...demos].map((card) => within(card).getAllByRole("listitem").length)).toEqual([
-      3, 3, 3, 3,
+      3, 3, 3, 3, 3,
     ]);
     const websites = [...document.querySelectorAll("#website-examples .example-card")];
     expect(
@@ -448,12 +450,21 @@ describe("Our Work page", () => {
       "href",
       "https://clairetech.uk/sites/mapt/",
     );
+    expect(screen.getByRole("link", { name: "Open VectorBase" })).toHaveAttribute(
+      "href",
+      "https://clairetech.uk/sites/vectorbase/preview.html",
+    );
+    expect(
+      screen.getByRole("img", {
+        name: "VectorBase preview home page with an AI-powered search hero and network illustration",
+      }),
+    ).toHaveAttribute("src", "/assets/img/work-vectorbase.jpg");
     expect(
       screen.getByRole("img", {
         name: "Manchester Air Pollution Tracker hero asking how clean Manchester’s roadside air is",
       }),
     ).toHaveAttribute("src", "/assets/img/work-mapt.webp");
-    expect(within(demos[1]).getByRole("link", { name: "Open ClaireBet" })).toHaveAttribute(
+    expect(within(demos[2]).getByRole("link", { name: "Open ClaireBet" })).toHaveAttribute(
       "href",
       "https://clairetech.uk/sites/clairebet",
     );
@@ -489,22 +500,31 @@ describe("Our Work page", () => {
     mountPhone("/examples");
     const demos = [...document.querySelectorAll("#software-demos .example-card")];
     expect(demos.map((card) => card.querySelector("h3").textContent)).toEqual([
+      "VectorBase",
       "Manchester Air Pollution Tracker",
       "ClaireBet Horse Racing",
       "TSS Support request portal",
       "SWAPI Explorer",
     ]);
     expect(document.querySelector("main .example-card summary")).toBeNull();
-    expect(within(demos[0]).getByRole("link", { name: "Open tracker" })).toHaveAttribute(
+    expect(within(demos[0]).getByRole("link", { name: "Open VectorBase" })).toHaveAttribute(
+      "href",
+      "https://clairetech.uk/sites/vectorbase/preview.html",
+    );
+    expect(within(demos[0]).getByRole("img")).toHaveAttribute(
+      "src",
+      "/assets/img/work-vectorbase.jpg",
+    );
+    expect(within(demos[1]).getByRole("link", { name: "Open tracker" })).toHaveAttribute(
       "href",
       "https://clairetech.uk/sites/mapt/",
     );
     expect(
-      within(demos[1]).getByRole("img", {
+      within(demos[2]).getByRole("img", {
         name: "ClaireBet home page with its racing headline and a sample top tip",
       }),
     ).toHaveAttribute("src", "/assets/img/work-clairebet.webp");
-    expect(within(demos[1]).getByRole("link", { name: "Open ClaireBet" })).toHaveAttribute(
+    expect(within(demos[2]).getByRole("link", { name: "Open ClaireBet" })).toHaveAttribute(
       "href",
       "https://clairetech.uk/sites/clairebet",
     );

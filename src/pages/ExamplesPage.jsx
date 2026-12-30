@@ -7,6 +7,7 @@ import {
   exampleWebsites,
   supportPortal,
   swapiProject,
+  vectorBase,
 } from "../data/examples.jsx";
 import { AppLink } from "../routing/Router.jsx";
 
@@ -35,6 +36,7 @@ const assistantAnswers = [
 ];
 
 const softwareDemos = [
+  { ...vectorBase, url: vectorBase.demo, action: "Open VectorBase" },
   {
     ...airPollutionTracker,
     url: airPollutionTracker.demo,

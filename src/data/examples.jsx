@@ -46,6 +46,23 @@ export const airPollutionTracker = {
   ],
 };
 
+export const vectorBase = {
+  title: "VectorBase",
+  kind: "Semantic search demo",
+  tone: "violet",
+  image: "/assets/img/work-vectorbase.jpg",
+  imageWidth: 1280,
+  imageHeight: 720,
+  imageAlt: "VectorBase preview home page with an AI-powered search hero and network illustration",
+  demo: "https://clairetech.uk/sites/vectorbase/preview.html",
+  description: "A semantic search demo with an AI assistant for product discovery.",
+  steps: [
+    "Ask a question about the sample shop.",
+    "See the records behind each answer.",
+    "Explore related products by similarity.",
+  ],
+};
+
 export const claireBet = {
   title: "ClaireBet Horse Racing",
   kind: "Racing form analyser",
