@@ -1,4 +1,12 @@
 /* Page-specific layouts: reading text, examples, contact. */
+.managed-plan-heading {
+  text-align: center;
+}
+
+.managed-plan-heading .heading-lines {
+  justify-content: center;
+}
+
 .about-introduction .section-title .heading-line {
   display: inline;
 }

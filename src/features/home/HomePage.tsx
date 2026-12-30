@@ -60,7 +60,7 @@ const HomePage = () => (
 
     <ServiceTicker />
 
-    <section className="section" id="services">
+    <section className="section price-accent" id="services">
       <div className="container">
         <SectionTitle title="AI, software & websites" accent="that save you time" />
         <FeatureGrid>
