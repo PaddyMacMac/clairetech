@@ -134,6 +134,8 @@ describe("Phone pages", () => {
       const style = shadow.querySelector("style");
       expect(style.media).toBe("");
       expect(style.textContent).toContain(".bpFabWrapper");
+      expect(style.textContent).toContain(".bpFabContainer");
+      expect(style.textContent).toContain(".bpFabIcon");
       expect(style.textContent).toContain("var(--primary-gloss), var(--neon)");
       expect(style.textContent).toContain("@media (max-width: 767.98px)");
       expect(style.textContent).not.toContain(".bpWebchat");
