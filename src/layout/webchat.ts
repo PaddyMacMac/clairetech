@@ -21,11 +21,18 @@ export function hideMobileWebchatLauncher() {
     observer.disconnect();
     style = document.createElement("style");
     style.textContent = `
-      [data-name='fab'] {
+      .bpFabContainer {
         border-color: var(--primary-edge) !important;
         background: var(--primary-gloss), var(--neon) !important;
         box-shadow: var(--primary-shadow) !important;
-        color: #fff !important;
+      }
+
+      .bpFabContainer:hover {
+        background: var(--primary-gloss), var(--primary-active-background) !important;
+      }
+
+      .bpFabIcon {
+        background-color: #fff !important;
       }
 
       @media (max-width: 767.98px) {
