@@ -1,15 +1,9 @@
 import { existsSync, readFileSync } from "node:fs";
 import { resolve } from "node:path";
 import { describe, expect, it } from "vitest";
-import { faqItems, navigation } from "../../src/data/siteContent.jsx";
-import {
-  buildJsonLd,
-  buildLlmsTxt,
-  canonicalFor,
-  seoPaths,
-  seoRoutes,
-} from "../../src/data/seo.jsx";
-import { buildHead, renderApp } from "../../src/entry-server.jsx";
+import { faqItems, navigation } from "../../src/shared/siteContent.ts";
+import { buildJsonLd, buildLlmsTxt, canonicalFor, seoPaths, seoRoutes } from "../../src/seo/seo.ts";
+import { buildHead, renderApp } from "../../src/entry-server.tsx";
 
 describe("SEO metadata", () => {
   it("covers every page in the navigation", () => {
@@ -108,7 +102,7 @@ describe("SEO metadata", () => {
 
   it("loads no fonts from Google or other third parties", () => {
     const template = readFileSync(resolve("index.html"), "utf8");
-    const entry = readFileSync(resolve("src/main.jsx"), "utf8");
+    const entry = readFileSync(resolve("src/main.tsx"), "utf8");
 
     expect(template).not.toMatch(/fonts\.(googleapis|gstatic)\.com/);
     expect(entry).toContain('import "@fontsource-variable/dm-sans";');
@@ -237,3 +231,14 @@ describe("llms.txt", () => {
     }
   });
 });
+
+it.each(seoPaths)(
+  "keeps the ink layer on the homepage only and preserves the hero image on %s",
+  (path) => {
+    const page = new DOMParser().parseFromString(renderApp(path), "text/html");
+    const hero = page.querySelector(".home-hero, .page-hero");
+    expect(hero.querySelectorAll(".smoke-film")).toHaveLength(path === "/" ? 1 : 0);
+    expect(hero.querySelector(".hero-scene img")).not.toBeNull();
+    expect(hero.querySelector("h1").textContent.trim()).not.toBe("");
+  },
+);

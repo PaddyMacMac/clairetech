@@ -1,6 +1,6 @@
 import { fireEvent, screen, waitFor, within } from "@testing-library/react";
 import { describe, expect, it, vi } from "vitest";
-import { audiences, processSteps } from "../../src/data/siteContent.jsx";
+import { audiences, processSteps } from "../../src/shared/siteContent.ts";
 import { mount } from "../helpers.jsx";
 
 describe("Home page", () => {

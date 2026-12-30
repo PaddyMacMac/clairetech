@@ -1,7 +1,7 @@
 import { fireEvent, screen, waitFor, within } from "@testing-library/react";
 import { describe, expect, it, vi } from "vitest";
-import { seoRoutes } from "../../src/data/seo.jsx";
-import { faqItems } from "../../src/data/siteContent.jsx";
+import { seoRoutes } from "../../src/seo/seo.ts";
+import { faqItems } from "../../src/shared/siteContent.ts";
 import { allPaths, mount, mountPhone } from "../helpers.jsx";
 
 const publicPages = allPaths.filter((path) => path !== "/privacy");

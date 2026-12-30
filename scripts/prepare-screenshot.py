@@ -10,7 +10,7 @@ so the picture is just the page itself, ideally 16:9 and 1280 pixels wide.
 The four optional numbers crop the screenshot (left, top, right, bottom) first: keep the
 top of the page, keep a 16:9 shape, and leave out photos of people. Give a replaced
 picture a new file name, because browsers cache images for 30 days, then set image,
-imageWidth and imageHeight for the project in src/data/examples.jsx.
+imageWidth and imageHeight for the project in src/features/work/examples.ts.
 """
 import sys
 

@@ -1,7 +1,7 @@
 import { act, render } from "@testing-library/react";
 import { vi } from "vitest";
-import App from "../src/App.jsx";
-import { RouterProvider } from "../src/routing/Router.jsx";
+import App from "../src/App.tsx";
+import { RouterProvider } from "../src/routing/Router.tsx";
 
 export const mount = (path = "/") => {
   history.replaceState({}, "", path);

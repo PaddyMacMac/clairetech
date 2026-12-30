@@ -7,13 +7,13 @@ import {
   offerings,
   otherNavigation,
   serviceNavigation,
-} from "../../src/data/siteContent.jsx";
+} from "../../src/shared/siteContent.ts";
 import {
   applicationPackages,
   fixedPriceWebsitePackages,
   specialistServices,
   websitePlans,
-} from "../../src/data/packages.jsx";
+} from "../../src/features/services/packages.ts";
 
 describe("offerings", () => {
   it("leads with AI and automation, then software and websites", () => {

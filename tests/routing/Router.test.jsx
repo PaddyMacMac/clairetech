@@ -1,6 +1,6 @@
 import { fireEvent, render, screen, act } from "@testing-library/react";
 import { describe, expect, it, vi } from "vitest";
-import { AppLink, RouterProvider, useRouter } from "../../src/routing/Router.jsx";
+import { AppLink, RouterProvider, useRouter } from "../../src/routing/Router.tsx";
 
 const CurrentPath = () => {
   const { path } = useRouter();
