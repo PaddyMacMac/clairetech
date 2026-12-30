@@ -43,6 +43,15 @@ describe("Stylesheets", () => {
       "pages.css",
     ]);
   });
+
+  it("keeps the Contact CTA gradient available in the mobile menu", () => {
+    const css = readFileSync(resolve(directory, "layout.css"), "utf8");
+    const desktopRules = css.slice(css.indexOf("@media (min-width: 1230px)"));
+    const mobileRules = css.slice(0, css.indexOf("@media (min-width: 1230px)"));
+    expect(mobileRules).toContain(".nav-link.nav-link-cta {");
+    expect(mobileRules).toContain("background: var(--primary-gloss), var(--neon)");
+    expect(desktopRules).not.toContain("background: var(--primary-gloss), var(--neon)");
+  });
 });
 
 it("shares information and approval pill colours in both themes", () => {
