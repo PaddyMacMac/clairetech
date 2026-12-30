@@ -20,9 +20,20 @@ export function hideMobileWebchatLauncher() {
 
     observer.disconnect();
     style = document.createElement("style");
-    style.media = "(max-width: 767.98px)";
-    style.textContent =
-      ".bpFabWrapper, [data-name='fab'], .bpUnreadMessage { display: none !important; }";
+    style.textContent = `
+      [data-name='fab'] {
+        border-color: var(--primary-edge) !important;
+        background: var(--primary-gloss), var(--neon) !important;
+        box-shadow: var(--primary-shadow) !important;
+        color: #fff !important;
+      }
+
+      @media (max-width: 767.98px) {
+        .bpFabWrapper, [data-name='fab'], .bpUnreadMessage {
+          display: none !important;
+        }
+      }
+    `;
     launcherRoot.shadowRoot.append(style);
   }
 

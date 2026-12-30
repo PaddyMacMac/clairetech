@@ -122,7 +122,7 @@ describe("Phone pages", () => {
     expect(screen.getByRole("heading", { level: 1 })).toHaveTextContent("Technology that works");
   });
 
-  it("hides the floating launcher inside Botpress without hiding the shared chat panel", async () => {
+  it("styles the desktop launcher and hides it on phones without hiding the chat panel", async () => {
     mountPhone();
     const host = document.createElement("div");
     host.id = "fab-root";
@@ -132,8 +132,10 @@ describe("Phone pages", () => {
       const shadow = host.attachShadow({ mode: "open" });
       await waitFor(() => expect(shadow.querySelector("style")).not.toBeNull());
       const style = shadow.querySelector("style");
-      expect(style.media).toBe("(max-width: 767.98px)");
+      expect(style.media).toBe("");
       expect(style.textContent).toContain(".bpFabWrapper");
+      expect(style.textContent).toContain("var(--primary-gloss), var(--neon)");
+      expect(style.textContent).toContain("@media (max-width: 767.98px)");
       expect(style.textContent).not.toContain(".bpWebchat");
     } finally {
       host.remove();
