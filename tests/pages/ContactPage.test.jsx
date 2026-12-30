@@ -1,8 +1,8 @@
 import { render, screen, within } from "@testing-library/react";
 import userEvent from "@testing-library/user-event";
 import { beforeEach, describe, expect, it, vi } from "vitest";
-import App from "../../src/App.jsx";
-import { RouterProvider } from "../../src/routing/Router.jsx";
+import App from "../../src/App.tsx";
+import { RouterProvider } from "../../src/routing/Router.tsx";
 
 const ContactPage = () => (
   <RouterProvider>

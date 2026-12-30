@@ -40,7 +40,7 @@ await build({
   plugins: [react()],
   logLevel: "warn",
   build: {
-    ssr: "src/entry-server.jsx",
+    ssr: "src/entry-server.tsx",
     outDir: serverDirectory,
     emptyOutDir: true,
     rollupOptions: { output: { entryFileNames: "entry-server.mjs" } },
@@ -92,3 +92,17 @@ writeFileSync(join(distDirectory, "llms.txt"), buildLlmsTxt());
 console.log("wrote dist/llms.txt");
 
 rmSync(serverDirectory, { recursive: true, force: true });
+
+// Keep the licences with the code, icons and fonts shipped to cPanel.
+const dependencies = [
+  "react",
+  "react-dom",
+  "scheduler",
+  "bootstrap-icons",
+  "@fontsource-variable/dm-sans",
+  "@fontsource-variable/space-grotesk",
+];
+const notices = dependencies.map(
+  (name) => name + "\n" + readFileSync(join(root, "node_modules", name, "LICENSE"), "utf8"),
+);
+writeFileSync(join(distDirectory, "third-party-notices.txt"), notices.join("\n\n"));

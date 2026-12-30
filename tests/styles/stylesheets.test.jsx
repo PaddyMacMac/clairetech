@@ -44,3 +44,11 @@ describe("Stylesheets", () => {
     ]);
   });
 });
+
+it("shares information and approval pill colours in both themes", () => {
+  const css = readFileSync(resolve(directory, "components.css"), "utf8");
+  const shared = css.match(/\.enquiry-tags li,\s*\.enquiry-status\s*\{([^}]+)\}/)?.[1];
+  expect(shared).toContain("background: var(--tint)");
+  expect(shared).toContain("color: var(--ink-strong)");
+  expect(shared).toContain("overflow-wrap: anywhere");
+});

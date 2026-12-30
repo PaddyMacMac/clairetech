@@ -472,6 +472,6 @@ Commissioner's Office (ICO).
 ## Maintenance sources
 
 Update this document when the website changes. The primary sources are
-`src/data/siteContent.jsx` for FAQs, prices and contact details;
-`src/data/packages.jsx` for package features and consultancy topics; and the
-pages in `src/pages/` for service, terms, privacy, examples and contact copy.
+`src/shared/siteContent.ts` for FAQs, prices and contact details;
+`src/features/services/packages.ts` for package features and consultancy topics; and the
+pages in `src/features/` for service, terms, privacy, examples and contact copy.

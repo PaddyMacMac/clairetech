@@ -11,7 +11,7 @@ declare(strict_types=1);
 $requestedPath = parse_url($_SERVER["REQUEST_URI"] ?? "/", PHP_URL_PATH);
 $route = rtrim(is_string($requestedPath) ? $requestedPath : "/", "/") ?: "/";
 
-// Keep in step with the redirects in src/App.jsx.
+// Keep in step with the redirects in src/App.tsx.
 $redirects = [
     "/services" => "/#services",
     "/packages" => "/websites",
@@ -33,7 +33,7 @@ header("Cache-Control: no-cache, max-age=0, must-revalidate");
 // from here rather than showing an error.
 $pageFile = __DIR__ . "/" . ($route === "/" ? "index" : ltrim($route, "/")) . ".html";
 
-if (preg_match('~^[a-z0-9-]+$~', basename($pageFile, ".html")) === 1 && is_file($pageFile)) {
+if (preg_match('~^/(?:[a-z0-9-]+)?$~D', $route) === 1 && is_file($pageFile)) {
     readfile($pageFile);
     exit();
 }

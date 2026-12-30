@@ -7,7 +7,7 @@ terminal.
 
 ## 1. Check the project on your computer
 
-You need [Node.js 24](https://nodejs.org/) and
+You need [Node.js 24](https://nodejs.org/) (24.15.0 or later in the 24.x series) and
 [Git for Windows](https://git-scm.com/download/win). In the project folder, run:
 
 ```sh
@@ -15,7 +15,7 @@ npm ci
 npm run check
 ```
 
-`npm run check` runs the formatting check, every test and the production build,
+`npm run check` runs the formatting check, strict TypeScript check, every test and the production build,
 exactly as GitHub Actions will. Fix anything it reports before you push. To look
 at the site while you work, run `npm run dev` and open
 `http://127.0.0.1:5173/`. The enquiry form needs PHP, so it only sends from the
@@ -135,6 +135,6 @@ like. Never empty `public_html` before uploading: the live demos in
   request indexing for the home page, `/manchester` and the three service
   pages.
 - Set up the Google Business Profile as described in the README's local SEO
-  section, then add the profile's address to `SAME_AS` in `src/data/seo.jsx`.
+  section, then add the profile's address to `SAME_AS` in `src/seo/seo.ts`.
 - If the chat assistant uses `docs/AI-ASSISTANT-KNOWLEDGE.md`, upload the
   updated file to its knowledge base so its answers match the site.

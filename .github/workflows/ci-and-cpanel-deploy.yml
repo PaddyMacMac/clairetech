@@ -29,6 +29,12 @@ jobs:
       - name: Check formatting
         run: npm run format:check
 
+      - name: Type-check application
+        run: npm run typecheck
+
+      - name: Check PHP syntax
+        run: find public -name "*.php" -print0 | xargs -0 -n1 php -l
+
       - name: Run tests
         run: npm test
 
