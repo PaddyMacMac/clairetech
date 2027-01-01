@@ -71,7 +71,7 @@ export const offerings: readonly Readonly<{
     title: "AI & Automation",
     price: HOURLY_RATE,
     period: "per hour",
-    text: "Spend less time on repeat emails, forms and paperwork. We show you where AI will help, set it up safely and teach your team to use it.",
+    text: "Get advice on a specific task, or automate repeat work with your team approving important outputs.",
     to: "/ai-consultancy",
     cta: "Explore AI & automation",
     icon: "ai",
@@ -80,7 +80,7 @@ export const offerings: readonly Readonly<{
     id: "applications",
     title: "Custom Software",
     price: APPLICATION_QUOTE,
-    text: "Replace messy spreadsheets and double typing with one simple system for your bookings, customers, members or documents.",
+    text: "Replace a spreadsheet or email process with a portal, dashboard or workflow tool.",
     to: "/applications",
     cta: "See software options",
     icon: "webapp",
@@ -91,7 +91,7 @@ export const offerings: readonly Readonly<{
     pricePrefix: "From",
     price: WEBSITE_PLAN_STARTING_PRICE,
     period: "per month",
-    text: `A fast, clear website that helps people find you and get in touch. We look after hosting and security. One-off builds from ${FIXED_PRICE_WEBSITE_STARTING_PRICE}.`,
+    text: `A clear, accessible website with hosting and security looked after. One-off builds are also available from ${FIXED_PRICE_WEBSITE_STARTING_PRICE}.`,
     to: "/websites",
     cta: "Compare website plans",
     icon: "web",
@@ -109,17 +109,17 @@ export const audiences = [
   [
     "briefcase",
     "Businesses and local trades",
-    "Win more enquiries, answer customers faster and remove repetitive admin.",
+    "Handle enquiries faster and spend less time on repeat admin.",
   ],
   [
     "people",
     "Charities and community groups",
-    "Accessible, affordable websites and tools, with AI that respects trustee and funder duties.",
+    "Accessible websites and practical tools designed around trustee and funder responsibilities.",
   ],
   [
     "documents",
     "Membership and professional bodies",
-    "Member portals, client portals and searchable guidance that save your team hours.",
+    "Member portals and searchable guidance that reduce routine work for your team.",
   ],
 ] as const;
 
@@ -154,11 +154,6 @@ export const homeQuestions = [
     `AI advice is ${HOURLY_RATE} an hour and websites start at ${WEBSITE_PLAN_STARTING_PRICE} a month. Custom software is priced in writing first.`,
   ],
   [
-    "people",
-    "Is technical knowledge needed?",
-    "No. Describe the problem in your own words and we explain the options in plain English.",
-  ],
-  [
     "shield",
     "Is your information safe?",
     "We design around UK GDPR and agree where your data goes before connecting anything.",
@@ -181,8 +176,11 @@ export const processSteps = [
     "Written price plan",
     "A clear scope, timescale and price, agreed before work begins.",
   ],
-  ["validate", "Build, test & demo", "Regular demonstrations using your real content."],
-  ["launch", "Launch & support", "Go-live, handover and ongoing support whenever you want it."],
+  [
+    "validate",
+    "Build, test & launch",
+    "Review progress together, test with your content, then agree handover and any support.",
+  ],
 ] as const;
 
 export const faqItems = [

@@ -67,6 +67,16 @@ describe("Stylesheets", () => {
     expect(css).toContain(".managed-plan-heading .heading-lines {\n  justify-content: center;\n}");
   });
 
+  it("lays out the three homepage questions without an orphaned fourth column", () => {
+    const css = readFileSync(resolve(directory, "pages.css"), "utf8");
+    expect(css).toMatch(
+      /@media \(min-width: 576px\)\s*\{\s*\.home-faq\s*\{\s*grid-template-columns: repeat\(2, 1fr\);/,
+    );
+    expect(css).toMatch(
+      /@media \(min-width: 1200px\)\s*\{\s*\.home-faq\s*\{\s*grid-template-columns: repeat\(3, minmax\(0, 1fr\)\);/,
+    );
+  });
+
   it("uses a reduced-motion-safe circuit sweep instead of lightning on page heroes", () => {
     const css = readFileSync(resolve(directory, "pages.css"), "utf8");
     expect(css).not.toContain("lightning");

@@ -7,6 +7,7 @@ import {
   exampleWebsites,
   supportPortal,
   swapiProject,
+  vectorBase,
 } from "./examples.ts";
 import { AppLink } from "../../routing/Router.tsx";
 
@@ -42,6 +43,7 @@ const softwareDemos = [
   },
   { ...claireBet, url: claireBet.demo, action: "Open ClaireBet" },
   { ...supportPortal, url: supportPortal.demo, action: "Open portal" },
+  { ...vectorBase, url: vectorBase.demo, action: "Try AI search" },
   { ...swapiProject, url: swapiProject.demo, action: "Open SWAPI" },
 ].map((demo) => ({ ...demo, badge: "Interactive demo" }));
 

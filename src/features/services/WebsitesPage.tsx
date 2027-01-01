@@ -11,8 +11,8 @@ import { AppLink } from "../../routing/Router.tsx";
 const websiteStandards = [
   [
     "compass",
-    "Found in search & AI answers",
-    "Clear structure, fast pages and the metadata that Google and AI assistants rely on.",
+    "Clear structure for search",
+    "Fast, accessible pages with clear content and the metadata search engines use.",
   ],
   [
     "shield",
@@ -96,9 +96,9 @@ const WebsitesPage = () => (
 
     <Band
       id="website-standards"
-      title="Built for today’s search,"
-      accent="and tomorrow’s AI"
-      text="Visitors now arrive from search engines and AI assistants. Every plan is built to be understood by both."
+      title="Built for people,"
+      accent="clear for search"
+      text="Every site is designed to be easy to use, quick to load and clearly structured for search engines. No one can promise rankings."
     >
       <InfoGrid items={websiteStandards} label="Standards for every website" />
     </Band>

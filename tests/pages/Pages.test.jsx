@@ -417,6 +417,7 @@ describe("Our Work page", () => {
       "Manchester Air Pollution Tracker",
       "ClaireBet Horse Racing",
       "TSS Support request portal",
+      "VectorBase",
       "SWAPI Explorer",
     ]);
     for (const card of demos) {
@@ -428,10 +429,11 @@ describe("Our Work page", () => {
       "Air quality dashboard",
       "Racing form analyser",
       "Customer support portal",
+      "Semantic search demo",
       "API data explorer",
     ]);
     expect([...demos].map((card) => within(card).getAllByRole("listitem").length)).toEqual([
-      3, 3, 3, 3,
+      3, 3, 3, 3, 3,
     ]);
     const websites = [...document.querySelectorAll("#website-examples .example-card")];
     expect(
@@ -447,6 +449,11 @@ describe("Our Work page", () => {
       "href",
       "https://paddymacmac.github.io/techsavvy-tickets/demo",
     );
+    expect(screen.getByRole("link", { name: "Try AI search" })).toHaveAttribute(
+      "href",
+      "https://clairetech.uk/sites/vectorbase/preview.html",
+    );
+    expect(document.getElementById("vectorbase-ai-search")).toBe(demos[3]);
     expect(screen.getByRole("link", { name: "Open tracker" })).toHaveAttribute(
       "href",
       "https://clairetech.uk/sites/mapt/",
@@ -459,6 +466,15 @@ describe("Our Work page", () => {
     expect(within(demos[1]).getByRole("link", { name: "Open ClaireBet" })).toHaveAttribute(
       "href",
       "https://clairetech.uk/sites/clairebet",
+    );
+  });
+
+  it("links to the single AI search demo instead of repeating its showcase", () => {
+    mount("/ai-consultancy");
+    expect(screen.queryByRole("heading", { name: "See AI search for yourself" })).toBeNull();
+    expect(screen.getByRole("link", { name: "Try the VectorBase AI search demo" })).toHaveAttribute(
+      "href",
+      "/examples#vectorbase-ai-search",
     );
   });
 
@@ -495,6 +511,7 @@ describe("Our Work page", () => {
       "Manchester Air Pollution Tracker",
       "ClaireBet Horse Racing",
       "TSS Support request portal",
+      "VectorBase",
       "SWAPI Explorer",
     ]);
     expect(document.querySelector("main .example-card summary")).toBeNull();

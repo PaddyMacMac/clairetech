@@ -9,7 +9,6 @@ import VectorBaseShowcase from "./VectorBaseShowcase.tsx";
 import {
   Button,
   CTA,
-  Eyebrow,
   HeadingLines,
   HeroHeadingIntro,
   HeroScene,
@@ -32,7 +31,7 @@ const HomePage = () => (
         <div className="hero-copy-panel">
           <HeroHeadingIntro icon="home">
             <h1 className="hero-title">
-              <HeadingLines accent="Practical AI for your business.">
+              <HeadingLines accent="For businesses, charities & teams.">
                 Less admin. <br />
                 Better systems.
               </HeadingLines>
@@ -47,9 +46,6 @@ const HomePage = () => (
             <Button to="/contact#intro" icon="videoCall" variant="primary">
               Book a free intro call
             </Button>
-            <Button to="/#services" icon="forward">
-              Explore our services
-            </Button>
           </div>
           <TrustPoints items={trustPoints} />
         </div>
@@ -62,8 +58,8 @@ const HomePage = () => (
     <section className="section price-accent" id="services">
       <div className="container">
         <SectionTitle
-          title="What we can do"
-          accent="for you"
+          title="Our services"
+          accent="and prices"
           text="Start with one job that takes too long or one thing that isn’t working."
         />
         <FeatureGrid>
@@ -81,6 +77,9 @@ const HomePage = () => (
             ),
           )}
         </FeatureGrid>
+        <p className="section-note">
+          <strong>Prices shown are the prices you pay. No VAT is added on top.</strong>
+        </p>
       </div>
     </section>
 
@@ -94,13 +93,14 @@ const HomePage = () => (
       <InfoGrid items={audiences} label="Organisations we work with" />
     </Band>
 
+    <VectorBaseShowcase />
+
     <section id="see-it-working" className="section">
       <div className="container">
-        <Eyebrow>AI IN PRACTICE</Eyebrow>
         <SectionTitle
           title="Answer enquiries faster"
           accent="without losing control"
-          text="Pick the organisation closest to yours and follow an example enquiry. AI writes the first draft, and your team checks it before anything is sent."
+          text="AI drafts a reply to a sample enquiry; your team checks it before sending."
         />
         <Disclosure
           className="panel tone demo-panel"
@@ -119,17 +119,16 @@ const HomePage = () => (
       </div>
     </section>
 
-    <VectorBaseShowcase />
-
     <Band
       id="how-we-work"
+      alt
       title="From first call"
       accent="to go-live"
       text="You see the price in writing before any work starts, and you see progress as we build."
     >
       <InfoGrid items={processSteps} label="How a ClaireTech project works" numbered />
     </Band>
-    <Band id="questions" alt title="Before you" accent="get in touch">
+    <Band id="questions" alt title="Quick" accent="answers">
       <ul className="home-faq" aria-label="Common questions">
         {homeQuestions.map(([icon, question, answer]) => (
           <li key={question}>
@@ -153,7 +152,7 @@ const HomePage = () => (
     </Band>
     <CTA
       title="What is taking up your time?"
-      text="Tell us in a free 30-minute call. We’ll say honestly whether we can help, suggest a first step and give you a price. No obligation."
+      text="Tell us what is slowing your team down. We’ll suggest a practical first step and explain the likely cost, with no obligation."
     />
   </>
 );

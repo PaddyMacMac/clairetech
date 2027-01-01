@@ -1416,7 +1416,7 @@ summary.home-faq-head {
   display: none;
 }
 
-/* Four questions: four across, two by two, or stacked on a phone. Never 3 and 1. */
+/* Three questions: stacked on phones, two columns on tablets, three on wide screens. */
 @media (min-width: 576px) {
   .home-faq {
     grid-template-columns: repeat(2, 1fr);
@@ -1425,7 +1425,7 @@ summary.home-faq-head {
 
 @media (min-width: 1200px) {
   .home-faq {
-    grid-template-columns: repeat(4, 1fr);
+    grid-template-columns: repeat(3, minmax(0, 1fr));
   }
 }
 

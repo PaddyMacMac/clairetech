@@ -1,4 +1,3 @@
-import VectorBaseShowcase from "../home/VectorBaseShowcase.tsx";
 import { Band, InfoGrid } from "../../shared/CardGroups.tsx";
 import { FeatureCard, FeatureGrid } from "../../shared/Cards.tsx";
 import { Icon } from "../../shared/Icon.tsx";
@@ -14,6 +13,7 @@ import {
 } from "../../shared/SiteComponents.tsx";
 import { consultancyTopics, readinessDeliverables, sessionSteps } from "./packages.ts";
 import { HOURLY_RATE, READINESS_REVIEW_PRICE } from "../../shared/siteContent.ts";
+import { AppLink } from "../../routing/Router.tsx";
 
 const safeguards = [
   [
@@ -44,10 +44,8 @@ const ConsultancyPage = () => (
       title="AI and automation"
       accent="for your organisation"
       image="/assets/img/heroes/about.webp"
-      text={`Practical AI help from Manchester, across the UK. Book advice at ${HOURLY_RATE} an hour or get a written plan for ${READINESS_REVIEW_PRICE}.`}
+      text={`Practical AI advice, staff policies and automation for businesses, charities and membership organisations. Start with a session at ${HOURLY_RATE} an hour or a ${READINESS_REVIEW_PRICE} written AI Readiness Review; software builds are scoped separately.`}
     />
-
-    <VectorBaseShowcase />
 
     <section className="section" id="readiness">
       <div className="container split">
@@ -118,6 +116,10 @@ const ConsultancyPage = () => (
             <FeatureCard key={title} icon={icon} title={title} text={text} tone={toneAt(index)} />
           ))}
         </FeatureGrid>
+        <p className="section-note">
+          Want to see an example?{" "}
+          <AppLink to="/examples#vectorbase-ai-search">Try the VectorBase AI search demo</AppLink>.
+        </p>
       </div>
     </section>
 

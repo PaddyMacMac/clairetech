@@ -47,6 +47,7 @@ export const airPollutionTracker = {
 };
 
 export const vectorBase = {
+  id: "vectorbase-ai-search",
   title: "VectorBase",
   kind: "Semantic search demo",
   tone: "violet",
