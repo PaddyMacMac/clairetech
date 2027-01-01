@@ -568,12 +568,12 @@
   transition: opacity 1.2s ease-out;
   object-position: center 25%;
   transform-origin: center top;
-  filter: saturate(1.2) brightness(1.12);
+  filter: saturate(1.3) brightness(1.1) contrast(1.05);
   mix-blend-mode: screen;
 }
 
 .smoke-film video.is-ready {
-  opacity: 0.85;
+  opacity: 0.9;
 }
 
 @media (prefers-reduced-motion: no-preference) {
@@ -584,10 +584,10 @@
 
 @keyframes ink-drift {
   from {
-    transform: scale(1.02);
+    transform: scale(1.03);
   }
   to {
-    transform: translateX(2%) scale(1.12);
+    transform: translateX(3%) translateY(0.5%) scale(1.14);
   }
 }
 
@@ -596,8 +596,17 @@
     mask-image: linear-gradient(transparent, black 28%);
   }
 
+  .home-hero .hero-scene img {
+    opacity: 0.5;
+  }
+
   .smoke-film video {
     object-position: 44% top;
+  }
+
+  .smoke-film video.is-ready {
+    opacity: 0.94;
+    filter: saturate(1.45) brightness(1.14) contrast(1.07);
   }
 
   .smoke-film::after {

@@ -65,7 +65,11 @@ const EnquiryDemo = () => {
 
   return (
     <figure className="enquiry-demo">
-      <div className="demo-tabs" role="tablist" aria-label="Choose the kind of organisation">
+      <div
+        className="demo-tabs option-toolbar"
+        role="tablist"
+        aria-label="Choose the kind of organisation"
+      >
         {enquiryScenarios.map(({ id, tab, icon, tone }, index) => (
           <button
             className="demo-tab tone"

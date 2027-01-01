@@ -263,7 +263,7 @@
   box-shadow: var(--shadow-card);
 }
 
-.areamap-toolbar {
+.option-toolbar {
   display: grid;
   gap: 8px;
   padding: 12px;
@@ -272,7 +272,7 @@
   border-radius: var(--radius-card) var(--radius-card) 0 0;
 }
 
-.areamap-toolbar button,
+.option-toolbar button,
 .areamap-places button {
   display: inline-flex;
   min-height: 44px;
@@ -285,16 +285,16 @@
   cursor: pointer;
 }
 
-.areamap-toolbar button {
+.option-toolbar button {
   justify-content: center;
   color: var(--tone-ink);
 }
 
-.areamap-toolbar button:is(:hover, [aria-pressed="true"]) {
+.option-toolbar button:is(:hover, [aria-pressed="true"], [aria-selected="true"]) {
   border-color: var(--tone-ink);
 }
 
-.areamap-toolbar button[aria-pressed="true"] {
+.option-toolbar button:is([aria-pressed="true"], [aria-selected="true"]) {
   box-shadow: inset 0 0 0 1px var(--tone-ink);
 }
 
@@ -311,7 +311,7 @@
 }
 
 @media (min-width: 640px) {
-  .areamap-toolbar {
+  .option-toolbar {
     grid-template-columns: repeat(3, minmax(0, 1fr));
   }
 }
@@ -1245,7 +1245,8 @@ textarea.form-control {
   }
 }
 
-.areamap .tone {
+.areamap .tone,
+.option-toolbar .tone {
   --tone-ink: var(--accent);
   --tone-border: color-mix(in srgb, var(--accent) 40%, var(--surface));
 }
@@ -1256,6 +1257,31 @@ textarea.form-control {
 
 .areamap [data-tone="amber"] {
   --tone-ink: var(--rose);
+}
+
+.enquiry-demo [data-tone] {
+  --tone-border: color-mix(in srgb, var(--tone-ink) 40%, var(--surface));
+  --tone-to: color-mix(in srgb, var(--tone-ink) 8%, var(--surface));
+}
+
+.enquiry-demo .option-toolbar {
+  background: var(--surface);
+}
+
+.enquiry-demo [data-tone="violet"] {
+  --tone-ink: var(--accent);
+}
+
+.enquiry-demo [data-tone="cyan"] {
+  --tone-ink: var(--blue);
+}
+
+.enquiry-demo [data-tone="pink"] {
+  --tone-ink: var(--rose);
+}
+
+.enquiry-demo .demo-tab[aria-selected="true"] {
+  background: var(--tone-to);
 }
 
 .vb-show {
@@ -1429,24 +1455,24 @@ summary.home-faq-head {
   }
 }
 
-/* A soft cyan pulse sweeps across page hero imagery, echoing the workflow circuit. */
-.page-hero .hero-scene::before {
+/* A cyan pulse sweeps across the full page hero, echoing the workflow circuit. */
+.page-hero-with-scene::before {
   content: "";
   position: absolute;
   inset: 0;
-  z-index: 1;
+  z-index: 2;
   background:
-    radial-gradient(ellipse at 50% 50%, #22d3ee40, transparent 62%),
+    radial-gradient(ellipse at 50% 50%, #22d3ee2e, transparent 62%),
     linear-gradient(
       90deg,
       transparent 12%,
-      #22d3ee12 28%,
-      #22d3ee75 40%,
-      #a5f3fcf0 48%,
-      #ffffff 50%,
-      #a5f3fcf0 52%,
-      #22d3ee75 60%,
-      #22d3ee12 72%,
+      #22d3ee0d 28%,
+      #22d3ee55 40%,
+      #a5f3fcb8 48%,
+      #e6fbff 50%,
+      #a5f3fcb8 52%,
+      #22d3ee55 60%,
+      #22d3ee0d 72%,
       transparent 88%
     );
   background-size:
@@ -1455,7 +1481,7 @@ summary.home-faq-head {
   background-position:
     center,
     -110% 0;
-  opacity: 0.88;
+  opacity: 0.72;
   mix-blend-mode: screen;
   pointer-events: none;
   animation: hero-circuit-sweep 5.2s ease-in-out infinite alternate;
@@ -1467,20 +1493,20 @@ summary.home-faq-head {
     background-position:
       center,
       -110% 0;
-    opacity: 0.42;
+    opacity: 0.3;
   }
   50% {
     background-position:
       center,
       110% 0;
-    opacity: 1;
+    opacity: 0.82;
   }
 }
 
 @media (prefers-reduced-motion: reduce) {
-  .page-hero .hero-scene::before {
+  .page-hero-with-scene::before {
     animation: none;
     background-position: center, center;
-    opacity: 0.36;
+    opacity: 0.28;
   }
 }
