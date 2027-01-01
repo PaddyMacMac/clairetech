@@ -655,13 +655,8 @@ describe("Areas we serve", () => {
     expect(screen.getByText("Online only")).toBeVisible();
   });
 
-  it("is linked from the home page and the footer", () => {
+  it("is linked from the footer", () => {
     mount("/");
-    const home = document.getElementById("who-we-help");
-    expect(within(home).getByRole("link", { name: "See the areas we serve" })).toHaveAttribute(
-      "href",
-      "/manchester",
-    );
     const footer = screen.getByLabelText("Site footer");
     expect(within(footer).getByRole("link", { name: "Areas we serve" })).toHaveAttribute(
       "href",

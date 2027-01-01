@@ -19,6 +19,7 @@ describe("Home page", () => {
       "href",
       "/#services",
     );
+    expect(hero.getAllByRole("link")).toHaveLength(2);
     expect(hero.getAllByRole("listitem").map((item) => item.textContent.trim())).toEqual([
       "Price agreed before we start",
       "You own your custom code",
@@ -54,6 +55,7 @@ describe("Home page", () => {
     mount("/");
     const who = document.getElementById("who-we-help");
     expect(within(who).getAllByRole("heading", { level: 3 })).toHaveLength(audiences.length);
+    expect(within(who).queryByRole("link")).toBeNull();
     const how = document.getElementById("how-we-work");
     expect(within(how).getAllByRole("heading", { level: 3 })).toHaveLength(processSteps.length);
   });
@@ -142,16 +144,16 @@ describe("Home page", () => {
 });
 
 describe("Enquiry demonstration", () => {
-  it("leads with the business benefit and one clear next step", () => {
+  it("places the introduction directly above the enquiry panel without extra links", () => {
     mount("/");
     const demo = document.getElementById("see-it-working");
     expect(within(demo).getByRole("heading", { level: 2 })).toHaveTextContent(
       "Answer enquiries faster without losing control",
     );
-    expect(within(demo).getByRole("link", { name: "Talk through your enquiries" })).toHaveAttribute(
-      "href",
-      "/contact#intro",
-    );
+    const intro = demo.querySelector(".section-heading");
+    expect(intro).toHaveTextContent("your team checks it before anything is sent.");
+    expect(intro.nextElementSibling).toHaveClass("demo-panel", "tone");
+    expect(within(demo).queryByRole("link")).toBeNull();
   });
 
   it("lets visitors choose the kind of organisation to follow", () => {
@@ -182,7 +184,7 @@ describe("Enquiry demonstration", () => {
   it("pairs each selected tab with its own panel colour and a single visible workflow", () => {
     mount("/");
     const tabs = screen.getAllByRole("tab");
-    expect(tabs.map((tab) => tab.dataset.tone)).toEqual(["blue", "rose", "violet"]);
+    expect(tabs.map((tab) => tab.dataset.tone)).toEqual(["violet", "cyan", "pink"]);
     for (const tab of tabs) {
       fireEvent.click(tab);
       expect(screen.getByRole("tab", { selected: true })).toBe(tab);
@@ -221,6 +223,7 @@ describe("Services ticker", () => {
     expect(ai.textContent).toContain("Answer enquiries faster");
     expect(ticker.textContent).not.toMatch(/Spring Boot|Java|RAG|MCP/);
     expect(ticker.textContent).not.toMatch(/£|Quoted|per month|per hour/);
+    expect(ticker.querySelectorAll(".ticker-row")).toHaveLength(2);
     ticker.querySelectorAll(".ticker-row").forEach((row) => {
       const [list, copy] = row.querySelectorAll(".ticker-list");
       expect(copy).toHaveAttribute("aria-hidden", "true");

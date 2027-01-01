@@ -74,8 +74,7 @@ JavaScript. The browser then loads the React app on top and takes over.
   descriptions, and their introductions mention Greater Manchester and the
   North.
 - `/manchester` ("Areas we serve") lists the ten Greater Manchester boroughs
-  and the northern regions, and links to each service. It is in the footer and
-  is linked from the home page's "Made for organisations like yours" section.
+  and the northern regions, and links to each service. The footer links to this page.
 - The boroughs and regions live in `greaterManchesterBoroughs` and
   `northernRegions` in `src/shared/siteContent.ts`. The areas page, the JSON-LD
   `areaServed` lists and `llms.txt` all read them, so edit them in one place.
@@ -112,10 +111,7 @@ visitor has asked their device for reduced motion: see `card-shake` in
 
 ### Services ticker
 
-The strip under the home hero (`ServiceTicker.tsx`) scrolls every service,
-package, price and skill. Its content comes from `src/features/home/ticker.ts`, which
-reads the offerings, packages and `skills` lists, so it stays in step when
-prices or packages change. It pauses on hover and focus, and becomes a static
+On desktop, two rows under the home hero (`ServiceTicker.tsx`) show services and practical AI examples. Its content comes from `src/features/home/ticker.ts`, which draws the main service names from the shared offerings. Phones and tablets show only the services row. It pauses on hover and focus, and becomes a static
 wrapped list when the visitor prefers reduced motion.
 
 ### Enquiry demonstration
@@ -123,7 +119,7 @@ wrapped list when the visitor prefers reduced motion.
 "See it working" on the home page (`EnquiryDemo.tsx`) lets a visitor pick the
 kind of organisation closest to theirs (trades, charity, membership body) and
 follows one sample enquiry through the animated circuit. The scenarios and the
-three benefit lines are in `src/features/home/enquiryDemo.ts`; add a scenario there and
+example replies are in `src/features/home/enquiryDemo.ts`; add a scenario there and
 a new tab appears. The scenario content is illustrative sample data, not a
 client result.
 
@@ -194,7 +190,7 @@ Production asset filenames include content hashes to prevent stale JS/CSS caches
 ## Performance notes
 
 - `public/assets/motion/ink-pour.mp4` is the 1280x720 background video (about
-  3 MB). Only the homepage hero plays it on phones and desktops unless the browser reports reduced motion or data saving. If
+  3 MB). Only the homepage hero plays it on phones and desktops unless the browser reports reduced motion or data saving. The animation pauses while off screen or in a hidden tab. If
   you replace it, keep it under 4 MB (`ffmpeg -an -vf scale=1280:-2
 -c:v libx264 -crf 33 -movflags +faststart`) and bump the `?v=` number in
   `InkAnimation.tsx` so browsers fetch the new file.
