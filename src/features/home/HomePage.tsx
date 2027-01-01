@@ -121,6 +121,7 @@ const HomePage = () => (
 
     <Band
       id="how-we-work"
+      alt
       title="From first call"
       accent="to go-live"
       text="You see the price in writing before any work starts, and you see progress as we build."

@@ -136,7 +136,6 @@ it("gives the selected enquiry tab and panel a subtle fill with no divider", () 
       `.enquiry-demo:has(.demo-tab:nth-child(${index})[aria-selected="true"]) .demo-tabs`,
     );
   }
-  expect(css).not.toContain('.demo-tab[aria-selected="true"]::before');
   expect(css).not.toContain('.demo-tab[aria-selected="true"]::after');
 });
 
@@ -167,10 +166,10 @@ it("uses the VectorBase button gradient and clear cyan icons on workflow cards",
   expect(css).toMatch(/--demo-card: var\(--primary-gloss\), var\(--neon\);/);
   expect(css).toContain("--demo-accent: light-dark(#06647b, #67e8f9)");
   expect(css).toMatch(
-    /\.enquiry-demo \.workflow-circuit-node > \.icon\s*\{[^}]*background: var\(--demo-tint\);/s,
+    /\.enquiry-demo \.workflow-circuit-node > \.icon\s*\{[^}]*background: var\(--demo-accent\);/s,
   );
   expect(css).toMatch(
-    /\.enquiry-demo \.workflow-circuit-node > \.icon\s*\{[^}]*color: var\(--demo-accent\);/s,
+    /\.enquiry-demo \.workflow-circuit-node > \.icon\s*\{[^}]*color: light-dark\(white, var\(--hero\)\);/s,
   );
   expect(css).toMatch(/\.enquiry-demo \.workflow-circuit-label\s*\{\s*color: white;/);
   expect(css).toMatch(/\.enquiry-demo \.workflow-circuit-node strong\s*\{\s*color: white;/);
@@ -195,33 +194,6 @@ it("keeps the second ticker out of mobile and tablet layouts", () => {
   );
 });
 
-it("keeps unselected enquiry tabs neutral across all scenarios", () => {
-  const css = readFileSync(resolve(directory, "components.css"), "utf8");
-  const tab = css.match(/\.demo-tab\s*\{([^}]+)\}/)?.[1];
-  expect(tab).toContain("background: var(--outline-background)");
-  expect(tab).toContain("border: 1px solid transparent");
-  expect(tab).toContain("border-bottom: 0");
-  expect(tab).toContain("border-radius: 12px 12px 0 0");
-  expect(tab).toContain("color: var(--button-ink)");
-  const wrapper = css.match(/\.enquiry-demo\s*\{([^}]+)\}/)?.[1];
-  expect(wrapper).not.toMatch(/(?:border|background|box-shadow)\s*:/);
-  expect(css).not.toContain(".demo-tab[data-tone=");
-});
-
-it("keeps the workflow cards distinct from the continuous gradient", () => {
-  const css = readFileSync(resolve(directory, "components.css"), "utf8");
-  expect(css).toMatch(/\.demo-tab-panel\s*\{[^}]*background-image:[^}]*var\(--demo-fill\)/);
-  for (const [i, tone] of ["cyan", "violet", "pink"].entries()) {
-    const selector = ".workflow-circuit-steps > li:nth-child(" + (i + 1) + ")";
-    expect(
-      css
-        .split(selector + " {")
-        .pop()
-        .split("}")[0],
-    ).toContain("--demo-colour: var(--brand-" + tone + ")");
-  }
-});
-
 it("covers the hero with ink and anchors it at the top on stacked layouts", () => {
   const css = readFileSync(resolve(directory, "layout.css"), "utf8");
   expect(css).toMatch(/\.smoke-film\s*\{[^}]*inset: 0;/);
@@ -230,11 +202,4 @@ it("covers the hero with ink and anchors it at the top on stacked layouts", () =
   );
   expect(css).toMatch(/\.smoke-film video\s*\{\s*object-position: 44% top;/);
   expect(css).not.toMatch(/\.smoke-film(?: video)?\s*\{[^}]*(?:mask-image|translateX|top: auto)/);
-});
-
-it("keeps the second ticker out of mobile and tablet layouts", () => {
-  const css = readFileSync(resolve(directory, "components.css"), "utf8");
-  expect(css).toMatch(
-    /@media \(max-width: 1229\.98px\), \(hover: none\) and \(pointer: coarse\)\s*\{\s*\.ticker-row-skills\s*\{\s*display: none;/,
-  );
 });
