@@ -101,7 +101,7 @@ describe("Phone pages", () => {
 
   it("opens the selected contact enquiry and focuses the form", async () => {
     mountPhone();
-    fireEvent.click(screen.getByRole("link", { name: "Book a free intro call" }));
+    fireEvent.click(screen.getAllByRole("link", { name: "Book a free 30-minute call" })[0]);
     expect(location.pathname).toBe("/contact");
     expect(location.hash).toBe("#intro");
     expect(screen.getByLabelText("We’re interested in")).toHaveValue("Free 30-minute intro call");

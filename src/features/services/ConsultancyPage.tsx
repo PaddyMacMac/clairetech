@@ -118,7 +118,10 @@ const ConsultancyPage = () => (
         </FeatureGrid>
         <p className="section-note">
           Want to see an example?{" "}
-          <AppLink to="/examples#vectorbase-ai-search">Try the VectorBase AI search demo</AppLink>.
+          <AppLink to="/examples#vectorbase-ai-search">
+            Try the VectorBase product search demo
+          </AppLink>
+          .
         </p>
       </div>
     </section>

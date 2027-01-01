@@ -429,7 +429,7 @@ describe("Our Work page", () => {
       "Air quality dashboard",
       "Racing form analyser",
       "Customer support portal",
-      "Semantic search demo",
+      "AI product search",
       "API data explorer",
     ]);
     expect([...demos].map((card) => within(card).getAllByRole("listitem").length)).toEqual([
@@ -449,7 +449,7 @@ describe("Our Work page", () => {
       "href",
       "https://paddymacmac.github.io/techsavvy-tickets/demo",
     );
-    expect(screen.getByRole("link", { name: "Try AI search" })).toHaveAttribute(
+    expect(screen.getByRole("link", { name: "Try product search" })).toHaveAttribute(
       "href",
       "https://clairetech.uk/sites/vectorbase/preview.html",
     );
@@ -471,11 +471,10 @@ describe("Our Work page", () => {
 
   it("links to the single AI search demo instead of repeating its showcase", () => {
     mount("/ai-consultancy");
-    expect(screen.queryByRole("heading", { name: "See AI search for yourself" })).toBeNull();
-    expect(screen.getByRole("link", { name: "Try the VectorBase AI search demo" })).toHaveAttribute(
-      "href",
-      "/examples#vectorbase-ai-search",
-    );
+    expect(screen.queryByRole("heading", { name: "Try AI-powered product search" })).toBeNull();
+    expect(
+      screen.getByRole("link", { name: "Try the VectorBase product search demo" }),
+    ).toHaveAttribute("href", "/examples#vectorbase-ai-search");
   });
 
   it("frames each screenshot in a browser window that shows the real address", () => {

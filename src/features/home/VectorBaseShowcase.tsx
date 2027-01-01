@@ -6,20 +6,20 @@ import { vectorBase } from "../work/examples.ts";
 const features = [
   [
     "web",
-    "Search by meaning",
-    "Describe what you need in everyday words and get the closest matches.",
+    "Search in everyday language",
+    "Describe what you need and see the closest product matches.",
   ],
-  ["chat", "AI assistant", "Ask a question and see the records behind the answer."],
-  ["flow", "Similar items", "Pick one thing and discover others related to it."],
+  ["chat", "AI assistant", "Ask a question and see the sample records behind the answer."],
+  ["flow", "Related products", "Choose a product to find similar options."],
 ] as const;
 
 const VectorBaseShowcase = () => (
   <Band
     id="ai-demo"
     alt
-    title="See AI search"
-    accent="for yourself"
-    text="Imagine customers or staff finding the right product, policy or record just by asking. VectorBase is our demo of that idea, using a sample shop. It runs in your browser without a live AI service."
+    title="Try AI-powered"
+    accent="product search"
+    text="Explore product search on a sample shop: describe what you need, ask the assistant or find related items. The demo uses sample data and runs in your browser without a live AI service."
   >
     <div className="vb-show">
       <a
@@ -27,7 +27,7 @@ const VectorBaseShowcase = () => (
         href={vectorBase.demo}
         target="_blank"
         rel="noopener"
-        aria-label="Open the VectorBase AI search demo"
+        aria-label="Open the VectorBase sample product search"
       >
         <VectorBaseGlobe />
       </a>
@@ -47,7 +47,7 @@ const VectorBaseShowcase = () => (
         </ul>
         <a className="button button-primary" href={vectorBase.demo} target="_blank" rel="noopener">
           <Icon name="forward" />
-          Open VectorBase
+          Try the VectorBase demo
         </a>
       </div>
     </div>

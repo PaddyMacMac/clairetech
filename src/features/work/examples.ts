@@ -49,14 +49,14 @@ export const airPollutionTracker = {
 export const vectorBase = {
   id: "vectorbase-ai-search",
   title: "VectorBase",
-  kind: "Semantic search demo",
+  kind: "AI product search",
   tone: "violet",
   image: "/assets/img/work-vectorbase.jpg",
   imageWidth: 1280,
   imageHeight: 720,
   imageAlt: "VectorBase preview home page with an AI-powered search hero and network illustration",
   demo: "https://clairetech.uk/sites/vectorbase/preview.html",
-  description: "A semantic search demo with an AI assistant for product discovery.",
+  description: "Search a sample shop in everyday language and explore related products.",
   steps: [
     "Ask a question about the sample shop.",
     "See the records behind each answer.",

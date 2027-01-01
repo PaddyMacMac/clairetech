@@ -71,7 +71,7 @@ export const offerings: readonly Readonly<{
     title: "AI & Automation",
     price: HOURLY_RATE,
     period: "per hour",
-    text: "Get advice on a specific task, or automate repeat work with your team approving important outputs.",
+    text: `Book practical AI advice or a focused working session at ${HOURLY_RATE} an hour. Larger automation builds are scoped and quoted separately.`,
     to: "/ai-consultancy",
     cta: "Explore AI & automation",
     icon: "ai",
@@ -80,7 +80,7 @@ export const offerings: readonly Readonly<{
     id: "applications",
     title: "Custom Software",
     price: APPLICATION_QUOTE,
-    text: "Replace a spreadsheet or email process with a portal, dashboard or workflow tool.",
+    text: "Replace spreadsheets and email chains with a portal, dashboard or workflow tool. Scope and price are agreed before development.",
     to: "/applications",
     cta: "See software options",
     icon: "webapp",
@@ -91,7 +91,7 @@ export const offerings: readonly Readonly<{
     pricePrefix: "From",
     price: WEBSITE_PLAN_STARTING_PRICE,
     period: "per month",
-    text: `A clear, accessible website with hosting and security looked after. One-off builds are also available from ${FIXED_PRICE_WEBSITE_STARTING_PRICE}.`,
+    text: `A clear, accessible website with hosting and security looked after. One-off builds start at ${FIXED_PRICE_WEBSITE_STARTING_PRICE}.`,
     to: "/websites",
     cta: "Compare website plans",
     icon: "web",
@@ -100,26 +100,26 @@ export const offerings: readonly Readonly<{
 
 // Hero reassurance points: each one is a commitment we can stand behind.
 export const trustPoints = [
-  ["calculator", "Price agreed before we start"],
-  ["key", "You own your custom code"],
-  ["videoCall", "Free call, no obligation"],
+  ["calculator", "Price agreed before work starts"],
+  ["key", "You own the code we build"],
+  ["videoCall", "Free 30-minute call, no obligation"],
 ] as const;
 
 export const audiences = [
   [
     "briefcase",
     "Businesses and local trades",
-    "Handle enquiries faster and spend less time on repeat admin.",
+    "Handle enquiries, bookings and routine admin faster.",
   ],
   [
     "people",
     "Charities and community groups",
-    "Accessible websites and practical tools designed around trustee and funder responsibilities.",
+    "Make volunteer, supporter and routine admin easier to manage.",
   ],
   [
     "documents",
     "Membership and professional bodies",
-    "Member portals and searchable guidance that reduce routine work for your team.",
+    "Give members easier access to requests and current guidance.",
   ],
 ] as const;
 
@@ -156,12 +156,12 @@ export const homeQuestions = [
   [
     "shield",
     "Is your information safe?",
-    "We design around UK GDPR and agree where your data goes before connecting anything.",
+    "Before connecting data, we agree what is used, where it goes and who can access it.",
   ],
   [
     "review",
     "What if AI gets it wrong?",
-    "It can, so we build in checks. In our enquiry example, nothing is sent until a person approves it.",
+    "It can. We test with your examples and keep a person in control of important replies.",
   ],
 ] as const;
 
@@ -179,7 +179,7 @@ export const processSteps = [
   [
     "validate",
     "Build, test & launch",
-    "Review progress together, test with your content, then agree handover and any support.",
+    "Test with your content, launch with you, then agree handover and any ongoing support.",
   ],
 ] as const;
 
