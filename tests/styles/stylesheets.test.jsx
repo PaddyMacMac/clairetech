@@ -90,15 +90,42 @@ describe("Stylesheets", () => {
     expect(css).toContain("@media (prefers-reduced-motion: reduce)");
   });
 
-  it("keeps the home video visible behind the image and copy at small widths", () => {
+  it("keeps ambient lighting restrained and the home collaboration image clear", () => {
     const layout = readFileSync(resolve(directory, "layout.css"), "utf8");
     const pages = readFileSync(resolve(directory, "pages.css"), "utf8");
-    expect(layout).toMatch(/\.smoke-film\s*\{[^}]*z-index: 0;/s);
-    expect(layout).toMatch(/\.home-hero \.hero-scene img\s*\{[^}]*opacity: 0\.62;/);
-    expect(layout).toMatch(/\.home-hero \.hero-scene img\s*\{\s*opacity: 0\.5;/);
-    expect(layout).toMatch(/\.smoke-film video\.is-ready\s*\{\s*opacity: 0\.94;/);
+    expect(layout).toMatch(/\.hero-atmosphere\s*\{[^}]*z-index: 0;/s);
+    expect(layout).toMatch(
+      /\.home-hero \.hero-scene img\s*\{[^}]*opacity: 0\.75;[^}]*filter: saturate\(1\) brightness\(1\.14\) contrast\(1\.08\);/,
+    );
+    expect(layout).toMatch(/\.hero-content\s*\{[^}]*z-index: 1;/);
+    expect(layout).toContain("@media (prefers-reduced-motion: reduce)");
     expect(pages).toContain(".home-hero .hero-copy-panel");
-    expect(pages).not.toContain(".home-hero .hero-scene img");
+    expect(pages).toMatch(/\.home-hero \.hero-scene img\s*\{[^}]*mask-image: linear-gradient/s);
+  });
+
+  it("keeps the home hero booking icon visible at narrow widths", () => {
+    const layout = readFileSync(resolve(directory, "layout.css"), "utf8");
+    expect(layout).not.toMatch(/\.hero-actions \.icon\s*\{\s*display:\s*none;/);
+    expect(layout).toMatch(
+      /@container hero-copy \(width < 18\.75rem\)[\s\S]*?\.home-hero \.hero-actions \.button\s*\{[^}]*flex-wrap:\s*wrap;/,
+    );
+  });
+
+  it("animates the home hero photo at every viewport size unless reduced motion is requested", () => {
+    const layout = readFileSync(resolve(directory, "layout.css"), "utf8");
+    expect(layout).toMatch(
+      /@media \(prefers-reduced-motion: no-preference\)\s*\{\s*\.home-hero \.hero-scene img\s*\{[^}]*animation: home-hero-photo-drift/,
+    );
+    expect(layout).toContain("@keyframes home-hero-photo-drift");
+    expect(layout).toMatch(
+      /@media \(prefers-reduced-motion: reduce\)\s*\{[\s\S]*?\.home-hero \.hero-scene img\s*\{[^}]*animation: none;/,
+    );
+    expect(layout).toMatch(
+      /@media \(max-width: 991\.98px\)\s*\{[\s\S]*?\.hero-atmosphere video\s*\{[^}]*object-position: center top;/,
+    );
+    expect(layout).toMatch(
+      /@media \(max-width: 991\.98px\)\s*\{[\s\S]*?\.home-hero \.hero-scene img\s*\{[^}]*opacity: 0\.62;/,
+    );
   });
 
   it("keeps the managed website plan description on one line on wide screens", () => {
@@ -194,14 +221,47 @@ it("uses the Areas page typography in enquiry tabs and workflow panels", () => {
   );
 });
 
-it("covers the hero with ink and anchors it at the top on stacked layouts", () => {
+it("shows the video animation on every home hero size and honors reduced motion", () => {
   const css = readFileSync(resolve(directory, "layout.css"), "utf8");
-  expect(css).toMatch(/\.smoke-film\s*\{[^}]*inset: 0;/);
+  expect(css).toMatch(/\.hero-atmosphere\s*\{[^}]*inset: 0;/);
   expect(css).toMatch(
-    /\.smoke-film video\s*\{[^}]*width: 100%;[^}]*height: 100%;[^}]*object-fit: cover;/,
+    /\.hero-atmosphere video\s*\{[^}]*width: 100%;[^}]*height: calc\(100% \+ 6px\);[^}]*object-fit: cover;/,
   );
-  expect(css).toMatch(/\.smoke-film video\s*\{\s*object-position: 44% top;/);
-  expect(css).not.toMatch(/\.smoke-film(?: video)?\s*\{[^}]*(?:mask-image|translateX|top: auto)/);
+  expect(css).toContain("object-position: 58% top");
+  expect(css).toContain("filter: saturate(2.3) brightness(1.08) contrast(1.24)");
+  expect(css).toContain("@keyframes hero-video-drift-right");
+  expect(css).toContain("transform: translate3d(14%, 0, 0) scale(1.09)");
+  expect(css).toContain("translate3d(2%, 0, 0) scale(1.09)");
+  expect(css).not.toContain("transparent 18%");
+  expect(css).toMatch(/\.hero-atmosphere video\.is-ready\s*\{\s*opacity: 1;/);
+  expect(css).toMatch(
+    /@media \(max-width: 991\.98px\)\s*\{[\s\S]*?\.hero-atmosphere video\.is-ready\s*\{\s*opacity: 1;\s*filter: saturate\(2\.4\) brightness\(1\.12\) contrast\(1\.28\);/,
+  );
+  expect(css).toMatch(
+    /@media \(prefers-reduced-motion: reduce\)\s*\{\s*\.hero-atmosphere\.is-animated video\.is-ready,/,
+  );
+  expect(css).toMatch(/\.home-hero \.hero-copy-panel\s*\{\s*z-index: 3;/);
+});
+
+it("keeps hero image fades gradual instead of creating a hard mobile transition", () => {
+  const layout = readFileSync(resolve(directory, "layout.css"), "utf8");
+  const pages = readFileSync(resolve(directory, "pages.css"), "utf8");
+  expect(layout).toContain("ellipse 86% 82% at 54% 54%");
+  expect(layout).toContain("#07081de0 0%");
+  expect(layout).toContain("#07081d20 78%");
+  expect(layout).toContain("#07081d5c 58%");
+  expect(pages).toContain("rgb(0 0 0 / 0.08) 14%");
+  expect(pages).toContain("rgb(0 0 0 / 0.4) 48%");
+  expect(pages).toContain("rgb(0 0 0 / 0.86) 86%");
+  expect(pages).toContain("-webkit-mask-image: linear-gradient(");
+  expect(pages).toContain("rgb(7 8 29 / 0.1) 0%");
+  expect(pages).toContain("rgb(7 8 29 / 0.02) 80%");
+  expect(pages).toContain(".home-hero .hero-copy-panel::after");
+  expect(pages).toContain("height: clamp(90px, 26vw, 170px);");
+  expect(pages).toContain("rgb(7 8 29 / 0.32) 12%");
+  expect(pages).toContain("transparent 100%");
+  expect(pages).toContain("#07081dd6 0%");
+  expect(pages).toContain("#07081db8 100%");
 });
 
 it("keeps the second ticker out of mobile and tablet layouts", () => {
@@ -211,12 +271,14 @@ it("keeps the second ticker out of mobile and tablet layouts", () => {
   );
 });
 
-it("covers the hero with ink and anchors it at the top on stacked layouts", () => {
-  const css = readFileSync(resolve(directory, "layout.css"), "utf8");
-  expect(css).toMatch(/\.smoke-film\s*\{[^}]*inset: 0;/);
+it("speeds up the services ticker on phones", () => {
+  const css = readFileSync(resolve(directory, "components.css"), "utf8");
   expect(css).toMatch(
-    /\.smoke-film video\s*\{[^}]*width: 100%;[^}]*height: 100%;[^}]*object-fit: cover;/,
+    /@media \(max-width: 767\.98px\)\s*\{\s*\.ticker-row\s*\{\s*animation-duration: 50s;/,
   );
-  expect(css).toMatch(/\.smoke-film video\s*\{\s*object-position: 44% top;/);
-  expect(css).not.toMatch(/\.smoke-film(?: video)?\s*\{[^}]*(?:mask-image|translateX|top: auto)/);
+});
+
+it("keeps the home hero image prominent and well-cropped on small screens", () => {
+  const css = readFileSync(resolve(directory, "layout.css"), "utf8");
+  expect(css).toMatch(/\.home-hero \.hero-scene img\s*\{[^}]*object-position: center 34%;/);
 });

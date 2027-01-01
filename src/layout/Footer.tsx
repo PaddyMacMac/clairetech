@@ -53,7 +53,7 @@ export const Footer = () => (
             <img src="/assets/img/brandmark.svg?v=ct-monogram-2" alt="" width="44" height="44" />
             <span>ClaireTech.uk</span>
           </AppLink>
-          <p className="footer-caption">AI &amp; Automation, Custom Software &amp; Websites.</p>
+          <p className="footer-caption">AI, Custom Software &amp; Websites.</p>
           <p className="footer-regions">
             <Icon name="location" />
             Serving Greater Manchester, the North and the whole of the UK.

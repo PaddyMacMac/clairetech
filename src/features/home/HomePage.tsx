@@ -1,4 +1,4 @@
-import InkAnimation from "./InkAnimation.tsx";
+import HeroAtmosphere from "./HeroAtmosphere.tsx";
 import { Band, InfoGrid, TrustPoints } from "../../shared/CardGroups.tsx";
 import { FeatureCard, FeatureGrid } from "../../shared/Cards.tsx";
 import Disclosure from "../../shared/Disclosure.tsx";
@@ -26,7 +26,7 @@ import {
 const HomePage = () => (
   <>
     <section className="home-hero">
-      <InkAnimation />
+      <HeroAtmosphere />
       <div className="container hero-content">
         <div className="hero-copy-panel">
           <HeroHeadingIntro icon="home">
@@ -45,6 +45,9 @@ const HomePage = () => (
           <div className="hero-actions">
             <Button to="/contact#intro" icon="videoCall" variant="primary">
               Book a free 30-minute call
+            </Button>
+            <Button to="/#services" icon="services">
+              Our services
             </Button>
           </div>
           <TrustPoints items={trustPoints} />
@@ -70,6 +73,7 @@ const HomePage = () => (
                 icon={icon}
                 title={title}
                 price={{ amount: price, prefix: pricePrefix, period }}
+                priceNote="VAT included"
                 text={text}
                 action={{ to, label: cta }}
                 tone={toneAt(index)}
@@ -77,9 +81,6 @@ const HomePage = () => (
             ),
           )}
         </FeatureGrid>
-        <p className="section-note">
-          <strong>Prices shown are the prices you pay. No VAT is added on top.</strong>
-        </p>
       </div>
     </section>
 

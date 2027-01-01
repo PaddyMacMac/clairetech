@@ -77,6 +77,11 @@ describe("SEO metadata", () => {
     }
   });
 
+  it("describes the current software demos accurately", () => {
+    expect(seoRoutes["/examples"].description).toContain("AI product search");
+    expect(seoRoutes["/examples"].description).not.toContain("AI website assistant");
+  });
+
   it("preloads the picture beside the home page headline", () => {
     expect(buildHead("/")).toContain(
       '<link rel="preload" as="image" href="/assets/img/heroes/solutions.webp" fetchpriority="high">',
@@ -237,7 +242,7 @@ it.each(seoPaths)(
   (path) => {
     const page = new DOMParser().parseFromString(renderApp(path), "text/html");
     const hero = page.querySelector(".home-hero, .page-hero");
-    expect(hero.querySelectorAll(".smoke-film")).toHaveLength(path === "/" ? 1 : 0);
+    expect(hero.querySelectorAll(".hero-atmosphere")).toHaveLength(path === "/" ? 1 : 0);
     expect(hero.querySelector(".hero-scene img")).not.toBeNull();
     expect(hero.querySelector("h1").textContent.trim()).not.toBe("");
   },

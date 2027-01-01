@@ -53,8 +53,10 @@ const PrivacyPage = () => (
       <div className="container">
         <div className="prose privacy">
           <p className="privacy-summary">
-            <strong>The short version:</strong> we use your details only to reply to you and discuss
-            your project. We do not sell them, and we do not use advertising or analytics cookies.
+            <strong>At a glance:</strong> we use details you send by form, email, phone, WhatsApp or
+            website chat to respond and run the site. The site also creates basic server records;
+            the form uses a necessary session cookie and chat may store a continuity identifier. We
+            do not sell your information or use advertising or analytics cookies.
           </p>
 
           <h2>Who we are</h2>

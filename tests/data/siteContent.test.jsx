@@ -81,8 +81,9 @@ describe("pricing copy", () => {
     expect(faqItems.some(([question]) => /VAT/.test(question))).toBe(true);
   });
 
-  it("answers the AI-built app review question in the FAQs", () => {
-    expect(faqItems.some(([question]) => /built an app with AI/.test(question))).toBe(true);
+  it("keeps the FAQs to twelve core questions", () => {
+    expect(faqItems).toHaveLength(12);
+    expect(faqItems.some(([question]) => /keep AI use safe and private/.test(question))).toBe(true);
   });
 
   it("describes the included email and avoids promising search rankings", () => {
@@ -90,9 +91,9 @@ describe("pricing copy", () => {
       ([question]) => question === "What do the fixed-price website packages include?",
     )[1];
     expect(packages).toContain("one email account");
-    expect(packages).toContain("additional email accounts are excluded");
+    expect(packages).toContain("extra email accounts");
     const migration = faqItems.find(([question]) => question.startsWith("Can you redesign"))[1];
-    expect(migration).toContain("protect your existing search visibility");
-    expect(migration).toContain("Rankings cannot be guaranteed");
+    expect(migration).toContain("migration and redirects");
+    expect(migration).toContain("no one can guarantee search rankings");
   });
 });

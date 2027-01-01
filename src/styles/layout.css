@@ -511,13 +511,11 @@
 }
 
 .hero-scene img {
+  position: relative;
+  z-index: 0;
   width: 100%;
   aspect-ratio: 16 / 9;
   object-fit: cover;
-}
-
-.home-hero .hero-scene img {
-  opacity: 0.62;
 }
 
 .page-hero-layout {
@@ -551,74 +549,110 @@
   background: var(--hero-backdrop);
 }
 
-.smoke-film {
+.hero-atmosphere {
   position: absolute;
   inset: 0;
   z-index: 0;
   overflow: hidden;
-  background: var(--hero-backdrop);
+  background:
+    radial-gradient(ellipse at 72% 14%, #164b7999, transparent 46%),
+    radial-gradient(ellipse at 90% 96%, #612c7080, transparent 44%),
+    linear-gradient(115deg, #090b26, #0b1230 56%, #11112d);
+  pointer-events: none;
 }
 
-.smoke-film video {
-  width: 100%;
-  height: 100%;
-  object-fit: cover;
+.hero-atmosphere video {
+  position: absolute;
+  inset: -3px 0;
   display: block;
+  width: 100%;
+  height: calc(100% + 6px);
+  z-index: 1;
+  object-fit: cover;
   opacity: 0;
-  transition: opacity 1.2s ease-out;
-  object-position: center 25%;
+  object-position: 58% top;
   transform-origin: center top;
-  filter: saturate(1.3) brightness(1.1) contrast(1.05);
+  filter: saturate(2.3) brightness(1.08) contrast(1.24);
   mix-blend-mode: screen;
+  transition: opacity 0.8s ease-out;
 }
 
-.smoke-film video.is-ready {
-  opacity: 0.9;
+.hero-atmosphere video.is-ready {
+  opacity: 1;
+}
+
+.hero-atmosphere video.is-finished {
+  opacity: 0;
+  transition-duration: 2.4s;
+}
+
+.hero-atmosphere.is-animated video.is-ready {
+  animation: hero-video-drift 28s ease-in-out 1 alternate forwards;
+}
+
+@keyframes hero-video-drift {
+  from {
+    transform: scale(1.02);
+  }
+  to {
+    transform: translate3d(2%, 0, 0) scale(1.09);
+  }
+}
+
+@media (min-width: 992px) {
+  .hero-atmosphere.is-animated video.is-ready {
+    animation-name: hero-video-drift-right;
+  }
+}
+
+@keyframes hero-video-drift-right {
+  from {
+    transform: translate3d(10%, 0, 0) scale(1.02);
+  }
+  to {
+    transform: translate3d(14%, 0, 0) scale(1.09);
+  }
+}
+
+@media (prefers-reduced-motion: reduce) {
+  .hero-atmosphere.is-animated video.is-ready,
+  .home-hero .hero-scene img {
+    animation: none;
+  }
 }
 
 @media (prefers-reduced-motion: no-preference) {
-  .smoke-film video.is-ready {
-    animation: ink-drift 18s ease-in-out infinite alternate;
+  .home-hero .hero-scene img {
+    animation: home-hero-photo-drift 24s ease-in-out infinite alternate;
+    transform-origin: center 38%;
   }
 }
 
-@keyframes ink-drift {
+@keyframes home-hero-photo-drift {
   from {
-    transform: scale(1.03);
+    transform: scale(1.02);
   }
   to {
-    transform: translateX(3%) translateY(0.5%) scale(1.14);
+    transform: scale(1.09) translate3d(-0.5%, 0.5%, 0);
   }
 }
 
 @media (max-width: 991.98px) {
   .home-hero .hero-scene {
-    mask-image: linear-gradient(transparent, black 28%);
+    mask-image: none;
   }
 
   .home-hero .hero-scene img {
-    opacity: 0.5;
+    object-position: center 34%;
   }
 
-  .smoke-film video {
-    object-position: 44% top;
+  .hero-atmosphere video.is-ready {
+    opacity: 1;
+    filter: saturate(2.4) brightness(1.12) contrast(1.28);
   }
 
-  .smoke-film video.is-ready {
-    opacity: 0.94;
-    filter: saturate(1.45) brightness(1.14) contrast(1.07);
-  }
-
-  .smoke-film::after {
-    content: "";
-    position: absolute;
-    inset: 0;
-    background: linear-gradient(
-      180deg,
-      #07081db3,
-      #07081dca calc(100% - var(--scene-height)),
-      transparent 95%
-    );
+  .hero-atmosphere video {
+    object-position: center top;
   }
 }
 
@@ -645,12 +679,11 @@
 }
 
 .home-hero .hero-actions .button {
-  min-height: 40px;
-  padding: 8px 14px;
-  gap: 6px;
-  font-size: 0.875rem;
+  min-height: 44px;
+  padding: 9px 16px;
+  gap: 8px;
+  font-size: 0.9375rem;
   white-space: nowrap;
-  box-shadow: none;
 }
 
 @container hero-copy (width < 25rem) {
@@ -662,10 +695,6 @@
     font-size: 0.8125rem;
     padding-inline: clamp(6px, 4cqi - 5px, 10px);
   }
-
-  .hero-actions .icon {
-    display: none;
-  }
 }
 
 @container hero-copy (width < 18.75rem) {
@@ -673,6 +702,14 @@
     display: grid;
     justify-items: stretch;
     max-width: 12rem;
+  }
+
+  .home-hero .hero-actions .button {
+    flex-wrap: wrap;
+    gap: 4px;
+    padding-inline: 6px;
+    font-size: 0.75rem;
+    white-space: normal;
   }
 }
 
@@ -726,6 +763,10 @@
   align-content: center;
 }
 
+.home-hero .hero-copy-panel {
+  z-index: 3;
+}
+
 .home-hero .hero-title {
   font-size: clamp(1.6rem, 8cqi, 3rem);
   line-height: 1.08;
@@ -749,6 +790,24 @@
     var(--neon) border-box;
 }
 
+.home-hero .hero-actions .button:not(.button-primary) {
+  border-color: transparent;
+  background: var(--outline-background);
+  box-shadow:
+    inset 0 1px 0 #ffffff22,
+    var(--shadow-soft);
+  color: var(--button-ink);
+}
+
+.home-hero .hero-actions .button:not(.button-primary):hover {
+  border-color: transparent;
+  background: var(--outline-active-background);
+  box-shadow:
+    inset 0 1px 0 #ffffff22,
+    0 10px 26px var(--glow);
+  color: var(--ink-strong);
+}
+
 .hero-copy-panel .trust-points {
   border-color: #ffffff30;
 }
@@ -766,16 +825,46 @@
 .hero-scene {
   overflow: hidden;
   position: relative;
+  z-index: 1;
   align-self: stretch;
 
-  mask-image: radial-gradient(ellipse 73% 65% at 52% 58%, #000 29%, #000b 61%, transparent 100%);
+  mask-image: radial-gradient(
+    ellipse 86% 82% at 54% 54%,
+    #000 42%,
+    #000e 70%,
+    #0008 89%,
+    transparent 100%
+  );
 }
 
 .hero-scene::after {
+  z-index: 2;
   content: "";
   position: absolute;
   inset: 0;
   background: linear-gradient(115deg, #0891b233, #6d4aff12 50%, #db27771c);
+}
+
+.home-hero .hero-scene::after {
+  z-index: 2;
+  content: "";
+  position: absolute;
+  inset: 0;
+  background: linear-gradient(90deg, #07081d24, #07081d0a 20%, transparent 48%);
+}
+
+.home-hero .hero-scene img {
+  position: relative;
+  z-index: 0;
+  opacity: 0.75;
+  filter: saturate(1) brightness(1.14) contrast(1.08);
+  mask-image: none;
+}
+
+@media (max-width: 991.98px) {
+  .home-hero .hero-scene img {
+    opacity: 0.62;
+  }
 }
 
 @media (min-width: 992px) {
@@ -785,7 +874,14 @@
 
   :is(.hero-copy-panel, .page-hero-copy)::before {
     inset: 0 -18% 0 0;
-    background: linear-gradient(90deg, #07081dc2, #07081da8 52%, #07081da3 83%, transparent);
+    background: linear-gradient(
+      90deg,
+      #07081de0 0%,
+      #07081db8 34%,
+      #07081d5c 58%,
+      #07081d20 78%,
+      transparent 100%
+    );
   }
   .hero-content {
     grid-template-columns: 53% 47%;
@@ -793,13 +889,20 @@
   .hero-scene {
     margin-left: -10%;
     mask-image:
-      radial-gradient(ellipse 57% 69% at 63% 48%, #000 26%, #000c 52%, #0004 81%, transparent 100%),
-      linear-gradient(90deg, transparent 9%, #000 44%);
+      radial-gradient(ellipse 84% 92% at 64% 50%, #000 42%, #000e 70%, #0008 90%, transparent 100%),
+      linear-gradient(90deg, transparent 4%, #000 56%);
+    mask-composite: intersect;
+  }
+  .home-hero .hero-scene {
+    mask-image:
+      radial-gradient(ellipse 92% 96% at 64% 50%, #000 54%, #000e 78%, #0008 94%, transparent 100%),
+      linear-gradient(90deg, transparent 0%, #000 44%);
     mask-composite: intersect;
   }
   .hero-scene img {
     position: absolute;
     inset: 0;
+    z-index: 0;
     height: 100%;
     object-position: center;
   }

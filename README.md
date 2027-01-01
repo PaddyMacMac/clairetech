@@ -97,7 +97,8 @@ components live in `src/features/`. Shared components are in `src/shared/`:
 `Icon.tsx` (Bootstrap Icons, bundled locally), `Cards.tsx` (feature and plan
 cards), `CardGroups.tsx` (icon-card grids and bands), `Disclosure.tsx`,
 `SiteComponents.tsx` (buttons, headings, heroes, the closing call to action),
-`src/layout/Header.tsx` and `src/layout/Footer.tsx` (header and footer) and `InkAnimation.tsx` (shared hero video).
+`src/layout/Header.tsx` and `src/layout/Footer.tsx` (header and footer), and
+`HeroAtmosphere.tsx` (the homepage's ambient background and video animation).
 Example content is in `src/features/work/examples.ts`. The three offerings, the hourly
 rate, the VAT note, the FAQs, the business email and phone number and the
 privacy notice date are in `src/shared/siteContent.ts`; package contents and
@@ -154,8 +155,8 @@ from Google Fonts, so showing the text sends no visitor data to a third party.
 Below 768px every card group and every Our Work project stays visible, in a
 compact single column, so phones show the same content as larger screens.
 Only the dense panels collapse: plan cards (the name, price and summary stay
-visible), workflow cards, the enquiry demonstration, the assistant preview and
-the contact steps. `Disclosure.tsx` renders a `<details>` on phones and a
+visible), workflow cards, the enquiry demonstration and the contact steps.
+`Disclosure.tsx` renders a `<details>` on phones and a
 plain block on larger screens, so desktop visitors never see toggles. Home sits in the menu, not beside the Menu button.
 The phone header's Chat button opens the same Botpress assistant as the
 desktop floating launcher. The scripts in `index.html` load it, and
@@ -189,11 +190,8 @@ Production asset filenames include content hashes to prevent stale JS/CSS caches
 
 ## Performance notes
 
-- `public/assets/motion/ink-pour.mp4` is the 1280x720 background video (about
-  3 MB). Only the homepage hero plays it on phones and desktops unless the browser reports reduced motion or data saving. The animation pauses while off screen or in a hidden tab. If
-  you replace it, keep it under 4 MB (`ffmpeg -an -vf scale=1280:-2
--c:v libx264 -crf 33 -movflags +faststart`) and bump the `?v=` number in
-  `InkAnimation.tsx` so browsers fetch the new file.
+- The homepage hero video loads only when motion is allowed and data saving is
+  off. It pauses when the hero leaves view or the browser tab is hidden.
 - The home page preloads its hero picture (`LCP_IMAGES` in `src/seo/seo.ts`).
 - AI & Automation and AI consultancy costs use local hero images that match the
   site's visual style.

@@ -1,6 +1,5 @@
 import { useEnquiryForm } from "./useEnquiryForm.ts";
 import { AppLink } from "../../routing/Router.tsx";
-import Disclosure from "../../shared/Disclosure.tsx";
 import { Icon } from "../../shared/Icon.tsx";
 import { PageHero } from "../../shared/SiteComponents.tsx";
 import { serviceOptions } from "./services.ts";
@@ -41,6 +40,9 @@ const ContactPage = () => {
             aria-busy={busy}
           >
             <div className="enquiry-header">
+              <span className="icon-box">
+                <Icon name="chat" />
+              </span>
               <div>
                 <h2>Contact ClaireTech.uk</h2>
                 {selectedPackage && <p>Enquiring about {selectedPackage}</p>}
@@ -48,9 +50,6 @@ const ContactPage = () => {
                   Name, email and project details are required.
                 </span>
               </div>
-              <span className="icon-box">
-                <Icon name="chat" />
-              </span>
             </div>
             <div className="enquiry-body">
               <div className="form-row">
@@ -179,10 +178,12 @@ const ContactPage = () => {
                 </span>
                 <strong>{DISPLAY_PHONE}</strong>
               </a>
-              <details className="whatsapp-chat">
-                <summary className="button">
-                  <Icon name="whatsapp" />
-                  Chat on WhatsApp
+              <details className="whatsapp-chat card">
+                <summary className="whatsapp-chat-head">
+                  <span className="icon-box">
+                    <Icon name="whatsapp" />
+                  </span>
+                  <span>Chat on WhatsApp</span>
                 </summary>
                 <div className="whatsapp-chat-body">
                   <p className="whatsapp-chat-greeting">
@@ -197,39 +198,40 @@ const ContactPage = () => {
                     target="_blank"
                     rel="noopener noreferrer"
                   >
+                    <label className="whatsapp-chat-label" htmlFor="whatsapp-message">
+                      Your message
+                    </label>
                     <textarea
                       className="form-control"
+                      id="whatsapp-message"
                       aria-label="WhatsApp message"
                       name="text"
                       placeholder="Write your message…"
-                      rows={5}
+                      rows={4}
                       required
                     />
-                    <button className="button" type="submit" aria-label="Continue in WhatsApp">
+                    <button className="button" type="submit">
+                      Continue in WhatsApp
                       <Icon name="send" />
                     </button>
                   </form>
                 </div>
               </details>
             </div>
-            <Disclosure
-              className="card next-steps"
-              summaryClassName="next-steps-head"
-              summary={
-                <>
-                  <span className="icon-box">
-                    <Icon name="help" />
-                  </span>
-                  <h2>What happens next?</h2>
-                </>
-              }
-            >
+            <details className="card next-steps">
+              <summary className="next-steps-head">
+                <span className="icon-box">
+                  <Icon name="help" />
+                </span>
+                <h2>What happens after I enquire?</h2>
+              </summary>
               <ol className="next-steps-list">
                 <li>We review your enquiry within one working day.</li>
-                <li>We talk through what you need and the options, in plain English.</li>
-                <li>You receive a written scope and price, with no obligation.</li>
+                <li>
+                  We discuss your needs and agree a written scope and price, with no obligation.
+                </li>
               </ol>
-            </Disclosure>
+            </details>
           </div>
         </div>
       </section>

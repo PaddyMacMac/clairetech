@@ -4,11 +4,10 @@ export const websitePlans = [
     icon: "web",
     tag: "STARTER",
     title: "Website Essentials",
-    audience:
-      "A managed five-page website for sole traders, clubs, community groups and independent businesses.",
+    audience: "For sole traders, clubs and teams that need a clear five-page site.",
     price: "£29",
+    priceNote: "VAT included",
     period: "per month",
-    comparison: "Up to 5 pages · 1 email · email support",
     items: [
       "Up to 5 custom-designed pages",
       "Hosting, SSL and secure backups",
@@ -25,11 +24,10 @@ export const websitePlans = [
     tag: "GROWING ORGANISATIONS",
     badge: "Most popular",
     title: "Website Business",
-    audience:
-      "A managed website of up to 15 pages for businesses, charities and associations that keep their content fresh.",
+    audience: "For organisations that update their services, news or campaigns regularly.",
     price: "£59",
+    priceNote: "VAT included",
     period: "per month",
-    comparison: "Up to 15 pages · 3 emails · priority support",
     items: [
       "Everything in Essentials",
       "Up to 15 pages",
@@ -46,11 +44,10 @@ export const websitePlans = [
     icon: "ai",
     tag: "AI-POWERED",
     title: "AI Website",
-    audience:
-      "Our Business plan plus an AI assistant that answers visitors’ questions from your own content, around the clock.",
+    audience: "For teams who want an assistant to answer visitors from their published content.",
     price: "£99",
+    priceNote: "VAT included",
     period: "per month",
-    comparison: "Up to 15 pages · 3 emails · priority support · AI assistant",
     items: [
       "Everything in Business",
       "AI assistant that answers from your published pages",
@@ -67,7 +64,7 @@ export const fixedPriceWebsitePackages = [
     icon: "archive",
     tag: "SELF-HOSTED",
     title: "Simple five-page website",
-    audience: "A professionally built five-page website, delivered as files for you to host.",
+    audience: "A custom five-page site, delivered as files for you to host.",
     price: "£149",
     period: "one-off",
     items: [
@@ -84,15 +81,15 @@ export const fixedPriceWebsitePackages = [
     icon: "web",
     tag: "HOSTED",
     title: "Simple five-page website",
-    audience: "A five-page website that we launch and host for you, with the first year included.",
+    audience: "A five-page site launched and hosted by us for the first year.",
     price: "£199",
     period: "including one year of hosting",
     items: [
       "Five custom-designed pages",
       "Contact form and one email account",
       "Essential on-page SEO",
-      "Ongoing site management, post-launch changes and additional email accounts are excluded",
     ],
+    terms: ["Ongoing management, post-launch changes and extra email accounts are not included."],
     cta: "Choose hosted",
     featured: true,
   },
@@ -101,7 +98,7 @@ export const fixedPriceWebsitePackages = [
     icon: "wordpress",
     tag: "WORDPRESS · HOSTED",
     title: "Hosted WordPress website",
-    audience: "A WordPress site that your team can edit, with hosting included for the first year.",
+    audience: "An editable WordPress site, hosted by us for the first year.",
     price: "£249",
     period: "including one year of hosting",
     items: [
@@ -203,7 +200,7 @@ export const applicationPackages = [
 export const specialistServices = [
   {
     id: "ai-review",
-    icon: "validate",
+    icon: "review",
     tag: "BUILT SOMETHING WITH AI?",
     title: "AI-built app review",
     text: "An experienced engineer checks AI-generated code for security, dependencies, accessibility and performance, then sends a written report with prioritised fixes before customers rely on it.",
@@ -211,7 +208,7 @@ export const specialistServices = [
   },
   {
     id: "modernise",
-    icon: "support",
+    icon: "maintenance",
     tag: "ALREADY HAVE A SYSTEM?",
     title: "Modernisation and support",
     text: "We test what your system does today, upgrade it in careful stages and deploy it securely to Azure or AWS. Monthly support is available, quoted after a short review.",
@@ -219,7 +216,7 @@ export const specialistServices = [
   },
   {
     id: "private-ai",
-    icon: "shield",
+    icon: "lock",
     tag: "DATA MUST STAY IN-HOUSE?",
     title: "Private AI and integrations",
     text: "Connect AI to your existing systems through APIs and MCP, or run a private model on infrastructure you control. Designed around UK GDPR and quoted after a short review.",
@@ -238,59 +235,32 @@ export const specialistServices = [
 export const consultancyTopics = [
   [
     "automation",
-    "Workflow automation",
-    "Connect forms, email and the tools you already use so routine work is drafted, summarised and filed for approval.",
+    "Automate routine work",
+    "Draft, summarise or route enquiries and paperwork, with a person approving important actions.",
   ],
   [
     "documents",
-    "Assistants on your documents",
-    "Plan and test AI search across your policies, guidance and knowledge base, with supporting sources where available.",
+    "Search your documents",
+    "Plan and test an assistant across your policies and guidance, with sources staff can check.",
   ],
   [
     "ai",
-    "AI strategy and staff policy",
-    "Identify where AI pays off for your organisation and agree safe, practical rules for staff and data.",
-  ],
-  [
-    "validate",
-    "Review AI-built software",
-    "Check AI-generated code for security, accessibility and performance before it reaches your customers.",
-  ],
-  [
-    "code",
-    "Build with AI coding tools",
-    "Use GitHub Copilot, Claude Code, Cursor or Codex effectively, with an experienced engineer guiding the design and reviewing the code.",
-  ],
-  [
-    "cloud",
-    "Hosting and go-live",
-    "Set up your domain, business email, SSL and backups, then deploy on Azure, AWS or cPanel.",
+    "Choose tools and set rules",
+    "Identify useful AI opportunities, agree a staff policy and decide which data should stay private.",
   ],
 ] as const;
 
-// What happens in an hourly session, shown as a workflow card on the AI & Automation page.
-export const sessionSteps = [
-  {
-    icon: "mail",
-    label: "Book",
-    text: "Send a short enquiry describing what you want to build, fix or understand.",
-  },
-  {
-    icon: "videoCall",
-    label: "Work together",
-    text: "We meet online, share screens and make real progress on your project.",
-  },
-  {
-    icon: "documents",
-    label: "Leave with a plan",
-    text: "You receive brief notes and clear next steps. Book more hours only if you need them.",
-  },
-] as const;
-
-export const readinessDeliverables = [
-  ["flow", "Preparation based on the workflows and tools you outline on the intro call"],
-  ["ai", "Three practical uses of AI for your organisation, ranked by effort and payoff"],
-  ["shield", "The risks to manage, including UK GDPR and customer or supporter data"],
-  ["documents", "A one-page AI usage policy for your staff"],
-  ["calendar", "A written plan within three working days"],
+export const safeguards = [
+  [
+    "review",
+    "People approve important actions",
+    "AI drafts; your team decides what gets sent or changed.",
+  ],
+  ["documents", "Check the source", "Where possible, answers link to material staff can verify."],
+  ["key", "Control sensitive data", "Private models can run on infrastructure you control."],
+  [
+    "shield",
+    "Give staff clear rules",
+    "Agree which tools to use, what not to share and who checks output.",
+  ],
 ] as const;
