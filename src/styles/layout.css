@@ -783,31 +783,6 @@
   filter: drop-shadow(0 2px 4px #060424);
 }
 
-.hero-copy-panel .button:not(.button-primary) {
-  color: white;
-  background:
-    linear-gradient(#10102e, #10102e) padding-box,
-    var(--neon) border-box;
-}
-
-.home-hero .hero-actions .button:not(.button-primary) {
-  border-color: transparent;
-  background: var(--outline-background);
-  box-shadow:
-    inset 0 1px 0 #ffffff22,
-    var(--shadow-soft);
-  color: var(--button-ink);
-}
-
-.home-hero .hero-actions .button:not(.button-primary):hover {
-  border-color: transparent;
-  background: var(--outline-active-background);
-  box-shadow:
-    inset 0 1px 0 #ffffff22,
-    0 10px 26px var(--glow);
-  color: var(--ink-strong);
-}
-
 .hero-copy-panel .trust-points {
   border-color: #ffffff30;
 }

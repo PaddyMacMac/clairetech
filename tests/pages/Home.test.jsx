@@ -20,13 +20,6 @@ describe("Home page", () => {
         .getByRole("link", { name: "Book a free 30-minute call" })
         .querySelector(".icon svg.bi-person-video3"),
     ).toBeInTheDocument();
-    const servicesLink = hero.getByRole("link", { name: "Our services" });
-    expect(servicesLink).toHaveAttribute("href", "/#services");
-    expect(servicesLink.querySelector(".icon svg.bi-gear")).toBeInTheDocument();
-    expect(hero.getAllByRole("link").map((link) => link.textContent.trim())).toEqual([
-      "Book a free 30-minute call",
-      "Our services",
-    ]);
     expect(hero.getAllByRole("listitem").map((item) => item.textContent.trim())).toEqual([
       "Price agreed before work starts",
       "You own the code we build",
@@ -153,15 +146,13 @@ describe("Home page", () => {
     );
   });
 
-  it("shows the services action after the primary free intro call", () => {
+  it("shows only the primary free intro call action in the hero", () => {
     mount("/");
     const hero = within(screen.getByRole("heading", { level: 1 }).closest("section"));
-    expect(hero.getByRole("link", { name: "Book a free 30-minute call" })).toHaveClass(
-      "button-primary",
-    );
+    const action = hero.getByRole("link", { name: "Book a free 30-minute call" });
+    expect(action).toHaveClass("button-primary");
     expect(hero.getAllByRole("link").map((link) => link.textContent.trim())).toEqual([
       "Book a free 30-minute call",
-      "Our services",
     ]);
   });
 

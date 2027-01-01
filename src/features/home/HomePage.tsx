@@ -46,9 +46,6 @@ const HomePage = () => (
             <Button to="/contact#intro" icon="videoCall" variant="primary">
               Book a free 30-minute call
             </Button>
-            <Button to="/#services" icon="services">
-              Our services
-            </Button>
           </div>
           <TrustPoints items={trustPoints} />
         </div>
