@@ -81,9 +81,9 @@ describe("Stylesheets", () => {
     const layout = readFileSync(resolve(directory, "layout.css"), "utf8");
     const pages = readFileSync(resolve(directory, "pages.css"), "utf8");
     expect(layout).toMatch(/\.smoke-film\s*\{[^}]*z-index: 0;/s);
-    expect(layout).toContain(".home-hero .hero-scene img");
+    expect(layout).toMatch(/\.home-hero \.hero-scene img\s*\{[^}]*opacity: 0\.62;/);
     expect(pages).toContain(".home-hero .hero-copy-panel");
-    expect(pages).toContain(".home-hero .hero-scene img");
+    expect(pages).not.toContain(".home-hero .hero-scene img");
   });
 
   it("keeps the managed website plan description on one line on wide screens", () => {
@@ -97,7 +97,20 @@ describe("Stylesheets", () => {
 it("shares information and approval pill colours in both themes", () => {
   const css = readFileSync(resolve(directory, "components.css"), "utf8");
   const shared = css.match(/\.enquiry-tags li,\s*\.enquiry-status\s*\{([^}]+)\}/)?.[1];
-  expect(shared).toContain("background: var(--tint)");
+  expect(shared).toContain("background: var(--demo-tint)");
   expect(shared).toContain("color: var(--ink-strong)");
   expect(shared).toContain("overflow-wrap: anywhere");
+});
+
+it("joins the selected enquiry tab to its panel and retains the flash", () => {
+  const css = readFileSync(resolve(directory, "components.css"), "utf8");
+  const join = css.match(
+    /\.demo-tab\[aria-selected="true"\],\s*\.demo-tab-panel\s*\{([^}]+)\}/,
+  )?.[1];
+  expect(join).toContain("background: var(--demo-fill)");
+  expect(css).toContain("@media (prefers-reduced-motion: no-preference)");
+  expect(css).toMatch(/\.demo-tab-panel\s*\{[^}]*border-top: 0;/);
+  expect(css).toMatch(
+    /\.demo-tab\[aria-selected="true"\]::after\s*\{[^}]*animation: workflow-panel-flash/,
+  );
 });

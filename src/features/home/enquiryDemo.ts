@@ -17,7 +17,7 @@ export const enquiryScenarios = [
   },
   {
     id: "charity",
-    tone: "green",
+    tone: "rose",
     tab: "Charities & groups",
     icon: "people",
     quote:

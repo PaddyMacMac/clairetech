@@ -179,6 +179,20 @@ describe("Enquiry demonstration", () => {
     expect(panels[0]).toHaveAttribute("hidden");
   });
 
+  it("pairs each selected tab with its own panel colour and a single visible workflow", () => {
+    mount("/");
+    const tabs = screen.getAllByRole("tab");
+    expect(tabs.map((tab) => tab.dataset.tone)).toEqual(["blue", "rose", "violet"]);
+    for (const tab of tabs) {
+      fireEvent.click(tab);
+      expect(screen.getByRole("tab", { selected: true })).toBe(tab);
+      const panel = screen.getByRole("tabpanel");
+      expect(panel).toHaveAttribute("data-tone", tab.dataset.tone);
+      expect(panel).toHaveAttribute("id", tab.getAttribute("aria-controls"));
+      expect(within(panel).getByRole("region")).toBeVisible();
+    }
+  });
+
   it("moves between the choices with the arrow keys", () => {
     mount("/");
     const [first, second, last] = screen.getAllByRole("tab");
