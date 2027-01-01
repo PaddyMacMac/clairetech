@@ -302,6 +302,7 @@
   border: 1px solid transparent;
   background: transparent;
   color: var(--tone-ink);
+  padding-inline: 10px;
 }
 
 .areamap-places button:hover,
@@ -408,10 +409,6 @@
   padding: 8px;
   border-bottom: 1px solid var(--line-soft);
   background: var(--tone-from);
-}
-
-.areamap-places button {
-  padding-inline: 10px;
 }
 
 .areamap-places button[aria-pressed="true"] {
@@ -589,6 +586,7 @@
     height: 100%;
   }
 }
+
 /* ---- Privacy notice ---- */
 .privacy-hero .hero-title {
   font-size: clamp(1.75rem, 4vw, 2.75rem);
@@ -698,10 +696,12 @@
   --stage-accent: light-dark(#00748e, #67e8f9);
   --stage-glow-2: #6d4aff40;
 }
+
 .example-card:is([data-tone="amber"], [data-tone="orange"]) {
   --stage-accent: var(--rose);
   --stage-glow-2: #0891b244;
 }
+
 .example-card:is(:hover, :focus-within) {
   border-color: color-mix(in srgb, var(--stage-accent) 40%, var(--line));
   box-shadow:
@@ -1249,9 +1249,11 @@ textarea.form-control {
   --tone-ink: var(--accent);
   --tone-border: color-mix(in srgb, var(--accent) 40%, var(--surface));
 }
+
 .areamap [data-tone="violet"] {
   --tone-ink: var(--blue);
 }
+
 .areamap [data-tone="amber"] {
   --tone-ink: var(--rose);
 }
@@ -1403,10 +1405,6 @@ summary.home-faq-head {
 
   .home-hero .hero-copy-panel {
     background: linear-gradient(180deg, rgb(7 8 29 / 0.72), rgb(7 8 29 / 0.56));
-  }
-
-  .home-hero .hero-scene img {
-    opacity: 0.62;
   }
 }
 
