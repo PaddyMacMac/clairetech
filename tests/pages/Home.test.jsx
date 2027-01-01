@@ -8,18 +8,14 @@ describe("Home page", () => {
     mount("/");
     const heading = screen.getByRole("heading", { level: 1 });
     expect(heading).toHaveTextContent(
-      "Less admin. Better systems. Practical AI for your business.",
+      "Less admin. Better systems. For businesses, charities & teams.",
     );
     const hero = within(heading.closest("section"));
     expect(hero.getByRole("link", { name: "Book a free intro call" })).toHaveAttribute(
       "href",
       "/contact#intro",
     );
-    expect(hero.getByRole("link", { name: "Explore our services" })).toHaveAttribute(
-      "href",
-      "/#services",
-    );
-    expect(hero.getAllByRole("link")).toHaveLength(2);
+    expect(hero.getAllByRole("link")).toHaveLength(1);
     expect(hero.getAllByRole("listitem").map((item) => item.textContent.trim())).toEqual([
       "Price agreed before we start",
       "You own your custom code",
@@ -27,10 +23,11 @@ describe("Home page", () => {
     ]);
   });
 
-  it("names Manchester and the areas served in the opening copy", () => {
+  it("names its client groups and where it works in the opening copy", () => {
     mount("/");
-    expect(document.querySelector(".hero-copy")).toHaveTextContent(
-      "Based in Manchester, working with businesses and charities across the UK",
+    const copy = document.querySelector(".hero-copy");
+    expect(copy).toHaveTextContent(
+      "We build websites, software and AI tools that cut paperwork and help you answer customers faster. Based in Manchester, working with businesses and charities across the UK.",
     );
   });
 
@@ -45,6 +42,9 @@ describe("Home page", () => {
     ]);
     expect(within(services).getByText("£65")).toBeInTheDocument();
     expect(within(services).getByText("£29")).toBeInTheDocument();
+    expect(services).toHaveTextContent(
+      "Prices shown are the prices you pay. No VAT is added on top.",
+    );
     expect(within(services).getByRole("link", { name: "See software options" })).toHaveAttribute(
       "href",
       "/applications",
@@ -57,7 +57,16 @@ describe("Home page", () => {
     expect(within(who).getAllByRole("heading", { level: 3 })).toHaveLength(audiences.length);
     expect(within(who).queryByRole("link")).toBeNull();
     const how = document.getElementById("how-we-work");
+    expect(how).toHaveClass("band-alt");
     expect(within(how).getAllByRole("heading", { level: 3 })).toHaveLength(processSteps.length);
+  });
+
+  it("uses standard card surfaces for the questions before the contact call to action", () => {
+    mount("/");
+    const questions = screen.getByRole("list", { name: "Common questions" });
+    const cards = questions.querySelectorAll(":scope > li > .info-card");
+    expect(cards.length).toBeGreaterThan(0);
+    for (const card of cards) expect(card).toHaveClass("info-card", "tone");
   });
 
   it("starts each workflow once it enters view", () => {
@@ -117,15 +126,13 @@ describe("Home page", () => {
     expect(screen.getAllByRole("link", { name: "Book a free 30-minute call" })).toHaveLength(1);
   });
 
-  it("makes the free intro call the hero's main action", () => {
+  it("makes the free intro call the hero's only action", () => {
     mount("/");
     const hero = within(screen.getByRole("heading", { level: 1 }).closest("section"));
     expect(hero.getByRole("link", { name: "Book a free intro call" })).toHaveClass(
       "button-primary",
     );
-    expect(hero.getByRole("link", { name: "Explore our services" })).not.toHaveClass(
-      "button-primary",
-    );
+    expect(hero.getAllByRole("link")).toHaveLength(1);
   });
 
   it("opens the free-call enquiry at the name field", async () => {
@@ -151,7 +158,11 @@ describe("Enquiry demonstration", () => {
       "Answer enquiries faster without losing control",
     );
     const intro = demo.querySelector(".section-heading");
-    expect(intro).toHaveTextContent("your team checks it before anything is sent.");
+    expect(intro).toHaveTextContent("your team checks it before sending.");
+    expect(intro).toHaveTextContent(
+      "AI drafts a reply to a sample enquiry; your team checks it before sending.",
+    );
+    expect(demo).not.toHaveTextContent("AI IN PRACTICE");
     expect(intro.nextElementSibling).toHaveClass("demo-panel", "tone");
     expect(within(demo).queryByRole("link")).toBeNull();
   });
@@ -212,8 +223,8 @@ describe("Enquiry demonstration", () => {
   });
 });
 
-describe("Services ticker", () => {
-  it("scrolls our services and AI uses directly under the hero, without prices", () => {
+describe("Homepage services and demos", () => {
+  it("shows the moving services ticker directly below the hero", () => {
     mount("/");
     const ticker = screen.getByRole("region", { name: "What we do and how AI helps" });
     expect(document.querySelector(".home-hero").nextElementSibling).toBe(ticker);
@@ -229,6 +240,16 @@ describe("Services ticker", () => {
       expect(copy).toHaveAttribute("aria-hidden", "true");
       expect(list.children).toHaveLength(copy.children.length);
     });
+  });
+
+  it("places the VectorBase showcase immediately after the audience section", () => {
+    mount("/");
+    const audience = document.getElementById("who-we-help");
+    const showcase = document.getElementById("ai-demo");
+    expect(showcase.previousElementSibling).toBe(audience);
+    expect(
+      within(showcase).getByRole("heading", { name: "See AI search for yourself" }),
+    ).toBeVisible();
   });
 });
 

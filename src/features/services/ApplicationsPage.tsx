@@ -43,7 +43,7 @@ const ApplicationsPage = () => (
     <PageHero
       title="Custom software"
       accent="and workflow automation"
-      text="We build portals, dashboards, integrations and AI assistants that replace manual work. You get a written quote before development starts."
+      text="Replace spreadsheets and email chains with a portal, dashboard or workflow tool. We add AI where it solves a defined task, and agree scope and price in writing before development starts."
     />
 
     <Band id="typical-projects" title="Software that removes" accent="the manual work">

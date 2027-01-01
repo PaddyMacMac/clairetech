@@ -114,8 +114,7 @@
 }
 
 /* The main action: glossy gradient (tokens in base.css). */
-.button-primary,
-.demo-tab[aria-selected="true"]::before {
+.button-primary {
   background: var(--primary-gloss), var(--neon);
 }
 
@@ -1042,36 +1041,53 @@ details:not([open]) > summary.panel-head {
 
 .enquiry-demo {
   --tab-gap: 6px;
-  --demo-fill: linear-gradient(
-    90deg,
-    var(--brand-cyan),
-    var(--brand-violet) 50%,
-    var(--brand-pink)
-  );
-}
-
-.enquiry-demo .demo-tab-panel[data-tone="cyan"],
-.enquiry-demo .workflow-circuit-steps > li:nth-child(1) {
-  --demo-colour: var(--brand-cyan);
+  --tab-gap-third: 2px;
+  --demo-outline: var(--line);
+  --demo-tab-fill: var(--surface);
+  --demo-selected-fill: var(--tint);
   --demo-accent: light-dark(#06647b, #67e8f9);
 }
 
-.enquiry-demo .demo-tab-panel[data-tone="violet"],
-.enquiry-demo .workflow-circuit-steps > li:nth-child(2) {
-  --demo-colour: var(--brand-violet);
-  --demo-accent: light-dark(var(--accent), #c4b5fd);
-}
-
-.enquiry-demo .demo-tab-panel[data-tone="pink"],
-.enquiry-demo .workflow-circuit-steps > li:nth-child(3) {
-  --demo-colour: var(--brand-pink);
-  --demo-accent: light-dark(#ac195d, #f9a8d4);
-}
-
 .demo-tabs {
+  position: relative;
   display: grid;
   grid-template-columns: repeat(3, minmax(0, 1fr));
   gap: var(--tab-gap);
+  --selected-start: 0%;
+  --selected-end: 0%;
+}
+
+.demo-tabs::after {
+  position: absolute;
+  right: 0;
+  bottom: 0;
+  left: 0;
+  z-index: 1;
+  height: 1px;
+  background: var(--demo-outline);
+  mask-image: linear-gradient(
+    to right,
+    #000 0 var(--selected-start),
+    transparent var(--selected-start) var(--selected-end),
+    #000 var(--selected-end) 100%
+  );
+  pointer-events: none;
+  content: "";
+}
+
+.enquiry-demo:has(.demo-tab:nth-child(1)[aria-selected="true"]) .demo-tabs {
+  --selected-start: 0%;
+  --selected-end: calc(33.333333% - var(--tab-gap-third) - var(--tab-gap-third));
+}
+
+.enquiry-demo:has(.demo-tab:nth-child(2)[aria-selected="true"]) .demo-tabs {
+  --selected-start: calc(33.333333% + var(--tab-gap-third));
+  --selected-end: calc(66.666667% - var(--tab-gap-third));
+}
+
+.enquiry-demo:has(.demo-tab:nth-child(3)[aria-selected="true"]) .demo-tabs {
+  --selected-start: calc(66.666667% + var(--tab-gap-third) + var(--tab-gap-third));
+  --selected-end: 100%;
 }
 
 .demo-tab {
@@ -1079,111 +1095,70 @@ details:not([open]) > summary.panel-head {
   isolation: isolate;
   overflow: hidden;
   display: flex;
-  flex-direction: column;
+  flex-direction: row;
   align-items: center;
   justify-content: center;
-  gap: 6px;
+  gap: 8px;
   min-width: 0;
   padding: 12px 4px 20px;
-  border: 1px solid transparent;
+  border: 1px solid var(--demo-outline);
   border-bottom: 0;
   border-radius: 12px 12px 0 0;
   color: var(--button-ink);
-  background: var(--outline-background);
+  background: var(--demo-tab-fill);
   font-size: 0.875rem;
   font-weight: 600;
   line-height: 1.35;
-  text-align: center;
+  text-align: left;
   text-wrap: balance;
   overflow-wrap: anywhere;
   cursor: pointer;
 }
 
+.demo-tab > span {
+  min-width: 0;
+}
+
 .demo-tab .icon {
-  width: 1.125rem;
-  height: 1.125rem;
-  color: var(--accent);
+  flex: none;
+  width: 28px;
+  height: 28px;
+  padding: 6px;
+  border-radius: 9px;
+  background: var(--neon);
+  color: white;
 }
 
 .demo-tab[aria-selected="false"]:hover {
-  background: var(--outline-active-background);
+  background: var(--demo-tab-fill);
 }
 
-/* Use the same fill right through the join, including the border pixels. */
-.demo-tab[aria-selected="true"],
-.demo-tab-panel {
-  border: 0;
-  background: var(--demo-fill);
-}
-
-/* Align each third of the gradient with the full width of the panel. */
 .demo-tab[aria-selected="true"] {
-  background-size: calc(300% + 2 * var(--tab-gap)) 110%;
   padding-top: 13px;
-  color: white;
+  border-color: var(--demo-outline);
+  border-bottom: 0;
+  background: var(--demo-selected-fill);
+  color: var(--button-ink);
   font-weight: 700;
-  text-shadow: 0 1px 2px #07081d80;
-}
-
-.demo-tab[aria-selected="true"]:nth-child(2) {
-  background-position: center top;
-}
-
-.demo-tab[aria-selected="true"]:last-child {
-  background-position: right top;
-}
-
-.demo-tab[aria-selected="true"] .icon {
-  color: inherit;
-}
-
-/* Fade the primary button gradient into the panel without a divider. */
-.demo-tab[aria-selected="true"]::before {
-  content: "";
-  position: absolute;
-  inset: 0;
-  z-index: -2;
-  mask-image: linear-gradient(black 15%, #000c 42%, #0003 80%, transparent calc(100% - 5px));
 }
 
 .demo-tab-panel {
+  border: 1px solid var(--demo-outline);
+  border-top: 0;
   border-radius: 0 0 13px 13px;
   padding: clamp(10px, 2vw, 18px);
-  background-image:
-    linear-gradient(transparent 6px, color-mix(in srgb, var(--demo-colour) 78%, transparent)),
-    var(--demo-fill);
-}
-
-/* The selected tab gets the same sweep of light as the process cards. */
-
-@media (prefers-reduced-motion: no-preference) {
-  .demo-tab[aria-selected="true"]::after {
-    content: "";
-    position: absolute;
-    inset: 0;
-    z-index: -1;
-    mask-image: linear-gradient(black 60%, transparent 90%);
-    background: linear-gradient(90deg, transparent 35%, #ffffff40 50%, transparent 65%);
-    background-size: 240% 100%;
-    pointer-events: none;
-    --workflow-flash-start: 120% 50%;
-    --workflow-flash-end: -20% 50%;
-    animation: workflow-panel-flash 2.64s ease-out infinite;
-  }
+  background: var(--demo-selected-fill);
 }
 
 /* Workflow steps and supporting text */
 .enquiry-demo .workflow-circuit-connector {
-  --accent: white;
+  --accent: var(--demo-accent);
 }
 
 .enquiry-demo .workflow-circuit-node {
   --demo-tint: light-dark(white, var(--hero));
   --demo-quote: var(--demo-tint);
-  --demo-card: light-dark(
-    color-mix(in srgb, var(--demo-colour) 12%, white),
-    color-mix(in srgb, var(--demo-colour) 23%, var(--hero))
-  );
+  --demo-card: var(--primary-gloss), var(--neon);
   display: grid;
   grid-template-columns: auto minmax(0, 1fr);
   align-items: start;
@@ -1198,12 +1173,6 @@ details:not([open]) > summary.panel-head {
 
 .enquiry-demo .workflow-circuit-node::after {
   z-index: -1;
-  background-image: linear-gradient(
-    180deg,
-    transparent 35%,
-    color-mix(in srgb, var(--demo-colour) 15%, transparent) 50%,
-    transparent 65%
-  );
 }
 
 .enquiry-demo .workflow-circuit-node > .icon {
@@ -1224,7 +1193,7 @@ details:not([open]) > summary.panel-head {
 }
 
 .enquiry-demo .workflow-circuit-label {
-  color: var(--demo-accent);
+  color: white;
   font-size: 0.9375rem;
   font-weight: 700;
   letter-spacing: 0.025em;
@@ -1232,7 +1201,7 @@ details:not([open]) > summary.panel-head {
 }
 
 .enquiry-demo .workflow-circuit-node strong {
-  color: var(--ink-strong);
+  color: white;
   font-size: 1rem;
   font-weight: 500;
 }
@@ -1303,6 +1272,7 @@ details:not([open]) > summary.panel-head {
 
   .enquiry-demo {
     --tab-gap: 3px;
+    --tab-gap-third: 1px;
   }
 
   .demo-tab {
