@@ -31,12 +31,10 @@ const InkAnimation = () => {
     if (!video) return;
     video.defaultMuted = true;
     video.muted = true;
-    let cancelled = false;
     video.play()?.catch(() => {
-      if (!cancelled) setPlaybackFailed(true);
+      // Keep the video mounted; some browsers retry autoplay when media is ready.
     });
     return () => {
-      cancelled = true;
       video.pause();
     };
   }, [motionAllowed, playbackFailed]);
@@ -47,6 +45,7 @@ const InkAnimation = () => {
         <video
           ref={videoRef}
           muted
+          autoPlay
           suppressHydrationWarning
           loop
           playsInline

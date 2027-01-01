@@ -7,7 +7,6 @@ import {
   exampleWebsites,
   supportPortal,
   swapiProject,
-  vectorBase,
 } from "./examples.ts";
 import { AppLink } from "../../routing/Router.tsx";
 
@@ -36,7 +35,6 @@ const assistantAnswers = [
 ];
 
 const softwareDemos = [
-  { ...vectorBase, url: vectorBase.demo, action: "Open VectorBase" },
   {
     ...airPollutionTracker,
     url: airPollutionTracker.demo,
@@ -187,7 +185,7 @@ const ExamplesPage = () => (
       className="examples-hero"
       title="Our work"
       accent="& live demos"
-      text="Try our software demonstrations and explore website examples, including a customer support portal, an interactive data app and a website assistant preview."
+      text="Try our software demos and browse example websites."
     />
 
     <section className="section" id="software-demos">

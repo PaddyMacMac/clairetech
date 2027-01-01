@@ -20,16 +20,16 @@ describe("Home page", () => {
       "/#services",
     );
     expect(hero.getAllByRole("listitem").map((item) => item.textContent.trim())).toEqual([
-      "Fixed scope and price",
-      "Your custom code is yours",
-      "Free 30-min intro call",
+      "Price agreed before we start",
+      "You own your custom code",
+      "Free call, no obligation",
     ]);
   });
 
   it("names Manchester and the areas served in the opening copy", () => {
     mount("/");
     expect(document.querySelector(".hero-copy")).toHaveTextContent(
-      "A Manchester studio helping businesses, sole traders, charities and associations across Greater Manchester, the North and the UK",
+      "Based in Manchester, working with businesses and charities across the UK",
     );
   });
 
@@ -128,7 +128,7 @@ describe("Home page", () => {
 
   it("opens the free-call enquiry at the name field", async () => {
     mount("/");
-    fireEvent.click(screen.getByRole("link", { name: "Book a free 30-minute call" }));
+    fireEvent.click(screen.getByRole("link", { name: "Book a free intro call" }));
     expect(location.pathname).toBe("/contact");
     expect(location.hash).toBe("#intro");
     const nav = screen.getByRole("navigation", { name: "Main navigation" });
@@ -142,16 +142,12 @@ describe("Home page", () => {
 });
 
 describe("Enquiry demonstration", () => {
-  it("leads with the business benefit and three outcomes", () => {
+  it("leads with the business benefit and one clear next step", () => {
     mount("/");
     const demo = document.getElementById("see-it-working");
     expect(within(demo).getByRole("heading", { level: 2 })).toHaveTextContent(
       "Answer enquiries faster without losing control",
     );
-    expect(within(demo).getAllByRole("listitem").length).toBeGreaterThan(3);
-    for (const outcome of ["Faster replies", "Nothing slips through", "You stay in control"]) {
-      expect(within(demo).getByText(outcome)).toBeInTheDocument();
-    }
     expect(within(demo).getByRole("link", { name: "Talk through your enquiries" })).toHaveAttribute(
       "href",
       "/contact#intro",
@@ -201,17 +197,15 @@ describe("Enquiry demonstration", () => {
 });
 
 describe("Services ticker", () => {
-  it("scrolls our services and skills directly under the hero, without prices", () => {
+  it("scrolls our services and AI uses directly under the hero, without prices", () => {
     mount("/");
-    const ticker = screen.getByRole("region", { name: "What we do and what we build with" });
+    const ticker = screen.getByRole("region", { name: "What we do and how AI helps" });
     expect(document.querySelector(".home-hero").nextElementSibling).toBe(ticker);
     const services = within(ticker).getByRole("list", { name: "Our services" });
-    const skills = within(ticker).getByRole("list", { name: "Our skills" });
+    const ai = within(ticker).getByRole("list", { name: "What AI can do for you" });
     expect(services.textContent).toContain("Custom Software");
-    expect(services.textContent).toContain("Workflow automation");
-    expect(skills.textContent).toContain("Spring Boot");
-    expect(skills.textContent).toContain("RAG & Document Search");
-    expect(skills.textContent).toContain("UK GDPR-aware design");
+    expect(ai.textContent).toContain("Answer enquiries faster");
+    expect(ticker.textContent).not.toMatch(/Spring Boot|Java|RAG|MCP/);
     expect(ticker.textContent).not.toMatch(/£|Quoted|per month|per hour/);
     ticker.querySelectorAll(".ticker-row").forEach((row) => {
       const [list, copy] = row.querySelectorAll(".ticker-list");

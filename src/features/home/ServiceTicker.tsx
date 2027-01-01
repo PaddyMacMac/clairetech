@@ -1,5 +1,4 @@
-import { tickerServices } from "./ticker.ts";
-import { skills } from "../../shared/siteContent.ts";
+import { tickerAi, tickerServices } from "./ticker.ts";
 import { Icon } from "../../shared/Icon.tsx";
 
 const Row = ({
@@ -38,9 +37,9 @@ const Row = ({
 // visitors who ask for reduced motion. The second copy of each row is hidden
 // from assistive technology.
 const ServiceTicker = () => (
-  <section className="ticker" aria-label="What we do and what we build with">
+  <section className="ticker" aria-label="What we do and how AI helps">
     <Row items={tickerServices} label="Our services" />
-    <Row items={skills} label="Our skills" reverse />
+    <Row items={tickerAi} label="What AI can do for you" reverse />
   </section>
 );
 

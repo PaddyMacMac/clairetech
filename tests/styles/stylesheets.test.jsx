@@ -67,6 +67,25 @@ describe("Stylesheets", () => {
     expect(css).toContain(".managed-plan-heading .heading-lines {\n  justify-content: center;\n}");
   });
 
+  it("uses a reduced-motion-safe circuit sweep instead of lightning on page heroes", () => {
+    const css = readFileSync(resolve(directory, "pages.css"), "utf8");
+    expect(css).not.toContain("lightning");
+    expect(css).toContain(".page-hero .hero-scene::before");
+    expect(css).toContain("@keyframes hero-circuit-sweep");
+    expect(css).toContain("infinite alternate");
+    expect(css).toContain("opacity: 1;");
+    expect(css).toContain("@media (prefers-reduced-motion: reduce)");
+  });
+
+  it("keeps the home video visible behind the image and copy at small widths", () => {
+    const layout = readFileSync(resolve(directory, "layout.css"), "utf8");
+    const pages = readFileSync(resolve(directory, "pages.css"), "utf8");
+    expect(layout).toMatch(/\.smoke-film\s*\{[^}]*z-index: 0;/s);
+    expect(layout).toContain(".home-hero .hero-scene img");
+    expect(pages).toContain(".home-hero .hero-copy-panel");
+    expect(pages).toContain(".home-hero .hero-scene img");
+  });
+
   it("keeps the managed website plan description on one line on wide screens", () => {
     const css = readFileSync(resolve(directory, "pages.css"), "utf8");
     expect(css).toMatch(
