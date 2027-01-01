@@ -60,6 +60,14 @@ describe("Home page", () => {
     expect(within(how).getAllByRole("heading", { level: 3 })).toHaveLength(processSteps.length);
   });
 
+  it("uses standard card surfaces for the questions before the contact call to action", () => {
+    mount("/");
+    const questions = screen.getByRole("list", { name: "Common questions" });
+    const cards = questions.querySelectorAll(":scope > li > .info-card");
+    expect(cards.length).toBeGreaterThan(0);
+    for (const card of cards) expect(card).toHaveClass("info-card", "tone");
+  });
+
   it("starts each workflow once it enters view", () => {
     const observers = new Map();
     vi.stubGlobal(

@@ -134,7 +134,7 @@ const HomePage = () => (
         {homeQuestions.map(([icon, question, answer]) => (
           <li key={question}>
             <Disclosure
-              className="info-card"
+              className="info-card tone"
               summaryClassName="home-faq-head"
               summary={
                 <>
