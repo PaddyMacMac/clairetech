@@ -415,6 +415,10 @@
   object-fit: cover;
 }
 
+.home-hero .hero-scene img {
+  opacity: 0.62;
+}
+
 .page-hero-layout {
   display: grid;
   align-items: center;
@@ -435,7 +439,7 @@
 .smoke-film {
   position: absolute;
   inset: 0;
-  z-index: -1;
+  z-index: 0;
   overflow: hidden;
   background:
     radial-gradient(ellipse at 70% 15%, #124889, transparent 48%),
@@ -450,12 +454,14 @@
   /* Enlarge the plume and keep its entry point near the top of the hero. */
   transform-origin: 50% 14%;
   transform: scale(1.28);
-  filter: saturate(1.85) brightness(1.32);
+  filter: saturate(2.15) brightness(1.48) contrast(1.12);
   mix-blend-mode: screen;
 }
 
 .hero-content {
   display: grid;
+  position: relative;
+  z-index: 1;
 }
 
 .hero-copy {

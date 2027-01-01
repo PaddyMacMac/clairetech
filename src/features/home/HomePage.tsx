@@ -4,9 +4,9 @@ import { FeatureCard, FeatureGrid } from "../../shared/Cards.tsx";
 import Disclosure from "../../shared/Disclosure.tsx";
 import EnquiryDemo from "./EnquiryDemo.tsx";
 import { Icon } from "../../shared/Icon.tsx";
-import { enquiryBenefits } from "./enquiryDemo.ts";
 import { AppLink } from "../../routing/Router.tsx";
 import ServiceTicker from "./ServiceTicker.tsx";
+import VectorBaseShowcase from "./VectorBaseShowcase.tsx";
 import {
   Button,
   CTA,
@@ -18,10 +18,9 @@ import {
   toneAt,
 } from "../../shared/SiteComponents.tsx";
 import {
-  aiUseCases,
   audiences,
+  homeQuestions,
   offerings,
-  pillars,
   processSteps,
   trustPoints,
 } from "../../shared/siteContent.ts";
@@ -40,9 +39,9 @@ const HomePage = () => (
             </h1>
           </HeroHeadingIntro>
           <p className="hero-copy">
-            A Manchester studio helping businesses, sole traders, charities and associations across
-            Greater Manchester, the North and the UK save time with AI, automation, custom software
-            and websites.
+            We build websites, software and AI tools that cut paperwork and help you answer
+            customers faster. Based in Manchester, working with businesses and charities across the
+            UK.
           </p>
           <div className="hero-actions">
             <Button to="/contact#intro" icon="videoCall" variant="primary">
@@ -50,6 +49,9 @@ const HomePage = () => (
             </Button>
             <Button to="/#services" icon="forward">
               Explore our services
+            </Button>
+            <Button to="/#ai-demo" icon="ai">
+              See our AI demo
             </Button>
           </div>
           <TrustPoints items={trustPoints} />
@@ -62,7 +64,11 @@ const HomePage = () => (
 
     <section className="section price-accent" id="services">
       <div className="container">
-        <SectionTitle title="AI, software & websites" accent="that save you time" />
+        <SectionTitle
+          title="What we can do"
+          accent="for you"
+          text="Start with one job that takes too long or one thing that isn’t working."
+        />
         <FeatureGrid>
           {offerings.map(
             ({ id, icon, title, price, pricePrefix, period, text, to, cta }, index) => (
@@ -86,23 +92,12 @@ const HomePage = () => (
       alt
       title="Made for organisations"
       accent="like yours"
-      text="Whether you are a sole trader, a growing business, an established company or a charity, we match the solution to your budget, skills and obligations."
+      text="Whether you work alone, run a team or look after members, we fit the solution to your budget and the way you already work."
     >
       <InfoGrid items={audiences} label="Organisations we work with" />
       <p className="section-note">
-        Based in Manchester, we work with organisations across Greater Manchester and the North of
-        England, and online across the UK.{" "}
-        <AppLink to="/manchester">See the areas we serve</AppLink>.
+        <AppLink to="/manchester">See the areas we serve</AppLink>
       </p>
-    </Band>
-
-    <Band
-      id="ai-use-cases"
-      title="What AI can do"
-      accent="for your organisation"
-      text="Start with a problem worth solving. We help you choose the right use of AI, test it on real work and keep a person in charge."
-    >
-      <InfoGrid items={aiUseCases} label="Practical uses of AI" />
     </Band>
 
     <section className="section band-alt" id="see-it-working">
@@ -113,23 +108,9 @@ const HomePage = () => (
             <HeadingLines accent="without losing control">Answer enquiries faster</HeadingLines>
           </h2>
           <p>
-            Choose the kind of organisation closest to yours and follow one enquiry from first
-            message to approved reply. Your team reviews a ready-made draft instead of writing every
-            answer from scratch.
+            Pick the organisation closest to yours and follow an example enquiry. AI writes the
+            first draft, and your team checks it before anything is sent.
           </p>
-          <ul className="benefit-list">
-            {enquiryBenefits.map(([icon, title, text]) => (
-              <li key={title}>
-                <span className="icon-box">
-                  <Icon name={icon} />
-                </span>
-                <div>
-                  <strong>{title}</strong>
-                  <span>{text}</span>
-                </div>
-              </li>
-            ))}
-          </ul>
           <div className="button-row">
             <Button to="/contact#intro" icon="chat">
               Talk through your enquiries
@@ -156,14 +137,43 @@ const HomePage = () => (
       </div>
     </section>
 
-    <Band id="why-clairetech" title="Experienced engineers." accent="Straightforward terms.">
-      <InfoGrid items={pillars} label="Why organisations choose ClaireTech" />
-    </Band>
+    <VectorBaseShowcase />
 
-    <Band id="how-we-work" alt title="From first call" accent="to go-live">
+    <Band
+      id="how-we-work"
+      alt
+      title="From first call"
+      accent="to go-live"
+      text="You see the price in writing before any work starts, and you see progress as we build."
+    >
       <InfoGrid items={processSteps} label="How a ClaireTech project works" numbered />
     </Band>
-    <CTA />
+    <Band id="questions" title="Before you" accent="get in touch">
+      <ul className="home-faq" aria-label="Common questions">
+        {homeQuestions.map(([icon, question, answer]) => (
+          <li key={question}>
+            <Disclosure
+              className="info-card"
+              summaryClassName="home-faq-head"
+              summary={
+                <>
+                  <span className="icon-box">
+                    <Icon name={icon} />
+                  </span>
+                  <h3>{question}</h3>
+                </>
+              }
+            >
+              <p>{answer}</p>
+            </Disclosure>
+          </li>
+        ))}
+      </ul>
+    </Band>
+    <CTA
+      title="What is taking up your time?"
+      text="Tell us in a free 30-minute call. We’ll say honestly whether we can help, suggest a first step and give you a price. No obligation."
+    />
   </>
 );
 

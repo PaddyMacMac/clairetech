@@ -71,7 +71,7 @@ export const offerings: readonly Readonly<{
     title: "AI & Automation",
     price: HOURLY_RATE,
     period: "per hour",
-    text: "Take repetitive admin off your team. We help you choose the right AI tools, automate routine work and use AI safely, with a fixed-price Readiness Review to start.",
+    text: "Spend less time on repeat emails, forms and paperwork. We show you where AI will help, set it up safely and teach your team to use it.",
     to: "/ai-consultancy",
     cta: "Explore AI & automation",
     icon: "ai",
@@ -80,7 +80,7 @@ export const offerings: readonly Readonly<{
     id: "applications",
     title: "Custom Software",
     price: APPLICATION_QUOTE,
-    text: "Portals, dashboards, integrations and AI document assistants that replace spreadsheets and connect the systems you already use. Designed, built and supported by us.",
+    text: "Replace messy spreadsheets and double typing with one simple system for your bookings, customers, members or documents.",
     to: "/applications",
     cta: "See software options",
     icon: "webapp",
@@ -91,7 +91,7 @@ export const offerings: readonly Readonly<{
     pricePrefix: "From",
     price: WEBSITE_PLAN_STARTING_PRICE,
     period: "per month",
-    text: `Fast, accessible websites built to win enquiries and be found in search and by AI assistants, with hosting, security and support managed for you. Fixed-price builds from ${FIXED_PRICE_WEBSITE_STARTING_PRICE}.`,
+    text: `A fast, clear website that helps people find you and get in touch. We look after hosting and security. One-off builds from ${FIXED_PRICE_WEBSITE_STARTING_PRICE}.`,
     to: "/websites",
     cta: "Compare website plans",
     icon: "web",
@@ -100,64 +100,26 @@ export const offerings: readonly Readonly<{
 
 // Hero reassurance points: each one is a commitment we can stand behind.
 export const trustPoints = [
-  ["calculator", "Fixed scope and price"],
-  ["key", "Your custom code is yours"],
-  ["videoCall", "Free 30-min intro call"],
+  ["calculator", "Price agreed before we start"],
+  ["key", "You own your custom code"],
+  ["videoCall", "Free call, no obligation"],
 ] as const;
 
 export const audiences = [
   [
     "briefcase",
-    "Businesses of all sizes",
+    "Businesses and local trades",
     "Win more enquiries, answer customers faster and remove repetitive admin.",
   ],
   [
-    "maintenance",
-    "Sole traders and local trades",
-    "A professional website, plus quote and booking forms that arrive already summarised.",
-  ],
-  [
     "people",
-    "Charities and NGOs",
-    "Accessible websites and secure supporter data, with AI that respects trustee and funder duties.",
+    "Charities and community groups",
+    "Accessible, affordable websites and tools, with AI that respects trustee and funder duties.",
   ],
   [
     "documents",
-    "Associations and membership bodies",
-    "Member portals and searchable guidance that take the load off your team.",
-  ],
-  [
-    "support",
-    "Community groups and social enterprises",
-    "Affordable, easy-to-run websites and simple tools for staff and volunteers.",
-  ],
-  [
-    "review",
-    "Professional and training services",
-    "Client portals, document search and joined-up systems that save hours every week.",
-  ],
-] as const;
-
-export const aiUseCases = [
-  [
-    "automation",
-    "Automate routine admin",
-    "Quote requests, forms and reports arrive summarised and filed, linked to the tools you already use.",
-  ],
-  [
-    "mail",
-    "Answer enquiries faster",
-    "An assistant drafts replies to customer and supporter enquiries, ready for your team to approve.",
-  ],
-  [
-    "documents",
-    "Find answers in your documents",
-    "Staff and members ask questions of your policies and guidance and can check supporting sources.",
-  ],
-  [
-    "web",
-    "Be found in search and AI answers",
-    "Clear, well-structured website content helps Google and AI assistants understand what you offer.",
+    "Membership and professional bodies",
+    "Member portals, client portals and searchable guidance that save your team hours.",
   ],
 ] as const;
 
@@ -184,10 +146,34 @@ export const pillars = [
   ],
 ] as const;
 
+// Answers to the worries a first-time visitor is likely to have.
+export const homeQuestions = [
+  [
+    "calculator",
+    "What will it cost?",
+    `AI advice is ${HOURLY_RATE} an hour and websites start at ${WEBSITE_PLAN_STARTING_PRICE} a month. Custom software is priced in writing first.`,
+  ],
+  [
+    "people",
+    "Is technical knowledge needed?",
+    "No. Describe the problem in your own words and we explain the options in plain English.",
+  ],
+  [
+    "shield",
+    "Is your information safe?",
+    "We design around UK GDPR and agree where your data goes before connecting anything.",
+  ],
+  [
+    "review",
+    "What if AI gets it wrong?",
+    "It can, so we build in checks. In our enquiry example, nothing is sent until a person approves it.",
+  ],
+] as const;
+
 export const processSteps = [
   [
     "videoCall",
-    "Free intro call",
+    "Free 30-minute call",
     "Thirty minutes to understand your goals, constraints and budget.",
   ],
   [
@@ -195,11 +181,7 @@ export const processSteps = [
     "Written price plan",
     "A clear scope, timescale and price, agreed before work begins.",
   ],
-  [
-    "validate",
-    "Build, test & demo",
-    "Regular demonstrations on your real content, with a person always in charge of AI.",
-  ],
+  ["validate", "Build, test & demo", "Regular demonstrations using your real content."],
   ["launch", "Launch & support", "Go-live, handover and ongoing support whenever you want it."],
 ] as const;
 

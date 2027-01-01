@@ -43,7 +43,7 @@ const ApplicationsPage = () => (
     <PageHero
       title="Custom software"
       accent="and workflow automation"
-      text="From Manchester, we design, build and support portals, dashboards, integrations and AI assistants that replace manual work for organisations across Greater Manchester and the North, with desktop software where it fits. You receive a written quote before development starts."
+      text="We build portals, dashboards, integrations and AI assistants that replace manual work. You get a written quote before development starts."
     />
 
     <Band id="typical-projects" title="Software that removes" accent="the manual work">
@@ -92,7 +92,7 @@ const ApplicationsPage = () => (
 
     <CTA
       title="Have a project in mind?"
-      text="Describe it in a few lines. We’ll reply within one working day with a practical next step and a written quote."
+      text="Describe it in a few lines. We aim to reply within one working day with a practical next step and a written quote."
       action="Discuss your project"
       to="/contact#enquiry"
       icon="chat"

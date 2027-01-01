@@ -1,3 +1,4 @@
+import VectorBaseShowcase from "../home/VectorBaseShowcase.tsx";
 import { Band, InfoGrid } from "../../shared/CardGroups.tsx";
 import { FeatureCard, FeatureGrid } from "../../shared/Cards.tsx";
 import { Icon } from "../../shared/Icon.tsx";
@@ -43,8 +44,10 @@ const ConsultancyPage = () => (
       title="AI and automation"
       accent="for your organisation"
       image="/assets/img/heroes/about.webp"
-      text={`Manchester-based AI consultancy for businesses, sole traders, charities and associations across Greater Manchester, the North and the UK. Book hands-on advice at ${HOURLY_RATE} an hour or get a written plan with a ${READINESS_REVIEW_PRICE} AI Readiness Review.`}
+      text={`Practical AI help from Manchester, across the UK. Book advice at ${HOURLY_RATE} an hour or get a written plan for ${READINESS_REVIEW_PRICE}.`}
     />
+
+    <VectorBaseShowcase />
 
     <section className="section" id="readiness">
       <div className="container split">

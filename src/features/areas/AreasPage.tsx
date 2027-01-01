@@ -27,7 +27,7 @@ const AreasPage = () => (
       className="areas-hero"
       title="AI, software & websites"
       accent="for Manchester, the North & the whole UK"
-      text="From our Manchester studio, we build websites, custom software and AI automations for businesses, sole traders, charities and associations. We work across the North of England and online throughout the UK."
+      text="Websites, custom software and AI automation from our Manchester studio, across the North of England and online throughout the UK."
     />
 
     <Band

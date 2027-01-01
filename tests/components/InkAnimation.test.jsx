@@ -20,6 +20,7 @@ describe("InkAnimation", () => {
     const video = document.querySelector("video");
     expect(play).toHaveBeenCalled();
     expect(video).toHaveAttribute("preload", "auto");
+    expect(video).toHaveAttribute("autoplay");
     expect(video).not.toHaveAttribute("poster");
     expect(video.style.opacity).toBe("0");
     fireEvent.loadedData(video);
@@ -46,13 +47,13 @@ describe("InkAnimation", () => {
     expect(container.querySelector(".smoke-film").style.background).toBe("");
     expect(pause).toHaveBeenCalled();
   });
-  it("uses a plain background when browser autoplay is blocked", async () => {
+  it("keeps the video available when the initial autoplay attempt is blocked", async () => {
     const { play } = setup();
     play.mockRejectedValue(new Error("Autoplay blocked"));
     await act(async () => {
       render(<InkAnimation />);
     });
-    expect(document.querySelector("video")).toBeNull();
+    expect(document.querySelector("video")).toBeInTheDocument();
     expect(document.querySelector(".smoke-film").style.background).toBe("");
     expect(screen.queryByRole("button")).toBeNull();
   });

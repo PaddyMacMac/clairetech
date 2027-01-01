@@ -1073,26 +1073,10 @@ details:not([open]) > summary.panel-head {
 
 .demo-panel {
   padding: clamp(16px, 3vw, 28px);
-  border: 1px solid transparent;
-  background:
-    linear-gradient(
-        135deg,
-        color-mix(in srgb, #0891b2 12%, var(--surface)),
-        color-mix(in srgb, #6d4aff 10%, var(--surface)) 52%,
-        color-mix(in srgb, #db2777 12%, var(--surface))
-      )
-      padding-box,
-    linear-gradient(135deg, #0891b266, #6d4aff66 52%, #db277766) border-box;
+  border: 1px solid var(--line);
+  background: var(--surface);
 }
 
-.enquiry-demo .workflow-circuit-node::after,
-.enquiry-demo .ai-map-vector-pulse,
-.enquiry-demo .ai-map-spark {
-  animation: none;
-}
-
-/* The tab controls retain their original appearance. Only the content cards
-   use this message-style treatment. */
 .enquiry-demo .workflow-circuit-node {
   display: grid;
   grid-template-columns: auto minmax(0, 1fr);
@@ -1475,4 +1459,45 @@ details:not([open]) > summary.panel-head {
   .ticker-list[aria-hidden="true"] {
     display: none;
   }
+}
+
+/* The selected tab gets the same sweep of light as the process cards. */
+.demo-tab {
+  position: relative;
+  overflow: hidden;
+}
+
+.demo-tab[aria-selected="true"]::after {
+  content: "";
+  position: absolute;
+  inset: 0;
+  background: linear-gradient(90deg, transparent 35%, #b9faff9e 50%, transparent 65%);
+  background-size: 240% 100%;
+  pointer-events: none;
+  --workflow-flash-start: 120% 50%;
+  --workflow-flash-end: -20% 50%;
+  animation: workflow-panel-flash 2.64s ease-out infinite;
+}
+
+@media (prefers-reduced-motion: reduce) {
+  .demo-tab[aria-selected="true"]::after {
+    animation: none;
+    opacity: 0;
+  }
+}
+
+/* The selected tab and its panel are one flat colour, so they join seamlessly. */
+.demo-panel .demo-tabs .demo-tab[aria-selected="true"],
+.demo-panel .demo-tab-panel {
+  border-color: var(--tint);
+  background: var(--tint);
+}
+
+.demo-panel .demo-tabs .demo-tab[aria-selected="true"] {
+  color: var(--ink-strong);
+  box-shadow: none;
+}
+
+.demo-panel .demo-tabs .demo-tab[aria-selected="true"] .icon {
+  color: var(--accent);
 }

@@ -34,7 +34,7 @@ describe("Phone pages", () => {
     expect(document.querySelector("main .info-grid")?.closest("details")).toBeNull();
     expect(document.querySelector("main .feature-grid")?.closest("details")).toBeNull();
     expect(screen.getByRole("list", { name: "Organisations we work with" })).toBeVisible();
-    expect(screen.getByRole("heading", { name: "Charities and NGOs" })).toBeVisible();
+    expect(screen.getByRole("heading", { name: "Charities and community groups" })).toBeVisible();
     expect(screen.getByRole("link", { name: "Compare website plans" })).toBeVisible();
   });
 

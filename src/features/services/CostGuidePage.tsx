@@ -42,8 +42,7 @@ const CostGuidePage = () => (
               </div>
               <p>
                 A 90-minute session for owners, directors and trustees who need a plan. You receive
-                three practical opportunities ranked by effort and payoff, the risks to manage, a
-                one-page staff policy and a written plan within three working days.
+                a written plan within three working days.
               </p>
               <p>
                 See <AppLink to="/ai-consultancy#readiness">everything the review includes</AppLink>{" "}

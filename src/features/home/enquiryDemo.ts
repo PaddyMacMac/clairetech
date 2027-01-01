@@ -43,16 +43,3 @@ export const enquiryScenarios = [
 ] as const;
 
 // What the demonstration promises, in terms of the visitor's own organisation.
-export const enquiryBenefits = [
-  [
-    "launch",
-    "Faster replies",
-    "A draft is ready as soon as an enquiry arrives, so your team reviews instead of writing from scratch.",
-  ],
-  [
-    "documents",
-    "Nothing slips through",
-    "Every enquiry is captured, summarised and filed in the tools you already use.",
-  ],
-  ["review", "You stay in control", "Nothing is sent to a customer until a person approves it."],
-] as const;

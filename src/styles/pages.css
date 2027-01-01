@@ -1255,3 +1255,242 @@ textarea.form-control {
 .areamap [data-tone="amber"] {
   --tone-ink: var(--rose);
 }
+
+.vb-show {
+  display: grid;
+  grid-template-columns: repeat(auto-fit, minmax(min(100%, 22rem), 1fr));
+  gap: clamp(1.5rem, 4vw, 3rem);
+  align-items: center;
+}
+
+.vb-shot {
+  display: block;
+  padding: 3px;
+  border-radius: 1.25rem;
+  background: var(--neon);
+  box-shadow: 0 1.5rem 3rem var(--line);
+}
+
+.vb-shot img {
+  display: block;
+  width: 100%;
+  height: auto;
+  border-radius: 1.1rem;
+}
+
+.vb-show .button {
+  margin-top: 1.5rem;
+}
+
+@media (max-width: 575.98px) {
+  .home-hero .hero-actions .button,
+  .vb-show .button {
+    justify-content: center;
+    width: 100%;
+  }
+}
+
+@media (min-width: 1200px) {
+  .home-hero .hero-copy-panel .hero-actions {
+    flex-wrap: nowrap;
+    gap: 8px;
+  }
+
+  .home-hero .hero-actions .button {
+    gap: 6px;
+    padding-inline: 12px;
+    font-size: 0.8125rem;
+    white-space: nowrap;
+  }
+}
+
+.home-faq {
+  display: grid;
+  grid-template-columns: 1fr;
+  gap: 1rem;
+  padding: 0;
+  list-style: none;
+}
+
+.home-faq .info-card {
+  display: block;
+  height: 100%;
+  padding: 1rem 1.25rem;
+}
+
+.home-faq-head {
+  display: flex;
+  align-items: center;
+  gap: 0.75rem;
+}
+
+.home-faq h3 {
+  margin: 0;
+  font-size: 1.05rem;
+}
+
+.home-faq p {
+  margin: 0.75rem 0 0;
+}
+
+summary.home-faq-head {
+  cursor: pointer;
+}
+
+/* Phones: tighter cards, a shorter footer and less decoration. */
+@media (max-width: 575.98px) {
+  main .section {
+    padding-block: 2.25rem;
+  }
+
+  .info-grid {
+    gap: 0.75rem;
+  }
+
+  .info-grid .info-card {
+    padding: 0.9rem 1rem;
+  }
+
+  .example-card .browser-bar,
+  .example-walkthrough-panel,
+  .footer-assurances,
+  .footer-caption,
+  .ticker-row-skills {
+    display: none;
+  }
+
+  .site-footer {
+    font-size: 0.875rem;
+  }
+}
+
+/* Stacked heroes (phones and tablets): text first, then a short picture that
+   fades from the dark text area, through grey, to clear above the faces. */
+@media (max-width: 991.98px) {
+  :is(.home-hero, .page-hero) .hero-scene {
+    margin: 0;
+    -webkit-mask-image: none;
+    mask-image: none;
+  }
+
+  :is(.home-hero, .page-hero) .hero-scene img {
+    display: block;
+    width: 100%;
+    height: 200px;
+    max-height: none;
+    object-fit: cover;
+    object-position: center 25%;
+  }
+
+  :is(.home-hero, .page-hero) .hero-scene::after {
+    inset: 0;
+    background: linear-gradient(
+      180deg,
+      #07081d 0,
+      rgb(38 39 56 / 0.6) 8%,
+      rgb(7 8 29 / 0.2) 16%,
+      transparent 26%
+    );
+  }
+
+  :is(.hero-copy-panel, .page-hero-copy)::before {
+    display: none;
+  }
+
+  :is(.home-hero, .page-hero) :is(.hero-copy-panel, .page-hero-copy) {
+    background: #07081d;
+  }
+
+  .home-hero .hero-copy-panel {
+    background: linear-gradient(180deg, rgb(7 8 29 / 0.72), rgb(7 8 29 / 0.56));
+  }
+
+  .home-hero .hero-scene img {
+    opacity: 0.62;
+  }
+}
+
+@media (min-width: 576px) and (max-width: 991.98px) {
+  :is(.home-hero, .page-hero) .hero-scene img {
+    height: 300px;
+  }
+}
+
+/* Prices stay readable on the dark hero. */
+.page-hero .page-hero-copy .price-highlight {
+  color: #9ff3ff;
+}
+
+/* Heroes lead with the headline alone, without an icon beside it. */
+:is(.home-hero, .page-hero) .hero-heading-mark {
+  display: none;
+}
+
+/* Four questions: four across, two by two, or stacked on a phone. Never 3 and 1. */
+@media (min-width: 576px) {
+  .home-faq {
+    grid-template-columns: repeat(2, 1fr);
+  }
+}
+
+@media (min-width: 1200px) {
+  .home-faq {
+    grid-template-columns: repeat(4, 1fr);
+  }
+}
+
+/* A soft cyan pulse sweeps across page hero imagery, echoing the workflow circuit. */
+.page-hero .hero-scene::before {
+  content: "";
+  position: absolute;
+  inset: 0;
+  z-index: 1;
+  background:
+    radial-gradient(ellipse at 50% 50%, #22d3ee40, transparent 62%),
+    linear-gradient(
+      90deg,
+      transparent 12%,
+      #22d3ee12 28%,
+      #22d3ee75 40%,
+      #a5f3fcf0 48%,
+      #ffffff 50%,
+      #a5f3fcf0 52%,
+      #22d3ee75 60%,
+      #22d3ee12 72%,
+      transparent 88%
+    );
+  background-size:
+    100% 100%,
+    220% 100%;
+  background-position:
+    center,
+    -110% 0;
+  opacity: 0.88;
+  mix-blend-mode: screen;
+  pointer-events: none;
+  animation: hero-circuit-sweep 5.2s ease-in-out infinite alternate;
+}
+
+@keyframes hero-circuit-sweep {
+  0%,
+  100% {
+    background-position:
+      center,
+      -110% 0;
+    opacity: 0.42;
+  }
+  50% {
+    background-position:
+      center,
+      110% 0;
+    opacity: 1;
+  }
+}
+
+@media (prefers-reduced-motion: reduce) {
+  .page-hero .hero-scene::before {
+    animation: none;
+    background-position: center, center;
+    opacity: 0.36;
+  }
+}
