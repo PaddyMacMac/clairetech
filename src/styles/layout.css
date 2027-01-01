@@ -22,10 +22,6 @@
     max-height: 170px;
     object-fit: cover;
   }
-
-  .home-hero .trust-points {
-    gap: 6px 12px;
-  }
 }
 
 .band-alt {
@@ -568,11 +564,53 @@
   height: 100%;
   object-fit: cover;
   display: block;
-  /* Enlarge the plume and keep its entry point near the top of the hero. */
-  transform-origin: 50% 14%;
-  transform: scale(1.28);
-  filter: saturate(2.15) brightness(1.48) contrast(1.12);
+  opacity: 0;
+  transition: opacity 1.2s ease-out;
+  object-position: center 25%;
+  transform-origin: center top;
+  filter: saturate(1.2) brightness(1.12);
   mix-blend-mode: screen;
+}
+
+.smoke-film video.is-ready {
+  opacity: 0.85;
+}
+
+@media (prefers-reduced-motion: no-preference) {
+  .smoke-film video.is-ready {
+    animation: ink-drift 18s ease-in-out infinite alternate;
+  }
+}
+
+@keyframes ink-drift {
+  from {
+    transform: scale(1.02);
+  }
+  to {
+    transform: translateX(2%) scale(1.12);
+  }
+}
+
+@media (max-width: 991.98px) {
+  .home-hero .hero-scene {
+    mask-image: linear-gradient(transparent, black 28%);
+  }
+
+  .smoke-film video {
+    object-position: 44% top;
+  }
+
+  .smoke-film::after {
+    content: "";
+    position: absolute;
+    inset: 0;
+    background: linear-gradient(
+      180deg,
+      #07081db3,
+      #07081dca calc(100% - var(--scene-height)),
+      transparent 95%
+    );
+  }
 }
 
 .hero-content {
@@ -588,28 +626,76 @@
   color: #fff;
 }
 
+.home-hero .hero-copy-panel {
+  container: hero-copy / inline-size;
+  padding-block: clamp(20px, 2.4vw, 34px);
+}
+
+.home-hero .hero-actions {
+  gap: 10px;
+}
+
+.home-hero .hero-actions .button {
+  min-height: 40px;
+  padding: 8px 14px;
+  gap: 6px;
+  font-size: 0.875rem;
+  white-space: nowrap;
+  box-shadow: none;
+}
+
+@container hero-copy (width < 25rem) {
+  .home-hero .hero-actions {
+    gap: 8px;
+  }
+
+  .home-hero .hero-actions .button {
+    font-size: 0.8125rem;
+    padding-inline: clamp(6px, 4cqi - 5px, 10px);
+  }
+
+  .hero-actions .icon {
+    display: none;
+  }
+}
+
+@container hero-copy (width < 18.75rem) {
+  .home-hero .hero-actions {
+    display: grid;
+    justify-items: stretch;
+    max-width: 12rem;
+  }
+}
+
 .trust-points {
-  display: flex;
-  flex-wrap: wrap;
-  gap: 8px 16px;
+  display: grid;
+  justify-items: start;
+  gap: 6px 12px;
   margin-top: 14px;
   padding-top: 12px;
   border-top: 1px solid var(--line-soft);
 }
 
+/* Keep the three assurances together, even when the hero switches to two columns. */
+@container hero-copy (min-width: 38rem) {
+  .trust-points {
+    grid-template-columns: repeat(3, max-content);
+  }
+}
+
 .trust-points li {
   display: flex;
   align-items: center;
-  gap: 8px;
+  gap: 6px;
   font-size: 0.8125rem;
   font-weight: 600;
   color: #fff;
 }
 
 .trust-points .icon {
-  width: 28px;
-  height: 28px;
-  padding: 6px;
+  width: 24px;
+  height: 24px;
+  padding: 5px;
   border-radius: 9px;
   background: var(--neon);
   color: white;
@@ -632,7 +718,8 @@
 }
 
 .home-hero .hero-title {
-  font-size: clamp(2rem, 3.65vw, 3.3rem);
+  font-size: clamp(1.6rem, 8cqi, 3rem);
+  line-height: 1.08;
 }
 
 .hero-title .heading-line-accent {
@@ -687,14 +774,6 @@
     grid-template-columns: 1fr 1fr;
   }
 
-  .home-hero .trust-points {
-    column-gap: 10px;
-  }
-
-  .home-hero .trust-points li {
-    gap: 5px;
-    white-space: nowrap;
-  }
   :is(.hero-copy-panel, .page-hero-copy)::before {
     inset: 0 -18% 0 0;
     background: linear-gradient(90deg, #07081dc2, #07081da8 52%, #07081da3 83%, transparent);
@@ -752,17 +831,14 @@
     width: 20px;
     height: 20px;
   }
-  .hero-title,
-  .home-hero .hero-title {
+  .hero-title {
     font-size: clamp(1.6rem, 6vw, 2.2rem);
   }
   .hero-copy-panel,
   .page-hero-copy {
     padding: 24px 20px 12px;
   }
-  .hero-copy-panel .hero-actions .button {
-    flex: 1 1 200px;
-  }
+
   .hero-copy,
   .page-hero-copy > p {
     font-size: 0.95rem;

@@ -4,7 +4,7 @@
 export const enquiryScenarios = [
   {
     id: "trades",
-    tone: "blue",
+    tone: "violet",
     tab: "Trades & services",
     icon: "maintenance",
     quote:
@@ -17,7 +17,7 @@ export const enquiryScenarios = [
   },
   {
     id: "charity",
-    tone: "rose",
+    tone: "cyan",
     tab: "Charities & groups",
     icon: "people",
     quote:
@@ -30,7 +30,7 @@ export const enquiryScenarios = [
   },
   {
     id: "membership",
-    tone: "violet",
+    tone: "pink",
     tab: "Membership bodies",
     icon: "documents",
     quote: "Could you send me the guidance on renewing my membership? I think mine is due soon.",
@@ -41,5 +41,3 @@ export const enquiryScenarios = [
     intake: "Messages from the member portal arrive in one shared place.",
   },
 ] as const;
-
-// What the demonstration promises, in terms of the visitor's own organisation.

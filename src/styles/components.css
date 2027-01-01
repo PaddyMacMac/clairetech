@@ -114,9 +114,13 @@
 }
 
 /* The main action: glossy gradient (tokens in base.css). */
+.button-primary,
+.demo-tab[aria-selected="true"]::before {
+  background: var(--primary-gloss), var(--neon);
+}
+
 .button-primary {
   border-color: var(--primary-edge);
-  background: var(--primary-gloss), var(--neon);
   box-shadow: var(--primary-shadow);
   color: #fff;
   text-shadow: 0 1px 1px rgb(4 60 50 / 40%);
@@ -989,25 +993,20 @@ details:not([open]) > summary.panel-head {
 }
 
 /* ---- AI enquiry demo ---- */
-.demo-layout {
-  display: grid;
-  gap: 28px;
-  align-items: center;
+.section > .container > .eyebrow {
+  justify-content: center;
 }
 
 .demo-panel {
+  max-width: 54rem;
+  margin-inline: auto;
   padding: clamp(16px, 3vw, 28px);
-  border: 1px solid var(--line);
+  border-color: var(--line);
   background: var(--surface);
 }
 
-.demo-intro .section-title {
-  margin-bottom: 12px;
-}
-
-.demo-intro > p {
-  margin-bottom: 16px;
-  color: var(--muted);
+.demo-panel > div.panel-head h3 {
+  color: var(--ink-strong);
 }
 
 .benefit-list {
@@ -1039,28 +1038,40 @@ details:not([open]) > summary.panel-head {
   color: var(--muted);
 }
 
-/* Scenario colours are shared by the tab and its panel. */
+/* The steps follow the primary gradient in order. */
 
 .enquiry-demo {
-  --demo-card: light-dark(var(--surface), var(--button-fill));
+  --tab-gap: 6px;
+  --demo-fill: linear-gradient(
+    90deg,
+    var(--brand-cyan),
+    var(--brand-violet) 50%,
+    var(--brand-pink)
+  );
 }
 
-.enquiry-demo [data-tone="blue"] {
-  --demo-accent: var(--blue);
+.enquiry-demo .demo-tab-panel[data-tone="cyan"],
+.enquiry-demo .workflow-circuit-steps > li:nth-child(1) {
+  --demo-colour: var(--brand-cyan);
+  --demo-accent: light-dark(#06647b, #67e8f9);
 }
 
-.enquiry-demo [data-tone="rose"] {
-  --demo-accent: var(--rose);
+.enquiry-demo .demo-tab-panel[data-tone="violet"],
+.enquiry-demo .workflow-circuit-steps > li:nth-child(2) {
+  --demo-colour: var(--brand-violet);
+  --demo-accent: light-dark(var(--accent), #c4b5fd);
 }
 
-.enquiry-demo [data-tone="violet"] {
-  --demo-accent: var(--accent);
+.enquiry-demo .demo-tab-panel[data-tone="pink"],
+.enquiry-demo .workflow-circuit-steps > li:nth-child(3) {
+  --demo-colour: var(--brand-pink);
+  --demo-accent: light-dark(#ac195d, #f9a8d4);
 }
 
 .demo-tabs {
   display: grid;
   grid-template-columns: repeat(3, minmax(0, 1fr));
-  gap: 6px;
+  gap: var(--tab-gap);
 }
 
 .demo-tab {
@@ -1073,11 +1084,12 @@ details:not([open]) > summary.panel-head {
   justify-content: center;
   gap: 6px;
   min-width: 0;
-  padding: 12px 4px;
+  padding: 12px 4px 20px;
+  border: 1px solid transparent;
   border-bottom: 0;
   border-radius: 12px 12px 0 0;
-  color: var(--ink);
-  background: light-dark(var(--surface-soft), var(--page-wash));
+  color: var(--button-ink);
+  background: var(--outline-background);
   font-size: 0.875rem;
   font-weight: 600;
   line-height: 1.35;
@@ -1090,40 +1102,56 @@ details:not([open]) > summary.panel-head {
 .demo-tab .icon {
   width: 1.125rem;
   height: 1.125rem;
+  color: var(--accent);
 }
 
-.demo-tab:hover,
-.demo-tab[aria-selected="true"] .icon {
-  color: var(--demo-accent);
+.demo-tab[aria-selected="false"]:hover {
+  background: var(--outline-active-background);
 }
 
 /* Use the same fill right through the join, including the border pixels. */
 .demo-tab[aria-selected="true"],
 .demo-tab-panel {
-  --demo-fill: light-dark(
-    color-mix(in srgb, var(--demo-accent) 14%, var(--surface)),
-    color-mix(in srgb, var(--demo-accent) 21%, var(--button-fill))
-  );
+  border: 0;
   background: var(--demo-fill);
-  border-color: var(--demo-fill);
 }
 
+/* Align each third of the gradient with the full width of the panel. */
 .demo-tab[aria-selected="true"] {
-  box-shadow: inset 0 4px var(--demo-accent);
-  color: var(--ink-strong);
-  font-weight: 750;
+  background-size: calc(300% + 2 * var(--tab-gap)) 110%;
+  padding-top: 13px;
+  color: white;
+  font-weight: 700;
+  text-shadow: 0 1px 2px #07081d80;
+}
+
+.demo-tab[aria-selected="true"]:nth-child(2) {
+  background-position: center top;
+}
+
+.demo-tab[aria-selected="true"]:last-child {
+  background-position: right top;
+}
+
+.demo-tab[aria-selected="true"] .icon {
+  color: inherit;
+}
+
+/* Fade the primary button gradient into the panel without a divider. */
+.demo-tab[aria-selected="true"]::before {
+  content: "";
+  position: absolute;
+  inset: 0;
+  z-index: -2;
+  mask-image: linear-gradient(black 15%, #000c 42%, #0003 80%, transparent calc(100% - 5px));
 }
 
 .demo-tab-panel {
-  --demo-tint: color-mix(in srgb, var(--demo-accent) 10%, var(--surface));
-  --demo-quote: light-dark(
-    var(--surface-soft),
-    color-mix(in srgb, var(--demo-accent) 8%, var(--demo-card))
-  );
-  --demo-border: color-mix(in srgb, var(--demo-accent) 22%, var(--surface));
-  border-radius: 0 0 14px 14px;
-  padding: clamp(8px, 2vw, 16px);
-  border-top: 0;
+  border-radius: 0 0 13px 13px;
+  padding: clamp(10px, 2vw, 18px);
+  background-image:
+    linear-gradient(transparent 6px, color-mix(in srgb, var(--demo-colour) 78%, transparent)),
+    var(--demo-fill);
 }
 
 /* The selected tab gets the same sweep of light as the process cards. */
@@ -1135,12 +1163,7 @@ details:not([open]) > summary.panel-head {
     inset: 0;
     z-index: -1;
     mask-image: linear-gradient(black 60%, transparent 90%);
-    background: linear-gradient(
-      90deg,
-      transparent 35%,
-      light-dark(#ffffffde, color-mix(in srgb, var(--demo-accent) 32%, transparent)) 50%,
-      transparent 65%
-    );
+    background: linear-gradient(90deg, transparent 35%, #ffffff40 50%, transparent 65%);
     background-size: 240% 100%;
     pointer-events: none;
     --workflow-flash-start: 120% 50%;
@@ -1150,17 +1173,26 @@ details:not([open]) > summary.panel-head {
 }
 
 /* Workflow steps and supporting text */
+.enquiry-demo .workflow-circuit-connector {
+  --accent: white;
+}
 
 .enquiry-demo .workflow-circuit-node {
+  --demo-tint: light-dark(white, var(--hero));
+  --demo-quote: var(--demo-tint);
+  --demo-card: light-dark(
+    color-mix(in srgb, var(--demo-colour) 12%, white),
+    color-mix(in srgb, var(--demo-colour) 23%, var(--hero))
+  );
   display: grid;
   grid-template-columns: auto minmax(0, 1fr);
   align-items: start;
   gap: clamp(8px, 1.5vw, 14px);
   padding: clamp(12px, 2vw, 20px);
-  border-color: var(--demo-border);
+  border: 1px solid light-dark(#ffffffcc, #ffffff45);
   border-radius: 14px;
   background: var(--demo-card);
-  box-shadow: none;
+  box-shadow: 0 4px 12px #07081d29;
   isolation: isolate;
 }
 
@@ -1169,7 +1201,7 @@ details:not([open]) > summary.panel-head {
   background-image: linear-gradient(
     180deg,
     transparent 35%,
-    light-dark(#8ff2fb80, color-mix(in srgb, var(--demo-accent) 15%, transparent)) 50%,
+    color-mix(in srgb, var(--demo-colour) 15%, transparent) 50%,
     transparent 65%
   );
 }
@@ -1180,8 +1212,8 @@ details:not([open]) > summary.panel-head {
   height: 20px;
   padding: 8px;
   border-radius: 12px;
-  background: var(--demo-tint);
-  color: var(--demo-accent);
+  background: var(--demo-accent);
+  color: light-dark(white, var(--hero));
 }
 
 .enquiry-demo .workflow-circuit-copy {
@@ -1269,17 +1301,13 @@ details:not([open]) > summary.panel-head {
     padding: 10px;
   }
 
-  .demo-tabs {
-    gap: 3px;
+  .enquiry-demo {
+    --tab-gap: 3px;
   }
 
   .demo-tab {
     font-size: clamp(0.75rem, 3.4vw, 0.875rem);
     padding-inline: 1px;
-  }
-
-  .demo-layout > * {
-    min-width: 0;
   }
 
   .enquiry-demo .workflow-circuit-node {
@@ -1291,13 +1319,6 @@ details:not([open]) > summary.panel-head {
     width: 18px;
     height: 18px;
     padding: 6px;
-  }
-}
-
-@media (min-width: 992px) {
-  .demo-layout {
-    grid-template-columns: 1fr 1.15fr;
-    gap: 48px;
   }
 }
 
@@ -1462,6 +1483,13 @@ details:not([open]) > summary.panel-head {
 .ticker-row-skills {
   animation-name: ticker-right;
   animation-duration: 130s;
+}
+
+/* Show the second row only with the desktop navigation. */
+@media (max-width: 1229.98px), (hover: none) and (pointer: coarse) {
+  .ticker-row-skills {
+    display: none;
+  }
 }
 
 .ticker:hover .ticker-row,

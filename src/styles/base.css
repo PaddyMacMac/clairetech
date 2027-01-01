@@ -29,7 +29,10 @@
     linear-gradient(var(--button-fill), var(--button-fill)) padding-box, var(--neon) border-box;
   --outline-active-background:
     linear-gradient(var(--surface-soft), var(--surface-soft)) padding-box, var(--neon) border-box;
-  --neon: linear-gradient(115deg, #0891b2, #6d4aff 50%, #db2777);
+  --brand-cyan: #0891b2;
+  --brand-violet: #6d4aff;
+  --brand-pink: #db2777;
+  --neon: linear-gradient(115deg, var(--brand-cyan), var(--brand-violet) 50%, var(--brand-pink));
   --good: light-dark(#04725d, #6de1c3);
   --alert: light-dark(#a22c48, #ff9aa8);
   --blue: light-dark(#225bc1, #8ab7ff);

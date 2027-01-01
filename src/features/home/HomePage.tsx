@@ -4,7 +4,6 @@ import { FeatureCard, FeatureGrid } from "../../shared/Cards.tsx";
 import Disclosure from "../../shared/Disclosure.tsx";
 import EnquiryDemo from "./EnquiryDemo.tsx";
 import { Icon } from "../../shared/Icon.tsx";
-import { AppLink } from "../../routing/Router.tsx";
 import ServiceTicker from "./ServiceTicker.tsx";
 import VectorBaseShowcase from "./VectorBaseShowcase.tsx";
 import {
@@ -34,7 +33,8 @@ const HomePage = () => (
           <HeroHeadingIntro icon="home">
             <h1 className="hero-title">
               <HeadingLines accent="Practical AI for your business.">
-                Less admin. Better systems.
+                Less admin. <br />
+                Better systems.
               </HeadingLines>
             </h1>
           </HeroHeadingIntro>
@@ -49,9 +49,6 @@ const HomePage = () => (
             </Button>
             <Button to="/#services" icon="forward">
               Explore our services
-            </Button>
-            <Button to="/#ai-demo" icon="ai">
-              See our AI demo
             </Button>
           </div>
           <TrustPoints items={trustPoints} />
@@ -95,33 +92,18 @@ const HomePage = () => (
       text="Whether you work alone, run a team or look after members, we fit the solution to your budget and the way you already work."
     >
       <InfoGrid items={audiences} label="Organisations we work with" />
-      <p className="section-note">
-        <AppLink to="/manchester">See the areas we serve</AppLink>
-      </p>
     </Band>
 
-    <section className="section band-alt" id="see-it-working">
-      <div className="container demo-layout">
-        <div className="demo-intro">
-          <Eyebrow>AI IN PRACTICE</Eyebrow>
-          <h2 className="section-title">
-            <HeadingLines accent="without losing control">Answer enquiries faster</HeadingLines>
-          </h2>
-          <p>
-            Pick the organisation closest to yours and follow an example enquiry. AI writes the
-            first draft, and your team checks it before anything is sent.
-          </p>
-          <div className="button-row">
-            <Button to="/contact#intro" icon="chat">
-              Talk through your enquiries
-            </Button>
-            <Button to="/examples" icon="briefcase">
-              Explore our live demos
-            </Button>
-          </div>
-        </div>
+    <section id="see-it-working" className="section">
+      <div className="container">
+        <Eyebrow>AI IN PRACTICE</Eyebrow>
+        <SectionTitle
+          title="Answer enquiries faster"
+          accent="without losing control"
+          text="Pick the organisation closest to yours and follow an example enquiry. AI writes the first draft, and your team checks it before anything is sent."
+        />
         <Disclosure
-          className="panel demo-panel"
+          className="panel tone demo-panel"
           summaryClassName="panel-head"
           summary={
             <>
@@ -141,14 +123,13 @@ const HomePage = () => (
 
     <Band
       id="how-we-work"
-      alt
       title="From first call"
       accent="to go-live"
       text="You see the price in writing before any work starts, and you see progress as we build."
     >
       <InfoGrid items={processSteps} label="How a ClaireTech project works" numbered />
     </Band>
-    <Band id="questions" title="Before you" accent="get in touch">
+    <Band id="questions" alt title="Before you" accent="get in touch">
       <ul className="home-faq" aria-label="Common questions">
         {homeQuestions.map(([icon, question, answer]) => (
           <li key={question}>

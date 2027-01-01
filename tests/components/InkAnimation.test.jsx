@@ -14,19 +14,41 @@ const setup = (reduce = false) => {
 };
 
 describe("InkAnimation", () => {
-  it("plays the ink animation without displaying a motion button", () => {
+  it("plays the ink animation without a visible control", () => {
     const { play } = setup();
     render(<InkAnimation />);
     const video = document.querySelector("video");
     expect(play).toHaveBeenCalled();
     expect(video).toHaveAttribute("preload", "auto");
-    expect(video).toHaveAttribute("autoplay");
+    expect(video.playbackRate).toBe(0.8);
     expect(video).not.toHaveAttribute("poster");
-    expect(video.style.opacity).toBe("0");
+    expect(video).not.toHaveClass("is-ready");
     fireEvent.loadedData(video);
-    expect(video.style.opacity).toBe("1");
+    expect(video).toHaveClass("is-ready");
     expect(screen.queryByRole("button")).toBeNull();
   });
+  it("pauses off screen and resumes on return", () => {
+    let onVisibility;
+    vi.stubGlobal(
+      "IntersectionObserver",
+      class {
+        constructor(callback) {
+          onVisibility = callback;
+        }
+        observe() {}
+        disconnect() {}
+      },
+    );
+    const { play, pause } = setup();
+    const { container } = render(<InkAnimation />);
+    fireEvent.loadedData(container.querySelector("video"));
+    onVisibility([{ isIntersecting: false }]);
+    expect(pause).toHaveBeenCalled();
+    play.mockClear();
+    onVisibility([{ isIntersecting: true }]);
+    expect(play).toHaveBeenCalledOnce();
+  });
+
   it("uses a plain background without loading the video for reduced motion", () => {
     const { play } = setup(true);
     const { container } = render(<InkAnimation />);
