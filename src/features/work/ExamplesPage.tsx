@@ -43,7 +43,7 @@ const softwareDemos = [
   },
   { ...claireBet, url: claireBet.demo, action: "Open ClaireBet" },
   { ...supportPortal, url: supportPortal.demo, action: "Open portal" },
-  { ...vectorBase, url: vectorBase.demo, action: "Try AI search" },
+  { ...vectorBase, url: vectorBase.demo, action: "Try product search" },
   { ...swapiProject, url: swapiProject.demo, action: "Open SWAPI" },
 ].map((demo) => ({ ...demo, badge: "Interactive demo" }));
 

@@ -8,18 +8,18 @@ describe("Home page", () => {
     mount("/");
     const heading = screen.getByRole("heading", { level: 1 });
     expect(heading).toHaveTextContent(
-      "Less admin. Better systems. For businesses, charities & teams.",
+      "Less admin. Better systems. For businesses, charities & membership groups.",
     );
     const hero = within(heading.closest("section"));
-    expect(hero.getByRole("link", { name: "Book a free intro call" })).toHaveAttribute(
+    expect(hero.getByRole("link", { name: "Book a free 30-minute call" })).toHaveAttribute(
       "href",
       "/contact#intro",
     );
     expect(hero.getAllByRole("link")).toHaveLength(1);
     expect(hero.getAllByRole("listitem").map((item) => item.textContent.trim())).toEqual([
-      "Price agreed before we start",
-      "You own your custom code",
-      "Free call, no obligation",
+      "Price agreed before work starts",
+      "You own the code we build",
+      "Free 30-minute call, no obligation",
     ]);
   });
 
@@ -27,7 +27,7 @@ describe("Home page", () => {
     mount("/");
     const copy = document.querySelector(".hero-copy");
     expect(copy).toHaveTextContent(
-      "We build websites, software and AI tools that cut paperwork and help you answer customers faster. Based in Manchester, working with businesses and charities across the UK.",
+      "We build websites, software and AI tools that cut paperwork and help you respond to customers and members faster. Based in Manchester, working with organisations across the UK.",
     );
   });
 
@@ -42,6 +42,9 @@ describe("Home page", () => {
     ]);
     expect(within(services).getByText("£65")).toBeInTheDocument();
     expect(within(services).getByText("£29")).toBeInTheDocument();
+    expect(cards[0]).toHaveTextContent(
+      "Larger automation builds are scoped and quoted separately.",
+    );
     expect(services).toHaveTextContent(
       "Prices shown are the prices you pay. No VAT is added on top.",
     );
@@ -109,7 +112,7 @@ describe("Home page", () => {
     expect(
       within(demo).getByRole("list", { name: "Details pulled from the enquiry" }),
     ).toBeInTheDocument();
-    expect(within(demo).getByText("Waiting for your team to approve")).toBeInTheDocument();
+    expect(within(demo).getByText("Draft awaiting team review")).toBeInTheDocument();
     expect(within(demo).queryByText(/Illustrative example with sample data/)).toBeNull();
     expect(demo.querySelector("img")).not.toBeInTheDocument();
     expect(screen.queryByText("Support portal demo")).not.toBeInTheDocument();
@@ -123,13 +126,16 @@ describe("Home page", () => {
 
   it("keeps one free-call link in the closing call to action", () => {
     mount("/");
-    expect(screen.getAllByRole("link", { name: "Book a free 30-minute call" })).toHaveLength(1);
+    const cta = document.querySelector(".cta-panel");
+    expect(within(cta).getAllByRole("link", { name: "Book a free 30-minute call" })).toHaveLength(
+      1,
+    );
   });
 
   it("makes the free intro call the hero's only action", () => {
     mount("/");
     const hero = within(screen.getByRole("heading", { level: 1 }).closest("section"));
-    expect(hero.getByRole("link", { name: "Book a free intro call" })).toHaveClass(
+    expect(hero.getByRole("link", { name: "Book a free 30-minute call" })).toHaveClass(
       "button-primary",
     );
     expect(hero.getAllByRole("link")).toHaveLength(1);
@@ -137,7 +143,11 @@ describe("Home page", () => {
 
   it("opens the free-call enquiry at the name field", async () => {
     mount("/");
-    fireEvent.click(screen.getByRole("link", { name: "Book a free intro call" }));
+    fireEvent.click(
+      within(document.querySelector(".home-hero")).getByRole("link", {
+        name: "Book a free 30-minute call",
+      }),
+    );
     expect(location.pathname).toBe("/contact");
     expect(location.hash).toBe("#intro");
     const nav = screen.getByRole("navigation", { name: "Main navigation" });
@@ -158,9 +168,8 @@ describe("Enquiry demonstration", () => {
       "Answer enquiries faster without losing control",
     );
     const intro = demo.querySelector(".section-heading");
-    expect(intro).toHaveTextContent("your team checks it before sending.");
     expect(intro).toHaveTextContent(
-      "AI drafts a reply to a sample enquiry; your team checks it before sending.",
+      "Example workflow: AI drafts a reply; your team reviews it before sending.",
     );
     expect(demo).not.toHaveTextContent("AI IN PRACTICE");
     expect(intro.nextElementSibling).toHaveClass("demo-panel", "tone");
@@ -190,6 +199,21 @@ describe("Enquiry demonstration", () => {
     expect(screen.queryByText(/our boiler stopped working/)).toBeNull();
     expect(screen.getByRole("tabpanel", { name: "Charities & groups" })).toBe(panels[1]);
     expect(panels[0]).toHaveAttribute("hidden");
+  });
+
+  it("keeps sample reply drafts cautious when enquiries lack the answer", () => {
+    mount("/");
+    expect(screen.getByText(/checking availability/)).toBeInTheDocument();
+    expect(screen.queryByText(/Thursday morning|Friday afternoon/)).toBeNull();
+
+    const tabs = screen.getAllByRole("tab");
+    fireEvent.click(tabs[1]);
+    expect(screen.getByText(/check our current volunteer guidance/)).toBeInTheDocument();
+    expect(screen.queryByText(/we arrange DBS checks for all volunteers/i)).toBeNull();
+
+    fireEvent.click(tabs[2]);
+    expect(screen.getByText(/share your membership number/)).toBeInTheDocument();
+    expect(screen.queryByText(/your renewal is due next month/i)).toBeNull();
   });
 
   it("pairs each selected tab with its own panel colour and a single visible workflow", () => {
@@ -231,7 +255,9 @@ describe("Homepage services and demos", () => {
     const services = within(ticker).getByRole("list", { name: "Our services" });
     const ai = within(ticker).getByRole("list", { name: "What AI can do for you" });
     expect(services.textContent).toContain("Custom Software");
-    expect(ai.textContent).toContain("Answer enquiries faster");
+    expect(ai.textContent).toContain("Draft replies for human review");
+    expect(ai.textContent).not.toContain("Be found in AI answers");
+    expect(ai.textContent).not.toContain("VectorBase AI search demo");
     expect(ticker.textContent).not.toMatch(/Spring Boot|Java|RAG|MCP/);
     expect(ticker.textContent).not.toMatch(/£|Quoted|per month|per hour/);
     expect(ticker.querySelectorAll(".ticker-row")).toHaveLength(2);
@@ -248,7 +274,7 @@ describe("Homepage services and demos", () => {
     const showcase = document.getElementById("ai-demo");
     expect(showcase.previousElementSibling).toBe(audience);
     expect(
-      within(showcase).getByRole("heading", { name: "See AI search for yourself" }),
+      within(showcase).getByRole("heading", { name: "Try AI-powered product search" }),
     ).toBeVisible();
   });
 });

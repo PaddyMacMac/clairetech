@@ -12,7 +12,7 @@ export const enquiryScenarios = [
     source: "Website form · 2 photos attached",
     tags: ["Job: boiler repair", "Area: M20", "Urgency: this week", "2 photos"],
     reply:
-      "Thanks for getting in touch. We can visit on Thursday morning or Friday afternoon. Which suits you best?",
+      "Thanks for getting in touch. We’re checking availability and will confirm possible appointment times shortly.",
     intake: "A short online form collects the job details, photos and postcode.",
   },
   {
@@ -25,7 +25,7 @@ export const enquiryScenarios = [
     source: "Contact form",
     tags: ["Type: volunteer enquiry", "Availability: Saturdays", "Needs: DBS and induction dates"],
     reply:
-      "Thank you for offering your time. We arrange DBS checks for all volunteers, and there is an induction session next month. Shall we reserve you a place?",
+      "Thank you for your interest. We’ll check our current volunteer guidance and induction dates, then get back to you.",
     intake: "The contact form captures who is asking and what they need to know.",
   },
   {
@@ -35,9 +35,9 @@ export const enquiryScenarios = [
     icon: "documents",
     quote: "Could you send me the guidance on renewing my membership? I think mine is due soon.",
     source: "Member portal message",
-    tags: ["Type: membership query", "Topic: renewal", "Source: renewal guidance"],
+    tags: ["Type: membership query", "Topic: renewal", "Member number: not provided"],
     reply:
-      "Hello, your renewal is due next month. Here is the renewal guidance and a link to renew online. Let us know if you have any questions.",
+      "Thanks for getting in touch. Please share your membership number and we’ll check your renewal date and send the relevant guidance.",
     intake: "Messages from the member portal arrive in one shared place.",
   },
 ] as const;

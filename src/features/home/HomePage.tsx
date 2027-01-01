@@ -31,20 +31,20 @@ const HomePage = () => (
         <div className="hero-copy-panel">
           <HeroHeadingIntro icon="home">
             <h1 className="hero-title">
-              <HeadingLines accent="For businesses, charities & teams.">
+              <HeadingLines accent="For businesses, charities & membership groups.">
                 Less admin. <br />
                 Better systems.
               </HeadingLines>
             </h1>
           </HeroHeadingIntro>
           <p className="hero-copy">
-            We build websites, software and AI tools that cut paperwork and help you answer
-            customers faster. Based in Manchester, working with businesses and charities across the
+            We build websites, software and AI tools that cut paperwork and help you respond to
+            customers and members faster. Based in Manchester, working with organisations across the
             UK.
           </p>
           <div className="hero-actions">
             <Button to="/contact#intro" icon="videoCall" variant="primary">
-              Book a free intro call
+              Book a free 30-minute call
             </Button>
           </div>
           <TrustPoints items={trustPoints} />
@@ -60,7 +60,7 @@ const HomePage = () => (
         <SectionTitle
           title="Our services"
           accent="and prices"
-          text="Start with one job that takes too long or one thing that isn’t working."
+          text="Find a practical starting point for AI advice, software or a website."
         />
         <FeatureGrid>
           {offerings.map(
@@ -88,7 +88,7 @@ const HomePage = () => (
       alt
       title="Made for organisations"
       accent="like yours"
-      text="Whether you work alone, run a team or look after members, we fit the solution to your budget and the way you already work."
+      text="For businesses, charities and membership organisations, we tailor the scope to your work and budget."
     >
       <InfoGrid items={audiences} label="Organisations we work with" />
     </Band>
@@ -100,7 +100,7 @@ const HomePage = () => (
         <SectionTitle
           title="Answer enquiries faster"
           accent="without losing control"
-          text="AI drafts a reply to a sample enquiry; your team checks it before sending."
+          text="Example workflow: AI drafts a reply; your team reviews it before sending."
         />
         <Disclosure
           className="panel tone demo-panel"
@@ -124,7 +124,7 @@ const HomePage = () => (
       alt
       title="From first call"
       accent="to go-live"
-      text="You see the price in writing before any work starts, and you see progress as we build."
+      text="Know the plan before work begins, then review and test progress together."
     >
       <InfoGrid items={processSteps} label="How a ClaireTech project works" numbered />
     </Band>
@@ -152,7 +152,7 @@ const HomePage = () => (
     </Band>
     <CTA
       title="What is taking up your time?"
-      text="Tell us what is slowing your team down. We’ll suggest a practical first step and explain the likely cost, with no obligation."
+      text="Tell us what is slowing your team down. We’ll suggest a practical first step and explain the likely cost. No obligation."
     />
   </>
 );

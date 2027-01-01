@@ -6,7 +6,7 @@ import WorkflowCircuit from "../../shared/WorkflowCircuit.tsx";
 const stepsFor = ({ quote, source, tags, reply, intake }: (typeof enquiryScenarios)[number]) => [
   {
     icon: "mail",
-    label: "Customer sends a request",
+    label: "Someone sends an enquiry",
     text: intake,
     extra: (
       <blockquote className="enquiry-quote">
@@ -17,7 +17,7 @@ const stepsFor = ({ quote, source, tags, reply, intake }: (typeof enquiryScenari
   {
     icon: "ai",
     label: "AI summarises and drafts a reply",
-    text: "Key facts are pulled out and a suggested response is prepared.",
+    text: "The assistant highlights key details and prepares a draft for review.",
     extra: (
       <ul className="enquiry-tags" aria-label="Details pulled from the enquiry">
         {tags.map((tag) => (
@@ -28,12 +28,12 @@ const stepsFor = ({ quote, source, tags, reply, intake }: (typeof enquiryScenari
   },
   {
     icon: "review",
-    label: "Your team approves and sends",
-    text: "A person checks every reply before it goes out.",
+    label: "Your team reviews before sending",
+    text: "A person checks the draft and chooses whether to send it.",
     extra: (
       <>
         <blockquote className="enquiry-quote">“{reply}”</blockquote>
-        <p className="enquiry-status">Waiting for your team to approve</p>
+        <p className="enquiry-status">Draft awaiting team review</p>
       </>
     ),
   },
