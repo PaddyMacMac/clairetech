@@ -114,6 +114,11 @@
 }
 
 /* The main action: glossy gradient (tokens in base.css). */
+.button-primary,
+.demo-tab[aria-selected="true"]::before {
+  background: var(--primary-gloss), var(--neon);
+}
+
 .button-primary {
   background: var(--primary-gloss), var(--neon);
 }
@@ -1133,6 +1138,7 @@ details:not([open]) > summary.panel-head {
   background: var(--demo-tab-fill);
 }
 
+/* Align each third of the gradient with the full width of the panel. */
 .demo-tab[aria-selected="true"] {
   padding-top: 13px;
   border-color: var(--demo-outline);
@@ -1181,8 +1187,8 @@ details:not([open]) > summary.panel-head {
   height: 20px;
   padding: 8px;
   border-radius: 12px;
-  background: var(--demo-tint);
-  color: var(--demo-accent);
+  background: var(--demo-accent);
+  color: light-dark(white, var(--hero));
 }
 
 .enquiry-demo .workflow-circuit-copy {
