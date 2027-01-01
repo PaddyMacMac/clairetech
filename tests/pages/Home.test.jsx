@@ -227,6 +227,9 @@ describe("Enquiry demonstration", () => {
       expect(panel).toHaveAttribute("data-tone", tab.dataset.tone);
       expect(panel).toHaveAttribute("id", tab.getAttribute("aria-controls"));
       expect(within(panel).getByRole("region")).toBeVisible();
+      expect(
+        within(panel).getByRole("region").querySelector(".workflow-circuit-steps"),
+      ).toHaveAttribute("data-tone", tab.dataset.tone);
     }
   });
 

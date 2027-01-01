@@ -153,6 +153,7 @@ export const PageHero = ({
   const { path } = useRouter();
   const pagePath = pathWithoutHash(path);
   const scene = pageScenes[pagePath];
+  const hasScene = Boolean(scene || image);
   const icon =
     heroIcon ??
     navigation.find(([url]) => url === pagePath)?.[2] ??
@@ -160,8 +161,10 @@ export const PageHero = ({
     "compass";
 
   return (
-    <section className={className ? `page-hero ${className}` : "page-hero"}>
-      <div className={scene || image ? "container page-hero-layout" : "container"}>
+    <section
+      className={`page-hero${hasScene ? " page-hero-with-scene" : ""}${className ? ` ${className}` : ""}`}
+    >
+      <div className={hasScene ? "container page-hero-layout" : "container"}>
         <div className="page-hero-copy">
           <HeroHeadingIntro icon={icon}>
             <h1 className="hero-title">
@@ -170,7 +173,7 @@ export const PageHero = ({
           </HeroHeadingIntro>
           {text && <p>{text}</p>}
         </div>
-        {(scene || image) && <HeroScene scene={scene} image={image} />}
+        {hasScene && <HeroScene scene={scene} image={image} />}
       </div>
     </section>
   );

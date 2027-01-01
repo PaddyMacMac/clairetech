@@ -149,7 +149,11 @@ export const AreaMap = () => {
 
   return (
     <div className="areamap">
-      <div className="areamap-toolbar" role="group" aria-label="Choose an area to explore">
+      <div
+        className="areamap-toolbar option-toolbar"
+        role="group"
+        aria-label="Choose an area to explore"
+      >
         {views.map(({ id: viewId, label, icon }, index) => (
           <button
             key={viewId}

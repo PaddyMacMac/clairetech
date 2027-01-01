@@ -85,7 +85,7 @@ export default function WorkflowCircuit({ listLabel, steps, tone, paired = false
 
   return (
     <section aria-label={listLabel}>
-      <ol className="workflow-circuit-steps" ref={stepsRef}>
+      <ol className="workflow-circuit-steps" data-tone={tone} ref={stepsRef}>
         {steps.map(({ label, icon, text, extra }, index) => (
           <li key={label} style={{ "--workflow-step": index }}>
             {index > 0 && <WorkflowConnector paired={paired} />}

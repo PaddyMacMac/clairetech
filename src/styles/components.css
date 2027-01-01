@@ -728,9 +728,9 @@ details:not([open]) > summary.panel-head {
   background: linear-gradient(
     var(--workflow-flash-angle, 180deg),
     transparent 35%,
-    #8ff2fb50 45%,
-    #b9faff9e 50%,
-    #4cc6dc65 55%,
+    var(--workflow-flash-soft, #8ff2fb50) 45%,
+    var(--workflow-flash-strong, #b9faff9e) 50%,
+    var(--workflow-flash-medium, #4cc6dc65) 55%,
     transparent 65%
   );
   background-size: var(--workflow-flash-size, 100% 240%);
@@ -1039,115 +1039,22 @@ details:not([open]) > summary.panel-head {
 
 /* The steps follow the primary gradient in order. */
 
-.enquiry-demo {
-  --tab-gap: 6px;
-  --tab-gap-third: 2px;
-  --demo-outline: var(--line);
-  --demo-tab-fill: var(--surface);
-  --demo-selected-fill: var(--tint);
-  --demo-accent: light-dark(#06647b, #67e8f9);
-}
-
-.demo-tabs {
-  position: relative;
-  display: grid;
-  grid-template-columns: repeat(3, minmax(0, 1fr));
-  gap: var(--tab-gap);
-  --selected-start: 0%;
-  --selected-end: 0%;
-}
-
-.demo-tabs::after {
-  position: absolute;
-  right: 0;
-  bottom: 0;
-  left: 0;
-  z-index: 1;
-  height: 1px;
-  background: var(--demo-outline);
-  mask-image: linear-gradient(
-    to right,
-    #000 0 var(--selected-start),
-    transparent var(--selected-start) var(--selected-end),
-    #000 var(--selected-end) 100%
-  );
-  pointer-events: none;
-  content: "";
-}
-
-.enquiry-demo:has(.demo-tab:nth-child(1)[aria-selected="true"]) .demo-tabs {
-  --selected-start: 0%;
-  --selected-end: calc(33.333333% - var(--tab-gap-third) - var(--tab-gap-third));
-}
-
-.enquiry-demo:has(.demo-tab:nth-child(2)[aria-selected="true"]) .demo-tabs {
-  --selected-start: calc(33.333333% + var(--tab-gap-third));
-  --selected-end: calc(66.666667% - var(--tab-gap-third));
-}
-
-.enquiry-demo:has(.demo-tab:nth-child(3)[aria-selected="true"]) .demo-tabs {
-  --selected-start: calc(66.666667% + var(--tab-gap-third) + var(--tab-gap-third));
-  --selected-end: 100%;
-}
-
 .demo-tab {
-  position: relative;
-  isolation: isolate;
-  overflow: hidden;
-  display: flex;
-  flex-direction: row;
-  align-items: center;
-  justify-content: center;
-  gap: 8px;
   min-width: 0;
-  padding: 12px 4px 20px;
-  border: 1px solid var(--demo-outline);
-  border-bottom: 0;
-  border-radius: 12px 12px 0 0;
-  color: var(--button-ink);
-  background: var(--demo-tab-fill);
-  font-size: 0.875rem;
-  font-weight: 600;
-  line-height: 1.35;
-  text-align: left;
+  text-align: center;
   text-wrap: balance;
   overflow-wrap: anywhere;
-  cursor: pointer;
 }
 
 .demo-tab > span {
   min-width: 0;
 }
 
-.demo-tab .icon {
-  flex: none;
-  width: 28px;
-  height: 28px;
-  padding: 6px;
-  border-radius: 9px;
-  background: var(--neon);
-  color: white;
-}
-
-.demo-tab[aria-selected="false"]:hover {
-  background: var(--demo-tab-fill);
-}
-
-.demo-tab[aria-selected="true"] {
-  padding-top: 13px;
-  border-color: var(--demo-outline);
-  border-bottom: 0;
-  background: var(--demo-selected-fill);
-  color: var(--button-ink);
-  font-weight: 700;
-}
-
 .demo-tab-panel {
-  border: 1px solid var(--demo-outline);
-  border-top: 0;
-  border-radius: 0 0 13px 13px;
-  padding: clamp(10px, 2vw, 18px);
-  background: var(--demo-selected-fill);
+  border: 0;
+  border-radius: 0 0 var(--radius-card) var(--radius-card);
+  padding: clamp(20px, 3vw, 34px);
+  background: var(--surface);
 }
 
 /* Workflow steps and supporting text */
@@ -1155,19 +1062,27 @@ details:not([open]) > summary.panel-head {
   --accent: var(--demo-accent);
 }
 
+.enquiry-demo .workflow-circuit-steps[data-tone] {
+  --demo-accent: var(--tone-ink);
+}
+
 .enquiry-demo .workflow-circuit-node {
-  --demo-tint: light-dark(white, var(--hero));
+  --demo-accent: var(--tone-ink);
+  --demo-tint: var(--tone-to);
   --demo-quote: var(--demo-tint);
-  --demo-card: var(--primary-gloss), var(--neon);
+  --demo-card: var(--tone-to);
+  --workflow-flash-soft: color-mix(in srgb, var(--tone-ink) 32%, transparent);
+  --workflow-flash-strong: color-mix(in srgb, var(--tone-ink) 62%, transparent);
+  --workflow-flash-medium: color-mix(in srgb, var(--tone-ink) 42%, transparent);
   display: grid;
   grid-template-columns: auto minmax(0, 1fr);
   align-items: start;
   gap: clamp(8px, 1.5vw, 14px);
   padding: clamp(12px, 2vw, 20px);
-  border: 1px solid light-dark(#ffffffcc, #ffffff45);
+  border: 1px solid var(--tone-border);
   border-radius: 14px;
   background: var(--demo-card);
-  box-shadow: 0 4px 12px #07081d29;
+  box-shadow: var(--shadow-soft);
   isolation: isolate;
 }
 
@@ -1176,34 +1091,27 @@ details:not([open]) > summary.panel-head {
 }
 
 .enquiry-demo .workflow-circuit-node > .icon {
-  box-sizing: content-box;
-  width: 20px;
-  height: 20px;
-  padding: 8px;
-  border-radius: 12px;
-  background: var(--demo-accent);
-  color: light-dark(white, var(--hero));
+  color: var(--tone-ink);
 }
 
 .enquiry-demo .workflow-circuit-copy {
   min-width: 0;
   gap: 7px;
   overflow-wrap: anywhere;
-  line-height: 1.5;
 }
 
 .enquiry-demo .workflow-circuit-label {
-  color: white;
-  font-size: 0.9375rem;
+  color: var(--tone-ink);
+  font-size: 0.875rem;
   font-weight: 700;
   letter-spacing: 0.025em;
   text-transform: none;
 }
 
 .enquiry-demo .workflow-circuit-node strong {
-  color: white;
+  color: var(--ink-strong);
   font-size: 1rem;
-  font-weight: 500;
+  font-weight: 400;
 }
 
 .enquiry-quote {
@@ -1211,21 +1119,21 @@ details:not([open]) > summary.panel-head {
   gap: 8px;
   margin: 3px 0 0;
   padding: 12px 14px;
-  border: 1px solid var(--line-soft);
+  border: 1px solid var(--tone-border);
   border-left: 3px solid var(--demo-accent);
   border-radius: 10px;
   background: var(--demo-quote);
   color: var(--ink-strong);
-  font-size: 0.9375rem;
+  font-size: 1rem;
   font-weight: 400;
-  line-height: 1.65;
+  line-height: 1.6;
 }
 
 .enquiry-quote span {
   padding-top: 7px;
-  border-top: 1px solid var(--line-soft);
+  border-top: 1px solid var(--tone-border);
   font-size: 0.875rem;
-  color: var(--ink);
+  color: var(--muted);
 }
 
 .enquiry-tags {
@@ -1240,11 +1148,12 @@ details:not([open]) > summary.panel-head {
 .enquiry-status {
   max-width: 100%;
   padding: 6px 10px;
+  border: 1px solid var(--tone-border);
   border-radius: 8px;
   background: var(--demo-tint);
   color: var(--ink-strong);
   font-size: 0.875rem;
-  font-weight: 600;
+  font-weight: 650;
   overflow-wrap: anywhere;
 }
 
@@ -1270,25 +1179,9 @@ details:not([open]) > summary.panel-head {
     padding: 10px;
   }
 
-  .enquiry-demo {
-    --tab-gap: 3px;
-    --tab-gap-third: 1px;
-  }
-
-  .demo-tab {
-    font-size: clamp(0.75rem, 3.4vw, 0.875rem);
-    padding-inline: 1px;
-  }
-
   .enquiry-demo .workflow-circuit-node {
     grid-template-columns: minmax(0, 1fr);
     gap: 8px;
-  }
-
-  .enquiry-demo .workflow-circuit-node > .icon {
-    width: 18px;
-    height: 18px;
-    padding: 6px;
   }
 }
 

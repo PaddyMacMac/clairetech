@@ -80,10 +80,13 @@ describe("Stylesheets", () => {
   it("uses a reduced-motion-safe circuit sweep instead of lightning on page heroes", () => {
     const css = readFileSync(resolve(directory, "pages.css"), "utf8");
     expect(css).not.toContain("lightning");
-    expect(css).toContain(".page-hero .hero-scene::before");
+    expect(css).toContain(".page-hero-with-scene::before");
     expect(css).toContain("@keyframes hero-circuit-sweep");
     expect(css).toContain("infinite alternate");
-    expect(css).toContain("opacity: 1;");
+    expect(css).toContain("background-size:\n    100% 100%,\n    220% 100%;");
+    expect(css).toContain("-110% 0");
+    expect(css).toContain("110% 0");
+    expect(css).toContain("opacity: 0.82;");
     expect(css).toContain("@media (prefers-reduced-motion: reduce)");
   });
 
@@ -92,6 +95,8 @@ describe("Stylesheets", () => {
     const pages = readFileSync(resolve(directory, "pages.css"), "utf8");
     expect(layout).toMatch(/\.smoke-film\s*\{[^}]*z-index: 0;/s);
     expect(layout).toMatch(/\.home-hero \.hero-scene img\s*\{[^}]*opacity: 0\.62;/);
+    expect(layout).toMatch(/\.home-hero \.hero-scene img\s*\{\s*opacity: 0\.5;/);
+    expect(layout).toMatch(/\.smoke-film video\.is-ready\s*\{\s*opacity: 0\.94;/);
     expect(pages).toContain(".home-hero .hero-copy-panel");
     expect(pages).not.toContain(".home-hero .hero-scene img");
   });
@@ -108,73 +113,85 @@ it("shares information and approval pill colours in both themes", () => {
   const css = readFileSync(resolve(directory, "components.css"), "utf8");
   const shared = css.match(/\.enquiry-tags li,\s*\.enquiry-status\s*\{([^}]+)\}/)?.[1];
   expect(shared).toContain("background: var(--demo-tint)");
+  expect(shared).toContain("border: 1px solid var(--tone-border)");
   expect(shared).toContain("color: var(--ink-strong)");
   expect(shared).toContain("overflow-wrap: anywhere");
 });
 
-it("gives the selected enquiry tab and panel a subtle fill with no divider", () => {
+it("shares the area selector toolbar style across the enquiry tabs", () => {
   const css = readFileSync(resolve(directory, "components.css"), "utf8");
+  const pages = readFileSync(resolve(directory, "pages.css"), "utf8");
   const tab = css.match(/\.demo-tab\s*\{([^}]+)\}/)?.[1];
   const panel = css.match(/\.demo-tab-panel\s*\{([^}]+)\}/)?.[1];
-  const selectedTab = css.match(/\.demo-tab\[aria-selected="true"\]\s*\{([^}]+)\}/)?.[1];
-  const demo = css.match(/\.enquiry-demo\s*\{([^}]+)\}/)?.[1];
-  expect(demo).toContain("--demo-outline: var(--line)");
-  expect(demo).toContain("--demo-tab-fill: var(--surface)");
-  expect(demo).toContain("--demo-selected-fill: var(--tint)");
-  expect(demo).toContain("--tab-gap-third: 2px");
-  expect(tab).toContain("border: 1px solid var(--demo-outline)");
-  expect(tab).toContain("border-bottom: 0");
-  expect(panel).toContain("border: 1px solid var(--demo-outline)");
-  expect(panel).toContain("border-top: 0");
-  expect(panel).toContain("background: var(--demo-selected-fill)");
-  expect(selectedTab).toContain("background: var(--demo-selected-fill)");
-  expect(selectedTab).toContain("border-color: var(--demo-outline)");
-  expect(selectedTab).toContain("border-bottom: 0");
-  expect(css).toMatch(/\.demo-tabs::after\s*\{[^}]*mask-image: linear-gradient\(/s);
-  for (const index of [1, 2, 3]) {
-    expect(css).toContain(
-      `.enquiry-demo:has(.demo-tab:nth-child(${index})[aria-selected="true"]) .demo-tabs`,
-    );
-  }
-  expect(css).not.toContain('.demo-tab[aria-selected="true"]::after');
+  expect(tab).toContain("text-align: center");
+  expect(panel).toContain("border: 0");
+  expect(panel).toContain("background: var(--surface)");
+  expect(pages).toContain(".option-toolbar button");
+  expect(pages).toContain(
+    '.option-toolbar button:is(:hover, [aria-pressed="true"], [aria-selected="true"])',
+  );
+  expect(pages).toContain('.enquiry-demo [data-tone="violet"]');
+  expect(pages).toContain('.enquiry-demo [data-tone="cyan"]');
+  expect(pages).toContain('.enquiry-demo [data-tone="pink"]');
+  expect(pages).toMatch(
+    /\.option-toolbar\s*\{[^}]*padding: 12px;[^}]*background: var\(--surface-soft\);/s,
+  );
+  expect(pages).toContain(".enquiry-demo .option-toolbar {\n  background: var(--surface);");
+  expect(css).not.toContain("--demo-selected-fill");
 });
 
 it("keeps unselected enquiry tabs neutral across all scenarios", () => {
   const css = readFileSync(resolve(directory, "components.css"), "utf8");
+  const pages = readFileSync(resolve(directory, "pages.css"), "utf8");
   const tab = css.match(/\.demo-tab\s*\{([^}]+)\}/)?.[1];
-  const icon = css.match(/\.demo-tab \.icon\s*\{([^}]+)\}/)?.[1];
-  expect(tab).toContain("background: var(--demo-tab-fill)");
-  expect(tab).toContain("border: 1px solid var(--demo-outline)");
-  expect(tab).toContain("border-bottom: 0");
-  expect(tab).toContain("flex-direction: row");
-  expect(tab).toContain("align-items: center");
-  expect(tab).toContain("border-radius: 12px 12px 0 0");
-  expect(tab).toContain("color: var(--button-ink)");
-  expect(css).not.toContain('.demo-tab[aria-selected="true"] .icon');
-  expect(icon).toContain("background: var(--neon)");
-  expect(icon).toContain("color: white");
-  const wrapper = css.match(/\.enquiry-demo\s*\{([^}]+)\}/)?.[1];
-  expect(wrapper).not.toMatch(/(?:border|background|box-shadow)\s*:/);
-  expect(css).not.toContain(".demo-tab[data-tone=");
+  expect(tab).toContain("text-align: center");
+  expect(css).not.toContain(".demo-tab .icon");
+  expect(pages).toContain(
+    '.enquiry-demo .demo-tab[aria-selected="true"] {\n  background: var(--tone-to);',
+  );
+  expect(css).toContain("--demo-card: var(--tone-to);");
 });
 
-it("uses the VectorBase button gradient and clear cyan icons on workflow cards", () => {
+it("colors enquiry workflow cards from the selected tab tone", () => {
   const css = readFileSync(resolve(directory, "components.css"), "utf8");
   expect(css).toMatch(
     /\.enquiry-demo \.workflow-circuit-connector\s*\{\s*--accent: var\(--demo-accent\);/,
   );
-  expect(css).toMatch(/--demo-card: var\(--primary-gloss\), var\(--neon\);/);
-  expect(css).toContain("--demo-accent: light-dark(#06647b, #67e8f9)");
+  expect(css).toContain("--demo-accent: var(--tone-ink);");
+  expect(css).toContain("--demo-card: var(--tone-to);");
+  expect(css).toContain("border: 1px solid var(--tone-border);");
   expect(css).toMatch(
-    /\.enquiry-demo \.workflow-circuit-node > \.icon\s*\{[^}]*background: var\(--demo-accent\);/s,
+    /\.enquiry-demo \.workflow-circuit-node > \.icon\s*\{\s*color: var\(--tone-ink\);/,
   );
+  expect(css).toMatch(/\.enquiry-demo \.workflow-circuit-label\s*\{\s*color: var\(--tone-ink\);/);
   expect(css).toMatch(
-    /\.enquiry-demo \.workflow-circuit-node > \.icon\s*\{[^}]*color: light-dark\(white, var\(--hero\)\);/s,
+    /\.enquiry-demo \.workflow-circuit-node strong\s*\{\s*color: var\(--ink-strong\);/,
   );
-  expect(css).toMatch(/\.enquiry-demo \.workflow-circuit-label\s*\{\s*color: white;/);
-  expect(css).toMatch(/\.enquiry-demo \.workflow-circuit-node strong\s*\{\s*color: white;/);
-  expect(css).toContain("#b9faff9e 50%");
+  expect(css).toContain(
+    "--workflow-flash-strong: color-mix(in srgb, var(--tone-ink) 62%, transparent);",
+  );
+  expect(css).toContain("var(--workflow-flash-strong, #b9faff9e) 50%");
   expect(css).not.toContain("color-mix(in srgb, var(--demo-accent) 15%, transparent)");
+});
+
+it("uses the Areas page typography in enquiry tabs and workflow panels", () => {
+  const css = readFileSync(resolve(directory, "components.css"), "utf8");
+  const pages = readFileSync(resolve(directory, "pages.css"), "utf8");
+  expect(pages).toMatch(
+    /\.option-toolbar button,[\s\S]*?font-size: 0\.875rem;[\s\S]*?font-weight: 650;/,
+  );
+  expect(css).toMatch(
+    /\.enquiry-demo \.workflow-circuit-label\s*\{[^}]*font-size: 0\.875rem;[^}]*font-weight: 700;/s,
+  );
+  expect(css).toMatch(
+    /\.enquiry-demo \.workflow-circuit-node strong\s*\{[^}]*font-size: 1rem;[^}]*font-weight: 400;/s,
+  );
+  expect(css).toMatch(
+    /\.enquiry-quote\s*\{[^}]*font-size: 1rem;[^}]*font-weight: 400;[^}]*line-height: 1\.6;/s,
+  );
+  expect(css).toMatch(
+    /\.enquiry-tags li,\s*\.enquiry-status\s*\{[^}]*font-size: 0\.875rem;[^}]*font-weight: 650;/s,
+  );
 });
 
 it("covers the hero with ink and anchors it at the top on stacked layouts", () => {
