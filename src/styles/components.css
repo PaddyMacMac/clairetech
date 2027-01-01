@@ -234,6 +234,13 @@
   font-size: 0.9375rem;
 }
 
+.price-note {
+  color: var(--ink);
+  font-size: 0.8125rem;
+  font-weight: 600;
+  white-space: nowrap;
+}
+
 .price-line strong {
   font-family: var(--font-display, system-ui), sans-serif;
   font-weight: 600;
@@ -626,11 +633,6 @@ details > summary:not(.nav-link):is(:focus-visible, :not(.demo-panel *):is(:hove
 
 details > summary.plan-card-head:is(:hover, :active, :focus-visible) {
   background: linear-gradient(145deg, var(--tone-from), var(--tone-to));
-  text-decoration: none;
-}
-
-details > summary.assistant-card-head:is(:hover, :active, :focus-visible) {
-  background: transparent;
   text-decoration: none;
 }
 
@@ -1346,6 +1348,12 @@ details:not([open]) > summary.panel-head {
 .ticker-row-skills {
   animation-name: ticker-right;
   animation-duration: 130s;
+}
+
+@media (max-width: 767.98px) {
+  .ticker-row {
+    animation-duration: 50s;
+  }
 }
 
 /* Show the second row only with the desktop navigation. */

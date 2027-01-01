@@ -1,25 +1,6 @@
 import { AreaMap } from "./AreaMap.tsx";
-import { Band, InfoGrid } from "../../shared/CardGroups.tsx";
+import { Band } from "../../shared/CardGroups.tsx";
 import { CTA, PageHero } from "../../shared/SiteComponents.tsx";
-
-const workingArrangements = [
-  [
-    "videoCall",
-    "Online by default",
-    "We use video calls and screen sharing for meetings, demos and training across the UK.",
-  ],
-  [
-    "people",
-    "In-person workshops",
-    "We can meet in person in Greater Manchester and the North East, by arrangement.",
-  ],
-  [
-    "calculator",
-    "Clear pricing",
-    "See published prices for websites and consultancy. We quote custom software in writing.",
-  ],
-  ["key", "You own your work", "You own the custom code, content and data we create for you."],
-];
 
 const AreasPage = () => (
   <>
@@ -27,7 +8,7 @@ const AreasPage = () => (
       className="areas-hero"
       title="AI, software & websites"
       accent="for Manchester, the North & the whole UK"
-      text="Websites, custom software and AI automation from our Manchester studio, across the North of England and online throughout the UK."
+      text="A Manchester-based team for practical software, websites and AI automation, working across the North and online across the UK."
     />
 
     <Band
@@ -37,10 +18,6 @@ const AreasPage = () => (
       text="Choose a region or select a place on the map to see how we can work with you."
     >
       <AreaMap />
-    </Band>
-
-    <Band id="working-together" alt title="How we work" accent="wherever you are">
-      <InfoGrid items={workingArrangements} label="How we work with local organisations" />
     </Band>
 
     <CTA

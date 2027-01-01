@@ -2,7 +2,7 @@ export const supportPortal = {
   id: "support-request-portal",
   title: "TSS Support request portal",
   kind: "Customer support portal",
-  tone: "violet",
+  tone: "navy",
   image: "/assets/img/work-tickets.webp",
   imageAlt: "Support request portal showing the team queue summary and request filters",
   demo: "https://paddymacmac.github.io/techsavvy-tickets/demo",
@@ -17,7 +17,7 @@ export const supportPortal = {
 export const swapiProject = {
   title: "SWAPI Explorer",
   kind: "API data explorer",
-  tone: "green",
+  tone: "swapi",
   image: "/assets/img/work-swapi.webp",
   imageWidth: 888,
   imageHeight: 500,
@@ -34,7 +34,7 @@ export const swapiProject = {
 export const airPollutionTracker = {
   title: "Manchester Air Pollution Tracker",
   kind: "Air quality dashboard",
-  tone: "blue",
+  tone: "teal",
   image: "/assets/img/work-mapt.webp",
   imageAlt: "Manchester Air Pollution Tracker hero asking how clean Manchester’s roadside air is",
   demo: "https://clairetech.uk/sites/mapt/",

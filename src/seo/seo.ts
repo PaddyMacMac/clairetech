@@ -84,7 +84,7 @@ export const seoRoutes: Readonly<
   "/examples": {
     title: `Our Work: Websites, Demos & Software | ${SITE_NAME}`,
     description:
-      "Explore sample websites and software demos, including a customer support portal, an AI website assistant and an interactive data app built by ClaireTech.",
+      "Explore sample websites and software demos, including a customer support portal, AI product search, air-quality tracking and interactive data tools.",
     name: "Our Work",
   },
   "/about": {

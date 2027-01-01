@@ -29,7 +29,7 @@ describe("Every page", () => {
     mount(path);
     expect(screen.getAllByRole("heading", { level: 1 })).toHaveLength(1);
     expect(document.querySelector(".brand-wordmark small")).toHaveTextContent(
-      "AI · AUTOMATION · SOFTWARE · WEBSITES",
+      "AI · SOFTWARE · WEBSITES",
     );
     document.querySelectorAll("main .button, .nav-link").forEach((action) => {
       expect(action.querySelector(".icon svg")).not.toBeNull();
@@ -146,7 +146,7 @@ describe("Navigation and footer", () => {
       "#main",
     );
     expect(footer.querySelector(".footer-caption")).toHaveTextContent(
-      "AI & Automation, Custom Software & Websites.",
+      "AI, Custom Software & Websites.",
     );
     expect(footer.querySelector(".footer-regions")).toHaveTextContent(
       "Serving Greater Manchester, the North and the whole of the UK.",
@@ -204,35 +204,40 @@ describe("Navigation and footer", () => {
 });
 
 describe("AI & Automation page", () => {
-  it("shows the readiness review, hourly rate and six topics", () => {
+  it("shows two clear first steps and three focused areas of support", () => {
     mount("/ai-consultancy");
     expect(screen.getByRole("heading", { level: 1 })).toHaveTextContent(
-      "AI and automation for your organisation",
+      "AI and automation that saves your team time",
     );
     expect(document.getElementById("readiness")).toHaveTextContent("£295");
-    expect(document.getElementById("rate")).toHaveTextContent("£65 an hour");
+    expect(document.getElementById("rate")).toHaveTextContent("£65");
+    expect(document.getElementById("rate")).toHaveTextContent("per hour");
+    expect(document.querySelectorAll("#start-here .price-note")).toHaveLength(2);
     expect(
-      within(document.getElementById("rate")).getByRole("link", { name: /compare/i }),
-    ).toHaveAttribute("href", "/ai-consultancy-cost#our-prices");
-    expect(document.querySelectorAll("#consultancy-topics .feature-card")).toHaveLength(6);
-    expect(screen.queryByRole("link", { name: "Book a free 30-minute call" })).toBeNull();
+      [...document.querySelectorAll("#start-here .price-note")].every(
+        (note) => note.textContent === "VAT included",
+      ),
+    ).toBe(true);
+    expect(document.querySelectorAll("#consultancy-topics .feature-card")).toHaveLength(3);
+    expect(document.querySelector("#start-here .section-note")).toBeNull();
+    expect(document.querySelector("#start-here")).not.toHaveTextContent("credited against");
+    expect(document.getElementById("consultancy-topics")).toHaveClass("band-alt");
+    const safeguards = document.querySelectorAll("#responsible-ai .feature-card");
+    expect(safeguards).toHaveLength(4);
+    expect(safeguards[0]).toHaveTextContent("People approve important actions");
+    safeguards.forEach((card) => expect(card.querySelector(".icon-box .icon")).toBeInTheDocument());
+    expect(screen.getByRole("link", { name: "Book a session" })).toHaveAttribute(
+      "href",
+      "/contact#consultancy",
+    );
   });
 
-  it("shows the session steps as a workflow card in the same style as the home page", () => {
+  it("links the published prices directly to their relevant offer cards", () => {
     mount("/ai-consultancy");
-    const card = screen
-      .getByRole("heading", { name: "How a session works" })
-      .closest(".workflow-card");
-    const circuit = within(card).getByRole("region", { name: "How an hourly session works" });
-    expect(within(circuit).getAllByRole("listitem")).toHaveLength(3);
-    expect(card.querySelectorAll(".workflow-circuit-connector .ai-map-spark")).toHaveLength(2);
-    const connectors = card.querySelectorAll(".workflow-circuit-connector");
-    expect(connectors).toHaveLength(2);
-    connectors.forEach((connector) => {
-      expect(connector).toHaveClass("is-paired");
-      expect(connector.querySelectorAll(".ai-map-segment")).toHaveLength(2);
-    });
-    expect(screen.queryByRole("heading", { name: /Example workflow/i })).toBeNull();
+    expect(document.getElementById("readiness").tagName).toBe("ARTICLE");
+    expect(document.getElementById("rate").tagName).toBe("ARTICLE");
+    expect(document.getElementById("readiness")).toHaveAttribute("data-tone", "blue");
+    expect(document.getElementById("rate")).toHaveAttribute("data-tone", "violet");
   });
 
   it("preselects the readiness review on the enquiry form", () => {
@@ -257,8 +262,8 @@ describe("AI consultancy pricing guide", () => {
       "/assets/img/heroes/packages.webp",
     );
     expect(document.querySelectorAll(".cost-option")).toHaveLength(3);
-    expect(document.querySelectorAll(".cost-guide-details article")).toHaveLength(3);
-    for (const heading of document.querySelectorAll(".cost-option-heading, .cost-detail-heading")) {
+    expect(document.querySelectorAll(".cost-guide-checklist li")).toHaveLength(3);
+    for (const heading of document.querySelectorAll(".cost-option-heading")) {
       expect(heading.querySelector(".icon-box .icon svg")).toBeInTheDocument();
     }
     expect(screen.getByRole("heading", { name: /£65 an hour/ })).toBeVisible();
@@ -286,8 +291,13 @@ describe("Websites page", () => {
       "£59",
       "£99",
     ]);
+    expect(
+      [...document.querySelectorAll("#monthly-plans .price-note")].map((note) => note.textContent),
+    ).toEqual(["VAT included", "VAT included", "VAT included"]);
+    expect(document.querySelectorAll("#monthly-plans .section-note")).toHaveLength(0);
     expect(within(plans[1]).getByText("Most popular")).toBeInTheDocument();
     expect(document.querySelectorAll("#fixed-price .plan-card")).toHaveLength(3);
+    expect(document.querySelectorAll("#fixed-price .section-note")).toHaveLength(0);
   });
 
   it("makes only the highlighted plan's button the main action", () => {
@@ -364,16 +374,21 @@ describe("Software page", () => {
     });
   });
 
-  it("shows the specialist services with working enquiry links", () => {
+  it("shows the specialist services with working enquiry buttons", () => {
     mount("/applications");
-    for (const [title, action, href] of [
-      ["AI-built app review", "Ask about a review", "/contact#ai-review"],
-      ["Modernisation and support", "Ask about modernising", "/contact#modernise"],
-      ["Private AI and integrations", "Ask about private AI", "/contact#private-ai"],
-      ["Desktop applications", "Ask about desktop software", "/contact#desktop-app"],
+    for (const [id, title, action, href] of [
+      ["ai-review", "AI-built app review", "Ask about a review", "/contact#ai-review"],
+      ["modernise", "Modernisation and support", "Ask about modernising", "/contact#modernise"],
+      ["private-ai", "Private AI and integrations", "Ask about private AI", "/contact#private-ai"],
+      ["desktop-app", "Desktop applications", "Ask about desktop software", "/contact#desktop-app"],
     ]) {
-      const card = screen.getByRole("heading", { name: title }).closest("article");
-      expect(within(card).getByRole("link", { name: action })).toHaveAttribute("href", href);
+      const item = document.getElementById(id);
+      expect(item).toHaveClass("feature-card");
+      expect(item.querySelector(".icon-box .icon")).toBeInTheDocument();
+      expect(within(item).getByRole("heading", { name: title })).toBeInTheDocument();
+      const button = within(item).getByRole("link", { name: action });
+      expect(button).toHaveAttribute("href", href);
+      expect(button).toHaveClass("button");
     }
   });
 
@@ -398,7 +413,7 @@ describe("Software page", () => {
     expect(within(hostedPlan).getByText("Contact form and one email account")).toBeInTheDocument();
     expect(
       within(hostedPlan).getByText(
-        "Ongoing site management, post-launch changes and additional email accounts are excluded",
+        "Ongoing management, post-launch changes and extra email accounts are not included.",
       ),
     ).toBeInTheDocument();
     expect(within(hostedPlan).queryByText("One year of hosting")).toBeNull();
@@ -432,9 +447,9 @@ describe("Our Work page", () => {
       "AI product search",
       "API data explorer",
     ]);
-    expect([...demos].map((card) => within(card).getAllByRole("listitem").length)).toEqual([
-      3, 3, 3, 3, 3,
-    ]);
+    expect(
+      [...demos].map((card) => card.querySelectorAll(".example-walkthrough li").length),
+    ).toEqual([3, 3, 3, 3, 3]);
     const websites = [...document.querySelectorAll("#website-examples .example-card")];
     expect(
       websites.map((card) => card.querySelector(".browser-address").textContent.trim()),
@@ -444,12 +459,15 @@ describe("Our Work page", () => {
       "prudentfinancial.ie/environmental-investing/about",
       "renatus.ie",
     ]);
-    expect(screen.getByRole("link", { name: "Open portal" })).toHaveAttribute("target", "_blank");
-    expect(screen.getByRole("link", { name: "Open portal" })).toHaveAttribute(
+    expect(within(demos[2]).getByRole("link", { name: "Open portal" })).toHaveAttribute(
+      "target",
+      "_blank",
+    );
+    expect(within(demos[2]).getByRole("link", { name: "Open portal" })).toHaveAttribute(
       "href",
       "https://paddymacmac.github.io/techsavvy-tickets/demo",
     );
-    expect(screen.getByRole("link", { name: "Try product search" })).toHaveAttribute(
+    expect(within(demos[3]).getByRole("link", { name: "Try product search" })).toHaveAttribute(
       "href",
       "https://clairetech.uk/sites/vectorbase/preview.html",
     );
@@ -488,14 +506,20 @@ describe("Our Work page", () => {
       expect(card.querySelector(".browser-bar")).toHaveAttribute("aria-hidden", "true");
       expect(card.querySelector(".browser-address")).toHaveTextContent(address);
       expect(card.querySelector(".example-card-image").getAttribute("alt")).not.toBe("");
-      expect(["blue", "violet", "amber", "green", "orange"]).toContain(card.dataset.tone);
+      expect(["blue", "teal", "navy", "violet", "amber", "swapi", "green", "orange"]).toContain(
+        card.dataset.tone,
+      );
+      const imageLink = card.querySelector(".example-image-link");
+      expect(imageLink).toHaveAttribute("href", link.getAttribute("href"));
+      expect(imageLink).toHaveAttribute("target", "_blank");
+      expect(imageLink).toHaveAttribute("rel", "noopener noreferrer");
     }
     expect(screen.queryByText(/Live demo|Live website/)).toBeNull();
   });
 
   it("labels the demonstrations as sample data", () => {
     mount("/examples");
-    expect(document.getElementById("software-demos")).toHaveTextContent("with sample data");
+    expect(document.getElementById("software-demos")).toHaveTextContent("using sample data");
     const portal = within(document.getElementById("support-request-portal"));
     expect(portal.getByRole("list", { name: "What to try in the demo" })).toHaveTextContent(
       "reply deadlines",
@@ -503,7 +527,7 @@ describe("Our Work page", () => {
     expect(portal.getByRole("img")).toHaveAttribute("src", "/assets/img/work-tickets.webp");
   });
 
-  it("shows every project in full on phones, tracker first", () => {
+  it("shows all five software demos on phones", () => {
     mountPhone("/examples");
     const demos = [...document.querySelectorAll("#software-demos .example-card")];
     expect(demos.map((card) => card.querySelector("h3").textContent)).toEqual([
@@ -513,47 +537,31 @@ describe("Our Work page", () => {
       "VectorBase",
       "SWAPI Explorer",
     ]);
-    expect(document.querySelector("main .example-card summary")).toBeNull();
-    expect(within(demos[0]).getByRole("link", { name: "Open tracker" })).toHaveAttribute(
-      "href",
-      "https://clairetech.uk/sites/mapt/",
-    );
-    expect(
-      within(demos[1]).getByRole("img", {
-        name: "ClaireBet home page with its racing headline and a sample top tip",
-      }),
-    ).toHaveAttribute("src", "/assets/img/work-clairebet.webp");
+    expect(document.querySelector(".secondary-demo-disclosure")).toBeNull();
     expect(within(demos[1]).getByRole("link", { name: "Open ClaireBet" })).toHaveAttribute(
       "href",
       "https://clairetech.uk/sites/clairebet",
     );
   });
-
-  it("shows three website assistant example answers with their sources", () => {
-    mount("/examples");
-    const cards = document.querySelectorAll(".assistant-card");
-    expect(cards).toHaveLength(3);
-    expect([...cards].map((card) => card.dataset.tone)).toEqual(["blue", "violet", "amber"]);
-    expect(
-      [...cards].map((card) => within(card).getAllByRole("link")[0].getAttribute("href")),
-    ).toEqual(["/websites", "/ai-consultancy#readiness", "/applications"]);
-  });
 });
 
 describe("FAQ page", () => {
-  it("shows a decorative icon on every question", () => {
+  it("shows a relevant icon on each focused question panel", () => {
     mount("/faqs");
+    expect(faqItems).toHaveLength(12);
+    const icons = faqItems.map(([, , , icon]) => icon);
+    expect(new Set(icons).size).toBe(faqItems.length);
     for (const [question, , , icon] of faqItems) {
       expect(icon).toBeTruthy();
       const button = screen.getByRole("button", { name: question });
-      expect(button.querySelector(":scope > .icon")).toHaveAttribute("aria-hidden", "true");
+      expect(button.querySelector(":scope > .icon svg")).toBeInTheDocument();
     }
   });
 
   it("reveals each answer in an associated accessible panel", () => {
     mount("/faqs");
     const control = screen.getByRole("button", {
-      name: "Can you redesign our existing website or keep our domain and email?",
+      name: "Can you redesign my site and help with Google visibility?",
     });
     const panel = document.getElementById(control.getAttribute("aria-controls"));
     expect(control).toHaveAttribute("aria-expanded", "false");
@@ -607,9 +615,6 @@ describe("Areas we serve", () => {
       "Yorkshire and the Humber",
       "North East England",
     ]);
-    expect(document.querySelector("main")).toHaveTextContent(
-      "in person in Greater Manchester and the North East, by arrangement",
-    );
   });
 
   it("shows the coverage illustration in the shared page hero", () => {
@@ -702,6 +707,8 @@ describe("Privacy notice", () => {
     const main = document.querySelector("main");
     expect(main).toHaveTextContent("Botpress");
     expect(main).toHaveTextContent("strictly necessary session cookie");
+    expect(main).toHaveTextContent("basic server records");
+    expect(main).toHaveTextContent("continuity identifier");
     expect(main).toHaveTextContent("no more than 24 months");
     expect(main).toHaveTextContent("last updated on 7 December 2026");
     for (const heading of [
@@ -735,22 +742,37 @@ describe("Contact page", () => {
     );
   });
 
-  it("shows email and phone in the contact column, then WhatsApp", () => {
+  it("shows a compact WhatsApp composer alongside direct contact methods", () => {
     mount("/contact");
+    expect(document.querySelector(".enquiry-header").firstElementChild).toHaveClass("icon-box");
     const methods = within(document.querySelector(".contact-methods"));
     expect(methods.getAllByRole("link").map((link) => link.getAttribute("href"))).toEqual([
       "mailto:info@clairetech.uk",
       "tel:+447514227397",
     ]);
     expect(methods.getByRole("link", { name: "Call us 07514 227397" })).toBeVisible();
-    fireEvent.click(methods.getByText("Chat on WhatsApp"));
+    const whatsapp = methods.getByText("Chat on WhatsApp");
+    const disclosure = whatsapp.closest("details");
+    expect(disclosure).toHaveClass("card");
+    expect(disclosure).not.toHaveAttribute("open");
+    expect(
+      disclosure.querySelector(".whatsapp-chat-head .icon svg.bi-whatsapp"),
+    ).toBeInTheDocument();
+    fireEvent.click(whatsapp);
     const chat = methods.getByRole("form", { name: "WhatsApp chat" });
     expect(chat).toHaveAttribute("action", "https://wa.me/447514227397");
+    expect(within(chat).getByRole("textbox", { name: "WhatsApp message" })).toBeVisible();
+    const continueButton = within(chat).getByRole("button", { name: "Continue in WhatsApp" });
+    expect(continueButton).toHaveClass("button");
+    expect(continueButton).not.toHaveClass("button-primary");
+    expect(within(chat).getByText("Your message")).toBeVisible();
   });
 
-  it("explains what happens next", () => {
+  it("keeps the next steps available in a compact disclosure", () => {
     mount("/contact");
-    expect(screen.getByRole("heading", { name: "What happens next?", level: 2 })).toBeVisible();
-    expect(document.querySelectorAll(".next-steps-list li")).toHaveLength(3);
+    const nextSteps = document.querySelector(".next-steps");
+    expect(nextSteps).not.toHaveAttribute("open");
+    fireEvent.click(within(nextSteps).getByText("What happens after I enquire?"));
+    expect(document.querySelectorAll(".next-steps-list li")).toHaveLength(2);
   });
 });

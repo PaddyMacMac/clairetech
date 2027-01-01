@@ -1,6 +1,5 @@
-import Disclosure from "../../shared/Disclosure.tsx";
 import { Icon } from "../../shared/Icon.tsx";
-import { Button, CTA, PageHero, SectionTitle, toneAt } from "../../shared/SiteComponents.tsx";
+import { Button, CTA, PageHero, SectionTitle } from "../../shared/SiteComponents.tsx";
 import {
   airPollutionTracker,
   claireBet,
@@ -9,31 +8,6 @@ import {
   swapiProject,
   vectorBase,
 } from "./examples.ts";
-import { AppLink } from "../../routing/Router.tsx";
-
-const assistantAnswers = [
-  [
-    "What do the monthly plans include?",
-    "Each monthly plan includes hosting, SSL, backups, support and a contact form. Plans start at £29 per month.",
-    "/websites",
-    "Website plans",
-    "web",
-  ],
-  [
-    "What do I get in the AI Readiness Review?",
-    "For £295, you get a 90-minute session, a written list of opportunities and risks, and a one-page staff AI policy within three working days.",
-    "/ai-consultancy#readiness",
-    "Readiness Review",
-    "review",
-  ],
-  [
-    "Can you build a customer portal?",
-    "Yes. We build portals that give customers a place to submit requests and staff a shared queue. Try the support request portal on this page.",
-    "/applications",
-    "Software",
-    "webapp",
-  ],
-];
 
 const softwareDemos = [
   {
@@ -47,14 +21,8 @@ const softwareDemos = [
   { ...swapiProject, url: swapiProject.demo, action: "Open SWAPI" },
 ].map((demo) => ({ ...demo, badge: "Interactive demo" }));
 
-// The address shown in a card's browser bar: the link without its scheme or
-// trailing slash.
 const addressOf = (url: string) => url.replace(/^https?:\/\//, "").replace(/\/$/, "");
 
-// One project: its screenshot in a browser window on a coloured stage, what it
-// is and a link to try it. The window's bar is decoration, so it is hidden from
-// screen readers; the screenshot keeps its description. The badge says whether
-// the card is a working demo or a website we built.
 const ExampleCard = ({
   id,
   title,
@@ -99,15 +67,23 @@ const ExampleCard = ({
             <span>{addressOf(url)}</span>
           </span>
         </div>
-        <img
-          className="example-card-image"
-          src={image}
-          alt={imageAlt}
-          width={imageWidth}
-          height={imageHeight}
-          loading="lazy"
-          decoding="async"
-        />
+        <a
+          className="example-image-link"
+          href={url}
+          target="_blank"
+          rel="noopener noreferrer"
+          aria-label={`Open ${title} in a new tab`}
+        >
+          <img
+            className="example-card-image"
+            src={image}
+            alt={imageAlt}
+            width={imageWidth}
+            height={imageHeight}
+            loading="lazy"
+            decoding="async"
+          />
+        </a>
       </div>
     </div>
     <div className="example-card-body">
@@ -136,58 +112,13 @@ const ExampleCard = ({
   </article>
 );
 
-const AssistantPreview = () => (
-  <Disclosure
-    className="panel assistant-preview"
-    summaryClassName="panel-head"
-    summary={
-      <>
-        <span className="icon-box">
-          <Icon name="ai" />
-        </span>
-        <h3>Website assistant preview</h3>
-      </>
-    }
-  >
-    <p>
-      See how an assistant on your website could answer visitor questions, with a link to the page
-      behind every answer. These are example answers written for this page.
-    </p>
-    <div className="assistant-questions">
-      {assistantAnswers.map(([question, answer, url, source, icon], index) => (
-        <Disclosure
-          className="feature-card tone assistant-card"
-          data-tone={toneAt(index)}
-          summaryClassName="assistant-card-head"
-          key={question}
-          summary={
-            <h4>
-              <span className="icon-box">
-                <Icon name={icon} />
-              </span>
-              {question}
-            </h4>
-          }
-        >
-          <div className="assistant-answer">
-            <p>{answer}</p>
-            <p className="small">
-              <strong>Source</strong> · <AppLink to={url}>{source}</AppLink>
-            </p>
-          </div>
-        </Disclosure>
-      ))}
-    </div>
-  </Disclosure>
-);
-
 const ExamplesPage = () => (
   <>
     <PageHero
       className="examples-hero"
       title="Our work"
       accent="& live demos"
-      text="Try our software demos and browse example websites."
+      text="Try five interactive software demos and browse website examples."
     />
 
     <section className="section" id="software-demos">
@@ -195,14 +126,13 @@ const ExamplesPage = () => (
         <SectionTitle
           title="Software"
           accent="demos"
-          text="Explore working demonstrations with sample data, so you can see how a portal or data tool feels before you commission one."
+          text="Try a portal and data tools using sample data before you commission a project."
         />
         <div className="example-grid">
           {softwareDemos.map((demo) => (
             <ExampleCard key={demo.url} {...demo} />
           ))}
         </div>
-        <AssistantPreview />
       </div>
     </section>
 

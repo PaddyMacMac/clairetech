@@ -14,6 +14,14 @@ describe("Phone pages", () => {
     expect(new Set(ids).size).toBe(ids.length);
   });
 
+  it("keeps the video-call icon on the home hero booking button", () => {
+    mountPhone("/");
+    const button = within(document.querySelector(".home-hero")).getByRole("link", {
+      name: "Book a free 30-minute call",
+    });
+    expect(button.querySelector(".icon svg.bi-person-video3")).toBeInTheDocument();
+  });
+
   it.each([
     ["/ai-consultancy", "/assets/img/heroes/about.webp"],
     ["/ai-consultancy-cost", "/assets/img/heroes/packages.webp"],
@@ -38,15 +46,15 @@ describe("Phone pages", () => {
     expect(screen.getByRole("link", { name: "Compare website plans" })).toBeVisible();
   });
 
-  it("shows plan comparisons and key benefits while details remain collapsed", () => {
+  it("avoids a duplicate plan comparison and keeps plan details collapsed", () => {
     mountPhone("/websites");
-    const comparison = screen.getByLabelText("Monthly website plan comparison");
-    expect(comparison).toHaveTextContent("Up to 5 pages · 1 email · email support");
-    expect(comparison).toHaveTextContent("Up to 15 pages · 3 emails · priority support");
+    expect(screen.queryByLabelText("Monthly website plan comparison")).toBeNull();
     const card = document.querySelector("#monthly-plans .plan-card");
     expect(card).not.toHaveAttribute("open");
     expect(card.querySelector("summary")).toHaveTextContent("£29");
-    expect(card.querySelector("summary")).toHaveTextContent("A managed five-page website");
+    expect(card.querySelector("summary")).toHaveTextContent(
+      "For sole traders, clubs and teams that need a clear five-page site.",
+    );
     fireEvent.click(card.querySelector("summary"));
     expect(within(card).getByRole("link", { name: "Choose Essentials" })).toBeVisible();
   });
@@ -71,18 +79,15 @@ describe("Phone pages", () => {
     expect(second).toHaveAttribute("aria-expanded", "true");
   });
 
-  it("places the technology disclosure after the complete About story", () => {
+  it("shows the technology stack as an expandable phone disclosure", () => {
     mountPhone("/about");
-    const story = document.querySelector(".about-story");
-    const panel = document.querySelector(".about-layout > .workflow-card");
-    expect(story.nextElementSibling).toBe(panel);
-    expect(story.querySelectorAll(":scope > section")).toHaveLength(4);
-    const summary = panel.querySelector("summary.panel-head");
-    expect(summary.querySelector(".icon-box .icon")).toBeInTheDocument();
+    const section = document.getElementById("technology-stack");
+    expect(section.tagName).toBe("DETAILS");
     expect(
-      within(summary).getByRole("heading", { name: "Technologies we work with" }),
+      within(section).getByRole("heading", { name: "Technologies we work with" }),
     ).toBeVisible();
-    expect(panel).not.toHaveAttribute("open");
+    expect(section.querySelectorAll(".workflow-circuit-node")).toHaveLength(6);
+    expect(section).not.toHaveAttribute("open");
   });
 
   it("navigates between separate pages from the menu", () => {

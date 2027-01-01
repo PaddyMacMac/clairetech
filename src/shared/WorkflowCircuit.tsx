@@ -108,11 +108,13 @@ export default function WorkflowCircuit({ listLabel, steps, tone, paired = false
 
 // A framed card holding a circuit; it collapses on phones.
 export const WorkflowCard = ({
+  id,
   icon,
   title,
   ...circuit
-}: Circuit & { icon: string; title: string }) => (
+}: Circuit & { id?: string; icon: string; title: string }) => (
   <Disclosure
+    id={id}
     className="panel workflow-card"
     summaryClassName="panel-head"
     summary={

@@ -15,7 +15,7 @@ const CostGuidePage = () => (
     <section className="section">
       <div className="container">
         <div className="cost-guide">
-          <h2 id="our-prices">Compare ClaireTech’s AI consultancy prices</h2>
+          <h2 id="our-prices">Choose the right starting point</h2>
           <div className="cost-options">
             <article className="cost-option tone" data-tone="blue">
               <div className="cost-option-heading">
@@ -67,53 +67,29 @@ const CostGuidePage = () => (
             </article>
           </div>
 
-          <div className="cost-guide-details">
-            <article className="tone" data-tone="amber">
-              <div className="cost-detail-heading">
-                <span className="icon-box">
-                  <Icon name="calculator" />
-                </span>
-                <h2>What affects the cost?</h2>
-              </div>
-              <p>
-                A build quote accounts for integrations, data preparation, hosting, testing and
-                ongoing support. If you need regular improvements after launch, ask what a monthly
-                support arrangement would cover and what it would cost.
-              </p>
-            </article>
-            <article className="tone" data-tone="pink">
-              <div className="cost-detail-heading">
-                <span className="icon-box">
-                  <Icon name="shield" />
-                </span>
-                <h2>What to check before hiring</h2>
-              </div>
-              <p>
-                Ask what you’ll receive, who owns the code and data, how customer or supporter
-                information is handled and what support costs after launch. Agree how you’ll measure
-                savings or improvements before committing to a build.
-              </p>
-            </article>
-            <article className="tone" data-tone="orange">
-              <div className="cost-detail-heading">
-                <span className="icon-box">
-                  <Icon name="people" />
-                </span>
-                <h2>Budgeting as a charity or association</h2>
-              </div>
-              <p>
-                Start with the fixed-price Readiness Review so trustees and funders can see a clear,
-                costed plan. We state scope and price in writing, which makes reporting simple, and
-                we can break larger projects into stages that match your funding.
-              </p>
-            </article>
-          </div>
+          <aside className="cost-guide-checklist">
+            <h2>Before you commit</h2>
+            <ul>
+              <li>
+                Build quotes account for integrations, data preparation, hosting and testing.
+                Ongoing support is scoped separately.
+              </li>
+              <li>
+                Agree what you will receive, who owns the code and data, and how you will measure
+                the result.
+              </li>
+              <li>
+                Charities and associations can use the written Readiness Review plan for trustees or
+                funders and stage larger projects around funding.
+              </li>
+            </ul>
+          </aside>
 
           <div className="button-row">
             <Button to="/contact#readiness" icon="calendar" variant="primary">
               Book a Readiness Review
             </Button>
-            <Button to="/contact">Discuss your project</Button>
+            <Button to="/contact">Discuss a custom project</Button>
           </div>
         </div>
       </div>

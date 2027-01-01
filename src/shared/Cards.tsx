@@ -8,6 +8,7 @@ type Plan = Readonly<{
   icon: string;
   title: string;
   price: string;
+  priceNote?: string;
   period?: string;
   audience: string;
   steps?: Steps;
@@ -31,6 +32,7 @@ const Price = ({ prefix, amount, period }: PriceDetails) => (
 
 // A compact card: icon and title, optional label, price and action.
 export const FeatureCard = ({
+  id,
   icon,
   title,
   tag,
@@ -38,16 +40,19 @@ export const FeatureCard = ({
   text,
   action,
   tone,
+  priceNote,
 }: Readonly<{
+  id?: string;
   icon: string;
   title: string;
   tag?: string;
   price?: PriceDetails;
+  priceNote?: string;
   text: React.ReactNode;
   action?: { to: string; label: string };
   tone: string;
 }>) => (
-  <article className="feature-card tone" data-tone={tone}>
+  <article id={id} className="feature-card tone" data-tone={tone}>
     <header className="feature-card-head">
       <span className="icon-box">
         <Icon name={icon} />
@@ -60,6 +65,7 @@ export const FeatureCard = ({
     {price && (
       <p className="price-line">
         <Price {...price} />
+        {priceNote && <span className="price-note">{priceNote}</span>}
       </p>
     )}
     <p className="feature-card-text">{text}</p>
@@ -117,6 +123,7 @@ const PlanCard = ({ plan, tone }: { plan: Plan; tone: string }) => (
         </h3>
         <span className="price-line">
           <Price amount={plan.price} period={plan.period} />
+          {plan.priceNote && <span className="price-note">{plan.priceNote}</span>}
         </span>
         <span className="plan-card-preview">{plan.audience}</span>
       </>

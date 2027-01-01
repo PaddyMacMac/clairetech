@@ -92,6 +92,7 @@ const AboutPage = () => (
             ))}
           </div>
           <WorkflowCard
+            id="technology-stack"
             icon="frontendDevices"
             title="Technologies we work with"
             listLabel="Technologies ClaireTech works with"

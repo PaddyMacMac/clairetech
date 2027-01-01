@@ -15,7 +15,18 @@ describe("Home page", () => {
       "href",
       "/contact#intro",
     );
-    expect(hero.getAllByRole("link")).toHaveLength(1);
+    expect(
+      hero
+        .getByRole("link", { name: "Book a free 30-minute call" })
+        .querySelector(".icon svg.bi-person-video3"),
+    ).toBeInTheDocument();
+    const servicesLink = hero.getByRole("link", { name: "Our services" });
+    expect(servicesLink).toHaveAttribute("href", "/#services");
+    expect(servicesLink.querySelector(".icon svg.bi-gear")).toBeInTheDocument();
+    expect(hero.getAllByRole("link").map((link) => link.textContent.trim())).toEqual([
+      "Book a free 30-minute call",
+      "Our services",
+    ]);
     expect(hero.getAllByRole("listitem").map((item) => item.textContent.trim())).toEqual([
       "Price agreed before work starts",
       "You own the code we build",
@@ -29,6 +40,15 @@ describe("Home page", () => {
     expect(copy).toHaveTextContent(
       "We build websites, software and AI tools that cut paperwork and help you respond to customers and members faster. Based in Manchester, working with organisations across the UK.",
     );
+  });
+
+  it("fills the home hero with animation while keeping its copy over the image", () => {
+    mount("/");
+    const hero = document.querySelector(".home-hero");
+    const image = hero.querySelector(".hero-scene img");
+    expect(hero.querySelector(":scope > .hero-atmosphere")).toBeInTheDocument();
+    expect(image).toHaveAttribute("src", "/assets/img/heroes/solutions.webp");
+    expect(hero.querySelector(".hero-copy-panel")).toBeInTheDocument();
   });
 
   it("shows the three services with their prices and links", () => {
@@ -45,9 +65,10 @@ describe("Home page", () => {
     expect(cards[0]).toHaveTextContent(
       "Larger automation builds are scoped and quoted separately.",
     );
-    expect(services).toHaveTextContent(
-      "Prices shown are the prices you pay. No VAT is added on top.",
-    );
+    expect(services.querySelector(".section-note")).toBeNull();
+    expect(
+      [...cards].every((card) => card.querySelector(".price-note")?.textContent === "VAT included"),
+    ).toBe(true);
     expect(within(services).getByRole("link", { name: "See software options" })).toHaveAttribute(
       "href",
       "/applications",
@@ -132,13 +153,16 @@ describe("Home page", () => {
     );
   });
 
-  it("makes the free intro call the hero's only action", () => {
+  it("shows the services action after the primary free intro call", () => {
     mount("/");
     const hero = within(screen.getByRole("heading", { level: 1 }).closest("section"));
     expect(hero.getByRole("link", { name: "Book a free 30-minute call" })).toHaveClass(
       "button-primary",
     );
-    expect(hero.getAllByRole("link")).toHaveLength(1);
+    expect(hero.getAllByRole("link").map((link) => link.textContent.trim())).toEqual([
+      "Book a free 30-minute call",
+      "Our services",
+    ]);
   });
 
   it("opens the free-call enquiry at the name field", async () => {
@@ -283,53 +307,27 @@ describe("Homepage services and demos", () => {
 });
 
 describe("About page", () => {
-  it("uses paired connectors between technology panels", () => {
+  it("shows a styled technology stack beside the About story", () => {
     mount("/about");
-    const circuit = screen.getByRole("region", { name: "Technologies ClaireTech works with" });
-    const connectors = circuit.querySelectorAll(".workflow-circuit-connector");
-    expect(connectors).toHaveLength(5);
-    connectors.forEach((connector) => {
-      expect(connector).toHaveClass("is-paired");
-      expect(connector.querySelectorAll(".ai-map-segment")).toHaveLength(2);
-    });
-  });
-
-  it("synchronizes paired connector pulse animations when the workflow starts", () => {
-    let observerCallback;
-    let frameCallback;
-    vi.stubGlobal(
-      "IntersectionObserver",
-      class {
-        constructor(callback) {
-          observerCallback = callback;
-        }
-        observe() {}
-        disconnect() {}
-      },
-    );
-    vi.stubGlobal(
-      "requestAnimationFrame",
-      vi.fn((callback) => {
-        frameCallback = callback;
-        return 1;
-      }),
-    );
-    vi.stubGlobal("cancelAnimationFrame", vi.fn());
-    mount("/about");
-    const list = screen
-      .getByRole("region", { name: "Technologies ClaireTech works with" })
-      .querySelector(".workflow-circuit-steps");
-    const pulses = [
-      { animationName: "workflow-connector-wave", playState: "running", startTime: 10 },
-      { animationName: "workflow-connector-wave", playState: "running", startTime: 20 },
-    ];
-    const flash = { animationName: "workflow-panel-flash", playState: "running", startTime: 30 };
-    list.getAnimations = vi.fn(() => [...pulses, flash]);
-    observerCallback([{ isIntersecting: true }]);
-    frameCallback(100);
-    expect(list.getAnimations).toHaveBeenCalledWith({ subtree: true });
-    expect(pulses.map((pulse) => pulse.startTime)).toEqual([100, 100]);
-    expect(flash.startTime).toBe(30);
+    const section = document.getElementById("technology-stack");
+    expect(section).toHaveClass("workflow-card");
+    expect(
+      within(section).getByRole("heading", { name: "Technologies we work with" }),
+    ).toBeVisible();
+    const technologies = section.querySelectorAll(".workflow-circuit-node");
+    expect(technologies).toHaveLength(6);
+    expect(
+      [...technologies].map((item) => item.querySelector(".workflow-circuit-label").textContent),
+    ).toEqual([
+      "01 / Frontend",
+      "02 / Backend",
+      "03 / Spring AI",
+      "04 / Data and document search",
+      "05 / Hosting",
+      "06 / Delivery",
+    ]);
+    technologies.forEach((item) => expect(item.querySelector(".icon")).toBeInTheDocument());
+    expect(section.querySelectorAll(".workflow-circuit-connector")).toHaveLength(5);
   });
 
   it("speaks as one studio, without personal experience claims", () => {
@@ -338,11 +336,13 @@ describe("About page", () => {
     expect(main).not.toHaveTextContent(/15\+? years|first[- ]class|honours|Computer Science/i);
     expect(main).not.toHaveTextContent(/\bI\b(?!\.)/);
     expect(
-      screen.getByRole("heading", { name: "Engineers who explain things in plain English" }),
+      screen.getByRole("heading", {
+        name: "Engineers who explain things in plain English",
+      }),
     ).toBeInTheDocument();
   });
 
-  it("shows the about story with a section heading and its four topics", () => {
+  it("keeps the technology stack with the About story", () => {
     mount("/about");
     const heading = screen.getByRole("heading", { name: "Who we are & how we work", level: 2 });
     expect(heading).toBeVisible();
@@ -355,8 +355,8 @@ describe("About page", () => {
       "Security, privacy and accountability",
     ]);
     expect([...topics].map((topic) => topic.querySelectorAll("p").length)).toEqual([2, 1, 1, 1]);
-    const layout = document.querySelector(".about-layout");
-    expect(layout.children[0]).toHaveClass("about-story");
-    expect(layout.children[1]).toHaveClass("workflow-card");
+    expect(document.getElementById("technology-stack").closest(".about-introduction")).toBe(
+      document.querySelector(".about-introduction"),
+    );
   });
 });

@@ -15,7 +15,7 @@ const Brand = () => (
         Claire<span className="brand-tech">Tech</span>
         <span className="brand-dot">.uk</span>
       </span>
-      <small>AI · AUTOMATION · SOFTWARE · WEBSITES</small>
+      <small>AI · SOFTWARE · WEBSITES</small>
     </span>
   </AppLink>
 );
