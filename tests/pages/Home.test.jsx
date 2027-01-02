@@ -8,7 +8,7 @@ describe("Home page", () => {
     mount("/");
     const heading = screen.getByRole("heading", { level: 1 });
     expect(heading).toHaveTextContent(
-      "Less admin. Better systems. For businesses, charities & membership groups.",
+      "Put AI to work on your admin. Practical AI for Manchester organisations.",
     );
     const hero = within(heading.closest("section"));
     expect(hero.getByRole("link", { name: "Book a free 30-minute call" })).toHaveAttribute(
@@ -72,7 +72,7 @@ describe("Home page", () => {
     mount("/");
     const who = document.getElementById("who-we-help");
     expect(within(who).getAllByRole("heading", { level: 3 })).toHaveLength(audiences.length);
-    expect(within(who).queryByRole("link")).toBeNull();
+    expect(within(who).getAllByRole("link")).toHaveLength(4);
     const how = document.getElementById("how-we-work");
     expect(how).toHaveClass("band-alt");
     expect(within(how).getAllByRole("heading", { level: 3 })).toHaveLength(processSteps.length);
@@ -140,7 +140,7 @@ describe("Home page", () => {
 
   it("keeps one free-call link in the closing call to action", () => {
     mount("/");
-    const cta = document.querySelector(".cta-panel");
+    const cta = [...document.querySelectorAll(".cta-panel")].at(-1);
     expect(within(cta).getAllByRole("link", { name: "Book a free 30-minute call" })).toHaveLength(
       1,
     );

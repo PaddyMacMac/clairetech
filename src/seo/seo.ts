@@ -5,6 +5,7 @@ import {
   specialistServices,
   websitePlans,
 } from "../features/services/packages.ts";
+import { sectors } from "../features/growth/sectors.ts";
 import {
   BUSINESS_EMAIL,
   BUSINESS_PHONE,
@@ -55,12 +56,12 @@ export const seoRoutes: Readonly<
   Record<string, Readonly<{ title: string; description: string; name: string }>>
 > = {
   "/": {
-    title: `AI, Software & Websites in Manchester | ${SITE_NAME}`,
+    title: `AI Consultancy & Automation, Manchester | ${SITE_NAME}`,
     description: `Manchester studio for AI consultancy, custom software, web design and hosting, for businesses, charities and associations in Greater Manchester and the North.`,
     name: "Home",
   },
   "/ai-consultancy": {
-    title: `AI Consultancy & Automation in Manchester | ${SITE_NAME}`,
+    title: `AI Consultancy in Manchester | ${SITE_NAME}`,
     description: `AI consultancy in Manchester for businesses and charities across the North. Practical AI advice at ${HOURLY_RATE} an hour or a fixed-price ${READINESS_REVIEW_PRICE} AI Readiness Review.`,
     name: "AI & Automation",
   },
@@ -108,6 +109,18 @@ export const seoRoutes: Readonly<
     title: `How Much Does AI Consultancy Cost in the UK? | ${SITE_NAME}`,
     description: `Compare ${HOURLY_RATE}-an-hour AI consultancy, a ${READINESS_REVIEW_PRICE} AI Readiness Review and quoted AI development. See what’s included and what affects your budget.`,
     name: "AI consultancy cost",
+  },
+  ...Object.fromEntries(
+    sectors.map(({ path, seoTitle, description, name }) => [
+      path,
+      { title: seoTitle, description, name },
+    ]),
+  ),
+  "/ai-funding-greater-manchester": {
+    title: "AI Funding & Support in Greater Manchester 2027",
+    description:
+      "Free and funded AI help for Greater Manchester businesses: ChallengeAI, Made Smarter and the Business Growth Hub, with what to check first.",
+    name: "AI funding guide",
   },
   "/privacy": {
     title: `Privacy Notice | ${SITE_NAME}`,

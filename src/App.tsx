@@ -14,6 +14,12 @@ import ConsultancyPage from "./features/services/ConsultancyPage.tsx";
 import WebsitesPage from "./features/services/WebsitesPage.tsx";
 import CostGuidePage from "./features/services/CostGuidePage.tsx";
 import AreasPage from "./features/areas/AreasPage.tsx";
+import {
+  CharitiesPage,
+  FundingPage,
+  ProfessionalPage,
+  TradesPage,
+} from "./features/growth/GrowthPages.tsx";
 import { pathWithoutHash, useRouter } from "./routing/Router.tsx";
 
 // Page titles and descriptions live in src/seo/seo.ts.
@@ -29,6 +35,10 @@ const pageRoutes: Readonly<Record<string, React.ComponentType | undefined>> = {
   "/privacy": PrivacyPage,
   "/ai-consultancy-cost": CostGuidePage,
   "/manchester": AreasPage,
+  "/ai-for-trades": TradesPage,
+  "/ai-for-professional-services": ProfessionalPage,
+  "/ai-for-charities": CharitiesPage,
+  "/ai-funding-greater-manchester": FundingPage,
 };
 
 // Old addresses that now point to the new pages. public/index.php sends the

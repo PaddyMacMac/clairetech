@@ -1682,3 +1682,185 @@ summary.home-faq-head {
     opacity: 0.28;
   }
 }
+
+/* Preview shake: hover or keyboard focus on desktop, once on scroll for touch. */
+@keyframes preview-shake {
+  0%,
+  100% {
+    transform: translateX(0) rotate(0);
+  }
+  15% {
+    transform: translateX(-7px) rotate(-1.2deg);
+  }
+  30% {
+    transform: translateX(6px) rotate(1deg);
+  }
+  45% {
+    transform: translateX(-5px) rotate(-0.7deg);
+  }
+  60% {
+    transform: translateX(4px) rotate(0.5deg);
+  }
+  75% {
+    transform: translateX(-2px) rotate(-0.2deg);
+  }
+}
+
+@media (prefers-reduced-motion: no-preference) {
+  .example-card:is(:hover, :focus-within, .is-shaking) .browser-window {
+    animation: preview-shake 0.65s ease-in-out;
+  }
+}
+
+.example-card .card-action {
+  display: flex;
+  flex-wrap: wrap;
+  gap: 0.75rem;
+}
+
+.example-use {
+  font-size: 0.95rem;
+}
+
+/* Admin cost calculator */
+.savings {
+  display: grid;
+  grid-template-columns: repeat(auto-fit, minmax(min(100%, 24rem), 1fr));
+  overflow: hidden;
+  border: 1px solid rgb(124 58 237 / 0.25);
+  border-radius: 1.5rem;
+  box-shadow: 0 24px 60px rgb(49 46 129 / 0.18);
+}
+.savings-inputs {
+  display: grid;
+  gap: 1.5rem;
+  padding: clamp(1.25rem, 3vw, 2.5rem);
+}
+.savings-tasks {
+  display: grid;
+  grid-template-columns: repeat(auto-fit, minmax(12rem, 1fr));
+  gap: 0.75rem;
+}
+.savings-tasks button {
+  display: flex;
+  align-items: center;
+  gap: 0.6rem;
+  padding: 0.8rem 1rem;
+  border: 1px solid rgb(124 58 237 / 0.3);
+  border-radius: 0.8rem;
+  background: transparent;
+  color: inherit;
+  font: inherit;
+  text-align: left;
+  cursor: pointer;
+}
+.savings-tasks button[aria-pressed="true"] {
+  border-color: transparent;
+  background: linear-gradient(120deg, #4f46e5, #a21caf);
+  color: #fff;
+}
+.savings label span {
+  display: flex;
+  justify-content: space-between;
+  gap: 1rem;
+}
+.savings input[type="range"] {
+  width: 100%;
+  accent-color: #7c3aed;
+}
+.savings-result {
+  display: flex;
+  flex-direction: column;
+  align-items: flex-start;
+  justify-content: center;
+  gap: 0.75rem;
+  padding: clamp(1.25rem, 3vw, 2.5rem);
+  background: linear-gradient(140deg, #172554, #4c1d95 55%, #86198f);
+  color: #fff;
+}
+.savings-result :is(h3, p) {
+  margin: 0;
+  color: #fff;
+}
+.savings-result .savings-figure {
+  font-size: clamp(3rem, 7vw, 5rem);
+  font-weight: 700;
+  line-height: 1;
+  font-variant-numeric: tabular-nums;
+}
+.savings-result .button {
+  background: #fff;
+  color: #312e81;
+}
+/* Visual upgrade below the heroes. Delete this block (to the end of the file) to switch it off. */
+
+/* Alternate sections become deep "midnight" bands with a coloured aurora. */
+.section.band-alt {
+  color-scheme: dark;
+  --ink: #cbc9e4;
+  --ink-strong: #fff;
+  --muted: #b4b2d4;
+  --accent: #b5a0ff;
+  --rose: #fc92c9;
+  --tint: #312651;
+  --button-fill: #12123a;
+  --button-ink: #fff;
+  --line: #8fdcff40;
+  --line-soft: #988add3d;
+  --surface: #15153a;
+  --surface-soft: #202052;
+  --wordmark: linear-gradient(108deg, #67e8f9, #c4b5fd 50%, #f9a8d4);
+  --outline-background:
+    linear-gradient(var(--button-fill), var(--button-fill)) padding-box, var(--neon) border-box;
+  color: var(--ink);
+  background:
+    radial-gradient(60rem 30rem at 8% 0%, #0891b240, transparent 60%),
+    radial-gradient(55rem 32rem at 95% 100%, #db277738, transparent 60%),
+    radial-gradient(45rem 28rem at 60% 30%, #6d4aff30, transparent 65%), #090a22;
+}
+
+.section-title {
+  font-size: clamp(2rem, 4.6vw, 3.4rem);
+  letter-spacing: -0.025em;
+}
+
+/* Cards: lit top edge, lift and glow on hover. */
+:is(.feature-card, .info-card, .example-card) {
+  position: relative;
+  overflow: hidden;
+  transition:
+    transform 0.25s ease,
+    box-shadow 0.25s ease;
+}
+
+:is(.feature-card, .info-card, .example-card)::after {
+  content: "";
+  position: absolute;
+  inset: 0 0 auto;
+  height: 4px;
+  background: var(--neon);
+  pointer-events: none;
+}
+
+.band-alt :is(.feature-card, .info-card) {
+  background: linear-gradient(160deg, #ffffff17, #ffffff07);
+  border-color: #ffffff26;
+  backdrop-filter: blur(12px);
+}
+
+:is(.feature-card, .info-card):hover {
+  transform: translateY(-6px);
+  box-shadow:
+    0 18px 44px #6d4aff45,
+    0 0 0 1px #8b5cf680;
+}
+
+@media (prefers-reduced-motion: reduce) {
+  :is(.feature-card, .info-card, .example-card) {
+    transition: none;
+  }
+
+  :is(.feature-card, .info-card):hover {
+    transform: none;
+  }
+}

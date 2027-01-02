@@ -509,10 +509,7 @@ describe("Our Work page", () => {
       expect(["blue", "teal", "navy", "violet", "amber", "swapi", "green", "orange"]).toContain(
         card.dataset.tone,
       );
-      const imageLink = card.querySelector(".example-image-link");
-      expect(imageLink).toHaveAttribute("href", link.getAttribute("href"));
-      expect(imageLink).toHaveAttribute("target", "_blank");
-      expect(imageLink).toHaveAttribute("rel", "noopener noreferrer");
+      expect(card.querySelector(".example-card-image").closest("a")).toBeNull();
     }
     expect(screen.queryByText(/Live demo|Live website/)).toBeNull();
   });

@@ -4,6 +4,7 @@ import { FeatureCard, FeatureGrid } from "../../shared/Cards.tsx";
 import Disclosure from "../../shared/Disclosure.tsx";
 import EnquiryDemo from "./EnquiryDemo.tsx";
 import { Icon } from "../../shared/Icon.tsx";
+import SavingsCalculator from "./SavingsCalculator.tsx";
 import ServiceTicker from "./ServiceTicker.tsx";
 import VectorBaseShowcase from "./VectorBaseShowcase.tsx";
 import {
@@ -23,6 +24,8 @@ import {
   trustPoints,
 } from "../../shared/siteContent.ts";
 
+import { AppLink } from "../../routing/Router.tsx";
+
 const HomePage = () => (
   <>
     <section className="home-hero">
@@ -31,9 +34,9 @@ const HomePage = () => (
         <div className="hero-copy-panel">
           <HeroHeadingIntro icon="home">
             <h1 className="hero-title">
-              <HeadingLines accent="For businesses, charities & membership groups.">
-                Less admin. <br />
-                Better systems.
+              <HeadingLines accent="Practical AI for Manchester organisations.">
+                Put AI to work <br />
+                on your admin.
               </HeadingLines>
             </h1>
           </HeroHeadingIntro>
@@ -54,6 +57,8 @@ const HomePage = () => (
     </section>
 
     <ServiceTicker />
+
+    <SavingsCalculator />
 
     <section className="section price-accent" id="services">
       <div className="container">
@@ -89,6 +94,12 @@ const HomePage = () => (
       text="For businesses, charities and membership organisations, we tailor the scope to your work and budget."
     >
       <InfoGrid items={audiences} label="Organisations we work with" />
+      <p className="section-note">
+        Ideas for <AppLink to="/ai-for-trades">trades</AppLink>,{" "}
+        <AppLink to="/ai-for-professional-services">professional firms</AppLink> and{" "}
+        <AppLink to="/ai-for-charities">charities</AppLink>. Check the{" "}
+        <AppLink to="/ai-funding-greater-manchester">Greater Manchester AI funding guide</AppLink>.
+      </p>
     </Band>
 
     <VectorBaseShowcase />
