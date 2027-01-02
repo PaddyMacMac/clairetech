@@ -1,0 +1,12 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 64 64" width="64" height="64" fill="none">
+  <title>ClaireTech CT monogram</title>
+  <defs>
+    <linearGradient id="neon" x1="0" y1="0" x2="1" y2=".65">
+      <stop stop-color="#00d8ff"/>
+      <stop offset=".53" stop-color="#6843ed"/>
+      <stop offset="1" stop-color="#d62990"/>
+    </linearGradient>
+  </defs>
+  <rect x="2" y="2" width="60" height="60" rx="16" fill="url(#neon)"/>
+  <path d="M28 23C21 18 13 24 13 32S21 46 28 41 M35 22H51M43 22V42" stroke="white" stroke-width="5.5" stroke-linecap="round"/>
+</svg>

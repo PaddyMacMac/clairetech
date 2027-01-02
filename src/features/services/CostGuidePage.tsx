@@ -1,0 +1,100 @@
+import { Icon } from "../../shared/Icon.tsx";
+import { Button, PageHero } from "../../shared/SiteComponents.tsx";
+import { HOURLY_RATE, READINESS_REVIEW_PRICE } from "../../shared/siteContent.ts";
+import { AppLink } from "../../routing/Router.tsx";
+
+const CostGuidePage = () => (
+  <>
+    <PageHero
+      className="cost-guide-hero"
+      title="How much does AI consultancy"
+      accent="cost in the UK?"
+      image="/assets/img/heroes/packages.webp"
+      text={`Compare hands-on AI advice at ${HOURLY_RATE} an hour, a fixed-price ${READINESS_REVIEW_PRICE} Readiness Review and a custom build quoted in writing.`}
+    />
+    <section className="section">
+      <div className="container">
+        <div className="cost-guide">
+          <h2 id="our-prices">Choose the right starting point</h2>
+          <div className="cost-options">
+            <article className="cost-option tone" data-tone="blue">
+              <div className="cost-option-heading">
+                <span className="icon-box">
+                  <Icon name="chat" />
+                </span>
+                <h3>{HOURLY_RATE} an hour for a focused task</h3>
+              </div>
+              <p>
+                In a screen-sharing session we can help you choose a tool, review a workflow or get
+                a build unstuck. Pay for the hours you use, with no contract.
+              </p>
+              <p>
+                See <AppLink to="/ai-consultancy#rate">how an hourly session works</AppLink> or{" "}
+                <AppLink to="/contact#consultancy">enquire about a session</AppLink>.
+              </p>
+            </article>
+            <article className="cost-option tone" data-tone="green">
+              <div className="cost-option-heading">
+                <span className="icon-box">
+                  <Icon name="checkCircle" />
+                </span>
+                <h3>{READINESS_REVIEW_PRICE} for an AI Readiness Review</h3>
+              </div>
+              <p>
+                A 90-minute session for owners, directors and trustees who need a plan. You receive
+                a written plan within three working days.
+              </p>
+              <p>
+                See <AppLink to="/ai-consultancy#readiness">everything the review includes</AppLink>{" "}
+                or <AppLink to="/contact#readiness">enquire about a Readiness Review</AppLink>.
+              </p>
+            </article>
+            <article className="cost-option tone" data-tone="violet">
+              <div className="cost-option-heading">
+                <span className="icon-box">
+                  <Icon name="documents" />
+                </span>
+                <h3>A written quote for a pilot or custom build</h3>
+              </div>
+              <p>
+                If you want a working automation, portal or document assistant, we scope it with you
+                on a free call before quoting. We credit the Readiness Review fee against an AI
+                Pilot or build booked within 30 days.
+              </p>
+              <p>
+                <AppLink to="/applications">See software options</AppLink>.
+              </p>
+            </article>
+          </div>
+
+          <aside className="cost-guide-checklist">
+            <h2>Before you commit</h2>
+            <ul>
+              <li>
+                Build quotes account for integrations, data preparation, hosting and testing.
+                Ongoing support is scoped separately.
+              </li>
+              <li>
+                Agree what you will receive, who owns the code and data, and how you will measure
+                the result.
+              </li>
+              <li>
+                Charities and associations can use the written Readiness Review plan for trustees or
+                funders and stage larger projects around funding.
+              </li>
+            </ul>
+          </aside>
+
+          <div className="button-row">
+            <Button to="/contact#readiness" icon="calendar" variant="primary">
+              Book a Readiness Review
+            </Button>
+            <Button to="/contact">Discuss a custom project</Button>
+          </div>
+        </div>
+      </div>
+    </section>
+  </>
+);
+
+export default CostGuidePage;

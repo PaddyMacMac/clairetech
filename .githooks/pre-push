@@ -1,0 +1,31 @@
+#!/bin/sh
+
+set -eu
+
+head=$(git rev-parse HEAD)
+check_push=false
+
+while read -r local_ref local_sha remote_ref remote_sha; do
+  if [ "$local_ref" = "(delete)" ]; then
+    continue
+  fi
+  if [ "$local_sha" != "$head" ]; then
+    echo "Push blocked: local checks can only verify the currently checked-out commit." >&2
+    echo "Check out the commit you want to push and try again." >&2
+    exit 1
+  fi
+  check_push=true
+done
+
+if [ "$check_push" = false ]; then
+  exit 0
+fi
+
+status=$(git status --porcelain --untracked-files=normal)
+if [ -n "$status" ]; then
+  echo "Push blocked: commit or otherwise clear your uncommitted changes before pushing." >&2
+  echo "This ensures the checks run on the commit being pushed." >&2
+  exit 1
+fi
+
+npm run check

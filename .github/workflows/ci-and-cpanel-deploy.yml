@@ -1,0 +1,105 @@
+name: Test, build, and deploy
+
+on:
+  push:
+    branches: [main]
+  pull_request:
+    branches: [main]
+
+permissions:
+  contents: read
+
+jobs:
+  test-build-deploy:
+    runs-on: ubuntu-latest
+
+    steps:
+      - name: Check out repository
+        uses: actions/checkout@v5
+
+      - name: Set up Node.js
+        uses: actions/setup-node@v5
+        with:
+          node-version: 24
+          cache: npm
+
+      - name: Install dependencies
+        run: npm ci
+
+      - name: Check formatting
+        run: npm run format:check
+
+      - name: Type-check application
+        run: npm run typecheck
+
+      - name: Check PHP syntax
+        run: find public -name "*.php" -print0 | xargs -0 -n1 php -l
+
+      - name: Run tests
+        run: npm test
+
+      - name: Build cPanel site
+        run: npm run build
+
+      - name: Upload deployment files
+        if: github.event_name == 'push' && github.ref == 'refs/heads/main'
+        uses: actions/upload-artifact@v4
+        with:
+          name: cpanel-site
+          path: dist/
+          include-hidden-files: true
+          retention-days: 1
+
+  deploy:
+    if: github.event_name == 'push' && github.ref == 'refs/heads/main'
+    needs: test-build-deploy
+    runs-on: ubuntu-latest
+    environment: production
+
+    steps:
+      - name: Download deployment files
+        uses: actions/download-artifact@v4
+        with:
+          name: cpanel-site
+          path: dist/
+
+      - name: Deploy dist to cPanel over SSH
+        env:
+          CPANEL_SSH_HOST: ${{ secrets.CPANEL_SSH_HOST }}
+          CPANEL_SSH_PORT: ${{ secrets.CPANEL_SSH_PORT }}
+          CPANEL_SSH_USER: ${{ secrets.CPANEL_SSH_USER }}
+          CPANEL_SSH_PRIVATE_KEY: ${{ secrets.CPANEL_SSH_PRIVATE_KEY }}
+          CPANEL_SSH_KEY_PASSPHRASE: ${{ secrets.CPANEL_SSH_KEY_PASSPHRASE }}
+          CPANEL_SSH_KNOWN_HOSTS: ${{ secrets.CPANEL_SSH_KNOWN_HOSTS }}
+          CPANEL_DEPLOY_PATH: ${{ secrets.CPANEL_DEPLOY_PATH }}
+        run: |
+          set -eu
+
+          if [ -z "$CPANEL_SSH_HOST" ] ||
+             [ -z "$CPANEL_SSH_USER" ] ||
+             [ -z "$CPANEL_SSH_PRIVATE_KEY" ] ||
+             [ -z "$CPANEL_SSH_KNOWN_HOSTS" ] ||
+             [ -z "$CPANEL_DEPLOY_PATH" ]; then
+            echo "::warning::Build succeeded, but cPanel deployment was skipped. Configure the required CPANEL_SSH_* and CPANEL_DEPLOY_PATH repository secrets."
+            exit 0
+          fi
+
+          CPANEL_SSH_PORT="${CPANEL_SSH_PORT:-22}"
+          install -m 700 -d "$HOME/.ssh"
+          trap 'rm -f "$HOME/.ssh/cpanel_deploy_key"' EXIT
+          printf '%s\n' "$CPANEL_SSH_PRIVATE_KEY" > "$HOME/.ssh/cpanel_deploy_key"
+          chmod 600 "$HOME/.ssh/cpanel_deploy_key"
+          if [ -n "$CPANEL_SSH_KEY_PASSPHRASE" ]; then
+            ssh-keygen -p -P "$CPANEL_SSH_KEY_PASSPHRASE" -N "" \
+              -f "$HOME/.ssh/cpanel_deploy_key" > /dev/null
+          fi
+          printf '%s\n' "$CPANEL_SSH_KNOWN_HOSTS" > "$HOME/.ssh/known_hosts"
+          chmod 600 "$HOME/.ssh/known_hosts"
+
+          scp \
+            -i "$HOME/.ssh/cpanel_deploy_key" \
+            -P "$CPANEL_SSH_PORT" \
+            -o BatchMode=yes \
+            -o StrictHostKeyChecking=yes \
+            -r dist/. \
+            "$CPANEL_SSH_USER@$CPANEL_SSH_HOST:$CPANEL_DEPLOY_PATH/"
